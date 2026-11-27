@@ -1,0 +1,8 @@
+# Optional head textures for the class icons in /class.
+# Paste the texture id from a textures.minecraft.net URL, for example:
+#   samurai: 7f3c2a...
+# Classes without a texture use their item icon.
+icons: {}
+
+# How far from world spawn to look for each class homeland, in blocks.
+search-radius: 6400

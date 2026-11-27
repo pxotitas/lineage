@@ -1,0 +1,15 @@
+name: Lineage
+version: '${version}'
+main: lineage.px.LineagePlugin
+api-version: '26.3'
+author: pxotitas
+description: Biome lineages with levels, skill trees and abilities.
+dependencies:
+  server:
+    Arcana:
+      load: BEFORE
+      required: true
+      join-classpath: true
+permissions:
+  lineage.admin:
+    default: op
