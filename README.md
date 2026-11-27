@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://github.com/pxotitas/lineage/tree/docs">Documentation</a> ·
+  <a href="https://github.com/pxotitas/lineage/tree/docs-pt">Documentação</a> ·
+  <a href="https://github.com/pxotitas/lineage/tree/docs-es">Documentación</a> ·
   <a href="https://github.com/pxotitas/lineage/tree/docs/classes">Lineages</a> ·
   <a href="https://github.com/pxotitas/arcana">Arcana</a>
 </p>
