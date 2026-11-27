@@ -4,6 +4,8 @@
 
 Lineage gives every player on a Paper 26.3 server a lineage tied to a biome. You pick one once, you're sent to its homeland, and you grow stronger in it the more you play it.
 
+Other languages: [Português](https://github.com/pxotitas/lineage/tree/docs-pt) · [Español](https://github.com/pxotitas/lineage/tree/docs-es)
+
 ## Pages
 
 - [Getting started](getting-started.md): requirements, installing and building
