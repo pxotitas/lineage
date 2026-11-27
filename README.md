@@ -1,0 +1,57 @@
+<p align="center"><img src="assets/banner.png" alt="lineage"></p>
+
+<p align="center">
+  <a href="https://github.com/pxotitas/lineage/tree/docs">Documentation</a> ·
+  <a href="https://github.com/pxotitas/lineage/tree/docs/classes">Lineages</a> ·
+  <a href="https://github.com/pxotitas/arcana">Arcana</a>
+</p>
+
+Lineage turns a vanilla+ Paper server into a light RPG. Every player picks one of 15 lineages tied to a Minecraft biome, starts in that biome, and gets stronger in their lineage the more they play it.
+
+## What's in it
+
+- **15 lineages**: Samurai, Nomad, Frostborn, Druid, Mariner, Bog Witch, Deepdelver, Sculk Warden, Infernal Smith, Ranger, Beastmaster, Jungle Shaman, Sporeling, Gunslinger and Pale Watcher.
+- **Homelands.** Each lineage starts in its biome, found automatically in your world, and respawns there when you have no bed.
+- **An ability for every lineage**, cast by pressing the swap-hands key while holding your lineage item. Lock a mob in ice, dash through enemies, shriek like a warden, throw dynamite.
+- **Passives and weaknesses** that make each lineage play differently.
+- **Levels and skill trees.** Lineage XP comes from what your lineage does best. You get 30 levels, three branches of skills and a lineage item that upgrades as you go, like a katana that climbs from Sharpness III to VIII.
+- **Arcana affinity.** Every lineage has three [Arcana](https://github.com/pxotitas/arcana) enchantments it's tied to, which give XP and get stronger for it.
+- **Chest menus** for picking a lineage, your profile and your skill tree.
+
+## Requirements
+
+- Paper 26.3
+- Java 25
+- [Arcana](https://github.com/pxotitas/arcana)
+
+## Install
+
+Drop both jars into `plugins/` and restart. Homelands are found automatically a few seconds after the first boot and saved in `plugins/Lineage/homelands.yml`.
+
+## Build
+
+Lineage builds against Arcana as a Gradle composite build, so keep both repos side by side:
+
+```
+git clone https://github.com/pxotitas/arcana
+git clone https://github.com/pxotitas/lineage
+cd lineage
+./gradlew build
+```
+
+## Layout
+
+```
+src/main/java/lineage/px
+├── LineagePlugin.java     wires listeners, commands and the Arcana hooks
+├── Lineage.java           picking a lineage, kits, icons
+├── origin/                base class, kits, skills, homeland data
+├── origins/               one file per lineage
+├── data/                  profile storage and progression
+├── spawn/                 homeland search
+├── menu/                  picker, profile and skill tree menus
+├── listener/
+└── command/
+```
+
+The full documentation lives on the [`docs` branch](https://github.com/pxotitas/lineage/tree/docs).
