@@ -3,56 +3,203 @@
     {
       "id": "spore_reach",
       "name": "Spore Reach",
+      "description": "Spore Cloud radius +1 per rank.",
       "max": 3,
       "pos": [0, 1],
       "requires": [],
-      "description": "Spore Cloud radius +1 per rank.",
-      "effects": []
+      "effects": [{"param": "spore_cloud.radius", "per_rank": 1}]
+    },
+    {
+      "id": "decay",
+      "name": "Decay",
+      "description": "Satchel hits heal 4% of the damage per rank.",
+      "max": 2,
+      "pos": [1, 0],
+      "requires": ["spore_reach"],
+      "effects": [{"lifesteal": 0.04, "with": "kit"}]
+    },
+    {
+      "id": "spore_fist",
+      "name": "Spore Fist",
+      "description": "+0.5 attack damage per rank while holding the satchel.",
+      "max": 3,
+      "pos": [1, 1],
+      "requires": ["spore_reach"],
+      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
     },
     {
       "id": "choking",
       "name": "Choking Spores",
+      "description": "Spore Cloud also slows mobs.",
       "max": 1,
       "pos": [2, 1],
-      "requires": ["spore_reach"],
-      "description": "Spore Cloud also slows mobs.",
+      "requires": ["spore_fist"],
       "effects": []
+    },
+    {
+      "id": "mold",
+      "name": "Mold",
+      "description": "Satchel hits have a 8% chance per rank to apply Weakness for 3s.",
+      "max": 3,
+      "pos": [3, 1],
+      "requires": ["choking"],
+      "level": 20,
+      "effects": [{"on_hit": "weakness", "seconds": 3, "per_rank": 0.08, "with": "kit"}]
+    },
+    {
+      "id": "rot_feast",
+      "name": "Rot Feast",
+      "description": "Kills heal 1 heart per rank.",
+      "max": 2,
+      "pos": [3, 2],
+      "requires": ["choking"],
+      "level": 25,
+      "effects": [{"on_kill": "heal", "per_rank": 2}]
+    },
+    {
+      "id": "fruiting",
+      "name": "Fruiting Body",
+      "description": "+20% damage against undead.",
+      "max": 1,
+      "pos": [4, 1],
+      "requires": ["mold"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"damage": 0.2, "vs": "undead"}]
     },
     {
       "id": "nourish",
       "name": "Nourish",
+      "description": "Satchel meal cooldown -10s per rank.",
       "max": 3,
       "pos": [0, 4],
       "requires": [],
-      "description": "Satchel meal cooldown -10s per rank.",
       "effects": []
+    },
+    {
+      "id": "cushion",
+      "name": "Cushion Cap",
+      "description": "Take 15% less fall damage per rank.",
+      "max": 2,
+      "pos": [1, 3],
+      "requires": ["nourish"],
+      "effects": [{"resist": "fall", "per_rank": 0.15}]
+    },
+    {
+      "id": "spongy",
+      "name": "Spongy",
+      "description": "+1 max health per rank.",
+      "max": 3,
+      "pos": [1, 4],
+      "requires": ["nourish"],
+      "effects": [{"attribute": "max_health", "per_rank": 1}]
     },
     {
       "id": "digest",
       "name": "Digest",
+      "description": "Eating any food heals 2 hearts.",
       "max": 1,
       "pos": [2, 4],
-      "requires": ["nourish"],
-      "description": "Eating any food heals 2 hearts.",
+      "requires": ["spongy"],
       "effects": []
+    },
+    {
+      "id": "fungal_plate",
+      "name": "Fungal Plate",
+      "description": "+1 armor per rank.",
+      "max": 3,
+      "pos": [3, 4],
+      "requires": ["digest"],
+      "level": 20,
+      "effects": [{"attribute": "armor", "per_rank": 1}]
+    },
+    {
+      "id": "colony",
+      "name": "Colony",
+      "description": "+5% lineage XP per rank.",
+      "max": 2,
+      "pos": [3, 5],
+      "requires": ["digest"],
+      "level": 25,
+      "effects": [{"xp": 0.05}]
+    },
+    {
+      "id": "mycelium_mind",
+      "name": "Mycelium Mind",
+      "description": "+4 max health and Resistance I on mushroom fields.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["fungal_plate"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "resistance", "when": "homeland"}]
     },
     {
       "id": "thick_cap",
       "name": "Thick Cap",
+      "description": "Spore Cloud gives you 1 heart of absorption per rank.",
       "max": 3,
       "pos": [0, 7],
       "requires": [],
-      "description": "Spore Cloud gives you 1 heart of absorption per rank.",
       "effects": []
+    },
+    {
+      "id": "gills",
+      "name": "Gills",
+      "description": "+1 oxygen per rank.",
+      "max": 2,
+      "pos": [1, 6],
+      "requires": ["thick_cap"],
+      "effects": [{"attribute": "oxygen_bonus", "per_rank": 1}]
+    },
+    {
+      "id": "drift",
+      "name": "Spore Drift",
+      "description": "+3% movement speed per rank.",
+      "max": 3,
+      "pos": [1, 7],
+      "requires": ["thick_cap"],
+      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
     },
     {
       "id": "mycelial",
       "name": "Mycelial Net",
+      "description": "Your mob-free zone grows to 32 blocks.",
       "max": 1,
       "pos": [2, 7],
-      "requires": ["thick_cap"],
-      "description": "Your mob-free zone grows to 32 blocks.",
+      "requires": ["drift"],
       "effects": []
+    },
+    {
+      "id": "bounce",
+      "name": "Bounce Cap",
+      "description": "+5% jump strength per rank.",
+      "max": 3,
+      "pos": [3, 7],
+      "requires": ["mycelial"],
+      "level": 20,
+      "effects": [{"attribute": "jump_strength", "per_rank": 0.05, "op": "multiply"}]
+    },
+    {
+      "id": "symbiosis",
+      "name": "Symbiosis",
+      "description": "+1 luck per rank.",
+      "max": 2,
+      "pos": [3, 8],
+      "requires": ["mycelial"],
+      "level": 25,
+      "effects": [{"attribute": "luck", "per_rank": 1}]
+    },
+    {
+      "id": "bloom_cycle",
+      "name": "Bloom Cycle",
+      "description": "All cooldowns -12%.",
+      "max": 1,
+      "pos": [4, 7],
+      "requires": ["bounce"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"cooldown": -0.12}]
     }
   ]
 }

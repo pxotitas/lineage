@@ -6,5 +6,47 @@
   "bind": "F",
   "unlock": null,
   "params": {},
-  "tree": []
+  "tree": [
+    {
+      "id": "riptide_surge_tempo",
+      "name": "Quick Riptide Surge",
+      "description": "Riptide Surge cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "riptide_surge.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "surge_shield",
+      "name": "Bubble Guard",
+      "description": "After Riptide Surge, Resistance I for 3s per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["riptide_surge_tempo"],
+      "effects": [{"on_cast": "resistance", "ability": "riptide_surge", "seconds": 3, "amplifier": 0}]
+    },
+    {
+      "id": "surge_heal",
+      "name": "Brine",
+      "description": "Riptide Surge heals 1 heart per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["riptide_surge_tempo"],
+      "effects": [{"on_cast": "heal", "ability": "riptide_surge", "seconds": 4, "per_rank": 2}]
+    },
+    {
+      "id": "surge_cap",
+      "name": "Maelstrom Rider",
+      "description": "Riptide Surge cooldown -3s and gives Strength I for 5s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["surge_shield", "surge_heal"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "riptide_surge.cooldown", "per_rank": -3},
+        {"on_cast": "strength", "ability": "riptide_surge", "seconds": 5, "amplifier": 0}
+      ]
+    }
+  ]
 }

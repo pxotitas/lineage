@@ -6,5 +6,47 @@
   "bind": "F",
   "unlock": null,
   "params": {},
-  "tree": []
+  "tree": [
+    {
+      "id": "raise_dead_tempo",
+      "name": "Quick Raise Dead",
+      "description": "Raise Dead cooldown -2s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "raise_dead.cooldown", "per_rank": -2}]
+    },
+    {
+      "id": "raise_ward",
+      "name": "Bone Ward",
+      "description": "Raising the dead gives Resistance I for 5s per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["raise_dead_tempo"],
+      "effects": [{"on_cast": "resistance", "ability": "raise_dead", "seconds": 5, "amplifier": 0}]
+    },
+    {
+      "id": "raise_feed",
+      "name": "Soul Tithe",
+      "description": "Raising the dead heals 2 hearts per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["raise_dead_tempo"],
+      "effects": [{"on_cast": "heal", "ability": "raise_dead", "seconds": 4, "per_rank": 4}]
+    },
+    {
+      "id": "raise_cap",
+      "name": "Army of Darkness",
+      "description": "Raise Dead cooldown -8s and gives Strength I for 10s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["raise_ward", "raise_feed"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "raise_dead.cooldown", "per_rank": -8},
+        {"on_cast": "strength", "ability": "raise_dead", "seconds": 10, "amplifier": 0}
+      ]
+    }
+  ]
 }

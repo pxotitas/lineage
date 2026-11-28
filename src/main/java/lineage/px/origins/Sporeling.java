@@ -36,7 +36,7 @@ public final class Sporeling extends OriginClass {
 
     @Override
     protected boolean cast(Player player, Profile profile) {
-        double radius = 4 + profile.rank("spore_reach");
+        double radius = param(player, "spore_cloud.radius", 5);
         boolean choke = profile.rank("choking") > 0;
         int cap = profile.rank("thick_cap");
         if (cap > 0) {
@@ -114,7 +114,7 @@ public final class Sporeling extends OriginClass {
     @EventHandler(ignoreCancelled = true)
     public void onExhaust(EntityExhaustionEvent event) {
         if (event.getEntity() instanceof Player player && is(player)) {
-            event.setExhaustion(event.getExhaustion() * 1.3f);
+            event.setExhaustion(event.getExhaustion() * (float) param(player, "hunger", 1.15));
         }
     }
 

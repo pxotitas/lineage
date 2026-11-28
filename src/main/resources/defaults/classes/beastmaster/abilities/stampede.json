@@ -6,5 +6,47 @@
   "bind": "F",
   "unlock": null,
   "params": {},
-  "tree": []
+  "tree": [
+    {
+      "id": "stampede_tempo",
+      "name": "Quick Stampede",
+      "description": "Stampede cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "stampede.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "stampede_guard",
+      "name": "Thick Mane",
+      "description": "After Stampede, Resistance I for 4s per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["stampede_tempo"],
+      "effects": [{"on_cast": "resistance", "ability": "stampede", "seconds": 4, "amplifier": 0}]
+    },
+    {
+      "id": "stampede_heal",
+      "name": "Second Wind",
+      "description": "Stampede heals you 1 heart per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["stampede_tempo"],
+      "effects": [{"on_cast": "heal", "ability": "stampede", "seconds": 4, "per_rank": 2}]
+    },
+    {
+      "id": "stampede_cap",
+      "name": "Thunder Hooves",
+      "description": "Stampede cooldown -3s and gives Strength I for 6s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["stampede_guard", "stampede_heal"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "stampede.cooldown", "per_rank": -3},
+        {"on_cast": "strength", "ability": "stampede", "seconds": 6, "amplifier": 0}
+      ]
+    }
+  ]
 }

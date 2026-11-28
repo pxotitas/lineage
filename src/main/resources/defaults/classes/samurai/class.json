@@ -1,4 +1,4 @@
-// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
 {
   "id": "samurai",
   "name": "Samurai",

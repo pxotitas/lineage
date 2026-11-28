@@ -15,6 +15,7 @@ import org.bukkit.World;
 import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Monster;
@@ -36,15 +37,17 @@ public final class Druid extends OriginClass {
     protected ItemStack tune(ItemStack kit, Profile profile) {
         ItemStack tuned = profile.level() >= 15 && kit.getType() == Material.STONE_HOE ? kit.withType(Material.DIAMOND_HOE) : kit;
         Kits.set(tuned, Kits.arcana("harvest"), profile.level() >= 15 ? 2 : 1);
+        Kits.set(tuned, Enchantment.SHARPNESS, Kits.scale(profile.level(), 1, 5));
         return tuned;
     }
 
     @Override
     protected boolean cast(Player player, Profile profile) {
-        double heal = 4 + 2 * profile.rank("mending_bloom");
+        double heal = param(player, "bloom.heal", 6);
+        double radius = param(player, "bloom.radius", 6);
         boolean cleanse = profile.rank("cleanse") > 0;
         Location center = player.getLocation();
-        for (Player ally : center.getNearbyPlayers(6)) {
+        for (Player ally : center.getNearbyPlayers(radius)) {
             ally.heal(heal);
             ally.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 100, 0));
             if (cleanse) {
@@ -56,7 +59,7 @@ public final class Druid extends OriginClass {
             }
         }
         if (profile.rank("entangle") > 0) {
-            for (LivingEntity mob : center.getNearbyLivingEntities(6)) {
+            for (LivingEntity mob : center.getNearbyLivingEntities(radius)) {
                 if (mob instanceof Monster) {
                     mob.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 6));
                     Fx.block(mob.getLocation(), Material.MANGROVE_ROOTS.createBlockData(), 15, 0.4);

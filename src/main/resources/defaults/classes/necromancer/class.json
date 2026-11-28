@@ -1,4 +1,4 @@
-// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
 {
   "id": "necromancer",
   "name": "Necromancer",
@@ -10,9 +10,9 @@
   "description": ["A grave-keeper from the soul sand valleys who never lets the dead rest."],
   "homeland": {"type": "nether", "label": "Soul Sand Valley", "biomes": ["soul_sand_valley"]},
   "affinities": ["soul_siphon", "last_breath", "soulbound"],
-  "passive": "Undead mobs leave you alone until you strike them.",
+  "passive": "Undead mobs leave you alone until you strike them. Your scythe hits harder than a hoe should.",
   "weakness": "Healing potions and Regeneration heal you 50% less.",
   "abilities": ["raise_dead"],
   "params": {},
-  "effects": []
+  "effects": [{"attribute": "attack_damage", "per_rank": 2, "when": "holding_kit"}]
 }

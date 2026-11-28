@@ -3,56 +3,203 @@
     {
       "id": "venom_fangs",
       "name": "Venom Fangs",
+      "description": "Fang hits poison for 1s per rank.",
       "max": 3,
       "pos": [0, 1],
       "requires": [],
-      "description": "Fang hits poison for 1s per rank.",
       "effects": []
+    },
+    {
+      "id": "chelicerae",
+      "name": "Chelicerae",
+      "description": "+0.5 attack damage per rank while holding the fang.",
+      "max": 2,
+      "pos": [1, 0],
+      "requires": ["venom_fangs"],
+      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+    },
+    {
+      "id": "fang_edge",
+      "name": "Fang Edge",
+      "description": "+5% fang damage per rank.",
+      "max": 3,
+      "pos": [1, 1],
+      "requires": ["venom_fangs"],
+      "effects": [{"damage": 0.05, "with": "kit"}]
     },
     {
       "id": "necrotic_bite",
       "name": "Necrotic Bite",
+      "description": "Poisoned targets take 30% more damage from your fang.",
       "max": 1,
       "pos": [2, 1],
-      "requires": ["venom_fangs"],
-      "description": "Poisoned targets take 30% more damage from your fang.",
+      "requires": ["fang_edge"],
       "effects": []
+    },
+    {
+      "id": "paralysis",
+      "name": "Paralysis",
+      "description": "Fang hits have a 8% chance per rank to slow the target heavily.",
+      "max": 3,
+      "pos": [3, 1],
+      "requires": ["necrotic_bite"],
+      "level": 20,
+      "effects": [{"on_hit": "slowness", "seconds": 1.5, "per_rank": 0.08, "with": "kit", "amplifier": 3}]
+    },
+    {
+      "id": "drain",
+      "name": "Drain",
+      "description": "Fang hits heal 4% of the damage per rank.",
+      "max": 2,
+      "pos": [3, 2],
+      "requires": ["necrotic_bite"],
+      "level": 25,
+      "effects": [{"lifesteal": 0.04, "with": "kit"}]
+    },
+    {
+      "id": "broodmother",
+      "name": "Broodmother",
+      "description": "+20% damage at night.",
+      "max": 1,
+      "pos": [4, 1],
+      "requires": ["paralysis"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"damage": 0.2, "when": "night"}]
     },
     {
       "id": "strong_silk",
       "name": "Strong Silk",
+      "description": "Snares last 1s longer per rank.",
       "max": 3,
       "pos": [0, 4],
       "requires": [],
-      "description": "Snares last 1s longer per rank.",
       "effects": []
+    },
+    {
+      "id": "exoskeleton",
+      "name": "Exoskeleton",
+      "description": "+1 max health per rank.",
+      "max": 2,
+      "pos": [1, 3],
+      "requires": ["strong_silk"],
+      "effects": [{"attribute": "max_health", "per_rank": 1}]
+    },
+    {
+      "id": "carapace",
+      "name": "Carapace",
+      "description": "+1 armor per rank.",
+      "max": 3,
+      "pos": [1, 4],
+      "requires": ["strong_silk"],
+      "effects": [{"attribute": "armor", "per_rank": 1}]
     },
     {
       "id": "reel",
       "name": "Reel",
+      "description": "Snaring a mob also pulls it to you.",
       "max": 1,
       "pos": [2, 4],
-      "requires": ["strong_silk"],
-      "description": "Snaring a mob also pulls it to you.",
+      "requires": ["carapace"],
       "effects": []
+    },
+    {
+      "id": "silk_padding",
+      "name": "Silk Padding",
+      "description": "Take 15% less fall damage per rank.",
+      "max": 3,
+      "pos": [3, 4],
+      "requires": ["reel"],
+      "level": 20,
+      "effects": [{"resist": "fall", "per_rank": 0.15}]
+    },
+    {
+      "id": "nest",
+      "name": "Nest",
+      "description": "+5% lineage XP per rank.",
+      "max": 2,
+      "pos": [3, 5],
+      "requires": ["reel"],
+      "level": 25,
+      "effects": [{"xp": 0.05}]
+    },
+    {
+      "id": "arachnid_body",
+      "name": "Arachnid Body",
+      "description": "+4 max health and Resistance I at night.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["silk_padding"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "resistance", "when": "night"}]
     },
     {
       "id": "wall_runner",
       "name": "Wall Runner",
+      "description": "Climb 20% faster per rank.",
       "max": 3,
       "pos": [0, 7],
       "requires": [],
-      "description": "Climb 20% faster per rank.",
       "effects": []
+    },
+    {
+      "id": "many_legs",
+      "name": "Many Legs",
+      "description": "+0.25 step height per rank.",
+      "max": 2,
+      "pos": [1, 6],
+      "requires": ["wall_runner"],
+      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+    },
+    {
+      "id": "skitter",
+      "name": "Skitter",
+      "description": "+3% movement speed per rank.",
+      "max": 3,
+      "pos": [1, 7],
+      "requires": ["wall_runner"],
+      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
     },
     {
       "id": "eight_eyes",
       "name": "Eight Eyes",
+      "description": "Night Vision.",
       "max": 1,
       "pos": [2, 7],
-      "requires": ["wall_runner"],
-      "description": "Night Vision.",
+      "requires": ["skitter"],
       "effects": []
+    },
+    {
+      "id": "hunter_leap",
+      "name": "Hunter Leap",
+      "description": "+5% jump strength per rank.",
+      "max": 3,
+      "pos": [3, 7],
+      "requires": ["eight_eyes"],
+      "level": 20,
+      "effects": [{"attribute": "jump_strength", "per_rank": 0.05, "op": "multiply"}]
+    },
+    {
+      "id": "trapdoor",
+      "name": "Trapdoor",
+      "description": "+0.5 entity reach per rank.",
+      "max": 2,
+      "pos": [3, 8],
+      "requires": ["eight_eyes"],
+      "level": 25,
+      "effects": [{"attribute": "entity_interaction_range", "per_rank": 0.5}]
+    },
+    {
+      "id": "web_weaver",
+      "name": "Web Weaver",
+      "description": "All cooldowns -12% and Speed I in swamps.",
+      "max": 1,
+      "pos": [4, 7],
+      "requires": ["hunter_leap"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"cooldown": -0.12}, {"potion": "speed", "when": "homeland"}]
     }
   ]
 }

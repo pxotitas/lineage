@@ -1,4 +1,4 @@
-// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
 {
   "id": "beastmaster",
   "name": "Beastmaster",
@@ -10,9 +10,12 @@
   "description": ["A rider of the savanna. Every animal answers to you."],
   "homeland": {"type": "surface", "label": "Savanna", "biomes": ["savanna", "savanna_plateau"]},
   "affinities": ["anchor", "grapple", "updraft"],
-  "passive": "Horses tame instantly and are faster and tougher under you. Starts with a horse.",
-  "weakness": "Melee damage on foot is 15% lower.",
+  "passive": "Horses tame instantly and are faster and tougher under you. You take 15% less damage while riding. Starts with a horse.",
+  "weakness": "Melee damage on foot is 10% lower.",
   "abilities": ["stampede"],
   "params": {},
-  "effects": []
+  "effects": [
+    {"attribute": "attack_damage", "per_rank": 2, "when": "holding_kit"},
+    {"resist": "any", "per_rank": 0.15, "when": "riding"}
+  ]
 }

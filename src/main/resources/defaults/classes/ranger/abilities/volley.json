@@ -6,5 +6,47 @@
   "bind": "F",
   "unlock": null,
   "params": {},
-  "tree": []
+  "tree": [
+    {
+      "id": "volley_tempo",
+      "name": "Quick Volley",
+      "description": "Volley cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "volley.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "volley_swift",
+      "name": "Swift Hands",
+      "description": "After Volley, Speed I for 4s per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["volley_tempo"],
+      "effects": [{"on_cast": "speed", "ability": "volley", "seconds": 4, "amplifier": 0}]
+    },
+    {
+      "id": "volley_focus",
+      "name": "Hunter's Focus",
+      "description": "After Volley, Strength I for 3s per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["volley_tempo"],
+      "effects": [{"on_cast": "strength", "ability": "volley", "seconds": 3, "amplifier": 0}]
+    },
+    {
+      "id": "volley_cap",
+      "name": "Arrow Storm",
+      "description": "Volley cooldown -4s and it heals you 2 hearts.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["volley_swift", "volley_focus"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "volley.cooldown", "per_rank": -4},
+        {"on_cast": "heal", "ability": "volley", "seconds": 4, "amount": 4}
+      ]
+    }
+  ]
 }

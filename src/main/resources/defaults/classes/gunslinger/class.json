@@ -1,4 +1,4 @@
-// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
 {
   "id": "gunslinger",
   "name": "Gunslinger",
@@ -14,9 +14,9 @@
     "biomes": ["badlands", "eroded_badlands", "wooded_badlands"]
   },
   "affinities": ["ricochet", "boomerang", "phase_step"],
-  "passive": "Your crossbow bolts deal 15% more damage. Gold ore drops extra gold.",
-  "weakness": "2 fewer hearts.",
+  "passive": "Your crossbow bolts deal 25% more damage. Gold ore drops extra gold.",
+  "weakness": "1 fewer heart.",
   "abilities": ["dynamite"],
-  "params": {},
+  "params": {"bolt_bonus": 0.25, "headshot_bonus": 0, "health": -2},
   "effects": []
 }
