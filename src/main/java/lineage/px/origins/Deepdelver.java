@@ -7,6 +7,7 @@ import lineage.px.origin.ClassInfo;
 import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
+import lineage.px.world.PlacedOres;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -100,8 +101,7 @@ public final class Deepdelver extends OriginClass {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onDrop(BlockDropItemEvent event) {
         Player player = event.getPlayer();
-        String type = event.getBlockState().getType().name();
-        if (!is(player) || !type.endsWith("_ORE") && !type.equals("ANCIENT_DEBRIS")) {
+        if (!is(player) || !PlacedOres.tracked(event.getBlockState().getType()) || PlacedOres.placed(event.getBlock())) {
             return;
         }
         int rich = rank(player, "rich_vein");
