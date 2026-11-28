@@ -103,6 +103,12 @@ public abstract class OriginClass implements Listener {
     public void welcome(Player player) {
     }
 
+    public void release(Player player) {
+    }
+
+    public void disable() {
+    }
+
     protected long cooldownMillis(Profile profile) {
         return info.cooldownSeconds * 1000L;
     }

@@ -50,6 +50,7 @@ public final class LineagePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        Classes.all().forEach(OriginClass::disable);
         Arcana.setLevelBonus((player, enchant) -> 0);
         Arcana.setAffinityProvider(enchant -> List.of());
     }
