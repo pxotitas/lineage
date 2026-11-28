@@ -25,7 +25,12 @@ public final class Classes {
             Map.entry("sporeling", Sporeling::new), Map.entry("gunslinger", Gunslinger::new),
             Map.entry("pale_watcher", PaleWatcher::new), Map.entry("dinosaur", Dinosaur::new),
             Map.entry("world", TheWorld::new), Map.entry("necromancer", Necromancer::new),
-            Map.entry("arachno", Arachno::new), Map.entry("iceologer", Iceologer::new));
+            Map.entry("arachno", Arachno::new), Map.entry("iceologer", Iceologer::new),
+            Map.entry("king_crimson", KingCrimson::new), Map.entry("november_rain", NovemberRain::new),
+            Map.entry("hamon", Hamon::new), Map.entry("spin", Spin::new),
+            Map.entry("c_moon", CMoon::new), Map.entry("made_in_heaven", MadeInHeaven::new),
+            Map.entry("magmaborn", Magmaborn::new), Map.entry("warped_seer", WarpedSeer::new),
+            Map.entry("apiarist", Apiarist::new));
 
     private static final Map<String, OriginClass> LOADED = new LinkedHashMap<>();
     private static List<OriginClass> enabled = List.of();

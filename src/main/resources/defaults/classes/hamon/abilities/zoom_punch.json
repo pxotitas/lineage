@@ -1,0 +1,52 @@
+{
+  "id": "zoom_punch",
+  "name": "Zoom Punch",
+  "description": "Dislocate your arm to punch something 6 blocks away. Uses 15 Hamon for full power.",
+  "cooldown": 8,
+  "bind": "SHIFT_LMB",
+  "unlock": null,
+  "params": {"range": 6, "damage": 5, "cost": 15},
+  "tree": [
+    {
+      "id": "zoom_punch_tempo",
+      "name": "Quick Zoom Punch",
+      "description": "Zoom Punch cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "zoom_punch.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "zp_power",
+      "name": "Snap",
+      "description": "Zoom Punch deals 1.5 more damage per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["zoom_punch_tempo"],
+      "effects": [{"param": "zoom_punch.damage", "per_rank": 1.5}]
+    },
+    {
+      "id": "zp_reach",
+      "name": "Longer Arm",
+      "description": "Zoom Punch reaches 1 block further per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["zoom_punch_tempo"],
+      "effects": [{"param": "zoom_punch.range", "per_rank": 1}]
+    },
+    {
+      "id": "zp_cap",
+      "name": "Free Ripple",
+      "description": "Zoom Punch costs 8 less Hamon and its cooldown drops 2s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["zp_power", "zp_reach"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "zoom_punch.cost", "per_rank": -8},
+        {"param": "zoom_punch.cooldown", "per_rank": -2}
+      ]
+    }
+  ]
+}

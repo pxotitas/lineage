@@ -1,0 +1,22 @@
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "magmaborn",
+  "name": "Magmaborn",
+  "icon": "MAGMA_BLOCK",
+  "behavior": "magmaborn",
+  "order": 260,
+  "kit": {"material": "MAGMA_CREAM", "name": "Magma Core"},
+  "kitless": false,
+  "description": ["Born in the basalt deltas, half rock and half fire."],
+  "homeland": {"type": "nether", "label": "Basalt Deltas", "biomes": ["basalt_deltas"]},
+  "affinities": ["ember_trail", "smelting_touch", "excavation"],
+  "passive": "Fire and lava can't hurt you. Strength I in the Nether. Your magma core hits like a rock.",
+  "weakness": "Water slows you and steals your air.",
+  "abilities": ["eruption", "magma_shell", "bounce"],
+  "params": {},
+  "effects": [
+    {"potion": "fire_resistance"},
+    {"potion": "strength", "when": "nether"},
+    {"attribute": "attack_damage", "per_rank": 3, "when": "holding_kit"}
+  ]
+}

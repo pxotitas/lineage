@@ -1,0 +1,22 @@
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "apiarist",
+  "name": "Apiarist",
+  "icon": "BEE_NEST",
+  "behavior": "apiarist",
+  "order": 280,
+  "kit": {"material": "HONEYCOMB", "name": "Hive Staff"},
+  "kitless": false,
+  "description": ["A beekeeper from the meadows, never alone."],
+  "homeland": {"type": "surface", "label": "Meadow", "biomes": ["meadow"]},
+  "affinities": ["harvest", "magnetism", "soul_siphon"],
+  "passive": "Bees never turn on you and honey bottles heal 3 hearts. Regeneration in meadows. Your staff hits hard.",
+  "weakness": "Smoke bothers you: fire hurts you 25% more.",
+  "abilities": ["swarm", "royal_jelly", "hive_mind"],
+  "params": {"honey_heal": 6},
+  "effects": [
+    {"attribute": "attack_damage", "per_rank": 3, "when": "holding_kit"},
+    {"potion": "regeneration", "when": "homeland"},
+    {"resist": "fire", "per_rank": -0.25}
+  ]
+}

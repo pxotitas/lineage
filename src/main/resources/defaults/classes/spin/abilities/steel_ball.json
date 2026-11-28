@@ -1,0 +1,52 @@
+{
+  "id": "steel_ball",
+  "name": "Steel Ball",
+  "description": "Throw a spinning steel ball. The target twitches and slows, and the ball comes back to you.",
+  "cooldown": 6,
+  "bind": "F",
+  "unlock": null,
+  "params": {"speed": 2, "damage": 6, "spasm": 2},
+  "tree": [
+    {
+      "id": "steel_ball_tempo",
+      "name": "Quick Steel Ball",
+      "description": "Steel Ball cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "steel_ball.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "sb_weight",
+      "name": "Heavier Ball",
+      "description": "Steel Ball deals 1 more damage per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["steel_ball_tempo"],
+      "effects": [{"param": "steel_ball.damage", "per_rank": 1}]
+    },
+    {
+      "id": "sb_spasm",
+      "name": "Nerve Spin",
+      "description": "Spasms last 0.5s longer per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["steel_ball_tempo"],
+      "effects": [{"param": "steel_ball.spasm", "per_rank": 0.5}]
+    },
+    {
+      "id": "sb_cap",
+      "name": "Fastball",
+      "description": "Steel Ball flies faster and its cooldown drops 1s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["sb_weight", "sb_spasm"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "steel_ball.speed", "per_rank": 0.5},
+        {"param": "steel_ball.cooldown", "per_rank": -1}
+      ]
+    }
+  ]
+}

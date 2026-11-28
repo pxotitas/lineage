@@ -1,0 +1,23 @@
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "bard",
+  "name": "Bard",
+  "icon": "NOTE_BLOCK",
+  "behavior": "custom",
+  "order": 300,
+  "kit": {"material": "GOAT_HORN", "name": "Bard's Horn"},
+  "kitless": false,
+  "description": ["A wandering musician from the old birch woods.", "Made entirely of JSON, as an example."],
+  "homeland": {"type": "surface", "label": "Old Growth Birch Forest", "biomes": ["old_growth_birch_forest"]},
+  "affinities": ["echo_strike", "mirror", "soulbound"],
+  "passive": "Your music lifts you: +10% lineage XP and Luck II.",
+  "weakness": "Fragile: 1 fewer heart.",
+  "abilities": ["battle_hymn", "lullaby", "discord"],
+  "params": {},
+  "effects": [
+    {"xp": 0.1},
+    {"attribute": "luck", "per_rank": 2},
+    {"attribute": "max_health", "per_rank": -2},
+    {"attribute": "attack_damage", "per_rank": 2, "when": "holding_kit"}
+  ]
+}

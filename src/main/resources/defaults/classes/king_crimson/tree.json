@@ -1,0 +1,205 @@
+{
+  "nodes": [
+    {
+      "id": "crimson_fist",
+      "name": "Crimson Fist",
+      "description": "+5% damage with an empty hand per rank.",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "effects": [{"damage": 0.05, "with": "empty_hand"}]
+    },
+    {
+      "id": "chop",
+      "name": "Chop",
+      "description": "+0.5 attack damage per rank with an empty hand.",
+      "max": 2,
+      "pos": [1, 0],
+      "requires": ["crimson_fist"],
+      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "empty_hand"}]
+    },
+    {
+      "id": "bloodline",
+      "name": "Bloodline",
+      "description": "Hits have a 8% chance per rank to make the target bleed (Wither) for 2s.",
+      "max": 3,
+      "pos": [1, 1],
+      "requires": ["crimson_fist"],
+      "effects": [{"on_hit": "wither", "seconds": 2, "per_rank": 0.08, "with": "empty_hand"}]
+    },
+    {
+      "id": "vein_rip",
+      "name": "Vein Rip",
+      "description": "Hits heal you for 6% of the damage.",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["bloodline"],
+      "effects": [{"lifesteal": 0.06, "with": "empty_hand"}]
+    },
+    {
+      "id": "overwhelm",
+      "name": "Overwhelm",
+      "description": "+6% damage per rank against monsters.",
+      "max": 3,
+      "pos": [3, 1],
+      "requires": ["vein_rip"],
+      "level": 20,
+      "effects": [{"damage": 0.06, "vs": "monster"}]
+    },
+    {
+      "id": "boss_mind",
+      "name": "Boss Mind",
+      "description": "Kills heal 1 heart per rank.",
+      "max": 2,
+      "pos": [3, 2],
+      "requires": ["vein_rip"],
+      "level": 25,
+      "effects": [{"on_kill": "heal", "per_rank": 2}]
+    },
+    {
+      "id": "emperor",
+      "name": "Emperor",
+      "description": "+20% damage in the Stony Shore.",
+      "max": 1,
+      "pos": [4, 1],
+      "requires": ["overwhelm"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"damage": 0.2, "when": "homeland"}]
+    },
+    {
+      "id": "passione",
+      "name": "Passione",
+      "description": "+1 armor per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"attribute": "armor", "per_rank": 1}]
+    },
+    {
+      "id": "doppio",
+      "name": "Doppio",
+      "description": "+1 max health per rank.",
+      "max": 2,
+      "pos": [1, 3],
+      "requires": ["passione"],
+      "effects": [{"attribute": "max_health", "per_rank": 1}]
+    },
+    {
+      "id": "sixth_sense",
+      "name": "Sixth Sense",
+      "description": "+2% chance per rank to dodge melee hits.",
+      "max": 3,
+      "pos": [1, 4],
+      "requires": ["passione"],
+      "effects": [{"param": "dodge", "per_rank": 0.02}]
+    },
+    {
+      "id": "survivor",
+      "name": "Survivor",
+      "description": "Resistance I while below 40% health.",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["sixth_sense"],
+      "effects": [{"potion": "resistance", "when": "low_health"}]
+    },
+    {
+      "id": "unshaken",
+      "name": "Unshaken",
+      "description": "+10% knockback resistance per rank.",
+      "max": 3,
+      "pos": [3, 4],
+      "requires": ["survivor"],
+      "level": 20,
+      "effects": [{"attribute": "knockback_resistance", "per_rank": 0.1}]
+    },
+    {
+      "id": "capo",
+      "name": "Capo",
+      "description": "+5% lineage XP per rank.",
+      "max": 2,
+      "pos": [3, 5],
+      "requires": ["survivor"],
+      "level": 25,
+      "effects": [{"xp": 0.05}]
+    },
+    {
+      "id": "eternal_boss",
+      "name": "Eternal Boss",
+      "description": "+6 max health.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["unshaken"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"attribute": "max_health", "per_rank": 6}]
+    },
+    {
+      "id": "stalker",
+      "name": "Stalker",
+      "description": "+3% movement speed per rank.",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+    },
+    {
+      "id": "shadow_drop",
+      "name": "Shadow Drop",
+      "description": "Take 15% less fall damage per rank.",
+      "max": 2,
+      "pos": [1, 6],
+      "requires": ["stalker"],
+      "effects": [{"resist": "fall", "per_rank": 0.15}]
+    },
+    {
+      "id": "skip_step",
+      "name": "Skip Step",
+      "description": "+0.25 step height per rank.",
+      "max": 3,
+      "pos": [1, 7],
+      "requires": ["stalker"],
+      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+    },
+    {
+      "id": "sardinia",
+      "name": "Sardinia",
+      "description": "Speed I in the Stony Shore.",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["skip_step"],
+      "effects": [{"potion": "speed", "when": "homeland"}]
+    },
+    {
+      "id": "prophecy",
+      "name": "Prophecy",
+      "description": "All cooldowns -4% per rank.",
+      "max": 3,
+      "pos": [3, 7],
+      "requires": ["sardinia"],
+      "level": 20,
+      "effects": [{"cooldown": -0.04}]
+    },
+    {
+      "id": "fortune",
+      "name": "Fortune",
+      "description": "+1 luck per rank.",
+      "max": 2,
+      "pos": [3, 8],
+      "requires": ["sardinia"],
+      "level": 25,
+      "effects": [{"attribute": "luck", "per_rank": 1}]
+    },
+    {
+      "id": "climax",
+      "name": "Climax",
+      "description": "All cooldowns -10% and Regeneration in the Stony Shore.",
+      "max": 1,
+      "pos": [4, 7],
+      "requires": ["prophecy"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"cooldown": -0.1}, {"potion": "regeneration", "when": "homeland"}]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "eruption",
+  "name": "Eruption",
+  "description": "A magma geyser bursts under the spot you look at, burning and launching everything there.",
+  "cooldown": 12,
+  "bind": "F",
+  "unlock": null,
+  "params": {"range": 20, "radius": 3, "damage": 6, "fire": 4, "up": 0.9},
+  "tree": [
+    {
+      "id": "eruption_tempo",
+      "name": "Quick Eruption",
+      "description": "Eruption cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "eruption.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "er_heat",
+      "name": "White Heat",
+      "description": "Eruption deals 1.5 more damage per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["eruption_tempo"],
+      "effects": [{"param": "eruption.damage", "per_rank": 1.5}]
+    },
+    {
+      "id": "er_wide",
+      "name": "Wide Vent",
+      "description": "Eruption radius +0.5 per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["eruption_tempo"],
+      "effects": [{"param": "eruption.radius", "per_rank": 0.5}]
+    },
+    {
+      "id": "er_cap",
+      "name": "Supervolcano",
+      "description": "Burns last 3s longer and Eruption cooldown drops 3s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["er_heat", "er_wide"],
+      "level": 30,
+      "cost": 2,
+      "effects": [{"param": "eruption.fire", "per_rank": 3}, {"param": "eruption.cooldown", "per_rank": -3}]
+    }
+  ],
+  "script": [
+    {
+      "do": "damage",
+      "target": "aimed_area",
+      "range": "$range",
+      "radius": "$radius",
+      "amount": "$damage"
+    },
+    {
+      "do": "fire",
+      "target": "aimed_area",
+      "range": "$range",
+      "radius": "$radius",
+      "seconds": "$fire"
+    },
+    {
+      "do": "launch",
+      "target": "aimed_area",
+      "range": "$range",
+      "radius": "$radius",
+      "power": 0.2,
+      "up": "$up"
+    },
+    {
+      "do": "particles",
+      "target": "aimed_area",
+      "range": "$range",
+      "radius": "$radius",
+      "particle": "lava",
+      "count": 12,
+      "spread": 0.4
+    },
+    {"do": "sound", "sound": "block.lava.extinguish", "volume": 1.2, "pitch": 0.6}
+  ]
+}

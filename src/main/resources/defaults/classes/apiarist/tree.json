@@ -1,0 +1,205 @@
+{
+  "nodes": [
+    {
+      "id": "stinger",
+      "name": "Stinger",
+      "description": "+5% damage with your lineage item per rank.",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "effects": [{"damage": 0.05, "with": "kit"}]
+    },
+    {
+      "id": "wax_club",
+      "name": "Wax Club",
+      "description": "+0.5 attack damage per rank with your lineage item.",
+      "max": 2,
+      "pos": [1, 0],
+      "requires": ["stinger"],
+      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+    },
+    {
+      "id": "venom_sac",
+      "name": "Venom Sac",
+      "description": "Hits have a 8% chance per rank to poison the target for 2s.",
+      "max": 3,
+      "pos": [1, 1],
+      "requires": ["stinger"],
+      "effects": [{"on_hit": "poison", "seconds": 2, "per_rank": 0.08, "with": "kit"}]
+    },
+    {
+      "id": "honey_drain",
+      "name": "Honey Drain",
+      "description": "Hits heal you for 6% of the damage.",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["venom_sac"],
+      "effects": [{"lifesteal": 0.06, "with": "kit"}]
+    },
+    {
+      "id": "hornet",
+      "name": "Hornet",
+      "description": "+6% damage per rank against monsters.",
+      "max": 3,
+      "pos": [3, 1],
+      "requires": ["honey_drain"],
+      "level": 20,
+      "effects": [{"damage": 0.06, "vs": "monster"}]
+    },
+    {
+      "id": "nectar",
+      "name": "Nectar",
+      "description": "Kills heal 1 heart per rank.",
+      "max": 2,
+      "pos": [3, 2],
+      "requires": ["honey_drain"],
+      "level": 25,
+      "effects": [{"on_kill": "heal", "per_rank": 2}]
+    },
+    {
+      "id": "queen_wrath",
+      "name": "Queen's Wrath",
+      "description": "+20% damage in the Meadow.",
+      "max": 1,
+      "pos": [4, 1],
+      "requires": ["hornet"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"damage": 0.2, "when": "homeland"}]
+    },
+    {
+      "id": "beeswax",
+      "name": "Beeswax",
+      "description": "+1 armor per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"attribute": "armor", "per_rank": 1}]
+    },
+    {
+      "id": "royal_blood",
+      "name": "Royal Blood",
+      "description": "+1 max health per rank.",
+      "max": 2,
+      "pos": [1, 3],
+      "requires": ["beeswax"],
+      "effects": [{"attribute": "max_health", "per_rank": 1}]
+    },
+    {
+      "id": "smoker",
+      "name": "Smoker",
+      "description": "Take 8% less projectile damage per rank.",
+      "max": 3,
+      "pos": [1, 4],
+      "requires": ["beeswax"],
+      "effects": [{"resist": "projectile", "per_rank": 0.08}]
+    },
+    {
+      "id": "hive_guard",
+      "name": "Hive Guard",
+      "description": "Resistance I while below 40% health.",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["smoker"],
+      "effects": [{"potion": "resistance", "when": "low_health"}]
+    },
+    {
+      "id": "comb_wall",
+      "name": "Comb Wall",
+      "description": "+10% knockback resistance per rank.",
+      "max": 3,
+      "pos": [3, 4],
+      "requires": ["hive_guard"],
+      "level": 20,
+      "effects": [{"attribute": "knockback_resistance", "per_rank": 0.1}]
+    },
+    {
+      "id": "keeper",
+      "name": "Keeper",
+      "description": "+5% lineage XP per rank.",
+      "max": 2,
+      "pos": [3, 5],
+      "requires": ["hive_guard"],
+      "level": 25,
+      "effects": [{"xp": 0.05}]
+    },
+    {
+      "id": "queen_body",
+      "name": "Queen's Body",
+      "description": "+6 max health.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["comb_wall"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"attribute": "max_health", "per_rank": 6}]
+    },
+    {
+      "id": "pollinate",
+      "name": "Pollinate",
+      "description": "+3% movement speed per rank.",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "description": "Take 15% less fall damage per rank.",
+      "max": 2,
+      "pos": [1, 6],
+      "requires": ["pollinate"],
+      "effects": [{"resist": "fall", "per_rank": 0.15}]
+    },
+    {
+      "id": "meadow_walk",
+      "name": "Meadow Walk",
+      "description": "+0.25 step height per rank.",
+      "max": 3,
+      "pos": [1, 7],
+      "requires": ["pollinate"],
+      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+    },
+    {
+      "id": "wildflower",
+      "name": "Wildflower",
+      "description": "Speed I in the Meadow.",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["meadow_walk"],
+      "effects": [{"potion": "speed", "when": "homeland"}]
+    },
+    {
+      "id": "buzz",
+      "name": "Buzz",
+      "description": "All cooldowns -4% per rank.",
+      "max": 3,
+      "pos": [3, 7],
+      "requires": ["wildflower"],
+      "level": 20,
+      "effects": [{"cooldown": -0.04}]
+    },
+    {
+      "id": "clover",
+      "name": "Clover",
+      "description": "+1 luck per rank.",
+      "max": 2,
+      "pos": [3, 8],
+      "requires": ["wildflower"],
+      "level": 25,
+      "effects": [{"attribute": "luck", "per_rank": 1}]
+    },
+    {
+      "id": "swarm_season",
+      "name": "Swarm Season",
+      "description": "All cooldowns -10% and Regeneration in the Meadow.",
+      "max": 1,
+      "pos": [4, 7],
+      "requires": ["buzz"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"cooldown": -0.1}, {"potion": "regeneration", "when": "homeland"}]
+    }
+  ]
+}

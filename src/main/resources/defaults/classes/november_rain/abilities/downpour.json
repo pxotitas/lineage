@@ -1,0 +1,52 @@
+{
+  "id": "downpour",
+  "name": "Downpour",
+  "description": "A curtain of rain around you knocks every enemy projectile out of the air.",
+  "cooldown": 20,
+  "bind": "SHIFT_RMB",
+  "unlock": null,
+  "params": {"radius": 4, "duration": 6},
+  "tree": [
+    {
+      "id": "downpour_tempo",
+      "name": "Quick Downpour",
+      "description": "Downpour cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "downpour.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "dp_wide",
+      "name": "Wide Curtain",
+      "description": "Downpour radius +1 per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["downpour_tempo"],
+      "effects": [{"param": "downpour.radius", "per_rank": 1}]
+    },
+    {
+      "id": "dp_long",
+      "name": "Steady Rain",
+      "description": "Downpour lasts 2s longer per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["downpour_tempo"],
+      "effects": [{"param": "downpour.duration", "per_rank": 2}]
+    },
+    {
+      "id": "dp_cap",
+      "name": "Wall of Water",
+      "description": "Downpour cooldown -4s and casting it gives Resistance I for 6s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["dp_wide", "dp_long"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "downpour.cooldown", "per_rank": -4},
+        {"on_cast": "resistance", "ability": "downpour", "seconds": 6, "amplifier": 0}
+      ]
+    }
+  ]
+}

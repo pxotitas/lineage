@@ -1,0 +1,21 @@
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "warped_seer",
+  "name": "Warped Seer",
+  "icon": "WARPED_FUNGUS",
+  "behavior": "warped_seer",
+  "order": 270,
+  "kit": {"material": "WARPED_FUNGUS_ON_A_STICK", "name": "Seer's Rod"},
+  "kitless": false,
+  "description": ["A seer of the warped forest, half enderman at heart."],
+  "homeland": {"type": "nether", "label": "Warped Forest", "biomes": ["warped_forest"]},
+  "affinities": ["phase_step", "recall", "abyssal_sight"],
+  "passive": "Endermen stay calm around you and ender pearls never hurt. Your rod hits hard and can blind.",
+  "weakness": "Water and rain burn you like an enderman.",
+  "abilities": ["blink", "stare", "swap"],
+  "params": {"water_damage": 1},
+  "effects": [
+    {"attribute": "attack_damage", "per_rank": 3, "when": "holding_kit"},
+    {"on_hit": "blindness", "seconds": 1, "chance": 0.15, "with": "kit"}
+  ]
+}
