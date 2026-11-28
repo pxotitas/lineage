@@ -4,8 +4,6 @@ import arcana.px.util.Cooldowns;
 import arcana.px.util.Fx;
 import arcana.px.util.Text;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -31,36 +29,10 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.Set;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Sporeling extends OriginClass {
     private static final Set<Material> FUNGAL = Set.of(Material.MYCELIUM, Material.MUSHROOM_STEM,
             Material.RED_MUSHROOM_BLOCK, Material.BROWN_MUSHROOM_BLOCK);
     private final Cooldowns meals = new Cooldowns();
-
-    public Sporeling() {
-        super(ClassInfo.of("sporeling", "Sporeling", Material.RED_MUSHROOM)
-                .describe("Grown, not born, on the quiet mushroom isles.")
-                .homeland(Homeland.surface("Mushroom Fields", Biome.MUSHROOM_FIELDS))
-                .affinity("soul_siphon", "magnetism", "last_breath")
-                .passive("Regeneration on mycelium. Hostile mobs can't spawn within 16 blocks of you. Right-click your satchel for a meal.")
-                .weakness("You get hungry 30% faster.")
-                .ability("Spore Cloud", 18, "Burst into a cloud of spores that poisons and confuses mobs.")
-                .branch("Spores",
-                        skill("spore_reach", "Spore Reach", 3, "Spore Cloud radius +1 per rank."),
-                        skill("choking", "Choking Spores", 1, "Spore Cloud also slows mobs."))
-                .branch("Symbiosis",
-                        skill("nourish", "Nourish", 3, "Satchel meal cooldown -10s per rank."),
-                        skill("digest", "Digest", 1, "Eating any food heals 2 hearts."))
-                .branch("Cap",
-                        skill("thick_cap", "Thick Cap", 3, "Spore Cloud gives you 1 heart of absorption per rank."),
-                        skill("mycelial", "Mycelial Net", 1, "Your mob-free zone grows to 32 blocks.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.RED_MUSHROOM, "Spore Satchel", id());
-    }
 
     @Override
     protected boolean cast(Player player, Profile profile) {

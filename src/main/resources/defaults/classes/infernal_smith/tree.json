@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "searing",
+      "name": "Searing",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Forge Burst deals 2 more damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "magma_heart",
+      "name": "Magma Heart",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["searing"],
+      "description": "Forge Burst also heals you 1 heart per mob hit.",
+      "effects": []
+    },
+    {
+      "id": "hot_hands",
+      "name": "Hot Hands",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "15% chance per rank for mined blocks to smelt.",
+      "effects": []
+    },
+    {
+      "id": "masterwork",
+      "name": "Masterwork",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["hot_hands"],
+      "description": "Your axe gets +1 Sharpness.",
+      "effects": []
+    },
+    {
+      "id": "bulwark",
+      "name": "Bulwark",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "+2 armor per rank in the Nether.",
+      "effects": []
+    },
+    {
+      "id": "unyielding",
+      "name": "Unyielding",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["bulwark"],
+      "description": "+50% knockback resistance.",
+      "effects": []
+    }
+  ]
+}

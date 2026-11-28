@@ -1,0 +1,10 @@
+{
+  "id": "riptide_surge",
+  "name": "Riptide Surge",
+  "description": "Launch yourself forward like a riptide, even on dry land.",
+  "cooldown": 10,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

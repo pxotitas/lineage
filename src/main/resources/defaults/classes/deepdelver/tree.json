@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "rich_vein",
+      "name": "Rich Vein",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "10% chance per rank for ores to drop double.",
+      "effects": []
+    },
+    {
+      "id": "prospector",
+      "name": "Prospector",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["rich_vein"],
+      "description": "Mining ores gives double lineage XP.",
+      "effects": []
+    },
+    {
+      "id": "sturdy",
+      "name": "Sturdy",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "20% chance per rank for tools to not lose durability.",
+      "effects": []
+    },
+    {
+      "id": "tempered",
+      "name": "Tempered",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["sturdy"],
+      "description": "Your pickaxe gets +1 Efficiency.",
+      "effects": []
+    },
+    {
+      "id": "aftershock",
+      "name": "Aftershock",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Tremor radius +1 per rank.",
+      "effects": []
+    },
+    {
+      "id": "fault_line",
+      "name": "Fault Line",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["aftershock"],
+      "description": "Tremor deals 4 more damage.",
+      "effects": []
+    }
+  ]
+}

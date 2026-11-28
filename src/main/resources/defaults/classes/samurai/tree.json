@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "keen_edge",
+      "name": "Keen Edge",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "+5% damage with your katana per rank.",
+      "effects": []
+    },
+    {
+      "id": "iaijutsu",
+      "name": "Iaijutsu",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["keen_edge"],
+      "description": "The first hit on a full-health mob deals +30%.",
+      "effects": []
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Sakura Dash cooldown -1s per rank.",
+      "effects": [{"param": "sakura_dash.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "stillness",
+      "name": "Stillness",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["focus"],
+      "description": "Standing still for 2s grants Resistance I.",
+      "effects": []
+    },
+    {
+      "id": "petal_step",
+      "name": "Petal Step",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Sakura Dash travels 2 more blocks per rank.",
+      "effects": []
+    },
+    {
+      "id": "blossom_ward",
+      "name": "Blossom Ward",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["petal_step"],
+      "description": "Sakura Dash grants 2 hearts of absorption.",
+      "effects": []
+    }
+  ]
+}

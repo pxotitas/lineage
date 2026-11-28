@@ -4,8 +4,6 @@ import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -33,8 +31,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Samurai extends OriginClass {
     private static final double STEP = 0.25;
     private static final double STEP_UP = 0.6;
@@ -42,30 +38,6 @@ public final class Samurai extends OriginClass {
     private static final double MAX_LIFT = 1.2;
     private final Map<UUID, Location> lastSpot = new HashMap<>();
     private final Map<UUID, Integer> stillTicks = new HashMap<>();
-
-    public Samurai() {
-        super(ClassInfo.of("samurai", "Samurai", Material.NETHERITE_SWORD)
-                .describe("A disciplined blade from the cherry groves.")
-                .homeland(Homeland.surface("Cherry Grove", Biome.CHERRY_GROVE))
-                .affinity("hemorrhage", "momentum", "backstab")
-                .passive("Attacks 10% faster.")
-                .weakness("2 less armor.")
-                .ability("Sakura Dash", 8, "Dash forward through enemies, cutting everything you pass.")
-                .branch("Blade",
-                        skill("keen_edge", "Keen Edge", 3, "+5% damage with your katana per rank."),
-                        skill("iaijutsu", "Iaijutsu", 1, "The first hit on a full-health mob deals +30%."))
-                .branch("Discipline",
-                        skill("focus", "Focus", 3, "Sakura Dash cooldown -1s per rank."),
-                        skill("stillness", "Stillness", 1, "Standing still for 2s grants Resistance I."))
-                .branch("Sakura",
-                        skill("petal_step", "Petal Step", 3, "Sakura Dash travels 2 more blocks per rank."),
-                        skill("blossom_ward", "Blossom Ward", 1, "Sakura Dash grants 2 hearts of absorption.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.NETHERITE_SWORD, "Katana", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {
@@ -77,11 +49,6 @@ public final class Samurai extends OriginClass {
     protected void attributes(Player player, Profile profile) {
         Attributes.multiply(player, Attribute.ATTACK_SPEED, "samurai_speed", 0.10);
         Attributes.add(player, Attribute.ARMOR, "samurai_armor", -2);
-    }
-
-    @Override
-    protected long cooldownMillis(Profile profile) {
-        return (baseCooldown() - profile.rank("focus")) * 1000L;
     }
 
     @Override

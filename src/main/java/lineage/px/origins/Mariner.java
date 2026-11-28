@@ -3,8 +3,6 @@ package lineage.px.origins;
 import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -34,35 +32,9 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Mariner extends OriginClass {
     private static final Set<Biome> DRY = Set.of(Biome.DESERT, Biome.BADLANDS, Biome.ERODED_BADLANDS,
             Biome.WOODED_BADLANDS, Biome.SAVANNA, Biome.SAVANNA_PLATEAU);
-
-    public Mariner() {
-        super(ClassInfo.of("mariner", "Mariner", Material.TRIDENT)
-                .describe("Raised by the tides, at home on any shore.")
-                .homeland(Homeland.surface("Beach", Biome.BEACH))
-                .affinity("tidecaller", "grapple", "mirror")
-                .passive("Water Breathing and Dolphin's Grace while in water.")
-                .weakness("Weakness I in dry biomes and in the Nether.")
-                .ability("Riptide Surge", 10, "Launch yourself forward like a riptide, even on dry land.")
-                .branch("Tide",
-                        skill("current", "Current", 3, "Riptide Surge launches you further per rank."),
-                        skill("breaker", "Breaker", 1, "Mobs you pass through during a surge take 6 damage."))
-                .branch("Storm",
-                        skill("squall", "Squall", 3, "+10% trident damage per rank while it rains."),
-                        skill("thunderhead", "Thunderhead", 1, "Your surge ends with a lightning strike."))
-                .branch("Piracy",
-                        skill("plunder", "Plunder", 3, "10% chance per rank to find an extra item in loot chests."),
-                        skill("salvage", "Salvage", 1, "Drowned you kill can drop emeralds.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.TRIDENT, "Tidecaller's Trident", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

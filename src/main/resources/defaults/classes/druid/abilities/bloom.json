@@ -1,0 +1,10 @@
+{
+  "id": "bloom",
+  "name": "Bloom",
+  "description": "Heal yourself and nearby players with a burst of flowers.",
+  "cooldown": 25,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

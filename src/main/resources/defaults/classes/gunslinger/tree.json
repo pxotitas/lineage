@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "deadeye",
+      "name": "Deadeye",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "+5% bolt damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "headshot",
+      "name": "Headshot",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["deadeye"],
+      "description": "Bolts that hit the head deal +50%.",
+      "effects": []
+    },
+    {
+      "id": "bigger_bang",
+      "name": "Bigger Bang",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Dynamite blast is stronger per rank.",
+      "effects": []
+    },
+    {
+      "id": "bundle",
+      "name": "Bundle",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["bigger_bang"],
+      "description": "Throw three sticks at once.",
+      "effects": []
+    },
+    {
+      "id": "drifter",
+      "name": "Drifter",
+      "max": 1,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Speed I in badlands and deserts.",
+      "effects": []
+    },
+    {
+      "id": "getaway",
+      "name": "Getaway",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["drifter"],
+      "description": "Kills give you Speed II for 3s.",
+      "effects": []
+    }
+  ]
+}

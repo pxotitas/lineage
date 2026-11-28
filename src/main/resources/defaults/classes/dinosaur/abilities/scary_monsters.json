@@ -1,0 +1,10 @@
+{
+  "id": "scary_monsters",
+  "name": "Scary Monsters",
+  "description": "Turn into a raptor for 12s: bigger, faster and stronger, and everything that moves around you glows.",
+  "cooldown": 40,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

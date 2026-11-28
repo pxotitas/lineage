@@ -3,8 +3,6 @@ package lineage.px.origins;
 import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Color;
@@ -32,32 +30,7 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Druid extends OriginClass {
-    public Druid() {
-        super(ClassInfo.of("druid", "Druid", Material.FLOWERING_AZALEA)
-                .describe("Keeper of the flower forests. Things grow where you walk.")
-                .homeland(Homeland.surface("Flower Forest", Biome.FLOWER_FOREST))
-                .affinity("harvest", "magnetism", "featherstep")
-                .passive("Crops near you grow faster. Bees never attack you.")
-                .weakness("Weakness I in the Nether.")
-                .ability("Bloom", 25, "Heal yourself and nearby players with a burst of flowers.")
-                .branch("Growth",
-                        skill("verdant", "Verdant", 3, "Growth aura radius +1 per rank."),
-                        skill("overgrowth", "Overgrowth", 1, "The growth aura works twice as often."))
-                .branch("Healing",
-                        skill("mending_bloom", "Mending Bloom", 3, "Bloom heals 1 more heart per rank."),
-                        skill("cleanse", "Cleanse", 1, "Bloom removes harmful effects."))
-                .branch("Thorns",
-                        skill("bramble", "Bramble", 3, "Mobs that hit you take 1 damage per rank."),
-                        skill("entangle", "Entangle", 1, "Bloom roots hostile mobs around you for 3s.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.STONE_HOE, "Druid's Staff", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

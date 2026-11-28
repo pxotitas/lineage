@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "gallop",
+      "name": "Gallop",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Your mount is 5% faster per rank.",
+      "effects": []
+    },
+    {
+      "id": "barding",
+      "name": "Barding",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["gallop"],
+      "description": "Your mount takes 50% less damage.",
+      "effects": []
+    },
+    {
+      "id": "fertile",
+      "name": "Fertile",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "15% chance per rank for bred animals to have twins.",
+      "effects": []
+    },
+    {
+      "id": "shepherd",
+      "name": "Shepherd",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["fertile"],
+      "description": "Animals you kill drop double.",
+      "effects": []
+    },
+    {
+      "id": "trample",
+      "name": "Trample",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Stampede deals 2 more damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["trample"],
+      "description": "Stampede knocks mobs further and slows them.",
+      "effects": []
+    }
+  ]
+}

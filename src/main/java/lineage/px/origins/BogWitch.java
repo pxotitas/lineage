@@ -3,8 +3,6 @@ package lineage.px.origins;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Color;
@@ -33,36 +31,10 @@ import org.bukkit.util.RayTraceResult;
 import java.util.HashSet;
 import java.util.Set;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class BogWitch extends OriginClass {
     private static final Set<Biome> SWAMPS = Set.of(Biome.SWAMP, Biome.MANGROVE_SWAMP);
     private static final Set<EntityType> FRIENDS = Set.of(EntityType.SLIME, EntityType.WITCH);
     private static final Color HEX = Color.fromRGB(80, 160, 60);
-
-    public BogWitch() {
-        super(ClassInfo.of("bog_witch", "Bog Witch", Material.CAULDRON)
-                .describe("A brewer from the mangroves who knows every root and rot.")
-                .homeland(Homeland.surface("Mangrove Swamp", Biome.MANGROVE_SWAMP))
-                .affinity("amber", "soulbound", "magnetism")
-                .passive("Potions you drink last 50% longer. Slimes and witches leave you alone.")
-                .weakness("2 fewer hearts.")
-                .ability("Hex", 15, "Curse the spot you're looking at with a cloud of poison and weakness.")
-                .branch("Alchemy",
-                        skill("steeped", "Steeped", 3, "Potions you drink last another 15% per rank."),
-                        skill("restorative", "Restorative", 1, "Drinking a potion heals 2 hearts."))
-                .branch("Curse",
-                        skill("spreading_rot", "Spreading Rot", 3, "Hex radius +1 per rank."),
-                        skill("wither_hex", "Withering Hex", 1, "Hex also applies Wither."))
-                .branch("Wisp",
-                        skill("witch_sight", "Witch Sight", 1, "Night Vision at night."),
-                        skill("bog_walk", "Bog Walk", 1, "Speed II in swamps.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.STICK, "Hex Wand", id());
-    }
 
     @Override
     protected void attributes(Player player, Profile profile) {

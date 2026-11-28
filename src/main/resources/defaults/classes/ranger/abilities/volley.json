@@ -1,0 +1,10 @@
+{
+  "id": "volley",
+  "name": "Volley",
+  "description": "Fire a fan of arrows in front of you.",
+  "cooldown": 12,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

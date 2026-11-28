@@ -2,8 +2,6 @@ package lineage.px.origins;
 
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Color;
@@ -39,35 +37,9 @@ import org.joml.Vector3f;
 
 import java.util.Set;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class JungleShaman extends OriginClass {
     private static final Set<Biome> JUNGLES = Set.of(Biome.JUNGLE, Biome.BAMBOO_JUNGLE, Biome.SPARSE_JUNGLE);
     private final NamespacedKey dart = new NamespacedKey("lineage", "dart");
-
-    public JungleShaman() {
-        super(ClassInfo.of("jungle_shaman", "Jungle Shaman", Material.JUNGLE_SAPLING)
-                .describe("A spirit-speaker of the deep jungle, quick in the canopy.")
-                .homeland(Homeland.surface("Jungle", Biome.JUNGLE, Biome.BAMBOO_JUNGLE))
-                .affinity("seeker", "amber", "harvest")
-                .passive("Your blowpipe darts poison. Jump Boost in jungles, no fall damage on leaves. Starts with a parrot.")
-                .weakness("Explosions deal 50% more damage.")
-                .ability("Spirit Totem", 25, "Raise a totem that heals players and poisons mobs around it.")
-                .branch("Venom",
-                        skill("toxin", "Toxin", 3, "Dart poison lasts 2s longer per rank."),
-                        skill("rot", "Rot", 1, "Poisoned mobs take +20% damage from you."))
-                .branch("Canopy",
-                        skill("leap", "Leap", 3, "Stronger Jump Boost in jungles per rank."),
-                        skill("glide", "Glide", 1, "Sneak in mid-air to fall slowly."))
-                .branch("Totem",
-                        skill("ancestors", "Ancestors", 3, "Spirit Totem lasts 2s longer per rank."),
-                        skill("spirit_bloom", "Spirit Bloom", 1, "Spirit Totem also gives Regeneration II.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.CROSSBOW, "Blowpipe", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

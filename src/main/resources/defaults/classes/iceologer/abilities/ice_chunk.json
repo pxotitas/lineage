@@ -1,0 +1,10 @@
+{
+  "id": "ice_chunk",
+  "name": "Ice Chunk",
+  "description": "Summon a block of ice over the mob you're looking at. It follows them, then crashes down.",
+  "cooldown": 10,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "ferocity",
+      "name": "Ferocity",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Raptor hits deal 1 more damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "contagion",
+      "name": "Contagion",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["ferocity"],
+      "description": "Raptor hits leave Slowness and Weakness for 5s.",
+      "effects": []
+    },
+    {
+      "id": "keen_eyes",
+      "name": "Keen Eyes",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "You spot moving things 6 blocks further per rank.",
+      "effects": []
+    },
+    {
+      "id": "stillness",
+      "name": "Stillness",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["keen_eyes"],
+      "description": "Standing still in raptor form turns you invisible.",
+      "effects": []
+    },
+    {
+      "id": "thick_hide",
+      "name": "Thick Hide",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "+1 armor per rank.",
+      "effects": []
+    },
+    {
+      "id": "ancient_blood",
+      "name": "Ancient Blood",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["thick_hide"],
+      "description": "Transforming heals 6 hearts.",
+      "effects": []
+    }
+  ]
+}

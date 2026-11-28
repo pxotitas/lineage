@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "current",
+      "name": "Current",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Riptide Surge launches you further per rank.",
+      "effects": []
+    },
+    {
+      "id": "breaker",
+      "name": "Breaker",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["current"],
+      "description": "Mobs you pass through during a surge take 6 damage.",
+      "effects": []
+    },
+    {
+      "id": "squall",
+      "name": "Squall",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "+10% trident damage per rank while it rains.",
+      "effects": []
+    },
+    {
+      "id": "thunderhead",
+      "name": "Thunderhead",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["squall"],
+      "description": "Your surge ends with a lightning strike.",
+      "effects": []
+    },
+    {
+      "id": "plunder",
+      "name": "Plunder",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "10% chance per rank to find an extra item in loot chests.",
+      "effects": []
+    },
+    {
+      "id": "salvage",
+      "name": "Salvage",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["plunder"],
+      "description": "Drowned you kill can drop emeralds.",
+      "effects": []
+    }
+  ]
+}

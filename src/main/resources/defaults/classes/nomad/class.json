@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "nomad",
+  "name": "Nomad",
+  "icon": "SAND",
+  "behavior": "nomad",
+  "order": 20,
+  "kit": {"material": "BOW", "name": "Dune Bow"},
+  "kitless": false,
+  "description": ["A wanderer of the dunes who never runs out of road."],
+  "homeland": {"type": "surface", "label": "Desert", "biomes": ["desert"]},
+  "affinities": ["ricochet", "seeker", "featherstep"],
+  "passive": "Heat and fire deal half damage. Husks leave you alone.",
+  "weakness": "Slowness I in cold biomes.",
+  "abilities": ["sandstorm"],
+  "params": {},
+  "effects": []
+}

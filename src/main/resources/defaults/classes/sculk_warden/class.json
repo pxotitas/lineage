@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "sculk_warden",
+  "name": "Sculk Warden",
+  "icon": "SCULK_SHRIEKER",
+  "behavior": "sculk_warden",
+  "order": 80,
+  "kit": {"material": "IRON_SWORD", "name": "Echo Blade"},
+  "kitless": false,
+  "description": ["A listener from the deep dark. The sculk knows you as one of its own."],
+  "homeland": {"type": "cave", "label": "Deep Dark", "y": -48, "biomes": ["deep_dark"]},
+  "affinities": ["echo_strike", "abyssal_sight", "featherstep"],
+  "passive": "You never trigger sculk and Darkness can't affect you.",
+  "weakness": "Slowness I in direct sunlight.",
+  "abilities": ["sonic_shriek"],
+  "params": {},
+  "effects": []
+}

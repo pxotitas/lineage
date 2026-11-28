@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "venom_fangs",
+      "name": "Venom Fangs",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Fang hits poison for 1s per rank.",
+      "effects": []
+    },
+    {
+      "id": "necrotic_bite",
+      "name": "Necrotic Bite",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["venom_fangs"],
+      "description": "Poisoned targets take 30% more damage from your fang.",
+      "effects": []
+    },
+    {
+      "id": "strong_silk",
+      "name": "Strong Silk",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Snares last 1s longer per rank.",
+      "effects": []
+    },
+    {
+      "id": "reel",
+      "name": "Reel",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["strong_silk"],
+      "description": "Snaring a mob also pulls it to you.",
+      "effects": []
+    },
+    {
+      "id": "wall_runner",
+      "name": "Wall Runner",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Climb 20% faster per rank.",
+      "effects": []
+    },
+    {
+      "id": "eight_eyes",
+      "name": "Eight Eyes",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["wall_runner"],
+      "description": "Night Vision.",
+      "effects": []
+    }
+  ]
+}

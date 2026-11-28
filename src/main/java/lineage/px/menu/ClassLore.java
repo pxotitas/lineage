@@ -19,8 +19,10 @@ public final class ClassLore {
         lore.add(Component.empty());
         lore.add(Text.gray("Homeland: " + origin.homeland().label()));
         lore.add(Component.empty());
-        lore.addAll(Icons.wrap("Ability", origin.abilityName() + " (" + origin.baseCooldown() + "s). "
-                + origin.abilityDescription(), NamedTextColor.GOLD));
+        for (var ability : origin.abilities()) {
+            lore.addAll(Icons.wrap(ability.unlock() == null ? "Ability" : "Unlockable", ability.name() + " ("
+                    + Math.round(ability.cooldown()) + "s). " + ability.description(), NamedTextColor.GOLD));
+        }
         lore.addAll(Icons.wrap("Passive", origin.passive(), NamedTextColor.GREEN));
         lore.addAll(Icons.wrap("Weakness", origin.weakness(), NamedTextColor.RED));
         lore.add(Component.empty());

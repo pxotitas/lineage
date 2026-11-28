@@ -1,25 +1,72 @@
 package lineage.px.origins;
 
+import lineage.px.content.ClassDef;
+import lineage.px.content.Content;
+import lineage.px.origin.CustomClass;
 import lineage.px.origin.OriginClass;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
+import java.util.logging.Logger;
 
 public final class Classes {
-    private static final List<OriginClass> ALL = List.of(
-            new Samurai(), new Nomad(), new Frostborn(), new Druid(), new Mariner(),
-            new BogWitch(), new Deepdelver(), new SculkWarden(), new InfernalSmith(), new Ranger(),
-            new Beastmaster(), new JungleShaman(), new Sporeling(), new Gunslinger(), new PaleWatcher(),
-            new Dinosaur(), new TheWorld(), new Necromancer(), new Arachno(), new Iceologer());
+    // Java behaviors that a class.json can point at with "behavior". Anything else is "custom".
+    private static final Map<String, Supplier<OriginClass>> BEHAVIORS = Map.ofEntries(
+            Map.entry("samurai", Samurai::new), Map.entry("nomad", Nomad::new),
+            Map.entry("frostborn", Frostborn::new), Map.entry("druid", Druid::new),
+            Map.entry("mariner", Mariner::new), Map.entry("bog_witch", BogWitch::new),
+            Map.entry("deepdelver", Deepdelver::new), Map.entry("sculk_warden", SculkWarden::new),
+            Map.entry("infernal_smith", InfernalSmith::new), Map.entry("ranger", Ranger::new),
+            Map.entry("beastmaster", Beastmaster::new), Map.entry("jungle_shaman", JungleShaman::new),
+            Map.entry("sporeling", Sporeling::new), Map.entry("gunslinger", Gunslinger::new),
+            Map.entry("pale_watcher", PaleWatcher::new), Map.entry("dinosaur", Dinosaur::new),
+            Map.entry("world", TheWorld::new), Map.entry("necromancer", Necromancer::new),
+            Map.entry("arachno", Arachno::new), Map.entry("iceologer", Iceologer::new));
+
+    private static final Map<String, OriginClass> LOADED = new LinkedHashMap<>();
+    private static List<OriginClass> enabled = List.of();
 
     private Classes() {
     }
 
+    // Matches every class.json with its behavior. Instances survive a reload, so only
+    // classes that are new since the last call come back and still need their listeners.
+    public static List<OriginClass> build(Logger logger) {
+        List<OriginClass> created = new ArrayList<>();
+        List<OriginClass> active = new ArrayList<>();
+        for (ClassDef def : Content.classes()) {
+            OriginClass origin = LOADED.get(def.id());
+            if (origin == null) {
+                Supplier<OriginClass> behavior = BEHAVIORS.get(def.behavior());
+                if (behavior == null && !def.behavior().equals("custom")) {
+                    logger.warning("Lineage " + def.id() + " has unknown behavior '" + def.behavior() + "', using custom.");
+                }
+                origin = behavior == null ? new CustomClass() : behavior.get();
+                LOADED.put(def.id(), origin);
+                created.add(origin);
+            }
+            origin.define(def);
+            if (def.enabled()) {
+                active.add(origin);
+            }
+        }
+        enabled = List.copyOf(active);
+        return created;
+    }
+
     public static List<OriginClass> all() {
-        return ALL;
+        return enabled;
+    }
+
+    public static List<OriginClass> loaded() {
+        return List.copyOf(LOADED.values());
     }
 
     public static Optional<OriginClass> find(String id) {
-        return id == null ? Optional.empty() : ALL.stream().filter(origin -> origin.id().equals(id)).findFirst();
+        return id == null ? Optional.empty() : enabled.stream().filter(origin -> origin.id().equals(id)).findFirst();
     }
 }

@@ -1,0 +1,10 @@
+{
+  "id": "spore_cloud",
+  "name": "Spore Cloud",
+  "description": "Burst into a cloud of spores that poisons and confuses mobs.",
+  "cooldown": 18,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

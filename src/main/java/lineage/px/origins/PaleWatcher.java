@@ -2,8 +2,6 @@ package lineage.px.origins;
 
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Color;
@@ -40,8 +38,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class PaleWatcher extends OriginClass {
     private static final NamespacedKey HELD = new NamespacedKey("lineage", "pale_held");
     private static final double WARD_RADIUS = 24;
@@ -49,25 +45,6 @@ public final class PaleWatcher extends OriginClass {
     private final Set<UUID> held = new HashSet<>();
     private final Map<UUID, UUID> marks = new HashMap<>();
     private final Map<UUID, Long> markEnds = new HashMap<>();
-
-    public PaleWatcher() {
-        super(ClassInfo.of("pale_watcher", "Pale Watcher", Material.PALE_OAK_SAPLING)
-                .describe("A watcher of the pale garden. You see best when the world is dark.")
-                .homeland(Homeland.surface("Pale Garden", Biome.PALE_GARDEN))
-                .affinity("backstab", "abyssal_sight", "amber")
-                .passive("Strength I at night. Creakings leave you alone. Your blade grows from wood to netherite.")
-                .weakness("Weakness I outdoors during the day.")
-                .ability("Watchful Eye", 12, "Mark the mob you're looking at. It glows and takes 2 more damage, plus 25%, from you.")
-                .branch("Vigil",
-                        skill("night_hunter", "Night Hunter", 3, "+5% damage per rank at night."),
-                        skill("pale_sight", "Pale Sight", 1, "Night Vision at night."))
-                .branch("Roots",
-                        skill("grasping", "Grasping Roots", 3, "Hitting your mark slows it for 1s per rank."),
-                        skill("bind", "Bind", 1, "Marking a mob also roots it for 2s."))
-                .branch("Eye",
-                        skill("long_gaze", "Long Gaze", 3, "The mark lasts 3s longer per rank."),
-                        skill("piercing_gaze", "Piercing Gaze", 1, "Your mark takes another +25% damage.")));
-    }
 
     @Override
     public void enable(Plugin plugin) {
@@ -173,11 +150,6 @@ public final class PaleWatcher extends OriginClass {
         if (event.getDamager() instanceof Creaking && event.getEntity() instanceof Player player && is(player)) {
             event.setCancelled(true);
         }
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.WOODEN_SWORD, "Pale Blade", id());
     }
 
     @Override

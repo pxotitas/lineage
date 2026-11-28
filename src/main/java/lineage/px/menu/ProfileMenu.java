@@ -6,6 +6,7 @@ import arcana.px.menu.Items;
 import arcana.px.menu.Menu;
 import arcana.px.util.Text;
 import lineage.px.Lineage;
+import lineage.px.bind.Binds;
 import lineage.px.data.Profile;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
@@ -18,7 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ProfileMenu extends Menu {
-    private static final int[] AFFINITY_SLOTS = {30, 31, 32};
+    private static final int[] AFFINITY_SLOTS = {37, 38, 39};
+    private static final int[] ABILITY_SLOTS = {29, 30, 31, 32, 33};
     private final Lineage lineage;
     private final OriginClass origin;
     private final Player viewer;
@@ -42,13 +44,35 @@ public final class ProfileMenu extends Menu {
                 Text.gray(progress))));
         set(20, Icons.named(lineage.icon(origin), Text.plain(origin.name(), NamedTextColor.GOLD), ClassLore.of(origin)));
         set(22, Items.glow(Items.of(Material.KNOWLEDGE_BOOK, Text.plain("Skill tree", NamedTextColor.AQUA),
-                List.of(Text.gray(profile.points() + " point(s) to spend"), Component.empty(),
+                List.of(Text.gray(origin.points(viewer) + " point(s) to spend"), Component.empty(),
                         Text.plain("Click to open", NamedTextColor.YELLOW)))),
                 event -> new SkillTreeMenu(lineage, origin, viewer).open(viewer));
-        set(24, Items.of(Material.CLOCK, Text.plain(origin.abilityName(), NamedTextColor.GOLD), merge(
-                Icons.wrap(origin.abilityDescription(), NamedTextColor.GRAY),
-                List.of(Component.empty(), Text.gray("Cooldown: " + origin.baseCooldown() + "s"),
-                        Text.gray("Hold your lineage item and press"), Text.gray("the swap-hands key (F).")))));
+        set(24, Items.of(Material.COMPARATOR, Text.plain("Binds and settings", NamedTextColor.AQUA),
+                List.of(Text.gray("Choose which key casts each ability."), Component.empty(),
+                        Text.plain("Click to open", NamedTextColor.YELLOW))),
+                event -> new BindMenu(lineage, origin, viewer).open(viewer));
+        var abilities = origin.abilities();
+        for (int i = 0; i < abilities.size() && i < ABILITY_SLOTS.length; i++) {
+            var ability = abilities.get(i);
+            boolean locked = !origin.unlocked(viewer, ability);
+            List<Component> lore = new ArrayList<>(Icons.wrap(ability.description(), NamedTextColor.GRAY));
+            lore.add(Component.empty());
+            lore.add(Text.gray("Cooldown: " + Math.round(origin.cooldownSeconds(viewer, ability) * 10) / 10.0 + "s"));
+            lore.add(Text.gray("Bind: " + Binds.of(viewer, ability).label()));
+            if (locked) {
+                lore.add(Text.plain("Unlocked in the skill tree", NamedTextColor.RED));
+            }
+            if (!ability.nodes().isEmpty()) {
+                lore.add(Text.plain("Click for its upgrades", NamedTextColor.YELLOW));
+            }
+            set(ABILITY_SLOTS[i], Items.of(locked ? Material.GRAY_DYE : Material.BLAZE_POWDER,
+                    Text.plain(ability.name(), locked ? NamedTextColor.DARK_GRAY : NamedTextColor.GOLD), lore),
+                    event -> {
+                        if (!ability.nodes().isEmpty()) {
+                            new SkillTreeMenu(lineage, origin, viewer, ability).open(viewer);
+                        }
+                    });
+        }
         List<String> affinities = origin.affinities();
         for (int i = 0; i < affinities.size() && i < AFFINITY_SLOTS.length; i++) {
             int slot = AFFINITY_SLOTS[i];
@@ -56,8 +80,8 @@ public final class ProfileMenu extends Menu {
                     Text.plain(enchant.name(), NamedTextColor.AQUA), merge(EnchantsMenu.lore(enchant),
                             List.of(Component.empty(), Text.plain("+1 level for you from lineage level 15.", NamedTextColor.GOLD))))));
         }
-        if (Kits.find(viewer, origin.id()).isEmpty()) {
-            set(40, Items.of(Material.CHEST, Text.plain("Get your lineage item back", NamedTextColor.YELLOW),
+        if (origin.def().kitMaterial() != null && Kits.find(viewer, origin.id()).isEmpty()) {
+            set(43, Items.of(Material.CHEST, Text.plain("Get your lineage item back", NamedTextColor.YELLOW),
                     List.of(Text.gray("You don't have it with you."))), event -> {
                 if (Kits.find(viewer, origin.id()).isEmpty()) {
                     lineage.giveKit(viewer, origin);

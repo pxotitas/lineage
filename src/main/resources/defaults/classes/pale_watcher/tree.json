@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "night_hunter",
+      "name": "Night Hunter",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "+5% damage per rank at night.",
+      "effects": []
+    },
+    {
+      "id": "pale_sight",
+      "name": "Pale Sight",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["night_hunter"],
+      "description": "Night Vision at night.",
+      "effects": []
+    },
+    {
+      "id": "grasping",
+      "name": "Grasping Roots",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Hitting your mark slows it for 1s per rank.",
+      "effects": []
+    },
+    {
+      "id": "bind",
+      "name": "Bind",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["grasping"],
+      "description": "Marking a mob also roots it for 2s.",
+      "effects": []
+    },
+    {
+      "id": "long_gaze",
+      "name": "Long Gaze",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "The mark lasts 3s longer per rank.",
+      "effects": []
+    },
+    {
+      "id": "piercing_gaze",
+      "name": "Piercing Gaze",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["long_gaze"],
+      "description": "Your mark takes another +25% damage.",
+      "effects": []
+    }
+  ]
+}

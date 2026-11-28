@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "sporeling",
+  "name": "Sporeling",
+  "icon": "RED_MUSHROOM",
+  "behavior": "sporeling",
+  "order": 130,
+  "kit": {"material": "RED_MUSHROOM", "name": "Spore Satchel"},
+  "kitless": false,
+  "description": ["Grown, not born, on the quiet mushroom isles."],
+  "homeland": {"type": "surface", "label": "Mushroom Fields", "biomes": ["mushroom_fields"]},
+  "affinities": ["soul_siphon", "magnetism", "last_breath"],
+  "passive": "Regeneration on mycelium. Hostile mobs can't spawn within 16 blocks of you. Right-click your satchel for a meal.",
+  "weakness": "You get hungry 30% faster.",
+  "abilities": ["spore_cloud"],
+  "params": {},
+  "effects": []
+}

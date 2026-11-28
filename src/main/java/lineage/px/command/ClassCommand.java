@@ -31,7 +31,7 @@ public final class ClassCommand {
 
     public void register(Commands commands) {
         commands.register(Commands.literal("class").executes(context -> openClass(context.getSource())).build(),
-                "Opens your lineage.", List.of("lineage"));
+                "Opens your lineage.", List.of("lineage", "classes"));
         commands.register(Commands.literal("skills").executes(context -> openSkills(context.getSource())).build(),
                 "Opens your skill tree.");
         commands.register(admin().build(), "Lineage admin tools.");
@@ -73,6 +73,37 @@ public final class ClassCommand {
                                     context.getSource().getSender().sendMessage(Text.info("Gave lineage XP to " + target.getName() + "."));
                                     return 1;
                                 }))))
+                .then(Commands.literal("reload").executes(context -> {
+                    int count = lineage.reload();
+                    context.getSource().getSender().sendMessage(Text.info("Reloaded " + count + " lineages."));
+                    return 1;
+                }))
+                .then(Commands.literal("level").then(Commands.argument("player", ArgumentTypes.player())
+                        .then(Commands.argument("level", IntegerArgumentType.integer(1, Profile.MAX_LEVEL))
+                                .executes(context -> {
+                                    Player target = target(context);
+                                    Profile profile = Profile.of(target);
+                                    profile.level(IntegerArgumentType.getInteger(context, "level"));
+                                    profile.xp(0);
+                                    lineage.classOf(target).ifPresent(origin -> origin.refresh(target));
+                                    context.getSource().getSender().sendMessage(Text.info("Set " + target.getName() + " to level " + profile.level() + "."));
+                                    return 1;
+                                }))))
+                .then(Commands.literal("respec").then(Commands.argument("player", ArgumentTypes.player())
+                        .executes(context -> {
+                            Player target = target(context);
+                            Profile.of(target).clearRanks();
+                            lineage.classOf(target).ifPresent(origin -> origin.refresh(target));
+                            context.getSource().getSender().sendMessage(Text.info("Refunded " + target.getName() + "'s skill points."));
+                            return 1;
+                        })))
+                .then(Commands.literal("cooldowns").then(Commands.argument("player", ArgumentTypes.player())
+                        .executes(context -> {
+                            Player target = target(context);
+                            lineage.classOf(target).ifPresent(origin -> origin.resetCooldowns(target));
+                            context.getSource().getSender().sendMessage(Text.info("Cleared " + target.getName() + "'s cooldowns."));
+                            return 1;
+                        })))
                 .then(Commands.literal("relocate").then(Commands.argument("class", StringArgumentType.word())
                         .executes(context -> {
                             Optional<OriginClass> origin = Classes.find(StringArgumentType.getString(context, "class"));

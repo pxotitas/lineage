@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "jungle_shaman",
+  "name": "Jungle Shaman",
+  "icon": "JUNGLE_SAPLING",
+  "behavior": "jungle_shaman",
+  "order": 120,
+  "kit": {"material": "CROSSBOW", "name": "Blowpipe"},
+  "kitless": false,
+  "description": ["A spirit-speaker of the deep jungle, quick in the canopy."],
+  "homeland": {"type": "surface", "label": "Jungle", "biomes": ["jungle", "bamboo_jungle"]},
+  "affinities": ["seeker", "amber", "harvest"],
+  "passive": "Your blowpipe darts poison. Jump Boost in jungles, no fall damage on leaves. Starts with a parrot.",
+  "weakness": "Explosions deal 50% more damage.",
+  "abilities": ["spirit_totem"],
+  "params": {},
+  "effects": []
+}

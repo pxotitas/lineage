@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "verdant",
+      "name": "Verdant",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Growth aura radius +1 per rank.",
+      "effects": []
+    },
+    {
+      "id": "overgrowth",
+      "name": "Overgrowth",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["verdant"],
+      "description": "The growth aura works twice as often.",
+      "effects": []
+    },
+    {
+      "id": "mending_bloom",
+      "name": "Mending Bloom",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Bloom heals 1 more heart per rank.",
+      "effects": []
+    },
+    {
+      "id": "cleanse",
+      "name": "Cleanse",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["mending_bloom"],
+      "description": "Bloom removes harmful effects.",
+      "effects": []
+    },
+    {
+      "id": "bramble",
+      "name": "Bramble",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Mobs that hit you take 1 damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "entangle",
+      "name": "Entangle",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["bramble"],
+      "description": "Bloom roots hostile mobs around you for 3s.",
+      "effects": []
+    }
+  ]
+}

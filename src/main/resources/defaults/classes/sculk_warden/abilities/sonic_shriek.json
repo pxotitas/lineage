@@ -1,0 +1,10 @@
+{
+  "id": "sonic_shriek",
+  "name": "Sonic Shriek",
+  "description": "Release a sonic boom in a line that hits everything in its path.",
+  "cooldown": 20,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

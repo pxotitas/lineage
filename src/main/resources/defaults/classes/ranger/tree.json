@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "steady_aim",
+      "name": "Steady Aim",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "+10% arrow damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "barrage",
+      "name": "Barrage",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["steady_aim"],
+      "description": "Volley fires 3 more arrows.",
+      "effects": []
+    },
+    {
+      "id": "pack_bond",
+      "name": "Pack Bond",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Your wolves near you get Regeneration, and Strength at rank 3.",
+      "effects": []
+    },
+    {
+      "id": "call_of_the_pack",
+      "name": "Call of the Pack",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["pack_bond"],
+      "description": "Volley sends your wolves after the nearest hostile mob.",
+      "effects": []
+    },
+    {
+      "id": "forager",
+      "name": "Forager",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "You get hungry 15% slower per rank.",
+      "effects": []
+    },
+    {
+      "id": "night_eyes",
+      "name": "Night Eyes",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["forager"],
+      "description": "Night Vision at night.",
+      "effects": []
+    }
+  ]
+}

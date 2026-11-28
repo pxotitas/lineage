@@ -5,8 +5,6 @@ import arcana.px.util.Fx;
 import arcana.px.util.Text;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Material;
@@ -41,32 +39,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Beastmaster extends OriginClass {
-    public Beastmaster() {
-        super(ClassInfo.of("beastmaster", "Beastmaster", Material.SADDLE)
-                .describe("A rider of the savanna. Every animal answers to you.")
-                .homeland(Homeland.surface("Savanna", Biome.SAVANNA, Biome.SAVANNA_PLATEAU))
-                .affinity("anchor", "grapple", "updraft")
-                .passive("Horses tame instantly and are faster and tougher under you. Starts with a horse.")
-                .weakness("Melee damage on foot is 15% lower.")
-                .ability("Stampede", 14, "While riding, charge forward and trample every mob in your way.")
-                .branch("Mount",
-                        skill("gallop", "Gallop", 3, "Your mount is 5% faster per rank."),
-                        skill("barding", "Barding", 1, "Your mount takes 50% less damage."))
-                .branch("Herd",
-                        skill("fertile", "Fertile", 3, "15% chance per rank for bred animals to have twins."),
-                        skill("shepherd", "Shepherd", 1, "Animals you kill drop double."))
-                .branch("Charge",
-                        skill("trample", "Trample", 3, "Stampede deals 2 more damage per rank."),
-                        skill("crush", "Crush", 1, "Stampede knocks mobs further and slows them.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.LEAD, "Tamer's Lead", id());
-    }
 
     @Override
     public void welcome(Player player) {

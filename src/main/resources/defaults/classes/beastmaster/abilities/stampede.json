@@ -1,0 +1,10 @@
+{
+  "id": "stampede",
+  "name": "Stampede",
+  "description": "While riding, charge forward and trample every mob in your way.",
+  "cooldown": 14,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}
