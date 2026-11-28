@@ -30,6 +30,8 @@ public final class LineagePlugin extends JavaPlugin {
         plugins.registerEvents(new SessionListener(this, lineage), this);
         plugins.registerEvents(new AbilityListener(lineage), this);
         plugins.registerEvents(new AffinityListener(lineage), this);
+        plugins.registerEvents(lineage.rebirth(), this);
+        lineage.rebirth().load();
 
         Arcana.setLevelBonus((player, enchant) -> lineage.classOf(player)
                 .filter(origin -> origin.affinities().contains(enchant.id()) && Profile.of(player).level() >= AFFINITY_LEVEL)

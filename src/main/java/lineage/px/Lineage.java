@@ -10,6 +10,7 @@ import lineage.px.origin.Attributes;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import lineage.px.origins.Classes;
+import lineage.px.rebirth.Rebirth;
 import lineage.px.spawn.Homelands;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -26,10 +27,16 @@ import java.util.Optional;
 public final class Lineage {
     private final JavaPlugin plugin;
     private final Homelands homelands;
+    private final Rebirth rebirth;
 
     public Lineage(JavaPlugin plugin) {
         this.plugin = plugin;
         this.homelands = new Homelands(plugin);
+        this.rebirth = new Rebirth(plugin, this);
+    }
+
+    public Rebirth rebirth() {
+        return rebirth;
     }
 
     public Homelands homelands() {
@@ -62,7 +69,13 @@ public final class Lineage {
         });
     }
 
+    public void change(Player player, OriginClass origin) {
+        clear(player);
+        select(player, origin);
+    }
+
     public void clear(Player player) {
+        classOf(player).ifPresent(origin -> origin.release(player));
         clearKits(player);
         Profile.of(player).reset(null);
         Attributes.clear(player);

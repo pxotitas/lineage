@@ -6,3 +6,19 @@ icons: {}
 
 # How far from world spawn to look for each class homeland, in blocks.
 search-radius: 6400
+
+
+# The Rebirth Star lets a player pick a new lineage. Their level and skills start over.
+rebirth:
+  # MiniMessage.
+  name: "<gradient:#fcd34d:#f97316>Rebirth Star</gradient>"
+  material: NETHER_STAR
+  craftable: true
+  recipe:
+    shape:
+      - " D "
+      - "DSD"
+      - " D "
+    ingredients:
+      D: ANCIENT_DEBRIS
+      S: NETHER_STAR
