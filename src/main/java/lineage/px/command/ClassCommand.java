@@ -57,6 +57,14 @@ public final class ClassCommand {
                             new ClassSelectMenu(lineage, target).open(target);
                             return 1;
                         })))
+                .then(Commands.literal("rebirth").then(Commands.argument("player", ArgumentTypes.player())
+                        .executes(context -> {
+                            Player target = target(context);
+                            target.getInventory().addItem(lineage.rebirth().create()).values()
+                                    .forEach(left -> target.getWorld().dropItem(target.getLocation(), left));
+                            context.getSource().getSender().sendMessage(Text.info("Gave a Rebirth Star to " + target.getName() + "."));
+                            return 1;
+                        })))
                 .then(Commands.literal("xp").then(Commands.argument("player", ArgumentTypes.player())
                         .then(Commands.argument("amount", IntegerArgumentType.integer(1))
                                 .executes(context -> {
