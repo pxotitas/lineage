@@ -7,6 +7,7 @@ import lineage.px.origin.ClassInfo;
 import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
+import lineage.px.world.PlacedOres;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -138,7 +139,7 @@ public final class Gunslinger extends OriginClass {
     public void onGold(BlockDropItemEvent event) {
         Material type = event.getBlockState().getType();
         if ((type == Material.GOLD_ORE || type == Material.DEEPSLATE_GOLD_ORE) && is(event.getPlayer())
-                && !event.getItems().isEmpty()) {
+                && !event.getItems().isEmpty() && !PlacedOres.placed(event.getBlock())) {
             ItemStack stack = event.getItems().getFirst().getItemStack();
             stack.setAmount(Math.min(stack.getMaxStackSize(), stack.getAmount() + 1));
             event.getItems().getFirst().setItemStack(stack);

@@ -83,7 +83,8 @@ public final class Lineage {
 
     public void giveKit(Player player, OriginClass origin) {
         ItemStack kit = origin.kit(Profile.of(player));
-        player.getInventory().addItem(kit).values().forEach(left -> player.getWorld().dropItem(player.getLocation(), left));
+        player.getInventory().addItem(kit).values().forEach(left -> player.getWorld().dropItem(player.getLocation(), left,
+                item -> item.setOwner(player.getUniqueId())));
     }
 
     private static void clearKits(Player player) {

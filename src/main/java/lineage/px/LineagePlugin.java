@@ -6,9 +6,11 @@ import lineage.px.command.ClassCommand;
 import lineage.px.data.Profile;
 import lineage.px.listener.AbilityListener;
 import lineage.px.listener.AffinityListener;
+import lineage.px.listener.KitGuard;
 import lineage.px.listener.SessionListener;
 import lineage.px.origin.OriginClass;
 import lineage.px.origins.Classes;
+import lineage.px.world.PlacedOres;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -31,6 +33,8 @@ public final class LineagePlugin extends JavaPlugin {
         plugins.registerEvents(new AbilityListener(lineage), this);
         plugins.registerEvents(new AffinityListener(lineage), this);
         plugins.registerEvents(lineage.rebirth(), this);
+        plugins.registerEvents(new KitGuard(), this);
+        plugins.registerEvents(new PlacedOres(this), this);
         lineage.rebirth().load();
 
         Arcana.setLevelBonus((player, enchant) -> lineage.classOf(player)
