@@ -6,6 +6,7 @@ import lineage.px.data.Profile;
 import lineage.px.data.Progression;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Biome;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
@@ -18,12 +19,16 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 public abstract class OriginClass implements Listener {
     private final ClassInfo info;
     private final Cooldowns cooldowns = new Cooldowns();
+    private final Map<UUID, Integer> shields = new HashMap<>();
     protected Plugin plugin;
 
     protected OriginClass(ClassInfo info) {
@@ -183,6 +188,21 @@ public abstract class OriginClass implements Listener {
         return type == DamageType.IN_FIRE || type == DamageType.ON_FIRE
                 || type == DamageType.LAVA || type == DamageType.HOT_FLOOR
                 || type == DamageType.CAMPFIRE;
+    }
+
+    // Absorption can't go past the MAX_ABSORPTION attribute, which is 0 on players without an effect,
+    // so the cap is raised for as long as the shield lasts.
+    protected void shield(Player player, double amount, int ticks) {
+        UUID id = player.getUniqueId();
+        int stamp = shields.merge(id, 1, Integer::sum);
+        Attributes.add(player, Attribute.MAX_ABSORPTION, id() + "_shield", amount);
+        player.setAbsorptionAmount(Math.max(player.getAbsorptionAmount(), amount));
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            if (shields.get(id) == stamp) {
+                shields.remove(id);
+                Attributes.add(player, Attribute.MAX_ABSORPTION, id() + "_shield", 0);
+            }
+        }, ticks);
     }
 
     protected static boolean underground(Player player) {

@@ -68,7 +68,7 @@ public final class Sporeling extends OriginClass {
         boolean choke = profile.rank("choking") > 0;
         int cap = profile.rank("thick_cap");
         if (cap > 0) {
-            player.setAbsorptionAmount(Math.max(player.getAbsorptionAmount(), 2.0 * cap));
+            shield(player, 2.0 * cap, 600);
         }
         Fx.sound(player.getLocation(), Sound.BLOCK_FUNGUS_BREAK, 1.5f, 0.5f);
         Fx.sound(player.getLocation(), Sound.ENTITY_PUFFER_FISH_BLOW_UP, 1f, 0.7f);

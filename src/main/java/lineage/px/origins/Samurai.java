@@ -8,7 +8,6 @@ import lineage.px.origin.ClassInfo;
 import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
-import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -25,7 +24,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 
 import java.util.HashMap;
@@ -37,6 +36,10 @@ import java.util.UUID;
 import static lineage.px.origin.ClassInfo.skill;
 
 public final class Samurai extends OriginClass {
+    private static final double STEP = 0.25;
+    private static final double STEP_UP = 0.6;
+    private static final double STEP_UP_PRECISION = 0.0625;
+    private static final double MAX_LIFT = 1.2;
     private final Map<UUID, Location> lastSpot = new HashMap<>();
     private final Map<UUID, Integer> stillTicks = new HashMap<>();
 
@@ -84,19 +87,21 @@ public final class Samurai extends OriginClass {
     @Override
     protected boolean cast(Player player, Profile profile) {
         Location from = player.getLocation();
-        Vector direction = from.getDirection().setY(0).normalize();
-        double distance = 8 + 2 * profile.rank("petal_step");
-        RayTraceResult wall = player.getWorld().rayTraceBlocks(from.clone().add(0, 0.6, 0), direction, distance,
-                FluidCollisionMode.NEVER, true);
-        double reach = wall == null ? distance : Math.max(0, wall.getHitPosition().distance(from.toVector()) - 0.7);
+        Vector direction = from.getDirection().setY(0);
+        if (direction.lengthSquared() < 1.0E-4) {
+            return false;
+        }
+        direction.normalize();
+        Vector travel = path(player, direction, 8 + 2 * profile.rank("petal_step"));
+        double reach = Math.hypot(travel.getX(), travel.getZ());
         if (reach < 1.5) {
             return false;
         }
-        Location to = from.clone().add(direction.clone().multiply(reach));
+        Location to = from.clone().add(travel);
         double damage = 6 + profile.level() / 5.0;
         Set<UUID> hit = new HashSet<>();
         for (double step = 0; step <= reach; step += 0.5) {
-            Location point = from.clone().add(direction.clone().multiply(step)).add(0, 1, 0);
+            Location point = from.clone().add(travel.clone().multiply(step / reach)).add(0, 1, 0);
             Fx.burst(point, Particle.CHERRY_LEAVES, 4, 0.3, 0);
             for (LivingEntity target : point.getNearbyLivingEntities(1.3)) {
                 if (target != player && hit.add(target.getUniqueId())) {
@@ -110,9 +115,39 @@ public final class Samurai extends OriginClass {
         Fx.sound(to, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.6f);
         Fx.sound(to, Sound.BLOCK_CHERRY_LEAVES_BREAK, 1f, 1f);
         if (profile.rank("blossom_ward") > 0) {
-            player.setAbsorptionAmount(Math.max(player.getAbsorptionAmount(), 4));
+            shield(player, 4, 600);
         }
         return true;
+    }
+
+    // Sweeps the whole hitbox in small overlapping steps, so the dash stops before any wall, ceiling or corner
+    // instead of landing inside it. Half blocks and stairs are climbed like normal walking.
+    private static Vector path(Player player, Vector direction, double distance) {
+        BoundingBox box = player.getBoundingBox().expand(-0.001);
+        var world = player.getWorld();
+        Vector reached = new Vector();
+        double lift = 0;
+        for (double step = STEP; step <= distance + 1.0E-6; step += STEP) {
+            Vector offset = direction.clone().multiply(step);
+            if (world.hasCollisionsIn(box.clone().shift(offset.getX(), lift, offset.getZ()))) {
+                double raised = Double.NaN;
+                for (double up = STEP_UP_PRECISION; up <= STEP_UP + 1.0E-6 && lift + up <= MAX_LIFT; up += STEP_UP_PRECISION) {
+                    if (world.hasCollisionsIn(box.clone().shift(reached.getX(), lift + up, reached.getZ()))) {
+                        break;
+                    }
+                    if (!world.hasCollisionsIn(box.clone().shift(offset.getX(), lift + up, offset.getZ()))) {
+                        raised = lift + up;
+                        break;
+                    }
+                }
+                if (Double.isNaN(raised)) {
+                    break;
+                }
+                lift = raised;
+            }
+            reached = offset.setY(lift);
+        }
+        return reached;
     }
 
     @Override
