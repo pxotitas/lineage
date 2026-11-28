@@ -88,6 +88,30 @@ public final class Lineage {
         });
     }
 
+    // Prestige: the player starts over at level 1 as the evolved lineage and keeps the old passives.
+    public boolean evolve(Player player, OriginClass origin) {
+        String into = origin.def().evolvesInto();
+        OriginClass target = into == null ? null : Classes.find(into).orElse(null);
+        if (target == null || !origin.mastered(player)) {
+            return false;
+        }
+        origin.release(player);
+        clearKits(player);
+        Profile profile = Profile.of(player);
+        profile.reset(target.id());
+        profile.prestige(origin.id());
+        Attributes.clear(player);
+        giveKit(player, target);
+        target.refresh(player);
+        target.welcome(player);
+        player.showTitle(Title.title(Component.text(target.name(), NamedTextColor.GOLD),
+                Text.info(origin.name() + " has evolved")));
+        player.playSound(player, Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 0.8f);
+        player.playSound(player, Sound.BLOCK_END_PORTAL_SPAWN, 0.6f, 1.4f);
+        Fx.burst(player.getLocation().add(0, 1, 0), Particle.END_ROD, 80, 0.8, 0.2);
+        return true;
+    }
+
     public void change(Player player, OriginClass origin) {
         clear(player);
         select(player, origin);

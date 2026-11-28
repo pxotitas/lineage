@@ -1,0 +1,52 @@
+{
+  "id": "time_erase",
+  "name": "Time Erase",
+  "description": "Erase a few seconds: you can't be seen, hit or targeted, and projectiles pass through you. Your first hit after it lands harder.",
+  "cooldown": 30,
+  "bind": "SHIFT_LMB",
+  "unlock": null,
+  "params": {"duration": 2, "exit_bonus": 0.6},
+  "tree": [
+    {
+      "id": "time_erase_tempo",
+      "name": "Quick Time Erase",
+      "description": "Time Erase cooldown -2s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "time_erase.cooldown", "per_rank": -2}]
+    },
+    {
+      "id": "erase_long",
+      "name": "Erased Seconds",
+      "description": "Time Erase lasts 0.5s longer per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["time_erase_tempo"],
+      "effects": [{"param": "time_erase.duration", "per_rank": 0.5}]
+    },
+    {
+      "id": "erase_exit",
+      "name": "Execution",
+      "description": "The first hit after Time Erase deals another 20% per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["time_erase_tempo"],
+      "effects": [{"param": "time_erase.exit_bonus", "per_rank": 0.2}]
+    },
+    {
+      "id": "erase_cap",
+      "name": "King of Time",
+      "description": "Time Erase lasts 2 more seconds and its cooldown drops 6s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["erase_long", "erase_exit"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "time_erase.duration", "per_rank": 2},
+        {"param": "time_erase.cooldown", "per_rank": -6}
+      ]
+    }
+  ]
+}

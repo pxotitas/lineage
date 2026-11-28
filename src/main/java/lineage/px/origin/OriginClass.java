@@ -4,6 +4,7 @@ import arcana.px.util.Cooldowns;
 import arcana.px.util.Text;
 import lineage.px.content.AbilityDef;
 import lineage.px.content.ClassDef;
+import lineage.px.content.Content;
 import lineage.px.content.EffectDef;
 import lineage.px.content.NodeDef;
 import lineage.px.data.Profile;
@@ -161,7 +162,8 @@ public abstract class OriginClass implements Listener {
         if (Kits.isKit(hand, id())) {
             return true;
         }
-        return kitless(ability) && hand.isEmpty() && Profile.of(player).emptyHand();
+        // A lineage with no item at all always casts bare-handed, whatever the toggle says.
+        return kitless(ability) && hand.isEmpty() && (def.kitMaterial() == null || Profile.of(player).emptyHand());
     }
 
     private Caster caster(AbilityDef ability) {
@@ -236,6 +238,10 @@ public abstract class OriginClass implements Listener {
         for (EffectDef effect : def.effects()) {
             active.add(new Applied(effect, 1));
         }
+        ClassDef before = profile.prestige() == null ? null : Content.find(profile.prestige());
+        if (before != null) {
+            before.effects().forEach(effect -> active.add(new Applied(effect, 1)));
+        }
         for (NodeDef node : def.allNodes()) {
             int rank = profile.rank(node.id());
             if (rank > 0) {
@@ -251,6 +257,16 @@ public abstract class OriginClass implements Listener {
 
     public double xpBonus(Player player) {
         return sum(player, "xp", null);
+    }
+
+    // True for this lineage and for any lineage that evolved from it, so passives carry over a prestige.
+    protected boolean inherits(Player player) {
+        return is(player) || id().equals(Profile.of(player).prestige());
+    }
+
+    public boolean mastered(Player player) {
+        Profile profile = Profile.of(player);
+        return def.allNodes().stream().allMatch(node -> profile.rank(node.id()) >= node.max());
     }
 
     protected boolean is(Player player) {

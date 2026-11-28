@@ -1,0 +1,52 @@
+{
+  "id": "afterimage_rush",
+  "name": "Afterimage Rush",
+  "description": "Four dashes in one second, cutting everything you pass.",
+  "cooldown": 14,
+  "bind": "SHIFT_RMB",
+  "unlock": null,
+  "params": {"dashes": 4, "damage": 5},
+  "tree": [
+    {
+      "id": "afterimage_rush_tempo",
+      "name": "Quick Afterimage Rush",
+      "description": "Afterimage Rush cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "afterimage_rush.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "ar_power",
+      "name": "Sharp Images",
+      "description": "Each dash deals 1.5 more damage per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["afterimage_rush_tempo"],
+      "effects": [{"param": "afterimage_rush.damage", "per_rank": 1.5}]
+    },
+    {
+      "id": "ar_more",
+      "name": "More Images",
+      "description": "One more dash per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["afterimage_rush_tempo"],
+      "effects": [{"param": "afterimage_rush.dashes", "per_rank": 1}]
+    },
+    {
+      "id": "ar_cap",
+      "name": "Untouchable",
+      "description": "Afterimage Rush cooldown -3s and gives Resistance I for 4s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["ar_power", "ar_more"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "afterimage_rush.cooldown", "per_rank": -3},
+        {"on_cast": "resistance", "ability": "afterimage_rush", "seconds": 4, "amplifier": 0}
+      ]
+    }
+  ]
+}

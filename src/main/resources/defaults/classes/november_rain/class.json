@@ -1,0 +1,22 @@
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "november_rain",
+  "name": "November Rain",
+  "icon": "WATER_BUCKET",
+  "behavior": "november_rain",
+  "order": 220,
+  "kit": null,
+  "kitless": true,
+  "description": ["A Stand that turns rain into hammers."],
+  "homeland": {"type": "surface", "label": "Sparse Jungle", "biomes": ["sparse_jungle"]},
+  "affinities": ["tidecaller", "frostbite", "anchor"],
+  "passive": "Rain heals you and gives you Strength I. Your Stand hits for +2 with an empty hand.",
+  "weakness": "Dry air: Weakness I in the Nether.",
+  "abilities": ["heavy_rain", "downpour", "crush"],
+  "params": {},
+  "effects": [
+    {"attribute": "attack_damage", "per_rank": 2, "when": "empty_hand"},
+    {"potion": "strength", "when": "rain"},
+    {"potion": "weakness", "when": "nether"}
+  ]
+}

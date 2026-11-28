@@ -1,0 +1,52 @@
+{
+  "id": "gravity_inversion",
+  "name": "Gravity Inversion",
+  "description": "Punch the target and turn its gravity upside down: it floats away, then falls.",
+  "cooldown": 10,
+  "bind": "F",
+  "unlock": null,
+  "params": {"damage": 4, "duration": 2, "strength": 3},
+  "tree": [
+    {
+      "id": "gravity_inversion_tempo",
+      "name": "Quick Gravity Inversion",
+      "description": "Gravity Inversion cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "gravity_inversion.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "gi_power",
+      "name": "Heavy Punch",
+      "description": "Gravity Inversion deals 1.5 more damage per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["gravity_inversion_tempo"],
+      "effects": [{"param": "gravity_inversion.damage", "per_rank": 1.5}]
+    },
+    {
+      "id": "gi_long",
+      "name": "Long Fall",
+      "description": "The target floats 0.5s longer per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["gravity_inversion_tempo"],
+      "effects": [{"param": "gravity_inversion.duration", "per_rank": 0.5}]
+    },
+    {
+      "id": "gi_cap",
+      "name": "Skyward",
+      "description": "The target flies up faster and the cooldown drops 2s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["gi_power", "gi_long"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "gravity_inversion.strength", "per_rank": 1},
+        {"param": "gravity_inversion.cooldown", "per_rank": -2}
+      ]
+    }
+  ]
+}

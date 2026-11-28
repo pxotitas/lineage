@@ -136,4 +136,11 @@ public final class KitGuard implements Listener {
             event.setUseInteractedBlock(Event.Result.DENY);
         }
     }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPlace(org.bukkit.event.block.BlockPlaceEvent event) {
+        if (Kits.isKit(event.getItemInHand())) {
+            event.setCancelled(true);
+        }
+    }
 }

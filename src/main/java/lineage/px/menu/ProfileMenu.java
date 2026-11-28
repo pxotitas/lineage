@@ -10,6 +10,7 @@ import lineage.px.bind.Binds;
 import lineage.px.data.Profile;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
+import lineage.px.origins.Classes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -79,6 +80,21 @@ public final class ProfileMenu extends Menu {
             Arcana.find(affinities.get(i)).ifPresent(enchant -> set(slot, Items.of(Material.ENCHANTED_BOOK,
                     Text.plain(enchant.name(), NamedTextColor.AQUA), merge(EnchantsMenu.lore(enchant),
                             List.of(Component.empty(), Text.plain("+1 level for you from lineage level 15.", NamedTextColor.GOLD))))));
+        }
+        String into = origin.def().evolvesInto();
+        if (into != null) {
+            boolean ready = origin.mastered(viewer);
+            String name = Classes.find(into).map(OriginClass::name).orElse(into);
+            set(41, Items.glow(Items.of(ready ? Material.NETHER_STAR : Material.FIREWORK_STAR,
+                    Text.plain(ready ? "Evolve into " + name : "Evolution: " + name, NamedTextColor.LIGHT_PURPLE),
+                    ready ? List.of(Text.gray("You mastered every skill."), Text.gray("Start over at level 1 as " + name + ","),
+                            Text.gray("keeping your " + origin.name() + " passives."), Component.empty(),
+                            Text.plain("Click to evolve", NamedTextColor.YELLOW))
+                            : List.of(Text.gray("Master every node of every tree"), Text.gray("to unlock it.")))), event -> {
+                if (ready && lineage.evolve(viewer, origin)) {
+                    viewer.closeInventory();
+                }
+            });
         }
         if (origin.def().kitMaterial() != null && Kits.find(viewer, origin.id()).isEmpty()) {
             set(43, Items.of(Material.CHEST, Text.plain("Get your lineage item back", NamedTextColor.YELLOW),

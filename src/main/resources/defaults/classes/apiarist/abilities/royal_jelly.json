@@ -1,0 +1,85 @@
+{
+  "id": "royal_jelly",
+  "name": "Royal Jelly",
+  "description": "Splash honey around you: you and nearby players regenerate and shake off effects, mobs slow down.",
+  "cooldown": 20,
+  "bind": "SHIFT_RMB",
+  "unlock": null,
+  "params": {"radius": 5, "seconds": 6},
+  "tree": [
+    {
+      "id": "royal_jelly_tempo",
+      "name": "Quick Royal Jelly",
+      "description": "Royal Jelly cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "royal_jelly.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "rj_wide",
+      "name": "Sticky Splash",
+      "description": "Royal Jelly reaches 1 block further per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["royal_jelly_tempo"],
+      "effects": [{"param": "royal_jelly.radius", "per_rank": 1}]
+    },
+    {
+      "id": "rj_long",
+      "name": "Rich Jelly",
+      "description": "Effects last 2s longer per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["royal_jelly_tempo"],
+      "effects": [{"param": "royal_jelly.seconds", "per_rank": 2}]
+    },
+    {
+      "id": "rj_cap",
+      "name": "Queen's Feast",
+      "description": "Royal Jelly cooldown -5s and gives you 2 hearts of absorption.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["rj_wide", "rj_long"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "royal_jelly.cooldown", "per_rank": -5},
+        {"on_cast": "absorption", "ability": "royal_jelly", "seconds": 12, "amount": 4}
+      ]
+    }
+  ],
+  "script": [
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "players": true,
+      "vs": "player",
+      "include_self": true,
+      "effect": "regeneration",
+      "seconds": "$seconds",
+      "amplifier": 1
+    },
+    {
+      "do": "cleanse",
+      "target": "area",
+      "radius": "$radius",
+      "players": true,
+      "vs": "player",
+      "include_self": true
+    },
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "vs": "monster",
+      "effect": "slowness",
+      "seconds": "$seconds",
+      "amplifier": 1,
+      "optional": true
+    },
+    {"do": "particles", "target": "self", "particle": "falling_honey", "count": 80, "spread": 2},
+    {"do": "sound", "sound": "block.honey_block.place", "volume": 1.2}
+  ]
+}

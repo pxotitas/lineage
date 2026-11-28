@@ -1,0 +1,52 @@
+{
+  "id": "heavens_step",
+  "name": "Heaven's Step",
+  "description": "A chain of short blinks along your view.",
+  "cooldown": 10,
+  "bind": "SHIFT_LMB",
+  "unlock": null,
+  "params": {"steps": 3, "distance": 7},
+  "tree": [
+    {
+      "id": "heavens_step_tempo",
+      "name": "Quick Heaven's Step",
+      "description": "Heaven's Step cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "heavens_step.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "hst_more",
+      "name": "More Steps",
+      "description": "One more blink per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["heavens_step_tempo"],
+      "effects": [{"param": "heavens_step.steps", "per_rank": 1}]
+    },
+    {
+      "id": "hst_far",
+      "name": "Long Steps",
+      "description": "Each blink goes 2 blocks further per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["heavens_step_tempo"],
+      "effects": [{"param": "heavens_step.distance", "per_rank": 2}]
+    },
+    {
+      "id": "hst_cap",
+      "name": "Stairway",
+      "description": "Heaven's Step cooldown -3s and gives 2 hearts of absorption.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["hst_more", "hst_far"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "heavens_step.cooldown", "per_rank": -3},
+        {"on_cast": "absorption", "ability": "heavens_step", "seconds": 10, "amount": 4}
+      ]
+    }
+  ]
+}

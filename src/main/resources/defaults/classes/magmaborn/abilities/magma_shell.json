@@ -1,0 +1,52 @@
+{
+  "id": "magma_shell",
+  "name": "Magma Shell",
+  "description": "Harden into magma: absorption and Resistance I, and anything that hits you catches fire.",
+  "cooldown": 22,
+  "bind": "SHIFT_RMB",
+  "unlock": null,
+  "params": {"duration": 8, "absorption": 4, "burn": 4},
+  "tree": [
+    {
+      "id": "magma_shell_tempo",
+      "name": "Quick Magma Shell",
+      "description": "Magma Shell cooldown -2s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "magma_shell.cooldown", "per_rank": -2}]
+    },
+    {
+      "id": "ms_long",
+      "name": "Thick Crust",
+      "description": "Magma Shell lasts 2s longer per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["magma_shell_tempo"],
+      "effects": [{"param": "magma_shell.duration", "per_rank": 2}]
+    },
+    {
+      "id": "ms_hard",
+      "name": "Hard Shell",
+      "description": "Magma Shell gives 1 more heart of absorption per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["magma_shell_tempo"],
+      "effects": [{"param": "magma_shell.absorption", "per_rank": 2}]
+    },
+    {
+      "id": "ms_cap",
+      "name": "Living Volcano",
+      "description": "Attackers burn 3s longer and Magma Shell cooldown drops 5s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["ms_long", "ms_hard"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "magma_shell.burn", "per_rank": 3},
+        {"param": "magma_shell.cooldown", "per_rank": -5}
+      ]
+    }
+  ]
+}
