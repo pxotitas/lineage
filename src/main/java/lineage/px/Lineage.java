@@ -35,6 +35,25 @@ public final class Lineage {
         this.rebirth = new Rebirth(plugin, this);
     }
 
+    public JavaPlugin plugin() {
+        return plugin;
+    }
+
+    // Reads every class folder again. Text and numbers change right away; a lineage that is
+    // new since the last load also gets its listeners here.
+    public int reload() {
+        lineage.px.content.Content.load(plugin);
+        List<OriginClass> created = Classes.build(plugin.getLogger());
+        for (OriginClass origin : created) {
+            origin.enable(plugin);
+            plugin.getServer().getPluginManager().registerEvents(origin, plugin);
+        }
+        for (Player player : plugin.getServer().getOnlinePlayers()) {
+            classOf(player).ifPresent(origin -> origin.refresh(player));
+        }
+        return Classes.all().size();
+    }
+
     public Rebirth rebirth() {
         return rebirth;
     }
@@ -83,6 +102,9 @@ public final class Lineage {
 
     public void giveKit(Player player, OriginClass origin) {
         ItemStack kit = origin.kit(Profile.of(player));
+        if (kit == null) {
+            return;
+        }
         player.getInventory().addItem(kit).values().forEach(left -> player.getWorld().dropItem(player.getLocation(), left,
                 item -> item.setOwner(player.getUniqueId())));
     }

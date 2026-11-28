@@ -3,8 +3,6 @@ package lineage.px.origins;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import lineage.px.world.PlacedOres;
@@ -36,35 +34,9 @@ import org.bukkit.util.Vector;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Gunslinger extends OriginClass {
     private static final Set<Biome> DUSTY = Set.of(Biome.BADLANDS, Biome.ERODED_BADLANDS, Biome.WOODED_BADLANDS, Biome.DESERT);
     private final NamespacedKey dynamite = new NamespacedKey("lineage", "dynamite");
-
-    public Gunslinger() {
-        super(ClassInfo.of("gunslinger", "Gunslinger", Material.TNT)
-                .describe("An outlaw from the badlands, fast on the draw.")
-                .homeland(Homeland.surface("Badlands", Biome.BADLANDS, Biome.ERODED_BADLANDS, Biome.WOODED_BADLANDS))
-                .affinity("ricochet", "boomerang", "phase_step")
-                .passive("Your crossbow bolts deal 15% more damage. Gold ore drops extra gold.")
-                .weakness("2 fewer hearts.")
-                .ability("Dynamite", 15, "Throw a stick of dynamite that blasts mobs but never breaks blocks.")
-                .branch("Aim",
-                        skill("deadeye", "Deadeye", 3, "+5% bolt damage per rank."),
-                        skill("headshot", "Headshot", 1, "Bolts that hit the head deal +50%."))
-                .branch("Dynamite",
-                        skill("bigger_bang", "Bigger Bang", 3, "Dynamite blast is stronger per rank."),
-                        skill("bundle", "Bundle", 1, "Throw three sticks at once."))
-                .branch("Outlaw",
-                        skill("drifter", "Drifter", 1, "Speed I in badlands and deserts."),
-                        skill("getaway", "Getaway", 1, "Kills give you Speed II for 3s.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.CROSSBOW, "Six-Shooter", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

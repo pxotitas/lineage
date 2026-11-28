@@ -1,0 +1,22 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "ranger",
+  "name": "Ranger",
+  "icon": "CROSSBOW",
+  "behavior": "ranger",
+  "order": 100,
+  "kit": {"material": "CROSSBOW", "name": "Ranger's Crossbow"},
+  "kitless": false,
+  "description": ["A hunter of the taiga who never walks alone."],
+  "homeland": {
+    "type": "surface",
+    "label": "Taiga",
+    "biomes": ["taiga", "old_growth_spruce_taiga", "old_growth_pine_taiga"]
+  },
+  "affinities": ["ricochet", "seeker", "frostbite"],
+  "passive": "Speed I in forests. Starts with a tamed wolf.",
+  "weakness": "Slowness I while wearing an iron, diamond or netherite chestplate.",
+  "abilities": ["volley"],
+  "params": {},
+  "effects": []
+}

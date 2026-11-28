@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "deep_freeze",
+      "name": "Deep Freeze",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Glacial Prison lasts 0.5s longer per rank.",
+      "effects": []
+    },
+    {
+      "id": "shatter",
+      "name": "Shatter",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["deep_freeze"],
+      "description": "The shatter deals 3 more damage and slows mobs around it.",
+      "effects": []
+    },
+    {
+      "id": "chill_edge",
+      "name": "Chill Edge",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Axe hits slow the target for 1s per rank.",
+      "effects": []
+    },
+    {
+      "id": "brittle",
+      "name": "Brittle",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["chill_edge"],
+      "description": "Frozen or slowed mobs take +40% damage from your axe.",
+      "effects": []
+    },
+    {
+      "id": "cold_blood",
+      "name": "Cold Blood",
+      "max": 1,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Regeneration in cold biomes.",
+      "effects": []
+    },
+    {
+      "id": "winter_hide",
+      "name": "Winter's Hide",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["cold_blood"],
+      "description": "+4 armor in cold biomes.",
+      "effects": []
+    }
+  ]
+}

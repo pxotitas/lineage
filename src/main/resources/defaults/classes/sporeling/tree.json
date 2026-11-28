@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "spore_reach",
+      "name": "Spore Reach",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Spore Cloud radius +1 per rank.",
+      "effects": []
+    },
+    {
+      "id": "choking",
+      "name": "Choking Spores",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["spore_reach"],
+      "description": "Spore Cloud also slows mobs.",
+      "effects": []
+    },
+    {
+      "id": "nourish",
+      "name": "Nourish",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Satchel meal cooldown -10s per rank.",
+      "effects": []
+    },
+    {
+      "id": "digest",
+      "name": "Digest",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["nourish"],
+      "description": "Eating any food heals 2 hearts.",
+      "effects": []
+    },
+    {
+      "id": "thick_cap",
+      "name": "Thick Cap",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Spore Cloud gives you 1 heart of absorption per rank.",
+      "effects": []
+    },
+    {
+      "id": "mycelial",
+      "name": "Mycelial Net",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["thick_cap"],
+      "description": "Your mob-free zone grows to 32 blocks.",
+      "effects": []
+    }
+  ]
+}

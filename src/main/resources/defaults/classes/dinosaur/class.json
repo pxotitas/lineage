@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "dinosaur",
+  "name": "Dinosaur",
+  "icon": "SNIFFER_EGG",
+  "behavior": "dinosaur",
+  "order": 160,
+  "kit": {"material": "IRON_SWORD", "name": "Raptor Claw"},
+  "kitless": true,
+  "description": ["Carrier of an ancient virus. The beast inside comes out whenever you let it."],
+  "homeland": {"type": "cave", "label": "Lush Caves", "y": 20, "biomes": ["lush_caves"]},
+  "affinities": ["hemorrhage", "momentum", "featherstep"],
+  "passive": "Raw meat fills you like cooked meat. Jump Boost I.",
+  "weakness": "Cold-blooded: Slowness I in cold biomes.",
+  "abilities": ["scary_monsters"],
+  "params": {},
+  "effects": []
+}

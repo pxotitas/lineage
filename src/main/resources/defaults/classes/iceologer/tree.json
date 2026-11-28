@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "heavy_ice",
+      "name": "Heavy Ice",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Ice Chunk deals 2 more damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "hailstorm",
+      "name": "Hailstorm",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["heavy_ice"],
+      "description": "Two more chunks fall around the target.",
+      "effects": []
+    },
+    {
+      "id": "biting_cold",
+      "name": "Biting Cold",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Crushed mobs stay slowed 1s longer per rank.",
+      "effects": []
+    },
+    {
+      "id": "frozen_solid",
+      "name": "Frozen Solid",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["biting_cold"],
+      "description": "Crushed mobs are frozen in place for 1.5s.",
+      "effects": []
+    },
+    {
+      "id": "chill_aura",
+      "name": "Chill Aura",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Hostile mobs within 2 blocks, +1 per rank, get Slowness I.",
+      "effects": []
+    },
+    {
+      "id": "winter_ward",
+      "name": "Winter Ward",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["chill_aura"],
+      "description": "Casting Ice Chunk gives you Resistance I for 5s.",
+      "effects": []
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "resonance",
+      "name": "Resonance",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Sonic Shriek deals 2 more damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "reverberation",
+      "name": "Reverberation",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["resonance"],
+      "description": "The shriek echoes once more a second later.",
+      "effects": []
+    },
+    {
+      "id": "muffled",
+      "name": "Muffled",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Sneak 10% faster per rank.",
+      "effects": []
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["muffled"],
+      "description": "Sneaking in the dark makes you invisible.",
+      "effects": []
+    },
+    {
+      "id": "bellow",
+      "name": "Bellow",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Sonic Shriek cooldown -2s per rank.",
+      "effects": [{"param": "sonic_shriek.cooldown", "per_rank": -2}]
+    },
+    {
+      "id": "dread",
+      "name": "Dread",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["bellow"],
+      "description": "Shrieked mobs get Darkness and Weakness for 5s.",
+      "effects": []
+    }
+  ]
+}

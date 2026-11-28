@@ -1,0 +1,10 @@
+{
+  "id": "forge_burst",
+  "name": "Forge Burst",
+  "description": "Erupt in flames, burning and launching every mob around you.",
+  "cooldown": 16,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

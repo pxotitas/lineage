@@ -1,0 +1,10 @@
+{
+  "id": "tremor",
+  "name": "Tremor",
+  "description": "Slam the ground, knocking up and stunning mobs around you.",
+  "cooldown": 18,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

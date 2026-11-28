@@ -1,0 +1,10 @@
+{
+  "id": "glacial_prison",
+  "name": "Glacial Prison",
+  "description": "Lift the mob you're looking at and lock it inside ice, then shatter it.",
+  "cooldown": 15,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

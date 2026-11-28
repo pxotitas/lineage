@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "steeped",
+      "name": "Steeped",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Potions you drink last another 15% per rank.",
+      "effects": []
+    },
+    {
+      "id": "restorative",
+      "name": "Restorative",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["steeped"],
+      "description": "Drinking a potion heals 2 hearts.",
+      "effects": []
+    },
+    {
+      "id": "spreading_rot",
+      "name": "Spreading Rot",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Hex radius +1 per rank.",
+      "effects": []
+    },
+    {
+      "id": "wither_hex",
+      "name": "Withering Hex",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["spreading_rot"],
+      "description": "Hex also applies Wither.",
+      "effects": []
+    },
+    {
+      "id": "witch_sight",
+      "name": "Witch Sight",
+      "max": 1,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Night Vision at night.",
+      "effects": []
+    },
+    {
+      "id": "bog_walk",
+      "name": "Bog Walk",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["witch_sight"],
+      "description": "Speed II in swamps.",
+      "effects": []
+    }
+  ]
+}

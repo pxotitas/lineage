@@ -1,0 +1,10 @@
+{
+  "id": "dynamite",
+  "name": "Dynamite",
+  "description": "Throw a stick of dynamite that blasts mobs but never breaks blocks.",
+  "cooldown": 15,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

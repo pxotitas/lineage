@@ -1,0 +1,10 @@
+{
+  "id": "za_warudo",
+  "name": "Za Warudo",
+  "description": "Stop time. Everything within 20 blocks freezes for 3s, growing to 200 blocks and 9s at max level. Damage you deal lands when time flows again.",
+  "cooldown": 120,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

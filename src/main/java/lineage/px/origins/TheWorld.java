@@ -4,8 +4,6 @@ import arcana.px.util.Cooldowns;
 import arcana.px.util.Fx;
 import arcana.px.util.Text;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import io.papermc.paper.event.player.PlayerArmSwingEvent;
@@ -38,8 +36,6 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class TheWorld extends OriginClass {
     private static final int MIN_RADIUS = 20;
     private static final int MAX_RADIUS = 200;
@@ -49,26 +45,6 @@ public final class TheWorld extends OriginClass {
 
     private final Cooldowns knives = new Cooldowns();
     private TimeStop timeStop;
-
-    public TheWorld() {
-        super(ClassInfo.of("world", "The World", Material.CLOCK)
-                .describe("A vampire lord who learned to seize the seconds themselves.")
-                .homeland(Homeland.surface("Dark Forest", Biome.DARK_FOREST))
-                .affinity("recall", "momentum", "phase_step")
-                .passive("Regeneration I at night. Melee hits heal you for 10% of the damage.")
-                .weakness("Weakness I in direct sunlight.")
-                .ability("Za Warudo", 120, "Stop time. Everything within 20 blocks freezes for 3s, growing to 200 blocks "
-                        + "and 9s at max level. Damage you deal lands when time flows again.")
-                .branch("Time",
-                        skill("chronos", "Chronos", 3, "Za Warudo cooldown -10s per rank."),
-                        skill("counterpart", "Counterpart", 1, "You can move for 2s inside another World's stopped time."))
-                .branch("Blades",
-                        skill("knife_barrage", "Knife Barrage", 3, "Swinging your blade in stopped time throws 1 knife per rank."),
-                        skill("road_roller", "Road Roller", 1, "Damage dealt in stopped time lands 25% harder."))
-                .branch("Vampire",
-                        skill("blood_drain", "Blood Drain", 3, "Melee hits heal another 5% of the damage per rank."),
-                        skill("night_lord", "Night Lord", 1, "Strength I at night.")));
-    }
 
     @Override
     public void enable(Plugin plugin) {
@@ -88,20 +64,10 @@ public final class TheWorld extends OriginClass {
     }
 
     @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.IRON_SWORD, "Vampire's Knife", id());
-    }
-
-    @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {
         ItemStack tuned = profile.level() >= 20 && kit.getType() == Material.IRON_SWORD ? kit.withType(Material.DIAMOND_SWORD) : kit;
         Kits.set(tuned, Enchantment.SHARPNESS, Kits.scale(profile.level(), 1, 5));
         return tuned;
-    }
-
-    @Override
-    protected long cooldownMillis(Profile profile) {
-        return (baseCooldown() - 10L * profile.rank("chronos")) * 1000L;
     }
 
     @Override

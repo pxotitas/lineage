@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "beastmaster",
+  "name": "Beastmaster",
+  "icon": "SADDLE",
+  "behavior": "beastmaster",
+  "order": 110,
+  "kit": {"material": "LEAD", "name": "Tamer's Lead"},
+  "kitless": false,
+  "description": ["A rider of the savanna. Every animal answers to you."],
+  "homeland": {"type": "surface", "label": "Savanna", "biomes": ["savanna", "savanna_plateau"]},
+  "affinities": ["anchor", "grapple", "updraft"],
+  "passive": "Horses tame instantly and are faster and tougher under you. Starts with a horse.",
+  "weakness": "Melee damage on foot is 15% lower.",
+  "abilities": ["stampede"],
+  "params": {},
+  "effects": []
+}

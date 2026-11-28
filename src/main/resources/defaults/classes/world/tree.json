@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "chronos",
+      "name": "Chronos",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Za Warudo cooldown -10s per rank.",
+      "effects": [{"param": "za_warudo.cooldown", "per_rank": -10}]
+    },
+    {
+      "id": "counterpart",
+      "name": "Counterpart",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["chronos"],
+      "description": "You can move for 2s inside another World's stopped time.",
+      "effects": []
+    },
+    {
+      "id": "knife_barrage",
+      "name": "Knife Barrage",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Swinging your blade in stopped time throws 1 knife per rank.",
+      "effects": []
+    },
+    {
+      "id": "road_roller",
+      "name": "Road Roller",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["knife_barrage"],
+      "description": "Damage dealt in stopped time lands 25% harder.",
+      "effects": []
+    },
+    {
+      "id": "blood_drain",
+      "name": "Blood Drain",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Melee hits heal another 5% of the damage per rank.",
+      "effects": []
+    },
+    {
+      "id": "night_lord",
+      "name": "Night Lord",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["blood_drain"],
+      "description": "Strength I at night.",
+      "effects": []
+    }
+  ]
+}

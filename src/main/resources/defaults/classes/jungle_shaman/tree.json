@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "toxin",
+      "name": "Toxin",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Dart poison lasts 2s longer per rank.",
+      "effects": []
+    },
+    {
+      "id": "rot",
+      "name": "Rot",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["toxin"],
+      "description": "Poisoned mobs take +20% damage from you.",
+      "effects": []
+    },
+    {
+      "id": "leap",
+      "name": "Leap",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Stronger Jump Boost in jungles per rank.",
+      "effects": []
+    },
+    {
+      "id": "glide",
+      "name": "Glide",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["leap"],
+      "description": "Sneak in mid-air to fall slowly.",
+      "effects": []
+    },
+    {
+      "id": "ancestors",
+      "name": "Ancestors",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Spirit Totem lasts 2s longer per rank.",
+      "effects": []
+    },
+    {
+      "id": "spirit_bloom",
+      "name": "Spirit Bloom",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["ancestors"],
+      "description": "Spirit Totem also gives Regeneration II.",
+      "effects": []
+    }
+  ]
+}

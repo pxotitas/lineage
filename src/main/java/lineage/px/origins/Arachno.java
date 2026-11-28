@@ -2,8 +2,6 @@ package lineage.px.origins;
 
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Color;
@@ -48,8 +46,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Arachno extends OriginClass {
     private static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST};
     private static final Color SILK = Color.fromRGB(235, 235, 240);
@@ -58,34 +54,10 @@ public final class Arachno extends OriginClass {
     private final Set<UUID> provoked = new HashSet<>();
     private final Map<UUID, Long> zipping = new HashMap<>();
 
-    public Arachno() {
-        super(ClassInfo.of("arachno", "Arachno", Material.COBWEB)
-                .describe("Raised among the swamp spiders, you climb, bite and spin like one of them.")
-                .homeland(Homeland.surface("Swamp", Biome.SWAMP))
-                .affinity("grapple", "featherstep", "backstab")
-                .passive("Walk into a wall to climb it, sneak to cling. Spiders are friendly and poison can't touch you.")
-                .weakness("Bane of Arthropods hurts you like it hurts spiders.")
-                .ability("Web Shot", 12, "Snare the mob you're looking at in webs for 3s, or zip to the block you're looking at.")
-                .branch("Venom",
-                        skill("venom_fangs", "Venom Fangs", 3, "Fang hits poison for 1s per rank."),
-                        skill("necrotic_bite", "Necrotic Bite", 1, "Poisoned targets take 30% more damage from your fang."))
-                .branch("Silk",
-                        skill("strong_silk", "Strong Silk", 3, "Snares last 1s longer per rank."),
-                        skill("reel", "Reel", 1, "Snaring a mob also pulls it to you."))
-                .branch("Crawler",
-                        skill("wall_runner", "Wall Runner", 3, "Climb 20% faster per rank."),
-                        skill("eight_eyes", "Eight Eyes", 1, "Night Vision.")));
-    }
-
     @Override
     public void enable(Plugin plugin) {
         super.enable(plugin);
         plugin.getServer().getScheduler().runTaskTimer(plugin, this::climb, 2L, 2L);
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.IRON_SWORD, "Spider Fang", id());
     }
 
     @Override

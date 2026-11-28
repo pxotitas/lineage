@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "infernal_smith",
+  "name": "Infernal Smith",
+  "icon": "GOLDEN_AXE",
+  "behavior": "infernal_smith",
+  "order": 90,
+  "kit": {"material": "GOLDEN_AXE", "name": "Bastion Axe"},
+  "kitless": false,
+  "description": ["A smith from the crimson forests, raised among piglins and lava."],
+  "homeland": {"type": "nether", "label": "Crimson Forest", "biomes": ["crimson_forest"]},
+  "affinities": ["soul_siphon", "ember_trail", "smelting_touch"],
+  "passive": "Permanent Fire Resistance. Piglins leave you alone.",
+  "weakness": "Water and rain hurt you.",
+  "abilities": ["forge_burst"],
+  "params": {},
+  "effects": []
+}

@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "iceologer",
+  "name": "Iceologer",
+  "icon": "PACKED_ICE",
+  "behavior": "iceologer",
+  "order": 200,
+  "kit": {"material": "CROSSBOW", "name": "Frost Crossbow"},
+  "kitless": false,
+  "description": ["An illager mage from the snowy taiga who drops glaciers on anyone in the way."],
+  "homeland": {"type": "surface", "label": "Snowy Taiga", "biomes": ["snowy_taiga"]},
+  "affinities": ["frostbite", "seeker", "stormbrand"],
+  "passive": "Illagers, ravagers and vexes won't attack you. Powder snow can't freeze you.",
+  "weakness": "Villagers won't trade with you and iron golems attack you on sight.",
+  "abilities": ["ice_chunk"],
+  "params": {},
+  "effects": []
+}

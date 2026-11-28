@@ -1,0 +1,10 @@
+{
+  "id": "sandstorm",
+  "name": "Sandstorm",
+  "description": "Raise a sandstorm around you that blinds and slows mobs for 4s.",
+  "cooldown": 20,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

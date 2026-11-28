@@ -3,8 +3,6 @@ package lineage.px.origins;
 import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import lineage.px.world.PlacedOres;
@@ -27,32 +25,7 @@ import org.bukkit.util.Vector;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Deepdelver extends OriginClass {
-    public Deepdelver() {
-        super(ClassInfo.of("deepdelver", "Deepdelver", Material.IRON_PICKAXE)
-                .describe("A miner who was born under the stone and never left.")
-                .homeland(Homeland.cave("Dripstone Caves", 20, Biome.DRIPSTONE_CAVES))
-                .affinity("vein_seeker", "excavation", "smelting_touch")
-                .passive("Night Vision and Haste I underground.")
-                .weakness("Weakness I in direct sunlight.")
-                .ability("Tremor", 18, "Slam the ground, knocking up and stunning mobs around you.")
-                .branch("Vein",
-                        skill("rich_vein", "Rich Vein", 3, "10% chance per rank for ores to drop double."),
-                        skill("prospector", "Prospector", 1, "Mining ores gives double lineage XP."))
-                .branch("Forge",
-                        skill("sturdy", "Sturdy", 3, "20% chance per rank for tools to not lose durability."),
-                        skill("tempered", "Tempered", 1, "Your pickaxe gets +1 Efficiency."))
-                .branch("Quake",
-                        skill("aftershock", "Aftershock", 3, "Tremor radius +1 per rank."),
-                        skill("fault_line", "Fault Line", 1, "Tremor deals 4 more damage.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.IRON_PICKAXE, "Delver's Pick", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

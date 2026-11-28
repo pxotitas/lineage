@@ -5,8 +5,6 @@ import arcana.px.util.Fx;
 import arcana.px.util.Smelting;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -35,34 +33,8 @@ import org.bukkit.util.Vector;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class InfernalSmith extends OriginClass {
     private static final Set<EntityType> NEUTRAL = Set.of(EntityType.PIGLIN, EntityType.PIGLIN_BRUTE);
-
-    public InfernalSmith() {
-        super(ClassInfo.of("infernal_smith", "Infernal Smith", Material.GOLDEN_AXE)
-                .describe("A smith from the crimson forests, raised among piglins and lava.")
-                .homeland(Homeland.nether("Crimson Forest", Biome.CRIMSON_FOREST))
-                .affinity("soul_siphon", "ember_trail", "smelting_touch")
-                .passive("Permanent Fire Resistance. Piglins leave you alone.")
-                .weakness("Water and rain hurt you.")
-                .ability("Forge Burst", 16, "Erupt in flames, burning and launching every mob around you.")
-                .branch("Ember",
-                        skill("searing", "Searing", 3, "Forge Burst deals 2 more damage per rank."),
-                        skill("magma_heart", "Magma Heart", 1, "Forge Burst also heals you 1 heart per mob hit."))
-                .branch("Forge",
-                        skill("hot_hands", "Hot Hands", 3, "15% chance per rank for mined blocks to smelt."),
-                        skill("masterwork", "Masterwork", 1, "Your axe gets +1 Sharpness."))
-                .branch("Bastion",
-                        skill("bulwark", "Bulwark", 3, "+2 armor per rank in the Nether."),
-                        skill("unyielding", "Unyielding", 1, "+50% knockback resistance.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.GOLDEN_AXE, "Bastion Axe", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

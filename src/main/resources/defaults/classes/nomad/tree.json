@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "dune_reach",
+      "name": "Dune Reach",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Sandstorm radius +1 per rank.",
+      "effects": []
+    },
+    {
+      "id": "scouring",
+      "name": "Scouring Wind",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["dune_reach"],
+      "description": "Sandstorm deals 1 damage every second.",
+      "effects": []
+    },
+    {
+      "id": "sunstride",
+      "name": "Sunstride",
+      "max": 1,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Speed I while standing in daylight.",
+      "effects": []
+    },
+    {
+      "id": "sun_blessed",
+      "name": "Sun Blessed",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["sunstride"],
+      "description": "Slow regeneration while in daylight.",
+      "effects": []
+    },
+    {
+      "id": "vanish",
+      "name": "Vanish",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Sandstorm makes you invisible for 2s + 1s per rank.",
+      "effects": []
+    },
+    {
+      "id": "ambush",
+      "name": "Ambush",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["vanish"],
+      "description": "Arrows shot while invisible deal +30% damage.",
+      "effects": []
+    }
+  ]
+}

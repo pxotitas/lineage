@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "legion",
+      "name": "Legion",
+      "max": 3,
+      "pos": [0, 1],
+      "requires": [],
+      "description": "Raise 1 more thrall per rank.",
+      "effects": []
+    },
+    {
+      "id": "wither_knights",
+      "name": "Wither Knights",
+      "max": 1,
+      "pos": [2, 1],
+      "requires": ["legion"],
+      "description": "Your thralls rise as wither skeletons.",
+      "effects": []
+    },
+    {
+      "id": "soul_harvest",
+      "name": "Soul Harvest",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "description": "Kills by you or your thralls heal 1 heart per rank.",
+      "effects": []
+    },
+    {
+      "id": "phylactery",
+      "name": "Phylactery",
+      "max": 1,
+      "pos": [2, 4],
+      "requires": ["soul_harvest"],
+      "description": "Once every 10 minutes, survive a killing blow with 2 hearts.",
+      "effects": []
+    },
+    {
+      "id": "grave_chill",
+      "name": "Grave Chill",
+      "max": 3,
+      "pos": [0, 7],
+      "requires": [],
+      "description": "Thrall hits slow the target for 1s per rank.",
+      "effects": []
+    },
+    {
+      "id": "death_pact",
+      "name": "Death Pact",
+      "max": 1,
+      "pos": [2, 7],
+      "requires": ["grave_chill"],
+      "description": "Fallen thralls burst in soul fire, hurting enemies nearby.",
+      "effects": []
+    }
+  ]
+}

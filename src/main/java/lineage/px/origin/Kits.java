@@ -25,7 +25,7 @@ public final class Kits {
         item.editMeta(meta -> {
             meta.customName(Text.plain(name, NamedTextColor.GOLD));
             meta.lore(List.of(Text.gray("Lineage item. Stays with you on death."),
-                    Text.gray("Press the swap-hands key to use your ability.")));
+                    Text.gray("Your abilities and binds are in /class.")));
             meta.setUnbreakable(true);
             meta.getPersistentDataContainer().set(KIT, PersistentDataType.STRING, classId);
         });
@@ -65,6 +65,6 @@ public final class Kits {
     }
 
     public static int scale(int level, int from, int to) {
-        return from + (to - from) * (level - 1) / 29;
+        return from + (to - from) * (Math.min(level, 30) - 1) / 29;
     }
 }

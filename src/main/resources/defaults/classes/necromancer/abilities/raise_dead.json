@@ -1,0 +1,10 @@
+{
+  "id": "raise_dead",
+  "name": "Raise Dead",
+  "description": "Raise 2 undead thralls for 20s that fight whatever you fight.",
+  "cooldown": 35,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

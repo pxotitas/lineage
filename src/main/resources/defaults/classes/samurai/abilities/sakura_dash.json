@@ -1,0 +1,10 @@
+{
+  "id": "sakura_dash",
+  "name": "Sakura Dash",
+  "description": "Dash forward through enemies, cutting everything you pass.",
+  "cooldown": 8,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

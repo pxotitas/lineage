@@ -1,0 +1,10 @@
+{
+  "id": "watchful_eye",
+  "name": "Watchful Eye",
+  "description": "Mark the mob you're looking at. It glows and takes 2 more damage, plus 25%, from you.",
+  "cooldown": 12,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

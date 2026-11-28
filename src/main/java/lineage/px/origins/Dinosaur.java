@@ -4,8 +4,6 @@ import arcana.px.util.Fx;
 import arcana.px.util.Text;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -34,39 +32,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Dinosaur extends OriginClass {
     private static final int FORM_TICKS = 240;
     private static final Set<Material> RAW_MEAT = Set.of(Material.BEEF, Material.PORKCHOP, Material.CHICKEN,
             Material.MUTTON, Material.RABBIT, Material.COD, Material.SALMON);
 
     private final Set<UUID> transformed = new HashSet<>();
-
-    public Dinosaur() {
-        super(ClassInfo.of("dinosaur", "Dinosaur", Material.SNIFFER_EGG)
-                .describe("Carrier of an ancient virus. The beast inside comes out whenever you let it.")
-                .homeland(Homeland.cave("Lush Caves", 20, Biome.LUSH_CAVES))
-                .affinity("hemorrhage", "momentum", "featherstep")
-                .passive("Raw meat fills you like cooked meat. Jump Boost I.")
-                .weakness("Cold-blooded: Slowness I in cold biomes.")
-                .ability("Scary Monsters", 40, "Turn into a raptor for 12s: bigger, faster and stronger, "
-                        + "and everything that moves around you glows.")
-                .branch("Predator",
-                        skill("ferocity", "Ferocity", 3, "Raptor hits deal 1 more damage per rank."),
-                        skill("contagion", "Contagion", 1, "Raptor hits leave Slowness and Weakness for 5s."))
-                .branch("Hunter",
-                        skill("keen_eyes", "Keen Eyes", 3, "You spot moving things 6 blocks further per rank."),
-                        skill("stillness", "Stillness", 1, "Standing still in raptor form turns you invisible."))
-                .branch("Primal",
-                        skill("thick_hide", "Thick Hide", 3, "+1 armor per rank."),
-                        skill("ancient_blood", "Ancient Blood", 1, "Transforming heals 6 hearts.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.IRON_SWORD, "Raptor Claw", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

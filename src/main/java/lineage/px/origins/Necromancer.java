@@ -5,8 +5,6 @@ import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import arcana.px.util.Text;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -51,8 +49,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 // Thralls are never saved and drop nothing, so they can't be farmed or left behind after a restart.
 public final class Necromancer extends OriginClass {
     private static final NamespacedKey THRALL = new NamespacedKey("lineage", "thrall");
@@ -65,34 +61,10 @@ public final class Necromancer extends OriginClass {
     private final Set<UUID> provoked = new HashSet<>();
     private final Cooldowns phylactery = new Cooldowns();
 
-    public Necromancer() {
-        super(ClassInfo.of("necromancer", "Necromancer", Material.WITHER_SKELETON_SKULL)
-                .describe("A grave-keeper from the soul sand valleys who never lets the dead rest.")
-                .homeland(Homeland.nether("Soul Sand Valley", Biome.SOUL_SAND_VALLEY))
-                .affinity("soul_siphon", "last_breath", "soulbound")
-                .passive("Undead mobs leave you alone until you strike them.")
-                .weakness("Healing potions and Regeneration heal you 50% less.")
-                .ability("Raise Dead", 35, "Raise 2 undead thralls for 20s that fight whatever you fight.")
-                .branch("Horde",
-                        skill("legion", "Legion", 3, "Raise 1 more thrall per rank."),
-                        skill("wither_knights", "Wither Knights", 1, "Your thralls rise as wither skeletons."))
-                .branch("Soul",
-                        skill("soul_harvest", "Soul Harvest", 3, "Kills by you or your thralls heal 1 heart per rank."),
-                        skill("phylactery", "Phylactery", 1, "Once every 10 minutes, survive a killing blow with 2 hearts."))
-                .branch("Grave",
-                        skill("grave_chill", "Grave Chill", 3, "Thrall hits slow the target for 1s per rank."),
-                        skill("death_pact", "Death Pact", 1, "Fallen thralls burst in soul fire, hurting enemies nearby.")));
-    }
-
     @Override
     public void enable(Plugin plugin) {
         super.enable(plugin);
         plugin.getServer().getScheduler().runTaskTimer(plugin, this::steerAll, 10L, 10L);
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.IRON_HOE, "Soul Scythe", id());
     }
 
     @Override

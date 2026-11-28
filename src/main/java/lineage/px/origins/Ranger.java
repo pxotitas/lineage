@@ -2,8 +2,6 @@ package lineage.px.origins;
 
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -32,38 +30,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Ranger extends OriginClass {
     private static final Set<Biome> WOODS = Set.of(Biome.TAIGA, Biome.SNOWY_TAIGA, Biome.OLD_GROWTH_PINE_TAIGA,
             Biome.OLD_GROWTH_SPRUCE_TAIGA, Biome.FOREST, Biome.BIRCH_FOREST, Biome.OLD_GROWTH_BIRCH_FOREST,
             Biome.DARK_FOREST, Biome.FLOWER_FOREST, Biome.GROVE, Biome.WINDSWEPT_FOREST);
     private static final Set<Material> HEAVY = Set.of(Material.IRON_CHESTPLATE, Material.DIAMOND_CHESTPLATE,
             Material.NETHERITE_CHESTPLATE);
-
-    public Ranger() {
-        super(ClassInfo.of("ranger", "Ranger", Material.CROSSBOW)
-                .describe("A hunter of the taiga who never walks alone.")
-                .homeland(Homeland.surface("Taiga", Biome.TAIGA, Biome.OLD_GROWTH_SPRUCE_TAIGA, Biome.OLD_GROWTH_PINE_TAIGA))
-                .affinity("ricochet", "seeker", "frostbite")
-                .passive("Speed I in forests. Starts with a tamed wolf.")
-                .weakness("Slowness I while wearing an iron, diamond or netherite chestplate.")
-                .ability("Volley", 12, "Fire a fan of arrows in front of you.")
-                .branch("Archery",
-                        skill("steady_aim", "Steady Aim", 3, "+10% arrow damage per rank."),
-                        skill("barrage", "Barrage", 1, "Volley fires 3 more arrows."))
-                .branch("Pack",
-                        skill("pack_bond", "Pack Bond", 3, "Your wolves near you get Regeneration, and Strength at rank 3."),
-                        skill("call_of_the_pack", "Call of the Pack", 1, "Volley sends your wolves after the nearest hostile mob."))
-                .branch("Survival",
-                        skill("forager", "Forager", 3, "You get hungry 15% slower per rank."),
-                        skill("night_eyes", "Night Eyes", 1, "Night Vision at night.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.CROSSBOW, "Ranger's Crossbow", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

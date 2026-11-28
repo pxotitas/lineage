@@ -3,8 +3,6 @@ package lineage.px.origins;
 import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.FluidCollisionMode;
@@ -46,37 +44,11 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Iceologer extends OriginClass {
     private static final double HEIGHT = 4.5;
     private static final int HOVER_TICKS = 16;
 
     private final Set<UUID> provoked = new HashSet<>();
-
-    public Iceologer() {
-        super(ClassInfo.of("iceologer", "Iceologer", Material.PACKED_ICE)
-                .describe("An illager mage from the snowy taiga who drops glaciers on anyone in the way.")
-                .homeland(Homeland.surface("Snowy Taiga", Biome.SNOWY_TAIGA))
-                .affinity("frostbite", "seeker", "stormbrand")
-                .passive("Illagers, ravagers and vexes won't attack you. Powder snow can't freeze you.")
-                .weakness("Villagers won't trade with you and iron golems attack you on sight.")
-                .ability("Ice Chunk", 10, "Summon a block of ice over the mob you're looking at. It follows them, then crashes down.")
-                .branch("Avalanche",
-                        skill("heavy_ice", "Heavy Ice", 3, "Ice Chunk deals 2 more damage per rank."),
-                        skill("hailstorm", "Hailstorm", 1, "Two more chunks fall around the target."))
-                .branch("Permafrost",
-                        skill("biting_cold", "Biting Cold", 3, "Crushed mobs stay slowed 1s longer per rank."),
-                        skill("frozen_solid", "Frozen Solid", 1, "Crushed mobs are frozen in place for 1.5s."))
-                .branch("Illager",
-                        skill("chill_aura", "Chill Aura", 3, "Hostile mobs within 2 blocks, +1 per rank, get Slowness I."),
-                        skill("winter_ward", "Winter Ward", 1, "Casting Ice Chunk gives you Resistance I for 5s.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.CROSSBOW, "Frost Crossbow", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

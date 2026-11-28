@@ -4,7 +4,9 @@ import arcana.px.api.Arcana;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lineage.px.command.ClassCommand;
 import lineage.px.data.Profile;
-import lineage.px.listener.AbilityListener;
+import lineage.px.bind.BindListener;
+import lineage.px.bind.CooldownHud;
+import lineage.px.effect.EffectListener;
 import lineage.px.listener.AffinityListener;
 import lineage.px.listener.KitGuard;
 import lineage.px.listener.SessionListener;
@@ -25,12 +27,13 @@ public final class LineagePlugin extends JavaPlugin {
         saveDefaultConfig();
         Lineage lineage = new Lineage(this);
         PluginManager plugins = getServer().getPluginManager();
-        for (OriginClass origin : Classes.all()) {
-            origin.enable(this);
-            plugins.registerEvents(origin, this);
-        }
+        int count = lineage.reload();
+        getLogger().info("Loaded " + count + " lineages.");
+        EffectListener effects = new EffectListener(lineage);
+        CooldownHud hud = new CooldownHud(lineage);
+        plugins.registerEvents(effects, this);
+        plugins.registerEvents(new BindListener(lineage), this);
         plugins.registerEvents(new SessionListener(this, lineage), this);
-        plugins.registerEvents(new AbilityListener(lineage), this);
         plugins.registerEvents(new AffinityListener(lineage), this);
         plugins.registerEvents(lineage.rebirth(), this);
         plugins.registerEvents(new KitGuard(), this);
@@ -47,8 +50,10 @@ public final class LineagePlugin extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, () -> {
             for (Player player : getServer().getOnlinePlayers()) {
                 lineage.classOf(player).ifPresent(origin -> origin.tick(player, Profile.of(player)));
+                effects.tick(player);
             }
         }, 20L, 20L);
+        getServer().getScheduler().runTaskTimer(this, () -> getServer().getOnlinePlayers().forEach(hud::show), 10L, 10L);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
                 event -> new ClassCommand(lineage).register(event.registrar()));
         lineage.homelands().precompute();
@@ -56,7 +61,7 @@ public final class LineagePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        Classes.all().forEach(OriginClass::disable);
+        Classes.loaded().forEach(OriginClass::disable);
         Arcana.setLevelBonus((player, enchant) -> 0);
         Arcana.setAffinityProvider(enchant -> List.of());
     }

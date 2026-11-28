@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "bog_witch",
+  "name": "Bog Witch",
+  "icon": "CAULDRON",
+  "behavior": "bog_witch",
+  "order": 60,
+  "kit": {"material": "STICK", "name": "Hex Wand"},
+  "kitless": false,
+  "description": ["A brewer from the mangroves who knows every root and rot."],
+  "homeland": {"type": "surface", "label": "Mangrove Swamp", "biomes": ["mangrove_swamp"]},
+  "affinities": ["amber", "soulbound", "magnetism"],
+  "passive": "Potions you drink last 50% longer. Slimes and witches leave you alone.",
+  "weakness": "2 fewer hearts.",
+  "abilities": ["hex"],
+  "params": {},
+  "effects": []
+}

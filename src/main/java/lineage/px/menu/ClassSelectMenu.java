@@ -17,10 +17,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ClassSelectMenu extends Menu {
-    private static final int[] SLOTS = {11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 29, 30, 31, 32, 33, 38, 39, 40, 41, 42};
+    private static final int[] SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25,
+            28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
     private final Lineage lineage;
     private final Player viewer;
     private final boolean rebirth;
+    private int page;
 
     public ClassSelectMenu(Lineage lineage, Player viewer) {
         this(lineage, viewer, false);
@@ -42,9 +44,23 @@ public final class ClassSelectMenu extends Menu {
                         Component.empty(), Text.plain("Changing it later needs a Rebirth Star.", NamedTextColor.RED));
         set(4, Icons.head(viewer, Text.plain(viewer.getName(), NamedTextColor.YELLOW), header));
         String current = Profile.of(viewer).classId();
-        List<OriginClass> all = Classes.all();
-        for (int i = 0; i < all.size() && i < SLOTS.length; i++) {
-            OriginClass origin = all.get(i);
+        List<OriginClass> all = Classes.all().stream().filter(origin -> origin.def().evolvesFrom() == null).toList();
+        int pages = Math.max(1, (all.size() + SLOTS.length - 1) / SLOTS.length);
+        page = Math.min(page, pages - 1);
+        if (page > 0) {
+            set(45, Items.of(Material.ARROW, Text.plain("Previous page", NamedTextColor.WHITE)), event -> {
+                page--;
+                redraw();
+            });
+        }
+        if (page < pages - 1) {
+            set(53, Items.of(Material.ARROW, Text.plain("Next page", NamedTextColor.WHITE)), event -> {
+                page++;
+                redraw();
+            });
+        }
+        for (int i = 0; i + page * SLOTS.length < all.size() && i < SLOTS.length; i++) {
+            OriginClass origin = all.get(i + page * SLOTS.length);
             List<Component> lore = new ArrayList<>(ClassLore.of(origin));
             lore.add(Component.empty());
             if (origin.id().equals(current)) {

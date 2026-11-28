@@ -4,8 +4,6 @@ import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -33,32 +31,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class SculkWarden extends OriginClass {
-    public SculkWarden() {
-        super(ClassInfo.of("sculk_warden", "Sculk Warden", Material.SCULK_SHRIEKER)
-                .describe("A listener from the deep dark. The sculk knows you as one of its own.")
-                .homeland(Homeland.cave("Deep Dark", -48, Biome.DEEP_DARK))
-                .affinity("echo_strike", "abyssal_sight", "featherstep")
-                .passive("You never trigger sculk and Darkness can't affect you.")
-                .weakness("Slowness I in direct sunlight.")
-                .ability("Sonic Shriek", 20, "Release a sonic boom in a line that hits everything in its path.")
-                .branch("Echo",
-                        skill("resonance", "Resonance", 3, "Sonic Shriek deals 2 more damage per rank."),
-                        skill("reverberation", "Reverberation", 1, "The shriek echoes once more a second later."))
-                .branch("Silence",
-                        skill("muffled", "Muffled", 3, "Sneak 10% faster per rank."),
-                        skill("shadow", "Shadow", 1, "Sneaking in the dark makes you invisible."))
-                .branch("Roar",
-                        skill("bellow", "Bellow", 3, "Sonic Shriek cooldown -2s per rank."),
-                        skill("dread", "Dread", 1, "Shrieked mobs get Darkness and Weakness for 5s.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.IRON_SWORD, "Echo Blade", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {
@@ -71,11 +44,6 @@ public final class SculkWarden extends OriginClass {
     @Override
     protected void attributes(Player player, Profile profile) {
         Attributes.add(player, Attribute.SNEAKING_SPEED, "warden_muffled", 0.1 * profile.rank("muffled"));
-    }
-
-    @Override
-    protected long cooldownMillis(Profile profile) {
-        return (baseCooldown() - 2L * profile.rank("bellow")) * 1000L;
     }
 
     @Override

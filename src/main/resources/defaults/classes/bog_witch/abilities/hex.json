@@ -1,0 +1,10 @@
+{
+  "id": "hex",
+  "name": "Hex",
+  "description": "Curse the spot you're looking at with a cloud of poison and weakness.",
+  "cooldown": 15,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

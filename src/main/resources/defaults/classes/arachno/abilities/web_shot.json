@@ -1,0 +1,10 @@
+{
+  "id": "web_shot",
+  "name": "Web Shot",
+  "description": "Snare the mob you're looking at in webs for 3s, or zip to the block you're looking at.",
+  "cooldown": 12,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}

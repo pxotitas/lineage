@@ -1,0 +1,18 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "mariner",
+  "name": "Mariner",
+  "icon": "TRIDENT",
+  "behavior": "mariner",
+  "order": 50,
+  "kit": {"material": "TRIDENT", "name": "Tidecaller's Trident"},
+  "kitless": false,
+  "description": ["Raised by the tides, at home on any shore."],
+  "homeland": {"type": "surface", "label": "Beach", "biomes": ["beach"]},
+  "affinities": ["tidecaller", "grapple", "mirror"],
+  "passive": "Water Breathing and Dolphin's Grace while in water.",
+  "weakness": "Weakness I in dry biomes and in the Nether.",
+  "abilities": ["riptide_surge"],
+  "params": {},
+  "effects": []
+}

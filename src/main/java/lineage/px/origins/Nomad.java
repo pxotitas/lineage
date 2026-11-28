@@ -3,8 +3,6 @@ package lineage.px.origins;
 import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Color;
@@ -27,35 +25,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
-
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Nomad extends OriginClass {
     private static final Color SAND = Color.fromRGB(219, 196, 140);
-
-    public Nomad() {
-        super(ClassInfo.of("nomad", "Nomad", Material.SAND)
-                .describe("A wanderer of the dunes who never runs out of road.")
-                .homeland(Homeland.surface("Desert", Biome.DESERT))
-                .affinity("ricochet", "seeker", "featherstep")
-                .passive("Heat and fire deal half damage. Husks leave you alone.")
-                .weakness("Slowness I in cold biomes.")
-                .ability("Sandstorm", 20, "Raise a sandstorm around you that blinds and slows mobs for 4s.")
-                .branch("Sand",
-                        skill("dune_reach", "Dune Reach", 3, "Sandstorm radius +1 per rank."),
-                        skill("scouring", "Scouring Wind", 1, "Sandstorm deals 1 damage every second."))
-                .branch("Sun",
-                        skill("sunstride", "Sunstride", 1, "Speed I while standing in daylight."),
-                        skill("sun_blessed", "Sun Blessed", 1, "Slow regeneration while in daylight."))
-                .branch("Mirage",
-                        skill("vanish", "Vanish", 3, "Sandstorm makes you invisible for 2s + 1s per rank."),
-                        skill("ambush", "Ambush", 1, "Arrows shot while invisible deal +30% damage.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.BOW, "Dune Bow", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

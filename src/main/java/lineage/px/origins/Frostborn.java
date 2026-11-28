@@ -4,8 +4,6 @@ import arcana.px.util.Damage;
 import arcana.px.util.Fx;
 import lineage.px.data.Profile;
 import lineage.px.origin.Attributes;
-import lineage.px.origin.ClassInfo;
-import lineage.px.origin.Homeland;
 import lineage.px.origin.Kits;
 import lineage.px.origin.OriginClass;
 import org.bukkit.Location;
@@ -40,34 +38,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-import static lineage.px.origin.ClassInfo.skill;
-
 public final class Frostborn extends OriginClass {
     private final Set<UUID> frozen = new HashSet<>();
-
-    public Frostborn() {
-        super(ClassInfo.of("frostborn", "Frostborn", Material.BLUE_ICE)
-                .describe("Born on the frozen peaks, cold runs in your veins.")
-                .homeland(Homeland.surface("Frozen Peaks", Biome.FROZEN_PEAKS, Biome.JAGGED_PEAKS, Biome.SNOWY_SLOPES))
-                .affinity("frostbite", "anchor", "stormbrand")
-                .passive("Immune to freezing. Cold biomes give you Resistance I.")
-                .weakness("Fire and lava deal 50% more damage.")
-                .ability("Glacial Prison", 15, "Lift the mob you're looking at and lock it inside ice, then shatter it.")
-                .branch("Frost",
-                        skill("deep_freeze", "Deep Freeze", 3, "Glacial Prison lasts 0.5s longer per rank."),
-                        skill("shatter", "Shatter", 1, "The shatter deals 3 more damage and slows mobs around it."))
-                .branch("Avalanche",
-                        skill("chill_edge", "Chill Edge", 3, "Axe hits slow the target for 1s per rank."),
-                        skill("brittle", "Brittle", 1, "Frozen or slowed mobs take +40% damage from your axe."))
-                .branch("Winter",
-                        skill("cold_blood", "Cold Blood", 1, "Regeneration in cold biomes."),
-                        skill("winter_hide", "Winter's Hide", 1, "+4 armor in cold biomes.")));
-    }
-
-    @Override
-    protected ItemStack createKit() {
-        return Kits.create(Material.IRON_AXE, "Glacier Axe", id());
-    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {

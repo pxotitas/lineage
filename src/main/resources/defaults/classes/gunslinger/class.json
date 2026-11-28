@@ -1,0 +1,22 @@
+// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+{
+  "id": "gunslinger",
+  "name": "Gunslinger",
+  "icon": "TNT",
+  "behavior": "gunslinger",
+  "order": 140,
+  "kit": {"material": "CROSSBOW", "name": "Six-Shooter"},
+  "kitless": false,
+  "description": ["An outlaw from the badlands, fast on the draw."],
+  "homeland": {
+    "type": "surface",
+    "label": "Badlands",
+    "biomes": ["badlands", "eroded_badlands", "wooded_badlands"]
+  },
+  "affinities": ["ricochet", "boomerang", "phase_step"],
+  "passive": "Your crossbow bolts deal 15% more damage. Gold ore drops extra gold.",
+  "weakness": "2 fewer hearts.",
+  "abilities": ["dynamite"],
+  "params": {},
+  "effects": []
+}

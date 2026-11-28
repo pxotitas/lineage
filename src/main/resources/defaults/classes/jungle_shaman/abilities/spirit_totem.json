@@ -1,0 +1,10 @@
+{
+  "id": "spirit_totem",
+  "name": "Spirit Totem",
+  "description": "Raise a totem that heals players and poisons mobs around it.",
+  "cooldown": 25,
+  "bind": "F",
+  "unlock": null,
+  "params": {},
+  "tree": []
+}
