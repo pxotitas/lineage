@@ -10,6 +10,7 @@ import lineage.px.origin.OriginClass;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -115,8 +116,8 @@ public final class Druid extends OriginClass {
             for (int z = -radius; z <= radius; z++) {
                 for (int y = -1; y <= 1; y++) {
                     Block block = base.getRelative(x, y, z);
-                    if (block.getBlockData() instanceof Ageable crop && crop.getAge() < crop.getMaximumAge()
-                            && random.nextInt(3) == 0) {
+                    if (growable(block.getType()) && block.getBlockData() instanceof Ageable crop
+                            && crop.getAge() < crop.getMaximumAge() && random.nextInt(3) == 0) {
                         crop.setAge(crop.getAge() + 1);
                         block.setBlockData(crop);
                         Fx.burst(block.getLocation().add(0.5, 0.5, 0.5), Particle.HAPPY_VILLAGER, 1, 0.2, 0);
@@ -124,6 +125,11 @@ public final class Druid extends OriginClass {
                 }
             }
         }
+    }
+
+    private static boolean growable(Material type) {
+        return Tag.CROPS.isTagged(type) || type == Material.SWEET_BERRY_BUSH || type == Material.NETHER_WART
+                || type == Material.COCOA;
     }
 
     @EventHandler(ignoreCancelled = true)
