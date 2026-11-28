@@ -2,9 +2,51 @@
   "id": "bloom",
   "name": "Bloom",
   "description": "Heal yourself and nearby players with a burst of flowers.",
-  "cooldown": 25,
+  "cooldown": 18,
   "bind": "F",
   "unlock": null,
-  "params": {},
-  "tree": []
+  "params": {"heal": 6, "radius": 6},
+  "tree": [
+    {
+      "id": "bloom_tempo",
+      "name": "Quick Bloom",
+      "description": "Bloom cooldown -1s per rank.",
+      "max": 3,
+      "pos": [0, 4],
+      "requires": [],
+      "effects": [{"param": "bloom.cooldown", "per_rank": -1}]
+    },
+    {
+      "id": "bloom_wide",
+      "name": "Wide Bloom",
+      "description": "Bloom reaches 1 block further per rank.",
+      "max": 2,
+      "pos": [2, 3],
+      "requires": ["bloom_tempo"],
+      "effects": [{"param": "bloom.radius", "per_rank": 1}]
+    },
+    {
+      "id": "bloom_shell",
+      "name": "Petal Shell",
+      "description": "Bloom gives you 2 hearts of absorption per rank.",
+      "max": 2,
+      "pos": [2, 5],
+      "requires": ["bloom_tempo"],
+      "effects": [{"on_cast": "absorption", "ability": "bloom", "seconds": 12, "per_rank": 4}]
+    },
+    {
+      "id": "bloom_cap",
+      "name": "Everbloom",
+      "description": "Bloom heals 2 more hearts and gives you Resistance I for 5s.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["bloom_wide", "bloom_shell"],
+      "level": 30,
+      "cost": 2,
+      "effects": [
+        {"param": "bloom.heal", "per_rank": 4},
+        {"on_cast": "resistance", "ability": "bloom", "seconds": 5, "amplifier": 0}
+      ]
+    }
+  ]
 }

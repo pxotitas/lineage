@@ -1,4 +1,4 @@
-// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
 {
   "id": "druid",
   "name": "Druid",
@@ -10,9 +10,13 @@
   "description": ["Keeper of the flower forests. Things grow where you walk."],
   "homeland": {"type": "surface", "label": "Flower Forest", "biomes": ["flower_forest"]},
   "affinities": ["harvest", "magnetism", "featherstep"],
-  "passive": "Crops near you grow faster. Bees never attack you.",
+  "passive": "Crops near you grow faster, bees never attack you and you regenerate in flower forests. Your staff hits hard and can slow.",
   "weakness": "Weakness I in the Nether.",
   "abilities": ["bloom"],
   "params": {},
-  "effects": []
+  "effects": [
+    {"attribute": "attack_damage", "per_rank": 3, "when": "holding_kit"},
+    {"on_hit": "slowness", "seconds": 1.5, "chance": 0.25, "with": "kit"},
+    {"potion": "regeneration", "when": "homeland"}
+  ]
 }

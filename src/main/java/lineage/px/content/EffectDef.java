@@ -6,7 +6,7 @@ import java.util.List;
 
 public record EffectDef(String type, JsonObject raw) {
     private static final List<String> TYPES = List.of("attribute", "param", "potion", "damage", "resist",
-            "on_hit", "lifesteal", "on_kill", "xp", "cooldown");
+            "on_hit", "lifesteal", "on_kill", "on_cast", "xp", "cooldown");
 
     public static EffectDef of(JsonObject raw) {
         for (String type : TYPES) {

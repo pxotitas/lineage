@@ -3,56 +3,203 @@
     {
       "id": "gallop",
       "name": "Gallop",
+      "description": "Your mount is 5% faster per rank.",
       "max": 3,
       "pos": [0, 1],
       "requires": [],
-      "description": "Your mount is 5% faster per rank.",
       "effects": []
+    },
+    {
+      "id": "whip",
+      "name": "Whip",
+      "description": "+0.5 attack damage per rank while holding the lead.",
+      "max": 2,
+      "pos": [1, 0],
+      "requires": ["gallop"],
+      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+    },
+    {
+      "id": "horse_lord",
+      "name": "Horse Lord",
+      "description": "+6% damage per rank while riding.",
+      "max": 3,
+      "pos": [1, 1],
+      "requires": ["gallop"],
+      "effects": [{"damage": 0.06, "when": "riding"}]
     },
     {
       "id": "barding",
       "name": "Barding",
+      "description": "Your mount takes 50% less damage.",
       "max": 1,
       "pos": [2, 1],
-      "requires": ["gallop"],
-      "description": "Your mount takes 50% less damage.",
+      "requires": ["horse_lord"],
       "effects": []
+    },
+    {
+      "id": "lancer",
+      "name": "Lancer",
+      "description": "Hits while riding have a 8% chance per rank to launch the target.",
+      "max": 3,
+      "pos": [3, 1],
+      "requires": ["barding"],
+      "level": 20,
+      "effects": [{"on_hit": "launch", "seconds": 1, "per_rank": 0.08}]
+    },
+    {
+      "id": "hunt_meal",
+      "name": "Hunt Meal",
+      "description": "Kills restore 1 hunger per rank.",
+      "max": 2,
+      "pos": [3, 2],
+      "requires": ["barding"],
+      "level": 25,
+      "effects": [{"on_kill": "food", "per_rank": 1}]
+    },
+    {
+      "id": "cavalry",
+      "name": "Cavalry Charge",
+      "description": "+25% damage while riding and sprinting.",
+      "max": 1,
+      "pos": [4, 1],
+      "requires": ["lancer"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"damage": 0.25, "when": "riding&sprinting"}]
     },
     {
       "id": "fertile",
       "name": "Fertile",
+      "description": "15% chance per rank for bred animals to have twins.",
       "max": 3,
       "pos": [0, 4],
       "requires": [],
-      "description": "15% chance per rank for bred animals to have twins.",
       "effects": []
+    },
+    {
+      "id": "tough_hide",
+      "name": "Tough Hide",
+      "description": "+1 max health per rank.",
+      "max": 2,
+      "pos": [1, 3],
+      "requires": ["fertile"],
+      "effects": [{"attribute": "max_health", "per_rank": 1}]
+    },
+    {
+      "id": "saddle_armor",
+      "name": "Saddle Armor",
+      "description": "+1 armor per rank.",
+      "max": 3,
+      "pos": [1, 4],
+      "requires": ["fertile"],
+      "effects": [{"attribute": "armor", "per_rank": 1}]
     },
     {
       "id": "shepherd",
       "name": "Shepherd",
+      "description": "Animals you kill drop double.",
       "max": 1,
       "pos": [2, 4],
-      "requires": ["fertile"],
-      "description": "Animals you kill drop double.",
+      "requires": ["saddle_armor"],
       "effects": []
+    },
+    {
+      "id": "rider_grit",
+      "name": "Rider Grit",
+      "description": "Take another 6% less damage per rank while riding.",
+      "max": 3,
+      "pos": [3, 4],
+      "requires": ["shepherd"],
+      "level": 20,
+      "effects": [{"resist": "any", "per_rank": 0.06, "when": "riding"}]
+    },
+    {
+      "id": "rancher",
+      "name": "Rancher",
+      "description": "+5% lineage XP per rank.",
+      "max": 2,
+      "pos": [3, 5],
+      "requires": ["shepherd"],
+      "level": 25,
+      "effects": [{"xp": 0.05}]
+    },
+    {
+      "id": "herd_heart",
+      "name": "Herd Heart",
+      "description": "+4 max health and Regeneration while riding.",
+      "max": 1,
+      "pos": [4, 4],
+      "requires": ["rider_grit"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "regeneration", "when": "riding"}]
     },
     {
       "id": "trample",
       "name": "Trample",
+      "description": "Stampede deals 2 more damage per rank.",
       "max": 3,
       "pos": [0, 7],
       "requires": [],
-      "description": "Stampede deals 2 more damage per rank.",
       "effects": []
+    },
+    {
+      "id": "long_reach",
+      "name": "Long Reach",
+      "description": "+0.5 entity reach per rank.",
+      "max": 2,
+      "pos": [1, 6],
+      "requires": ["trample"],
+      "effects": [{"attribute": "entity_interaction_range", "per_rank": 0.5}]
+    },
+    {
+      "id": "trail_rider",
+      "name": "Trail Rider",
+      "description": "+3% movement speed per rank.",
+      "max": 3,
+      "pos": [1, 7],
+      "requires": ["trample"],
+      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
     },
     {
       "id": "crush",
       "name": "Crush",
+      "description": "Stampede knocks mobs further and slows them.",
       "max": 1,
       "pos": [2, 7],
-      "requires": ["trample"],
-      "description": "Stampede knocks mobs further and slows them.",
+      "requires": ["trail_rider"],
       "effects": []
+    },
+    {
+      "id": "stirrups",
+      "name": "Stirrups",
+      "description": "Take 15% less fall damage per rank.",
+      "max": 3,
+      "pos": [3, 7],
+      "requires": ["crush"],
+      "level": 20,
+      "effects": [{"resist": "fall", "per_rank": 0.15}]
+    },
+    {
+      "id": "lucky_horseshoe",
+      "name": "Horseshoe",
+      "description": "+1 luck per rank.",
+      "max": 2,
+      "pos": [3, 8],
+      "requires": ["crush"],
+      "level": 25,
+      "effects": [{"attribute": "luck", "per_rank": 1}]
+    },
+    {
+      "id": "wild_call",
+      "name": "Wild Call",
+      "description": "All cooldowns -12% and Speed I in savannas.",
+      "max": 1,
+      "pos": [4, 7],
+      "requires": ["stirrups"],
+      "level": 35,
+      "cost": 3,
+      "effects": [{"cooldown": -0.12}, {"potion": "speed", "when": "homeland"}]
     }
   ]
 }

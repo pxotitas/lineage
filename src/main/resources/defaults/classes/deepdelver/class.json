@@ -1,4 +1,4 @@
-// Lineage definition. See agents/JSON.md (or the docs) for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
 {
   "id": "deepdelver",
   "name": "Deepdelver",
@@ -10,9 +10,9 @@
   "description": ["A miner who was born under the stone and never left."],
   "homeland": {"type": "cave", "label": "Dripstone Caves", "y": 20, "biomes": ["dripstone_caves"]},
   "affinities": ["vein_seeker", "excavation", "smelting_touch"],
-  "passive": "Night Vision and Haste I underground.",
+  "passive": "Night Vision and Haste I underground, where you also deal 15% more damage.",
   "weakness": "Weakness I in direct sunlight.",
   "abilities": ["tremor"],
   "params": {},
-  "effects": []
+  "effects": [{"damage": 0.15, "when": "underground"}]
 }

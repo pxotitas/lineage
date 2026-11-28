@@ -10,6 +10,7 @@ import lineage.px.data.Profile;
 import lineage.px.data.Progression;
 import lineage.px.effect.Applied;
 import lineage.px.effect.AttributeEffects;
+import lineage.px.effect.CastEffects;
 import lineage.px.script.ScriptAbility;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -191,6 +192,7 @@ public abstract class OriginClass implements Listener {
             if (!quiet) {
                 player.sendActionBar(Text.plain(ability.name(), NamedTextColor.GOLD));
             }
+            CastEffects.apply(this, player, ability);
             xp(player, 2);
         }
     }

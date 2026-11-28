@@ -38,7 +38,7 @@ public final class BogWitch extends OriginClass {
 
     @Override
     protected void attributes(Player player, Profile profile) {
-        Attributes.add(player, Attribute.MAX_HEALTH, "bog_witch_health", -4);
+        Attributes.add(player, Attribute.MAX_HEALTH, "bog_witch_health", param(player, "health", -2));
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class BogWitch extends OriginClass {
         if (center == null) {
             return false;
         }
-        double radius = 3 + profile.rank("spreading_rot");
+        double radius = param(player, "hex.radius", 4);
         boolean wither = profile.rank("wither_hex") > 0;
         Fx.sound(center, Sound.ENTITY_WITCH_CELEBRATE, 1f, 0.8f);
         Fx.sound(center, Sound.BLOCK_BREWING_STAND_BREW, 1f, 0.6f);

@@ -135,7 +135,7 @@ public final class Beastmaster extends OriginClass {
         }
         if (event instanceof EntityDamageByEntityEvent hit && hit.getDamager() instanceof Player player && is(player)
                 && player.getVehicle() == null && !Damage.internal()) {
-            event.setDamage(event.getDamage() * 0.85);
+            event.setDamage(event.getDamage() * 0.9);
         }
     }
 

@@ -47,18 +47,19 @@ public final class Gunslinger extends OriginClass {
 
     @Override
     protected void attributes(Player player, Profile profile) {
-        Attributes.add(player, Attribute.MAX_HEALTH, "gunslinger_health", -4);
+        Attributes.add(player, Attribute.MAX_HEALTH, "gunslinger_health", param(player, "health", -2));
     }
 
     @Override
     protected boolean cast(Player player, Profile profile) {
-        int sticks = profile.rank("bundle") > 0 ? 3 : 1;
-        float power = 2f + 0.5f * profile.rank("bigger_bang");
+        int sticks = (int) param(player, "dynamite.sticks", 1);
+        float power = (float) param(player, "dynamite.power", 3);
+        int fuse = (int) param(player, "dynamite.fuse", 24);
         Location from = player.getEyeLocation();
         for (int i = 0; i < sticks; i++) {
             Vector direction = from.getDirection().rotateAroundY(Math.toRadians((i - (sticks - 1) / 2.0) * 12));
             from.getWorld().spawn(from, TNTPrimed.class, tnt -> {
-                tnt.setFuseTicks(30);
+                tnt.setFuseTicks(Math.max(5, fuse));
                 tnt.setYield(power);
                 tnt.setSource(player);
                 tnt.setVelocity(direction.multiply(1.1).add(new Vector(0, 0.2, 0)));
@@ -97,9 +98,10 @@ public final class Gunslinger extends OriginClass {
                 || !is(player) || !(event.getEntity() instanceof LivingEntity target)) {
             return;
         }
-        double bonus = 0.15 + 0.05 * rank(player, "deadeye");
-        if (rank(player, "headshot") > 0 && arrow.getLocation().getY() >= target.getEyeLocation().getY() - 0.35) {
-            bonus += 0.5;
+        double bonus = param(player, "bolt_bonus", 0.25);
+        double headshot = param(player, "headshot_bonus", 0);
+        if (headshot > 0 && arrow.getLocation().getY() >= target.getEyeLocation().getY() - 0.35) {
+            bonus += headshot;
             Fx.burst(target.getEyeLocation(), Particle.CRIT, 12, 0.2, 0.2);
             Fx.sound(target.getEyeLocation(), Sound.BLOCK_ANVIL_LAND, 0.4f, 2f);
         }

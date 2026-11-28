@@ -37,7 +37,7 @@ public final class Nomad extends OriginClass {
 
     @Override
     protected boolean cast(Player player, Profile profile) {
-        double radius = 5 + profile.rank("dune_reach");
+        double radius = param(player, "sandstorm.radius", 5);
         boolean scour = profile.rank("scouring") > 0;
         int vanish = profile.rank("vanish");
         if (vanish > 0) {
