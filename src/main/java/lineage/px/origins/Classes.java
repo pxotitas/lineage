@@ -9,7 +9,8 @@ public final class Classes {
     private static final List<OriginClass> ALL = List.of(
             new Samurai(), new Nomad(), new Frostborn(), new Druid(), new Mariner(),
             new BogWitch(), new Deepdelver(), new SculkWarden(), new InfernalSmith(), new Ranger(),
-            new Beastmaster(), new JungleShaman(), new Sporeling(), new Gunslinger(), new PaleWatcher());
+            new Beastmaster(), new JungleShaman(), new Sporeling(), new Gunslinger(), new PaleWatcher(),
+            new Dinosaur(), new TheWorld(), new Necromancer(), new Arachno(), new Iceologer());
 
     private Classes() {
     }
