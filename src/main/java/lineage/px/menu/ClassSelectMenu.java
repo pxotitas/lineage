@@ -4,12 +4,15 @@ import arcana.px.menu.Items;
 import arcana.px.menu.Menu;
 import arcana.px.util.Text;
 import lineage.px.Lineage;
+import lineage.px.locale.LocaleText;
 import lineage.px.data.Profile;
 import lineage.px.origin.OriginClass;
 import lineage.px.origins.Classes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
@@ -29,7 +32,9 @@ public final class ClassSelectMenu extends Menu {
     }
 
     public ClassSelectMenu(Lineage lineage, Player viewer, boolean rebirth) {
-        super(6, Component.text(rebirth ? "Choose a new lineage" : "Choose your lineage"));
+        super(6, Component.text(LocaleText.text(lineage, viewer,
+                rebirth ? "gui.class_select.title_rebirth" : "gui.class_select.title",
+                rebirth ? "Choose a new lineage" : "Choose your lineage")));
         this.lineage = lineage;
         this.viewer = viewer;
         this.rebirth = rebirth;
@@ -37,41 +42,51 @@ public final class ClassSelectMenu extends Menu {
 
     @Override
     protected void draw() {
-        List<Component> header = rebirth
-                ? List.of(Text.gray("The Rebirth Star lets you"), Text.gray("start over as another lineage."),
-                        Component.empty(), Text.plain("Your level and skills reset.", NamedTextColor.RED))
-                : List.of(Text.gray("Pick the lineage you'll carry"), Text.gray("for the rest of this world."),
-                        Component.empty(), Text.plain("Changing it later needs a Rebirth Star.", NamedTextColor.RED));
-        set(4, Icons.head(viewer, Text.plain(viewer.getName(), NamedTextColor.YELLOW), header));
         String current = Profile.of(viewer).classId();
-        List<OriginClass> all = Classes.all().stream().filter(origin -> origin.def().evolvesFrom() == null).toList();
+        String headerKey = rebirth && "herobrine".equals(current)
+                ? "gui.class_select.header_herobrine" : rebirth ? "gui.class_select.header_rebirth" : "gui.class_select.header_new";
+        List<String> headerLines = LocaleText.list(lineage, viewer, headerKey, List.of());
+        List<Component> header = new ArrayList<>();
+        for (int i = 0; i < headerLines.size(); i++) {
+            String line = headerLines.get(i);
+            if (line.isBlank()) header.add(Component.empty());
+            else if (i == headerLines.size() - 1) header.add(Text.plain(line,
+                    "herobrine".equals(current) ? NamedTextColor.GREEN : NamedTextColor.RED));
+            else header.add(Text.gray(line));
+        }
+        set(4, Icons.head(viewer, Text.plain(viewer.getName(), NamedTextColor.YELLOW), header));
+        List<OriginClass> all = Classes.all().stream()
+                .filter(origin -> origin.def().evolvesFrom() == null)
+                .filter(origin -> !origin.id().equals("herobrine") || viewer.getPersistentDataContainer().has(
+                        new NamespacedKey(lineage.plugin(), "herobrine_unlocked"), PersistentDataType.BYTE))
+                .toList();
         int pages = Math.max(1, (all.size() + SLOTS.length - 1) / SLOTS.length);
         page = Math.min(page, pages - 1);
         if (page > 0) {
-            set(45, Items.of(Material.ARROW, Text.plain("Previous page", NamedTextColor.WHITE)), event -> {
+            set(45, Items.of(Material.ARROW, Text.plain(LocaleText.text(lineage, viewer, "gui.class_select.previous", "Previous page"), NamedTextColor.WHITE)), event -> {
                 page--;
                 redraw();
             });
         }
         if (page < pages - 1) {
-            set(53, Items.of(Material.ARROW, Text.plain("Next page", NamedTextColor.WHITE)), event -> {
+            set(53, Items.of(Material.ARROW, Text.plain(LocaleText.text(lineage, viewer, "gui.class_select.next", "Next page"), NamedTextColor.WHITE)), event -> {
                 page++;
                 redraw();
             });
         }
         for (int i = 0; i + page * SLOTS.length < all.size() && i < SLOTS.length; i++) {
             OriginClass origin = all.get(i + page * SLOTS.length);
-            List<Component> lore = new ArrayList<>(ClassLore.of(origin));
+            List<Component> lore = new ArrayList<>(ClassLore.of(lineage, viewer, origin));
             lore.add(Component.empty());
             if (origin.id().equals(current)) {
-                lore.add(Text.plain("Your current lineage", NamedTextColor.GRAY));
-                set(SLOTS[i], Icons.named(lineage.icon(origin), Text.plain(origin.name(), NamedTextColor.GOLD), lore));
+                lore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.class_select.current", "Your current lineage"), NamedTextColor.GRAY));
+                set(SLOTS[i], Icons.named(lineage.icon(origin), Text.plain(LocaleText.className(lineage, viewer, origin), NamedTextColor.GOLD), lore));
                 continue;
             }
-            lore.add(Text.plain("Click to choose", NamedTextColor.YELLOW));
-            set(SLOTS[i], Icons.named(lineage.icon(origin), Text.plain(origin.name(), NamedTextColor.GOLD), lore), event -> {
+            lore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.class_select.choose", "Click to choose"), NamedTextColor.YELLOW));
+            set(SLOTS[i], Icons.named(lineage.icon(origin), Text.plain(LocaleText.className(lineage, viewer, origin), NamedTextColor.GOLD), lore), event -> {
                 viewer.playSound(viewer, Sound.UI_BUTTON_CLICK, 0.5f, 1f);
-                new ConfirmMenu(lineage, origin, rebirth).open(viewer);
+                new ConfirmMenu(lineage, origin, rebirth, viewer).open(viewer);
             });
         }
         for (int slot = 0; slot < 9; slot++) {

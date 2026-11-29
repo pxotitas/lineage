@@ -15,6 +15,7 @@ import lineage.px.data.Progression;
 import lineage.px.menu.ClassSelectMenu;
 import lineage.px.menu.ProfileMenu;
 import lineage.px.menu.SkillTreeMenu;
+import lineage.px.locale.LanguageService;
 import lineage.px.origin.OriginClass;
 import lineage.px.origins.Classes;
 import org.bukkit.entity.Player;
@@ -24,17 +25,67 @@ import java.util.Optional;
 
 public final class ClassCommand {
     private final Lineage lineage;
+    private final LanguageService language;
 
-    public ClassCommand(Lineage lineage) {
+    public ClassCommand(Lineage lineage, LanguageService language) {
         this.lineage = lineage;
+        this.language = language;
     }
 
     public void register(Commands commands) {
         commands.register(Commands.literal("class").executes(context -> openClass(context.getSource())).build(),
-                "Opens your lineage.", List.of("lineage", "classes"));
+                "Opens your lineage.", List.of("classes"));
+        commands.register(Commands.literal("lineage").executes(context -> openClass(context.getSource()))
+                        .then(Commands.literal("lang").then(Commands.argument("language", StringArgumentType.word())
+                                .suggests((context, builder) -> {
+                                    List.of("en", "ptbr", "es").stream()
+                                            .filter(value -> value.startsWith(builder.getRemainingLowerCase()))
+                                            .forEach(builder::suggest);
+                                    return builder.buildFuture();
+                                }).executes(this::setLanguage)))
+                        .build(), "Opens your lineage and language settings.");
+        commands.register(Commands.literal("class-ptbr").executes(context -> localizedClass(context.getSource(), LanguageService.PT)).build(),
+                "Opens your lineage in Brazilian Portuguese.", List.of("classes-ptbr", "lineage-ptbr"));
+        commands.register(Commands.literal("class-es").executes(context -> localizedClass(context.getSource(), LanguageService.ES)).build(),
+                "Opens your lineage in Spanish.", List.of("classes-es", "lineage-es"));
         commands.register(Commands.literal("skills").executes(context -> openSkills(context.getSource())).build(),
-                "Opens your skill tree.");
+                "Opens your skill tree.", List.of("skilltree"));
+        commands.register(Commands.literal("skills-ptbr").executes(context -> localizedSkills(context.getSource(), LanguageService.PT)).build(),
+                "Opens your skill tree in Brazilian Portuguese.", List.of("skilltree-ptbr"));
+        commands.register(Commands.literal("skills-es").executes(context -> localizedSkills(context.getSource(), LanguageService.ES)).build(),
+                "Opens your skill tree in Spanish.", List.of("skilltree-es"));
         commands.register(admin().build(), "Lineage admin tools.");
+    }
+
+    private int localizedClass(CommandSourceStack source, String locale) {
+        if (!(source.getSender() instanceof Player player)) return 0;
+        language.setLanguage(player, locale);
+        return openClass(source);
+    }
+
+    private int localizedSkills(CommandSourceStack source, String locale) {
+        if (!(source.getSender() instanceof Player player)) return 0;
+        language.setLanguage(player, locale);
+        return openSkills(source);
+    }
+
+    private int setLanguage(CommandContext<CommandSourceStack> context) {
+        if (!(context.getSource().getSender() instanceof Player player)) return 0;
+        String requested = StringArgumentType.getString(context, "language").toLowerCase(java.util.Locale.ROOT);
+        String locale = switch (requested) {
+            case "pt", "ptbr", "pt-br", "pt_br" -> LanguageService.PT;
+            case "es", "es-es", "es_es" -> LanguageService.ES;
+            case "en", "en-us", "en_us" -> LanguageService.EN;
+            default -> null;
+        };
+        if (locale == null) {
+            player.sendMessage(Text.error(language.text(player, "messages.language_invalid", "Available languages: en, ptbr, es.")));
+            return 0;
+        }
+        language.setLanguage(player, locale);
+        player.sendMessage(Text.info(language.text(player, "messages.language_changed", "Language changed to {language}.",
+                java.util.Map.of("language", locale))));
+        return 1;
     }
 
     private LiteralArgumentBuilder<CommandSourceStack> admin() {
@@ -128,8 +179,7 @@ public final class ClassCommand {
             context.getSource().getSender().sendMessage(Text.error("Unknown class."));
             return 0;
         }
-        lineage.clear(target);
-        lineage.select(target, origin.get());
+        lineage.change(target, origin.get());
         context.getSource().getSender().sendMessage(Text.info(target.getName() + " is now a " + origin.get().name() + "."));
         return 1;
     }
@@ -157,7 +207,7 @@ public final class ClassCommand {
         }
         Optional<OriginClass> origin = lineage.classOf(player);
         if (origin.isEmpty()) {
-            player.sendMessage(Text.error("Choose a lineage first with /class."));
+            player.sendMessage(Text.error(language.text(player, "messages.choose_lineage", "Choose a lineage first with /class.")));
             return 0;
         }
         if (Profile.of(player).hasClass()) {
