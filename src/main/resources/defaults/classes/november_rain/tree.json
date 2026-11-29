@@ -5,201 +5,452 @@
       "name": "Drizzle",
       "description": "+5% damage with an empty hand per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
-      "effects": [{"damage": 0.05, "with": "empty_hand"}]
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "empty_hand"
+        }
+      ]
     },
     {
       "id": "hail_fist",
       "name": "Hail Fist",
       "description": "+0.5 attack damage per rank with an empty hand.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["drizzle"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "empty_hand"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "drizzle"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "empty_hand"
+        }
+      ]
     },
     {
       "id": "soaked",
       "name": "Soaked",
       "description": "Hits have a 8% chance per rank to slow the target for 2s.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["drizzle"],
-      "effects": [{"on_hit": "slowness", "seconds": 2, "per_rank": 0.08, "with": "empty_hand"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "drizzle"
+      ],
+      "effects": [
+        {
+          "on_hit": "slowness",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "empty_hand"
+        }
+      ]
     },
     {
       "id": "deluge_drink",
       "name": "Drink the Deluge",
       "description": "Hits heal you for 6% of the damage.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["soaked"],
-      "effects": [{"lifesteal": 0.06, "with": "empty_hand"}]
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "soaked"
+      ],
+      "effects": [
+        {
+          "lifesteal": 0.06,
+          "with": "empty_hand"
+        }
+      ]
     },
     {
       "id": "flood",
       "name": "Flood",
       "description": "+6% damage per rank against monsters.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["deluge_drink"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "deluge_drink"
+      ],
       "level": 20,
-      "effects": [{"damage": 0.06, "vs": "monster"}]
+      "effects": [
+        {
+          "damage": 0.06,
+          "vs": "monster"
+        }
+      ]
     },
     {
       "id": "cloudburst",
       "name": "Cloudburst",
       "description": "Kills heal 1 heart per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["deluge_drink"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "deluge_drink"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "heal", "per_rank": 2}]
+      "effects": [
+        {
+          "on_kill": "heal",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "monsoon",
       "name": "Monsoon",
       "description": "+20% damage in the Sparse Jungle.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["flood"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "flood"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.2, "when": "homeland"}]
+      "effects": [
+        {
+          "damage": 0.2,
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "wet_skin",
       "name": "Wet Skin",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "puddle",
       "name": "Puddle",
       "description": "+1 max health per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["wet_skin"],
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "wet_skin"
+      ],
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "raincoat",
       "name": "Raincoat",
       "description": "Take 8% less projectile damage per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["wet_skin"],
-      "effects": [{"resist": "projectile", "per_rank": 0.08}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "wet_skin"
+      ],
+      "effects": [
+        {
+          "resist": "projectile",
+          "per_rank": 0.08
+        }
+      ]
     },
     {
       "id": "shelter",
       "name": "Shelter",
       "description": "Resistance I while below 40% health.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["raincoat"],
-      "effects": [{"potion": "resistance", "when": "low_health"}]
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "raincoat"
+      ],
+      "effects": [
+        {
+          "potion": "resistance",
+          "when": "low_health"
+        }
+      ]
     },
     {
       "id": "mudslide",
       "name": "Mudslide",
       "description": "+10% knockback resistance per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["shelter"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "shelter"
+      ],
       "level": 20,
-      "effects": [{"attribute": "knockback_resistance", "per_rank": 0.1}]
+      "effects": [
+        {
+          "attribute": "knockback_resistance",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "forecast",
       "name": "Forecast",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["shelter"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "shelter"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "eye_of_storm",
       "name": "Eye of the Storm",
       "description": "+6 max health.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["mudslide"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "mudslide"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 6}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 6
+        }
+      ]
     },
     {
       "id": "runoff",
       "name": "Runoff",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "splash_down",
       "name": "Splash Down",
       "description": "Take 15% less fall damage per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["runoff"],
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "runoff"
+      ],
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "stream",
       "name": "Stream",
       "description": "+0.25 step height per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["runoff"],
-      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "runoff"
+      ],
+      "effects": [
+        {
+          "attribute": "step_height",
+          "per_rank": 0.25
+        }
+      ]
     },
     {
       "id": "jungle_mist",
       "name": "Jungle Mist",
       "description": "Speed I in the Sparse Jungle.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["stream"],
-      "effects": [{"potion": "speed", "when": "homeland"}]
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "stream"
+      ],
+      "effects": [
+        {
+          "potion": "speed",
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "petrichor",
       "name": "Petrichor",
       "description": "All cooldowns -4% per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["jungle_mist"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "jungle_mist"
+      ],
       "level": 20,
-      "effects": [{"cooldown": -0.04}]
+      "effects": [
+        {
+          "cooldown": -0.04
+        }
+      ]
     },
     {
       "id": "rainbow",
       "name": "Rainbow",
       "description": "+1 luck per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["jungle_mist"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "jungle_mist"
+      ],
       "level": 25,
-      "effects": [{"attribute": "luck", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "luck",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "endless_rain",
       "name": "Endless Rain",
       "description": "All cooldowns -10% and Regeneration in the Sparse Jungle.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["petrichor"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "petrichor"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.1}, {"potion": "regeneration", "when": "homeland"}]
+      "effects": [
+        {
+          "cooldown": -0.1
+        },
+        {
+          "potion": "regeneration",
+          "when": "homeland"
+        }
+      ]
+    },
+    {
+      "id": "late_mastery",
+      "name": "Apex Mastery",
+      "description": "+5% damage with your lineage item per rank.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        3,
+        0
+      ],
+      "requires": [
+        "hail_fist"
+      ],
+      "level": 35,
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "empty_hand"
+        }
+      ]
+    },
+    {
+      "id": "unyielding",
+      "name": "Unyielding",
+      "description": "Take 5% less damage from all sources.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        3,
+        6
+      ],
+      "requires": [
+        "splash_down"
+      ],
+      "level": 40,
+      "effects": [
+        {
+          "resist": "any",
+          "per_rank": 0.05
+        }
+      ]
     }
   ]
 }

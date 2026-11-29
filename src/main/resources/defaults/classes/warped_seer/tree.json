@@ -5,201 +5,452 @@
       "name": "Void Touch",
       "description": "+5% damage with your lineage item per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
-      "effects": [{"damage": 0.05, "with": "kit"}]
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "warp_strike",
       "name": "Warp Strike",
       "description": "+0.5 attack damage per rank with your lineage item.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["void_touch"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "void_touch"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "end_gaze",
       "name": "End Gaze",
       "description": "Hits have a 8% chance per rank to blind the target for 2s.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["void_touch"],
-      "effects": [{"on_hit": "blindness", "seconds": 2, "per_rank": 0.08, "with": "kit"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "void_touch"
+      ],
+      "effects": [
+        {
+          "on_hit": "blindness",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "pearl_heart",
       "name": "Pearl Heart",
       "description": "Hits heal you for 6% of the damage.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["end_gaze"],
-      "effects": [{"lifesteal": 0.06, "with": "kit"}]
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "end_gaze"
+      ],
+      "effects": [
+        {
+          "lifesteal": 0.06,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "rift",
       "name": "Rift",
       "description": "+6% damage per rank against monsters.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["pearl_heart"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "pearl_heart"
+      ],
       "level": 20,
-      "effects": [{"damage": 0.06, "vs": "monster"}]
+      "effects": [
+        {
+          "damage": 0.06,
+          "vs": "monster"
+        }
+      ]
     },
     {
       "id": "shard_feast",
       "name": "Shard Feast",
       "description": "Kills heal 1 heart per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["pearl_heart"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "pearl_heart"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "heal", "per_rank": 2}]
+      "effects": [
+        {
+          "on_kill": "heal",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "dimension_tear",
       "name": "Dimension Tear",
       "description": "+20% damage in the Warped Forest.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["rift"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "rift"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.2, "when": "homeland"}]
+      "effects": [
+        {
+          "damage": 0.2,
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "fungal_robe",
       "name": "Fungal Robe",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "shroomlight",
       "name": "Shroomlight",
       "description": "+1 max health per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["fungal_robe"],
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "fungal_robe"
+      ],
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "phase_skin",
       "name": "Phase Skin",
       "description": "Take 8% less projectile damage per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["fungal_robe"],
-      "effects": [{"resist": "projectile", "per_rank": 0.08}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "fungal_robe"
+      ],
+      "effects": [
+        {
+          "resist": "projectile",
+          "per_rank": 0.08
+        }
+      ]
     },
     {
       "id": "dry_cloak",
       "name": "Dry Cloak",
       "description": "Resistance I while below 40% health.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["phase_skin"],
-      "effects": [{"potion": "resistance", "when": "low_health"}]
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "phase_skin"
+      ],
+      "effects": [
+        {
+          "potion": "resistance",
+          "when": "low_health"
+        }
+      ]
     },
     {
       "id": "stalk_root",
       "name": "Stalk Root",
       "description": "+10% knockback resistance per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["dry_cloak"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "dry_cloak"
+      ],
       "level": 20,
-      "effects": [{"attribute": "knockback_resistance", "per_rank": 0.1}]
+      "effects": [
+        {
+          "attribute": "knockback_resistance",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "vision",
       "name": "Vision",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["dry_cloak"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "dry_cloak"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "ender_body",
       "name": "Ender Body",
       "description": "+6 max health.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["stalk_root"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "stalk_root"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 6}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 6
+        }
+      ]
     },
     {
       "id": "warp_walk",
       "name": "Warp Walk",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "slow_fall",
       "name": "Slow Fall",
       "description": "Take 15% less fall damage per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["warp_walk"],
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "warp_walk"
+      ],
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "nylium_step",
       "name": "Nylium Step",
       "description": "+0.25 step height per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["warp_walk"],
-      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "warp_walk"
+      ],
+      "effects": [
+        {
+          "attribute": "step_height",
+          "per_rank": 0.25
+        }
+      ]
     },
     {
       "id": "warped_home",
       "name": "Warped Home",
       "description": "Speed I in the Warped Forest.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["nylium_step"],
-      "effects": [{"potion": "speed", "when": "homeland"}]
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "nylium_step"
+      ],
+      "effects": [
+        {
+          "potion": "speed",
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "quick_sight",
       "name": "Quick Sight",
       "description": "All cooldowns -4% per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["warped_home"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "warped_home"
+      ],
       "level": 20,
-      "effects": [{"cooldown": -0.04}]
+      "effects": [
+        {
+          "cooldown": -0.04
+        }
+      ]
     },
     {
       "id": "strider_luck",
       "name": "Strider Luck",
       "description": "+1 luck per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["warped_home"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "warped_home"
+      ],
       "level": 25,
-      "effects": [{"attribute": "luck", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "luck",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "omniscience",
       "name": "Omniscience",
       "description": "All cooldowns -10% and Regeneration in the Warped Forest.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["quick_sight"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "quick_sight"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.1}, {"potion": "regeneration", "when": "homeland"}]
+      "effects": [
+        {
+          "cooldown": -0.1
+        },
+        {
+          "potion": "regeneration",
+          "when": "homeland"
+        }
+      ]
+    },
+    {
+      "id": "late_mastery",
+      "name": "Apex Mastery",
+      "description": "+5% damage with your lineage item per rank.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        3,
+        0
+      ],
+      "requires": [
+        "warp_strike"
+      ],
+      "level": 35,
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "kit"
+        }
+      ]
+    },
+    {
+      "id": "unyielding",
+      "name": "Unyielding",
+      "description": "Take 5% less damage from all sources.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        3,
+        6
+      ],
+      "requires": [
+        "slow_fall"
+      ],
+      "level": 40,
+      "effects": [
+        {
+          "resist": "any",
+          "per_rank": 0.05
+        }
+      ]
     }
   ]
 }

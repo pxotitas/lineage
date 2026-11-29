@@ -5,201 +5,452 @@
       "name": "Ripple",
       "description": "+5% damage with an empty hand per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
-      "effects": [{"damage": 0.05, "with": "empty_hand"}]
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "empty_hand"
+        }
+      ]
     },
     {
       "id": "sendo",
       "name": "Sendo",
       "description": "+0.5 attack damage per rank with an empty hand.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["ripple"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "empty_hand"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "ripple"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "empty_hand"
+        }
+      ]
     },
     {
       "id": "scarlet",
       "name": "Scarlet Overdrive",
       "description": "Hits have a 8% chance per rank to set the target on fire for 2s.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["ripple"],
-      "effects": [{"on_hit": "fire", "seconds": 2, "per_rank": 0.08, "with": "empty_hand"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "ripple"
+      ],
+      "effects": [
+        {
+          "on_hit": "fire",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "empty_hand"
+        }
+      ]
     },
     {
       "id": "turquoise",
       "name": "Turquoise Blue",
       "description": "Hits heal you for 6% of the damage.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["scarlet"],
-      "effects": [{"lifesteal": 0.06, "with": "empty_hand"}]
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "scarlet"
+      ],
+      "effects": [
+        {
+          "lifesteal": 0.06,
+          "with": "empty_hand"
+        }
+      ]
     },
     {
       "id": "metal_silver",
       "name": "Metal Silver",
       "description": "+6% damage per rank against monsters.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["turquoise"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "turquoise"
+      ],
       "level": 20,
-      "effects": [{"damage": 0.06, "vs": "monster"}]
+      "effects": [
+        {
+          "damage": 0.06,
+          "vs": "monster"
+        }
+      ]
     },
     {
       "id": "clacker",
       "name": "Clacker Volley",
       "description": "Kills heal 1 heart per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["turquoise"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "turquoise"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "heal", "per_rank": 2}]
+      "effects": [
+        {
+          "on_kill": "heal",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "sun_fist",
       "name": "Fist of the Sun",
       "description": "+20% damage in the Sunflower Plains.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["metal_silver"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "metal_silver"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.2, "when": "homeland"}]
+      "effects": [
+        {
+          "damage": 0.2,
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "breath",
       "name": "Deep Breath",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "mask_of_stone",
       "name": "Stone Mask Hunter",
       "description": "+1 max health per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["breath"],
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "breath"
+      ],
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "pillar_guard",
       "name": "Pillar Guard",
       "description": "Take 8% less projectile damage per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["breath"],
-      "effects": [{"resist": "projectile", "per_rank": 0.08}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "breath"
+      ],
+      "effects": [
+        {
+          "resist": "projectile",
+          "per_rank": 0.08
+        }
+      ]
     },
     {
       "id": "inner_sun",
       "name": "Inner Sun",
       "description": "Hamon refills 0.5 faster per second.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["pillar_guard"],
-      "effects": [{"param": "energy_regen", "per_rank": 0.5}]
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "pillar_guard"
+      ],
+      "effects": [
+        {
+          "param": "energy_regen",
+          "per_rank": 0.5
+        }
+      ]
     },
     {
       "id": "rooted_stance",
       "name": "Rooted Stance",
       "description": "+10% knockback resistance per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["inner_sun"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "inner_sun"
+      ],
       "level": 20,
-      "effects": [{"attribute": "knockback_resistance", "per_rank": 0.1}]
+      "effects": [
+        {
+          "attribute": "knockback_resistance",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "training",
       "name": "Training",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["inner_sun"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "inner_sun"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "ultimate_breath",
       "name": "Ultimate Breath",
       "description": "+6 max health.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["rooted_stance"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "rooted_stance"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 6}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 6
+        }
+      ]
     },
     {
       "id": "sun_step",
       "name": "Sun Step",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "ripple_walk",
       "name": "Ripple Walk",
       "description": "Take 15% less fall damage per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["sun_step"],
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "sun_step"
+      ],
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "water_walk",
       "name": "Water Walk",
       "description": "+0.25 step height per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["sun_step"],
-      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "sun_step"
+      ],
+      "effects": [
+        {
+          "attribute": "step_height",
+          "per_rank": 0.25
+        }
+      ]
     },
     {
       "id": "sunflower",
       "name": "Sunflower",
       "description": "Speed I in the Sunflower Plains.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["water_walk"],
-      "effects": [{"potion": "speed", "when": "homeland"}]
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "water_walk"
+      ],
+      "effects": [
+        {
+          "potion": "speed",
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "breath_rhythm",
       "name": "Rhythm",
       "description": "All cooldowns -4% per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["sunflower"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "sunflower"
+      ],
       "level": 20,
-      "effects": [{"cooldown": -0.04}]
+      "effects": [
+        {
+          "cooldown": -0.04
+        }
+      ]
     },
     {
       "id": "lucky_clover",
       "name": "Lucky Clover",
       "description": "+1 luck per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["sunflower"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "sunflower"
+      ],
       "level": 25,
-      "effects": [{"attribute": "luck", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "luck",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "sunlight_body",
       "name": "Sunlight Body",
       "description": "All cooldowns -10% and Regeneration in the Sunflower Plains.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["breath_rhythm"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "breath_rhythm"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.1}, {"potion": "regeneration", "when": "homeland"}]
+      "effects": [
+        {
+          "cooldown": -0.1
+        },
+        {
+          "potion": "regeneration",
+          "when": "homeland"
+        }
+      ]
+    },
+    {
+      "id": "late_mastery",
+      "name": "Apex Mastery",
+      "description": "+5% damage with your lineage item per rank.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        3,
+        0
+      ],
+      "requires": [
+        "sendo"
+      ],
+      "level": 35,
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "empty_hand"
+        }
+      ]
+    },
+    {
+      "id": "unyielding",
+      "name": "Unyielding",
+      "description": "Take 5% less damage from all sources.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        3,
+        6
+      ],
+      "requires": [
+        "ripple_walk"
+      ],
+      "level": 40,
+      "effects": [
+        {
+          "resist": "any",
+          "per_rank": 0.05
+        }
+      ]
     }
   ]
 }

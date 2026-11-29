@@ -5,45 +5,138 @@
   "cooldown": 14,
   "bind": "SHIFT_LMB",
   "unlock": null,
-  "params": {"range": 20, "damage": 8, "pin": 2, "hardness": 3},
+  "params": {
+    "range": 20,
+    "damage": 8,
+    "pin": 2,
+    "hardness": 3
+  },
   "tree": [
     {
       "id": "crush_tempo",
       "name": "Quick Crush",
       "description": "Crush cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "crush.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "crush.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "cr_weight",
       "name": "Weight of Water",
       "description": "Crush deals 2 more damage per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["crush_tempo"],
-      "effects": [{"param": "crush.damage", "per_rank": 2}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "crush_tempo"
+      ],
+      "effects": [
+        {
+          "param": "crush.damage",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "cr_break",
       "name": "Erosion",
       "description": "Crush breaks harder blocks per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["crush_tempo"],
-      "effects": [{"param": "crush.hardness", "per_rank": 1.5}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "crush_tempo"
+      ],
+      "effects": [
+        {
+          "param": "crush.hardness",
+          "per_rank": 1.5
+        }
+      ]
     },
     {
       "id": "cr_cap",
       "name": "Pinned",
       "description": "Crush pins for 2s longer and its cooldown drops 3s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["cr_weight", "cr_break"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "cr_weight",
+        "cr_break"
+      ],
       "level": 30,
       "cost": 2,
-      "effects": [{"param": "crush.pin", "per_rank": 2}, {"param": "crush.cooldown", "per_rank": -3}]
+      "effects": [
+        {
+          "param": "crush.pin",
+          "per_rank": 2
+        },
+        {
+          "param": "crush.cooldown",
+          "per_rank": -3
+        }
+      ]
+    },
+    {
+      "id": "crush_quickstep",
+      "name": "Quickstep",
+      "description": "Casting Crush grants Speed for 4s (higher rank increases the effect).",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        3
+      ],
+      "requires": [
+        "cr_weight"
+      ],
+      "level": 35,
+      "effects": [
+        {
+          "on_cast": "speed",
+          "ability": "crush",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "crush_ward",
+      "name": "Resonant Ward",
+      "description": "Casting Crush grants 1 heart of absorption per rank for 8s.",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "cr_break"
+      ],
+      "level": 40,
+      "effects": [
+        {
+          "on_cast": "absorption",
+          "ability": "crush",
+          "seconds": 8,
+          "per_rank": 2
+        }
+      ]
     }
   ]
 }

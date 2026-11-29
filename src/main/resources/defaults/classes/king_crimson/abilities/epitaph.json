@@ -5,47 +5,137 @@
   "cooldown": 18,
   "bind": "SHIFT_RMB",
   "unlock": null,
-  "params": {"duration": 5, "radius": 16},
+  "params": {
+    "duration": 5,
+    "radius": 16
+  },
   "tree": [
     {
       "id": "epitaph_tempo",
       "name": "Quick Epitaph",
       "description": "Epitaph cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "epitaph.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "epitaph.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "epi_long",
       "name": "Long Prophecy",
       "description": "Epitaph lasts 1s longer per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["epitaph_tempo"],
-      "effects": [{"param": "epitaph.duration", "per_rank": 1}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "epitaph_tempo"
+      ],
+      "effects": [
+        {
+          "param": "epitaph.duration",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "epi_wide",
       "name": "Wide Sight",
       "description": "Epitaph reveals mobs 4 blocks further per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["epitaph_tempo"],
-      "effects": [{"param": "epitaph.radius", "per_rank": 4}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "epitaph_tempo"
+      ],
+      "effects": [
+        {
+          "param": "epitaph.radius",
+          "per_rank": 4
+        }
+      ]
     },
     {
       "id": "epi_cap",
       "name": "Diavolo",
       "description": "Epitaph cooldown -4s and casting it gives Speed II for 5s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["epi_long", "epi_wide"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "epi_long",
+        "epi_wide"
+      ],
       "level": 30,
       "cost": 2,
       "effects": [
-        {"param": "epitaph.cooldown", "per_rank": -4},
-        {"on_cast": "speed", "ability": "epitaph", "seconds": 5, "amplifier": 1}
+        {
+          "param": "epitaph.cooldown",
+          "per_rank": -4
+        },
+        {
+          "on_cast": "speed",
+          "ability": "epitaph",
+          "seconds": 5,
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "epitaph_quickstep",
+      "name": "Quickstep",
+      "description": "Casting Epitaph grants Speed for 4s (higher rank increases the effect).",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        3
+      ],
+      "requires": [
+        "epi_long"
+      ],
+      "level": 35,
+      "effects": [
+        {
+          "on_cast": "speed",
+          "ability": "epitaph",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "epitaph_ward",
+      "name": "Resonant Ward",
+      "description": "Casting Epitaph grants 1 heart of absorption per rank for 8s.",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "epi_wide"
+      ],
+      "level": 40,
+      "effects": [
+        {
+          "on_cast": "absorption",
+          "ability": "epitaph",
+          "seconds": 8,
+          "per_rank": 2
+        }
       ]
     }
   ]

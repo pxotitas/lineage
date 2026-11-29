@@ -5,47 +5,135 @@
   "cooldown": 16,
   "bind": "SHIFT_RMB",
   "unlock": null,
-  "params": {"range": 30, "damage": 10},
+  "params": {
+    "range": 30,
+    "damage": 10
+  },
   "tree": [
     {
       "id": "golden_spin_tempo",
       "name": "Quick Golden Spin",
       "description": "Golden Spin cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "golden_spin.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "golden_spin.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "gs_power",
       "name": "Golden Rectangle",
       "description": "Golden Spin deals 2 more damage per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["golden_spin_tempo"],
-      "effects": [{"param": "golden_spin.damage", "per_rank": 2}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "golden_spin_tempo"
+      ],
+      "effects": [
+        {
+          "param": "golden_spin.damage",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "gs_range",
       "name": "Long Throw",
       "description": "Golden Spin flies 5 blocks further per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["golden_spin_tempo"],
-      "effects": [{"param": "golden_spin.range", "per_rank": 5}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "golden_spin_tempo"
+      ],
+      "effects": [
+        {
+          "param": "golden_spin.range",
+          "per_rank": 5
+        }
+      ]
     },
     {
       "id": "gs_cap",
       "name": "Horse Power",
       "description": "Riding and sprinting bonus +30% and Golden Spin cooldown -3s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["gs_power", "gs_range"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "gs_power",
+        "gs_range"
+      ],
       "level": 30,
       "cost": 2,
       "effects": [
-        {"param": "mounted_bonus", "per_rank": 0.3},
-        {"param": "golden_spin.cooldown", "per_rank": -3}
+        {
+          "param": "mounted_bonus",
+          "per_rank": 0.3
+        },
+        {
+          "param": "golden_spin.cooldown",
+          "per_rank": -3
+        }
+      ]
+    },
+    {
+      "id": "golden_spin_quickstep",
+      "name": "Quickstep",
+      "description": "Casting Golden Spin grants Speed for 4s (higher rank increases the effect).",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        3
+      ],
+      "requires": [
+        "gs_power"
+      ],
+      "level": 35,
+      "effects": [
+        {
+          "on_cast": "speed",
+          "ability": "golden_spin",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "golden_spin_ward",
+      "name": "Resonant Ward",
+      "description": "Casting Golden Spin grants 1 heart of absorption per rank for 8s.",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "gs_range"
+      ],
+      "level": 40,
+      "effects": [
+        {
+          "on_cast": "absorption",
+          "ability": "golden_spin",
+          "seconds": 8,
+          "per_rank": 2
+        }
       ]
     }
   ]
