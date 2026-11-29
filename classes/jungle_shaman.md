@@ -25,7 +25,7 @@ Recarga: 25s. Segure o Blowpipe e aperte a tecla de trocar de mão (F).
 
 ## Blowpipe
 
-Besta cujos dardos envenenam (Veneno I a III ao longo dos níveis). Recarga Rápida I a III, Tiro Múltiplo a partir do nível 15. Você também começa com um papagaio domado.
+Besta cujos dardos envenenam (Veneno I a III ao longo dos níveis). Quick Charge I a III, Multishot a partir do nível 15. Você também começa com um papagaio domado.
 
 ## Árvore de skills
 

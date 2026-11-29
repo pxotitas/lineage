@@ -25,7 +25,7 @@ Recarga: 12s. Segure o Ranger's Crossbow e aperte a tecla de trocar de mão (F).
 
 ## Ranger's Crossbow
 
-Besta. Recarga Rápida I a III, Ricochet I, II no 10 e III no 20. Você também começa com um lobo domado.
+Besta. Quick Charge I a III, Ricochet I, II no 10 e III no 20. Você também começa com um lobo domado.
 
 ## Árvore de skills
 

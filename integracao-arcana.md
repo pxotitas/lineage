@@ -12,9 +12,9 @@ Os dois menus mostram essa ligação: o `/enchants` lista quais linhagens têm a
 |---|---|
 | Hemorrhage | Samurai |
 | Echo Strike | Sculk Warden |
-| Amber | Bog Witch, Jungle Shaman, Pale Watcher |
+| Amber | Bog Witch, Jungle Shaman, Pale Guardian |
 | Soul Siphon | Infernal Smith, Sporeling |
-| Backstab | Samurai, Pale Watcher |
+| Backstab | Samurai, Pale Guardian |
 | Momentum | Samurai |
 | Boomerang | Gunslinger |
 | Stormbrand | Frostborn |
@@ -28,7 +28,7 @@ Os dois menus mostram essa ligação: o `/enchants` lista quais linhagens têm a
 | Harvest | Druid, Jungle Shaman |
 | Grapple | Mariner, Beastmaster |
 | Mirror | Mariner |
-| Abyssal Sight | Sculk Warden, Pale Watcher |
+| Abyssal Sight | Sculk Warden, Pale Guardian |
 | Last Breath | Sporeling |
 | Updraft | Beastmaster |
 | Magnetism | Druid, Bog Witch, Sporeling |

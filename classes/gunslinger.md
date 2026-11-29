@@ -25,7 +25,7 @@ Recarga: 15s. Segure o Six-Shooter e aperte a tecla de trocar de mão (F).
 
 ## Six-Shooter
 
-Besta. Recarga Rápida I a III, Perfuração I a IV.
+Besta. Quick Charge I a III, Piercing I a IV.
 
 ## Árvore de skills
 
