@@ -13,6 +13,7 @@ import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Biome;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
@@ -21,6 +22,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
@@ -36,8 +38,22 @@ public final class Samurai extends OriginClass {
     private static final double STEP_UP = 0.6;
     private static final double STEP_UP_PRECISION = 0.0625;
     private static final double MAX_LIFT = 1.2;
+    private final Map<UUID, Long> counterUntil = new HashMap<>();
     private final Map<UUID, Location> lastSpot = new HashMap<>();
     private final Map<UUID, Integer> stillTicks = new HashMap<>();
+
+    public Samurai() {
+        ability("iai_counter", this::counter);
+    }
+
+    private boolean counter(Player player, Profile profile) {
+        int seconds = (int) Math.max(1, Math.min(10, param(player, "iai_counter.seconds", 4)));
+        counterUntil.put(player.getUniqueId(), System.currentTimeMillis() + seconds * 1000L);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, seconds * 20, 1, true, false, true));
+        Fx.burst(player.getLocation().add(0, 1, 0), Particle.CRIT, 24, 0.7, 0);
+        Fx.sound(player.getLocation(), Sound.ITEM_SHIELD_BLOCK, 1f, 1.5f);
+        return true;
+    }
 
     @Override
     protected ItemStack tune(ItemStack kit, Profile profile) {
@@ -119,6 +135,7 @@ public final class Samurai extends OriginClass {
 
     @Override
     public void tick(Player player, Profile profile) {
+        counterUntil.entrySet().removeIf(entry -> entry.getValue() < System.currentTimeMillis());
         if (profile.rank("stillness") == 0) {
             return;
         }
@@ -132,6 +149,31 @@ public final class Samurai extends OriginClass {
         if (ticks >= 2) {
             effect(player, PotionEffectType.RESISTANCE, 0);
         }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onCounter(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Player defender) || !is(defender)) {
+            return;
+        }
+        Long until = counterUntil.get(defender.getUniqueId());
+        if (until == null || until < System.currentTimeMillis()) {
+            counterUntil.remove(defender.getUniqueId());
+            return;
+        }
+        Entity source = event.getDamager();
+        if (source instanceof org.bukkit.entity.Projectile projectile
+                && projectile.getShooter() instanceof LivingEntity shooter) {
+            source = shooter;
+        }
+        if (!(source instanceof LivingEntity attacker) || attacker.equals(defender)) {
+            return;
+        }
+        counterUntil.remove(defender.getUniqueId());
+        event.setDamage(event.getDamage() * 0.25);
+        Damage.deal(attacker, param(defender, "iai_counter.damage", 5) + Profile.of(defender).level() / 10.0, defender);
+        Fx.burst(attacker.getLocation().add(0, 1, 0), Particle.SWEEP_ATTACK, 12, 0.4, 0);
+        Fx.sound(attacker.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 1.2f);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

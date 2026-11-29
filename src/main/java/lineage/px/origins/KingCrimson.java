@@ -54,8 +54,13 @@ public final class KingCrimson extends OriginClass {
             return false;
         }
         Location eye = player.getEyeLocation();
-        Fx.line(eye, target.getEyeLocation(), Particle.CRIT, 0.25);
-        Fx.dust(target.getLocation().add(0, target.getHeight() / 2, 0), CRIMSON, 1.6f, 30, 0.3);
+        Location torso = target.getLocation().add(0, target.getHeight() * 0.52, 0);
+        Fx.line(eye, torso, Particle.CRIT, 0.18);
+        Fx.line(eye, torso, Particle.DAMAGE_INDICATOR, 0.32);
+        Fx.dust(torso, CRIMSON, 1.8f, 36, 0.28);
+        Fx.burst(torso, Particle.DAMAGE_INDICATOR, 14, 0.22, 0.12);
+        Fx.burst(torso, Particle.REVERSE_PORTAL, 12, 0.2, 0.03);
+        Fx.dustRing(target.getLocation().add(0, 0.12, 0), 0.72, CRIMSON, 1.1f, 18);
         Damage.deal(target, param(player, "impalement.damage", 9), player);
         int bleed = (int) Math.round(param(player, "impalement.bleed", 3) * 20);
         target.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, bleed, 0));
@@ -72,7 +77,9 @@ public final class KingCrimson extends OriginClass {
             foe.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, (int) (millis / 50), 0, false, false));
         }
         Fx.sound(player.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 0.8f, 1.8f);
-        Fx.dustRing(player.getLocation().add(0, 2.2, 0), 0.5, CRIMSON, 1f, 16);
+        Fx.dustRing(player.getLocation().add(0, 2.2, 0), 0.5, CRIMSON, 1f, 20);
+        Fx.ring(player.getLocation().add(0, 1.4, 0), 0.9, Particle.WITCH, 18);
+        Fx.burst(player.getLocation().add(0, 1, 0), Particle.REVERSE_PORTAL, 18, 0.35, 0.04);
         return true;
     }
 
@@ -105,7 +112,12 @@ public final class KingCrimson extends OriginClass {
                     cancel();
                     return;
                 }
-                Fx.dust(player.getLocation().add(0, 1, 0), CRIMSON, 1.2f, 4, 0.4);
+                Location afterimage = player.getLocation();
+                Fx.dust(afterimage.clone().add(0, 1, 0), CRIMSON, 1.25f, 6, 0.38);
+                if (player.getTicksLived() % 4 == 0) {
+                    Fx.burst(afterimage.clone().add(0, 1, 0), Particle.REVERSE_PORTAL, 7, 0.25, 0.03);
+                    Fx.dustRing(afterimage.clone().add(0, 0.08, 0), 0.55, CRIMSON, 0.9f, 14);
+                }
             }
         }.runTaskTimer(plugin, 1L, 2L);
         return true;

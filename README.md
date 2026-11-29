@@ -8,15 +8,15 @@
   <a href="https://github.com/pxotitas/arcana">Arcana</a>
 </p>
 
-Lineage turns a vanilla+ Paper server into a light RPG. Every player picks one of 15 lineages tied to a Minecraft biome, starts in that biome, and gets stronger in their lineage the more they play it.
+Lineage turns a vanilla+ Paper server into a light RPG. Every player picks one of 31 lineages, starts in its homeland and gets stronger the more they play.
 
 ## What's in it
 
-- **15 lineages**: Samurai, Nomad, Frostborn, Druid, Mariner, Bog Witch, Deepdelver, Sculk Warden, Infernal Smith, Ranger, Beastmaster, Jungle Shaman, Sporeling, Gunslinger and Pale Watcher.
+- **31 lineages**: Samurai, Nomad, Frostborn, Druid, Mariner, Bog Witch, Deepdelver, Sculk Warden, Infernal Smith, Ranger, Beastmaster, Jungle Shaman, Sporeling, Gunslinger, Pale Watcher, Dinosaur, The World, Necromancer, Arachno, Iceologer, King Crimson, November Rain, Hamon, Spin, C-Moon, Made in Heaven, Magmaborn, Warped Seer, Apiarist, Stormcaller and Bard.
 - **Homelands.** Each lineage starts in its biome, found automatically in your world, and respawns there when you have no bed.
 - **An ability for every lineage**, cast by pressing the swap-hands key while holding your lineage item. Lock a mob in ice, dash through enemies, shriek like a warden, throw dynamite.
 - **Passives and weaknesses** that make each lineage play differently.
-- **Levels and skill trees.** Lineage XP comes from what your lineage does best. You get 30 levels, three branches of skills and a lineage item that upgrades as you go, like a katana that climbs from Sharpness III to VIII.
+- **Levels and skill trees.** Lineage XP comes from what your lineage does best. You get 60 levels, class and ability skill trees, customizable binds and a lineage item that upgrades as you go.
 - **Arcana affinity.** Every lineage has three [Arcana](https://github.com/pxotitas/arcana) enchantments it's tied to, which give XP and get stronger for it.
 - **Chest menus** for picking a lineage, your profile and your skill tree.
 

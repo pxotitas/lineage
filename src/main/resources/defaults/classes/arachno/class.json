@@ -1,18 +1,37 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "arachno",
   "name": "Arachno",
   "icon": "COBWEB",
   "behavior": "arachno",
   "order": 190,
-  "kit": {"material": "IRON_SWORD", "name": "Spider Fang"},
+  "kit": {
+    "material": "IRON_SWORD",
+    "name": "Spider Fang"
+  },
   "kitless": false,
-  "description": ["Raised among the swamp spiders, you climb, bite and spin like one of them."],
-  "homeland": {"type": "surface", "label": "Swamp", "biomes": ["swamp"]},
-  "affinities": ["grapple", "featherstep", "backstab"],
+  "description": [
+    "Raised among the swamp spiders, you climb, bite and spin like one of them."
+  ],
+  "homeland": {
+    "type": "surface",
+    "label": "Swamp",
+    "biomes": [
+      "swamp"
+    ]
+  },
+  "affinities": [
+    "grapple",
+    "featherstep",
+    "backstab"
+  ],
   "passive": "Walk into a wall to climb it, sneak to cling. Spiders are friendly and poison can't touch you.",
   "weakness": "Bane of Arthropods hurts you like it hurts spiders.",
-  "abilities": ["web_shot"],
+  "abilities": [
+    "web_shot",
+    "web_field",
+    "pounce"
+  ],
   "params": {},
   "effects": []
 }

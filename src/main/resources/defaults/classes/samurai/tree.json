@@ -5,35 +5,70 @@
       "name": "Keen Edge",
       "description": "+5% damage with your katana per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
-      "effects": [{"damage": 0.05, "with": "kit"}]
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "whetstone",
       "name": "Whetstone",
       "description": "+0.5 attack damage per rank while holding the katana.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["keen_edge"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "keen_edge"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "blade_dance",
       "name": "Blade Dance",
       "description": "+4% attack speed per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["keen_edge"],
-      "effects": [{"attribute": "attack_speed", "per_rank": 0.04, "op": "multiply"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "keen_edge"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_speed",
+          "per_rank": 0.04,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "iaijutsu",
       "name": "Iaijutsu",
       "description": "The first hit on a full-health mob deals +30%.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["blade_dance"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "blade_dance"
+      ],
       "effects": []
     },
     {
@@ -41,66 +76,131 @@
       "name": "Crimson Cut",
       "description": "Katana hits have a 6% chance per rank to make the target bleed (Wither) for 2s.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["iaijutsu"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "iaijutsu"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "wither", "seconds": 2, "per_rank": 0.06, "with": "kit"}]
+      "effects": [
+        {
+          "on_hit": "wither",
+          "seconds": 2,
+          "per_rank": 0.06,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "executioner",
       "name": "Executioner",
       "description": "Kills heal 1 heart per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["iaijutsu"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "iaijutsu"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "heal", "per_rank": 2}]
+      "effects": [
+        {
+          "on_kill": "heal",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "thousand_cuts",
       "name": "Thousand Cuts",
       "description": "+12% katana damage against full-health or boss mobs.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["crimson_cut"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "crimson_cut"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.12, "vs": "boss", "with": "kit"}]
+      "effects": [
+        {
+          "damage": 0.12,
+          "vs": "boss",
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "focus",
       "name": "Focus",
       "description": "Sakura Dash cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "sakura_dash.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "sakura_dash.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "posture",
       "name": "Posture",
       "description": "+1 armor per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["focus"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "focus"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "breath_control",
       "name": "Breath Control",
       "description": "All cooldowns -3% per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["focus"],
-      "effects": [{"cooldown": -0.03}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "focus"
+      ],
+      "effects": [
+        {
+          "cooldown": -0.03
+        }
+      ]
     },
     {
       "id": "stillness",
       "name": "Stillness",
       "description": "Standing still for 2s grants Resistance I.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["breath_control"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "breath_control"
+      ],
       "effects": []
     },
     {
@@ -108,38 +208,70 @@
       "name": "Meditation",
       "description": "Regeneration while sneaking.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["stillness"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "stillness"
+      ],
       "level": 20,
-      "effects": [{"potion": "regeneration", "when": "sneaking"}]
+      "effects": [
+        {
+          "potion": "regeneration",
+          "when": "sneaking"
+        }
+      ]
     },
     {
       "id": "ronin",
       "name": "Ronin",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["stillness"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "stillness"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "mushin",
       "name": "Mushin",
       "description": "Resistance I while below 40% health.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["meditation"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "meditation"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"potion": "resistance", "when": "low_health"}]
+      "effects": [
+        {
+          "potion": "resistance",
+          "when": "low_health"
+        }
+      ]
     },
     {
       "id": "petal_step",
       "name": "Petal Step",
       "description": "Sakura Dash travels 2 more blocks per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +280,52 @@
       "name": "Soft Landing",
       "description": "Take 15% less fall damage per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["petal_step"],
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "petal_step"
+      ],
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "light_feet",
       "name": "Light Feet",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["petal_step"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "petal_step"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "blossom_ward",
       "name": "Blossom Ward",
       "description": "Sakura Dash grants 2 hearts of absorption.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["light_feet"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "light_feet"
+      ],
       "effects": []
     },
     {
@@ -175,31 +333,95 @@
       "name": "Cherry Veil",
       "description": "Take 6% less projectile damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["blossom_ward"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "blossom_ward"
+      ],
       "level": 20,
-      "effects": [{"resist": "projectile", "per_rank": 0.06}]
+      "effects": [
+        {
+          "resist": "projectile",
+          "per_rank": 0.06
+        }
+      ]
     },
     {
       "id": "sakura_wind",
       "name": "Sakura Wind",
       "description": "+0.25 step height per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["blossom_ward"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "blossom_ward"
+      ],
       "level": 25,
-      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+      "effects": [
+        {
+          "attribute": "step_height",
+          "per_rank": 0.25
+        }
+      ]
     },
     {
       "id": "kensei",
       "name": "Kensei",
       "description": "Speed I and Strength I in cherry groves.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["cherry_veil"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "cherry_veil"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"potion": "speed", "when": "homeland"}, {"potion": "strength", "when": "homeland"}]
+      "effects": [
+        {
+          "potion": "speed",
+          "when": "homeland"
+        },
+        {
+          "potion": "strength",
+          "when": "homeland"
+        }
+      ]
+    },
+    {
+      "id": "unlock_iai_counter",
+      "name": "Unlock: Iai Counter",
+      "description": "Unlocks the Iai Counter ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "iai_counter",
+      "effects": []
+    },
+    {
+      "id": "unlock_petal_storm",
+      "name": "Unlock: Petal Storm",
+      "description": "Unlocks the Petal Storm ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "petal_storm",
+      "effects": []
     }
   ]
 }

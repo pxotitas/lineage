@@ -5,7 +5,10 @@
       "name": "Current",
       "description": "Riptide Surge launches you further per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
       "effects": []
     },
@@ -14,26 +17,52 @@
       "name": "Harpooner",
       "description": "+0.5 attack damage per rank while holding the trident.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["current"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "current"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "tide_edge",
       "name": "Tide Edge",
       "description": "+5% trident damage per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["current"],
-      "effects": [{"damage": 0.05, "with": "kit"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "current"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "breaker",
       "name": "Breaker",
       "description": "Mobs you pass through during a surge take 6 damage.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["tide_edge"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "tide_edge"
+      ],
       "effects": []
     },
     {
@@ -41,38 +70,73 @@
       "name": "Undertow",
       "description": "Trident hits have a 8% chance per rank to slow the target.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["breaker"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "breaker"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "slowness", "seconds": 2, "per_rank": 0.08, "with": "kit"}]
+      "effects": [
+        {
+          "on_hit": "slowness",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "fish_feast",
       "name": "Fish Feast",
       "description": "Kills restore 1 hunger per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["breaker"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "breaker"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "food", "per_rank": 1}]
+      "effects": [
+        {
+          "on_kill": "food",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "leviathan",
       "name": "Leviathan",
       "description": "+25% damage against aquatic mobs.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["undertow"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "undertow"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.25, "vs": "aquatic"}]
+      "effects": [
+        {
+          "damage": 0.25,
+          "vs": "aquatic"
+        }
+      ]
     },
     {
       "id": "squall",
       "name": "Squall",
       "description": "+10% trident damage per rank while it rains.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +145,51 @@
       "name": "Deep Lungs",
       "description": "+2 oxygen per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["squall"],
-      "effects": [{"attribute": "oxygen_bonus", "per_rank": 2}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "squall"
+      ],
+      "effects": [
+        {
+          "attribute": "oxygen_bonus",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "coral_skin",
       "name": "Coral Skin",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["squall"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "squall"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "thunderhead",
       "name": "Thunderhead",
       "description": "Your surge ends with a lightning strike.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["coral_skin"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "coral_skin"
+      ],
       "effects": []
     },
     {
@@ -108,38 +197,74 @@
       "name": "Salt Blood",
       "description": "Regeneration while in water.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["thunderhead"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "thunderhead"
+      ],
       "level": 20,
-      "effects": [{"potion": "regeneration", "when": "water"}]
+      "effects": [
+        {
+          "potion": "regeneration",
+          "when": "water"
+        }
+      ]
     },
     {
       "id": "sea_legs",
       "name": "Sea Legs",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["thunderhead"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "thunderhead"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "kraken",
       "name": "Kraken",
       "description": "+4 max health and Strength I while in water.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["salt_blood"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "salt_blood"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "strength", "when": "water"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 4
+        },
+        {
+          "potion": "strength",
+          "when": "water"
+        }
+      ]
     },
     {
       "id": "plunder",
       "name": "Plunder",
       "description": "10% chance per rank to find an extra item in loot chests.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +273,51 @@
       "name": "Diver",
       "description": "+20% mining speed underwater per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["plunder"],
-      "effects": [{"attribute": "submerged_mining_speed", "per_rank": 0.2}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "plunder"
+      ],
+      "effects": [
+        {
+          "attribute": "submerged_mining_speed",
+          "per_rank": 0.2
+        }
+      ]
     },
     {
       "id": "swift_current",
       "name": "Swift Current",
       "description": "+15% water movement per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["plunder"],
-      "effects": [{"attribute": "water_movement_efficiency", "per_rank": 0.15}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "plunder"
+      ],
+      "effects": [
+        {
+          "attribute": "water_movement_efficiency",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "salvage",
       "name": "Salvage",
       "description": "Drowned you kill can drop emeralds.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["swift_current"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "swift_current"
+      ],
       "effects": []
     },
     {
@@ -175,31 +325,95 @@
       "name": "Sea Spray",
       "description": "Take 15% less fall damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["salvage"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "salvage"
+      ],
       "level": 20,
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "fair_winds",
       "name": "Fair Winds",
       "description": "+3% movement speed per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["salvage"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "salvage"
+      ],
       "level": 25,
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "storm_born",
       "name": "Storm Born",
       "description": "All cooldowns -12% and Speed I in the rain.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["spray"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "spray"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.12}, {"potion": "speed", "when": "rain"}]
+      "effects": [
+        {
+          "cooldown": -0.12
+        },
+        {
+          "potion": "speed",
+          "when": "rain"
+        }
+      ]
+    },
+    {
+      "id": "unlock_whirlpool",
+      "name": "Unlock: Whirlpool",
+      "description": "Unlocks the Whirlpool ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "whirlpool",
+      "effects": []
+    },
+    {
+      "id": "unlock_tidal_wave",
+      "name": "Unlock: Tidal Wave",
+      "description": "Unlocks the Tidal Wave ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "tidal_wave",
+      "effects": []
     }
   ]
 }

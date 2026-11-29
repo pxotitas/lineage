@@ -1,22 +1,39 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "frostborn",
   "name": "Frostborn",
   "icon": "BLUE_ICE",
   "behavior": "frostborn",
   "order": 30,
-  "kit": {"material": "IRON_AXE", "name": "Glacier Axe"},
+  "kit": {
+    "material": "IRON_AXE",
+    "name": "Glacier Axe"
+  },
   "kitless": false,
-  "description": ["Born on the frozen peaks, cold runs in your veins."],
+  "description": [
+    "Born on the frozen peaks, cold runs in your veins."
+  ],
   "homeland": {
     "type": "surface",
     "label": "Frozen Peaks",
-    "biomes": ["frozen_peaks", "jagged_peaks", "snowy_slopes"]
+    "biomes": [
+      "frozen_peaks",
+      "jagged_peaks",
+      "snowy_slopes"
+    ]
   },
-  "affinities": ["frostbite", "anchor", "stormbrand"],
+  "affinities": [
+    "frostbite",
+    "anchor",
+    "stormbrand"
+  ],
   "passive": "Immune to freezing. Cold biomes give you Resistance I.",
   "weakness": "Fire and lava deal 50% more damage.",
-  "abilities": ["glacial_prison"],
+  "abilities": [
+    "glacial_prison",
+    "frost_nova",
+    "ice_wall"
+  ],
   "params": {},
   "effects": []
 }

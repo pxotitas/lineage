@@ -1,0 +1,161 @@
+{
+  "id": "hawk_eye",
+  "name": "Hawk Eye",
+  "description": "Sharpen your senses with enhanced vision and a steady hand.",
+  "cooldown": 24,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_hawk_eye",
+  "kitless": null,
+  "params": {
+    "seconds": 12,
+    "amplifier": 0
+  },
+  "tree": [
+    {
+      "id": "hawk_eye_cooldown",
+      "name": "Quick Hawk Eye",
+      "description": "Hawk Eye cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "hawk_eye.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "hawk_eye_branch_a",
+      "name": "Greater Hawk Eye",
+      "description": "Seconds +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "hawk_eye_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "hawk_eye.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "hawk_eye_branch_b",
+      "name": "Focused Hawk Eye",
+      "description": "Amplifier +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "hawk_eye_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "hawk_eye.amplifier",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "hawk_eye_branch_a_plus",
+      "name": "Deep Hawk Eye",
+      "description": "Further improve seconds by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "hawk_eye_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "hawk_eye.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "hawk_eye_branch_b_plus",
+      "name": "Refined Hawk Eye",
+      "description": "Further improve amplifier by 1 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "hawk_eye_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "hawk_eye.amplifier",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "hawk_eye_mastery",
+      "name": "Hawk Eye Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "hawk_eye_branch_a_plus",
+        "hawk_eye_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "hawk_eye.seconds",
+          "per_rank": 2
+        },
+        {
+          "param": "hawk_eye.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "night_vision",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "speed",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "luck",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "sound",
+      "sound": "entity.parrot.imitate.phantom"
+    }
+  ]
+}

@@ -22,7 +22,13 @@ public final class Actions {
             Map.entry("projectile", new ProjectileAction()),
             Map.entry("summon", new SummonAction()),
             Map.entry("particles", new ParticlesAction()),
-            Map.entry("sound", new SoundAction()));
+            Map.entry("sound", new SoundAction()),
+            Map.entry("temporary_wall", new WorldActions.TemporaryWall()),
+            Map.entry("temporary_web", new WorldActions.TemporaryWeb()),
+            Map.entry("ore_sense", new WorldActions.OreSense()),
+            Map.entry("decoy", new WorldActions.Decoy()),
+            Map.entry("recall_mount", new WorldActions.RecallMount()),
+            Map.entry("road_roller", new WorldActions.RoadRoller()));
 
     private Actions() {
     }

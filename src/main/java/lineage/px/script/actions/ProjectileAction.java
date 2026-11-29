@@ -21,9 +21,12 @@ public final class ProjectileAction implements Action {
             return false;
         }
         @SuppressWarnings("unchecked")
-        Projectile shot = context.player().launchProjectile((Class<? extends Projectile>) kind,
-                context.player().getLocation().getDirection().multiply(context.num(args, "speed", 1.5)));
-        shot.setShooter(context.player());
+        int count = Math.max(1, Math.min(12, (int) context.num(args, "count", 1)));
+        for (int i = 0; i < count; i++) {
+            Projectile shot = context.player().launchProjectile((Class<? extends Projectile>) kind,
+                    context.player().getLocation().getDirection().multiply(context.num(args, "speed", 1.5)));
+            shot.setShooter(context.player());
+        }
         return true;
     }
 }

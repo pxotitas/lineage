@@ -5,7 +5,10 @@
       "name": "Searing",
       "description": "Forge Burst deals 2 more damage per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
       "effects": []
     },
@@ -14,26 +17,52 @@
       "name": "Heavy Hammer",
       "description": "+0.5 attack damage per rank while holding the axe.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["searing"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "searing"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "hot_iron",
       "name": "Hot Iron",
       "description": "+5% axe damage per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["searing"],
-      "effects": [{"damage": 0.05, "with": "kit"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "searing"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "magma_heart",
       "name": "Magma Heart",
       "description": "Forge Burst also heals you 1 heart per mob hit.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["hot_iron"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "hot_iron"
+      ],
       "effects": []
     },
     {
@@ -41,38 +70,74 @@
       "name": "Slag",
       "description": "Axe hits have a 8% chance per rank to slow the target.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["magma_heart"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "magma_heart"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "slowness", "seconds": 2, "per_rank": 0.08, "with": "kit"}]
+      "effects": [
+        {
+          "on_hit": "slowness",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "bellows",
       "name": "Bellows",
       "description": "Kills give 1 heart of absorption per rank for 10s.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["magma_heart"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "magma_heart"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "absorption", "per_rank": 2, "seconds": 10}]
+      "effects": [
+        {
+          "on_kill": "absorption",
+          "per_rank": 2,
+          "seconds": 10
+        }
+      ]
     },
     {
       "id": "anvil_fury",
       "name": "Anvil Fury",
       "description": "+25% damage against burning mobs.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["slag"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "slag"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.25, "vs": "burning"}]
+      "effects": [
+        {
+          "damage": 0.25,
+          "vs": "burning"
+        }
+      ]
     },
     {
       "id": "hot_hands",
       "name": "Hot Hands",
       "description": "15% chance per rank for mined blocks to smelt.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +146,51 @@
       "name": "Blast Apron",
       "description": "Take 12% less explosion damage per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["hot_hands"],
-      "effects": [{"resist": "explosion", "per_rank": 0.12}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "hot_hands"
+      ],
+      "effects": [
+        {
+          "resist": "explosion",
+          "per_rank": 0.12
+        }
+      ]
     },
     {
       "id": "chainmail",
       "name": "Chainmail",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["hot_hands"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "hot_hands"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "masterwork",
       "name": "Masterwork",
       "description": "Your axe gets +1 Sharpness.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["chainmail"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "chainmail"
+      ],
       "effects": []
     },
     {
@@ -108,38 +198,75 @@
       "name": "Tempered Steel",
       "description": "+1 armor toughness per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["masterwork"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "masterwork"
+      ],
       "level": 20,
-      "effects": [{"attribute": "armor_toughness", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "armor_toughness",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "rain_cloak",
       "name": "Rain Cloak",
       "description": "Take 15% less drowning damage per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["masterwork"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "masterwork"
+      ],
       "level": 25,
-      "effects": [{"resist": "drowning", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "drowning",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "forge_heart",
       "name": "Forge Heart",
       "description": "+4 max health and Strength I in the Nether.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["tempered_steel"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "tempered_steel"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "strength", "when": "nether"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 4
+        },
+        {
+          "potion": "strength",
+          "when": "nether"
+        }
+      ]
     },
     {
       "id": "bulwark",
       "name": "Bulwark",
       "description": "+2 armor per rank in the Nether.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +275,53 @@
       "name": "Long Tongs",
       "description": "+0.5 block reach per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["bulwark"],
-      "effects": [{"attribute": "block_interaction_range", "per_rank": 0.5}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "bulwark"
+      ],
+      "effects": [
+        {
+          "attribute": "block_interaction_range",
+          "per_rank": 0.5
+        }
+      ]
     },
     {
       "id": "ember_run",
       "name": "Ember Run",
       "description": "+3% movement speed per rank in the Nether.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["bulwark"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply", "when": "nether"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "bulwark"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply",
+          "when": "nether"
+        }
+      ]
     },
     {
       "id": "unyielding",
       "name": "Unyielding",
       "description": "+50% knockback resistance.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["ember_run"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "ember_run"
+      ],
       "effects": []
     },
     {
@@ -175,31 +329,92 @@
       "name": "Ash Fall",
       "description": "Take 15% less fall damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["unyielding"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "unyielding"
+      ],
       "level": 20,
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "quench",
       "name": "Quench",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["unyielding"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "unyielding"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "master_smith",
       "name": "Master Smith",
       "description": "All cooldowns -12% and +10% lineage XP.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["ash_fall"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "ash_fall"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.12}, {"xp": 0.1}]
+      "effects": [
+        {
+          "cooldown": -0.12
+        },
+        {
+          "xp": 0.1
+        }
+      ]
+    },
+    {
+      "id": "unlock_molten_armor",
+      "name": "Unlock: Molten Armor",
+      "description": "Unlocks the Molten Armor ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "molten_armor",
+      "effects": []
+    },
+    {
+      "id": "unlock_anvil_drop",
+      "name": "Unlock: Anvil Drop",
+      "description": "Unlocks the Anvil Drop ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "anvil_drop",
+      "effects": []
     }
   ]
 }

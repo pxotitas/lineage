@@ -1,0 +1,162 @@
+{
+  "id": "mycelium_patch",
+  "name": "Mycelium Patch",
+  "description": "Create a restorative pulse that heals you and nearby allies.",
+  "cooldown": 22,
+  "bind": "SHIFT_RMB",
+  "unlock": "unlock_mycelium_patch",
+  "kitless": null,
+  "params": {
+    "radius": 6,
+    "amount": 6
+  },
+  "tree": [
+    {
+      "id": "mycelium_patch_cooldown",
+      "name": "Quick Mycelium Patch",
+      "description": "Mycelium Patch cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "mycelium_patch.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "mycelium_patch_branch_a",
+      "name": "Greater Mycelium Patch",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "mycelium_patch_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "mycelium_patch.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "mycelium_patch_branch_b",
+      "name": "Focused Mycelium Patch",
+      "description": "Amount +2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "mycelium_patch_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "mycelium_patch.amount",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "mycelium_patch_branch_a_plus",
+      "name": "Deep Mycelium Patch",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "mycelium_patch_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "mycelium_patch.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "mycelium_patch_branch_b_plus",
+      "name": "Refined Mycelium Patch",
+      "description": "Further improve amount by 2 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "mycelium_patch_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "mycelium_patch.amount",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "mycelium_patch_mastery",
+      "name": "Mycelium Patch Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "mycelium_patch_branch_a_plus",
+        "mycelium_patch_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "mycelium_patch.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "mycelium_patch.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "heal",
+      "target": "area",
+      "amount": "$amount",
+      "radius": "$radius",
+      "players": true,
+      "player_only": true,
+      "include_self": true
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "spore_blossom_air",
+      "count": 55,
+      "spread": 2
+    },
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "regeneration",
+      "seconds": 5
+    },
+    {
+      "do": "sound",
+      "sound": "block.moss.place"
+    }
+  ]
+}

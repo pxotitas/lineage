@@ -1,0 +1,165 @@
+{
+  "id": "brew_toss",
+  "name": "Brew Toss",
+  "description": "Hurl a volatile brew at the enemy you are looking at.",
+  "cooldown": 12,
+  "bind": "SHIFT_RMB",
+  "unlock": "unlock_brew_toss",
+  "kitless": null,
+  "params": {
+    "range": 18,
+    "seconds": 5,
+    "amplifier": 0
+  },
+  "tree": [
+    {
+      "id": "brew_toss_cooldown",
+      "name": "Quick Brew Toss",
+      "description": "Brew Toss cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "brew_toss.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "brew_toss_branch_a",
+      "name": "Greater Brew Toss",
+      "description": "Range +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "brew_toss_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "brew_toss.range",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "brew_toss_branch_b",
+      "name": "Focused Brew Toss",
+      "description": "Seconds +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "brew_toss_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "brew_toss.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "brew_toss_branch_a_plus",
+      "name": "Deep Brew Toss",
+      "description": "Further improve range by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "brew_toss_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "brew_toss.range",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "brew_toss_branch_b_plus",
+      "name": "Refined Brew Toss",
+      "description": "Further improve seconds by 1 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "brew_toss_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "brew_toss.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "brew_toss_mastery",
+      "name": "Brew Toss Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "brew_toss_branch_a_plus",
+        "brew_toss_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "brew_toss.range",
+          "per_rank": 2
+        },
+        {
+          "param": "brew_toss.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "potion",
+      "target": "aimed",
+      "range": "$range",
+      "effect": "poison",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "potion",
+      "target": "aimed",
+      "range": "$range",
+      "effect": "slowness",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "particles",
+      "target": "aimed",
+      "range": "$range",
+      "particle": "witch",
+      "count": 25,
+      "spread": 0.5
+    },
+    {
+      "do": "sound",
+      "sound": "entity.witch.throw"
+    }
+  ]
+}

@@ -1,18 +1,37 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "samurai",
   "name": "Samurai",
   "icon": "NETHERITE_SWORD",
   "behavior": "samurai",
   "order": 10,
-  "kit": {"material": "NETHERITE_SWORD", "name": "Katana"},
+  "kit": {
+    "material": "NETHERITE_SWORD",
+    "name": "Katana"
+  },
   "kitless": false,
-  "description": ["A disciplined blade from the cherry groves."],
-  "homeland": {"type": "surface", "label": "Cherry Grove", "biomes": ["cherry_grove"]},
-  "affinities": ["hemorrhage", "momentum", "backstab"],
+  "description": [
+    "A disciplined blade from the cherry groves."
+  ],
+  "homeland": {
+    "type": "surface",
+    "label": "Cherry Grove",
+    "biomes": [
+      "cherry_grove"
+    ]
+  },
+  "affinities": [
+    "hemorrhage",
+    "momentum",
+    "backstab"
+  ],
   "passive": "Attacks 10% faster.",
   "weakness": "2 less armor.",
-  "abilities": ["sakura_dash"],
+  "abilities": [
+    "sakura_dash",
+    "iai_counter",
+    "petal_storm"
+  ],
   "params": {},
   "effects": []
 }

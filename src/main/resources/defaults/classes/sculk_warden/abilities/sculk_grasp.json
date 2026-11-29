@@ -1,0 +1,160 @@
+{
+  "id": "sculk_grasp",
+  "name": "Sculk Grasp",
+  "description": "Sculk energy pulls nearby enemies toward you and weakens them.",
+  "cooldown": 18,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_sculk_grasp",
+  "kitless": null,
+  "params": {
+    "radius": 7,
+    "power": 1.0
+  },
+  "tree": [
+    {
+      "id": "sculk_grasp_cooldown",
+      "name": "Quick Sculk Grasp",
+      "description": "Sculk Grasp cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "sculk_grasp.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "sculk_grasp_branch_a",
+      "name": "Greater Sculk Grasp",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "sculk_grasp_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "sculk_grasp.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "sculk_grasp_branch_b",
+      "name": "Focused Sculk Grasp",
+      "description": "Power +0.2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "sculk_grasp_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "sculk_grasp.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "sculk_grasp_branch_a_plus",
+      "name": "Deep Sculk Grasp",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "sculk_grasp_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "sculk_grasp.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "sculk_grasp_branch_b_plus",
+      "name": "Refined Sculk Grasp",
+      "description": "Further improve power by 0.2 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "sculk_grasp_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "sculk_grasp.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "sculk_grasp_mastery",
+      "name": "Sculk Grasp Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "sculk_grasp_branch_a_plus",
+        "sculk_grasp_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "sculk_grasp.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "sculk_grasp.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "pull",
+      "target": "area",
+      "radius": "$radius",
+      "power": "$power"
+    },
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "effect": "darkness",
+      "seconds": 3
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "sculk_soul",
+      "count": 55,
+      "spread": 2
+    },
+    {
+      "do": "sound",
+      "sound": "entity.warden.sonic_boom"
+    }
+  ]
+}

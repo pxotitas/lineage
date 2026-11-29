@@ -1,22 +1,43 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "gunslinger",
   "name": "Gunslinger",
   "icon": "TNT",
   "behavior": "gunslinger",
   "order": 140,
-  "kit": {"material": "CROSSBOW", "name": "Six-Shooter"},
+  "kit": {
+    "material": "CROSSBOW",
+    "name": "Six-Shooter"
+  },
   "kitless": false,
-  "description": ["An outlaw from the badlands, fast on the draw."],
+  "description": [
+    "An outlaw from the badlands, fast on the draw."
+  ],
   "homeland": {
     "type": "surface",
     "label": "Badlands",
-    "biomes": ["badlands", "eroded_badlands", "wooded_badlands"]
+    "biomes": [
+      "badlands",
+      "eroded_badlands",
+      "wooded_badlands"
+    ]
   },
-  "affinities": ["ricochet", "boomerang", "phase_step"],
+  "affinities": [
+    "ricochet",
+    "boomerang",
+    "phase_step"
+  ],
   "passive": "Your crossbow bolts deal 25% more damage. Gold ore drops extra gold.",
   "weakness": "1 fewer heart.",
-  "abilities": ["dynamite"],
-  "params": {"bolt_bonus": 0.25, "headshot_bonus": 0, "health": -2},
+  "abilities": [
+    "dynamite",
+    "fan_the_hammer",
+    "lasso"
+  ],
+  "params": {
+    "bolt_bonus": 0.25,
+    "headshot_bonus": 0,
+    "health": -2
+  },
   "effects": []
 }

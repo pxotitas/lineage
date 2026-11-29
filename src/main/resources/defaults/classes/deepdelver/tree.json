@@ -5,7 +5,10 @@
       "name": "Rich Vein",
       "description": "10% chance per rank for ores to drop double.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
       "effects": []
     },
@@ -14,26 +17,52 @@
       "name": "Miner's Eye",
       "description": "+0.5 block reach per rank.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["rich_vein"],
-      "effects": [{"attribute": "block_interaction_range", "per_rank": 0.5}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "rich_vein"
+      ],
+      "effects": [
+        {
+          "attribute": "block_interaction_range",
+          "per_rank": 0.5
+        }
+      ]
     },
     {
       "id": "pick_fighter",
       "name": "Pick Fighter",
       "description": "+0.5 attack damage per rank while holding the pick.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["rich_vein"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "rich_vein"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "prospector",
       "name": "Prospector",
       "description": "Mining ores gives double lineage XP.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["pick_fighter"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "pick_fighter"
+      ],
       "effects": []
     },
     {
@@ -41,38 +70,72 @@
       "name": "Rockfall",
       "description": "Pick hits have a 8% chance per rank to slow the target.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["prospector"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "prospector"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "slowness", "seconds": 2, "per_rank": 0.08, "with": "kit"}]
+      "effects": [
+        {
+          "on_hit": "slowness",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "ore_glutton",
       "name": "Ore Glutton",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["prospector"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "prospector"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "cave_king",
       "name": "Cave King",
       "description": "+20% damage underground.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["rockfall"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "rockfall"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.2, "when": "underground"}]
+      "effects": [
+        {
+          "damage": 0.2,
+          "when": "underground"
+        }
+      ]
     },
     {
       "id": "sturdy",
       "name": "Sturdy",
       "description": "20% chance per rank for tools to not lose durability.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +144,51 @@
       "name": "Blast Proof",
       "description": "Take 12% less explosion damage per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["sturdy"],
-      "effects": [{"resist": "explosion", "per_rank": 0.12}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "sturdy"
+      ],
+      "effects": [
+        {
+          "resist": "explosion",
+          "per_rank": 0.12
+        }
+      ]
     },
     {
       "id": "stone_skin",
       "name": "Stone Skin",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["sturdy"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "sturdy"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "tempered",
       "name": "Tempered",
       "description": "Your pickaxe gets +1 Efficiency.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["stone_skin"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "stone_skin"
+      ],
       "effects": []
     },
     {
@@ -108,38 +196,75 @@
       "name": "Bedrock",
       "description": "+10% knockback resistance per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["tempered"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "tempered"
+      ],
       "level": 20,
-      "effects": [{"attribute": "knockback_resistance", "per_rank": 0.1}]
+      "effects": [
+        {
+          "attribute": "knockback_resistance",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "dust_lungs",
       "name": "Dust Lungs",
       "description": "+1 oxygen per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["tempered"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "tempered"
+      ],
       "level": 25,
-      "effects": [{"attribute": "oxygen_bonus", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "oxygen_bonus",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "golem_heart",
       "name": "Golem Heart",
       "description": "+4 max health and Resistance I underground.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["bedrock"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "bedrock"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "resistance", "when": "underground"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 4
+        },
+        {
+          "potion": "resistance",
+          "when": "underground"
+        }
+      ]
     },
     {
       "id": "aftershock",
       "name": "Aftershock",
       "description": "Tremor radius +1 per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +273,53 @@
       "name": "Climber",
       "description": "+0.25 step height per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["aftershock"],
-      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "aftershock"
+      ],
+      "effects": [
+        {
+          "attribute": "step_height",
+          "per_rank": 0.25
+        }
+      ]
     },
     {
       "id": "tunnel_rat",
       "name": "Tunnel Rat",
       "description": "+3% movement speed per rank underground.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["aftershock"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply", "when": "underground"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "aftershock"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply",
+          "when": "underground"
+        }
+      ]
     },
     {
       "id": "fault_line",
       "name": "Fault Line",
       "description": "Tremor deals 4 more damage.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["tunnel_rat"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "tunnel_rat"
+      ],
       "effects": []
     },
     {
@@ -175,31 +327,95 @@
       "name": "Cave Drop",
       "description": "Take 15% less fall damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["fault_line"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "fault_line"
+      ],
       "level": 20,
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "lucky_strike",
       "name": "Lucky Strike",
       "description": "+1 luck per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["fault_line"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "fault_line"
+      ],
       "level": 25,
-      "effects": [{"attribute": "luck", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "luck",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "deep_haste",
       "name": "Deep Haste",
       "description": "Haste II underground and all cooldowns -10%.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["cave_drop"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "cave_drop"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"potion": "haste", "when": "underground", "amplifier": 1}, {"cooldown": -0.1}]
+      "effects": [
+        {
+          "potion": "haste",
+          "when": "underground",
+          "amplifier": 1
+        },
+        {
+          "cooldown": -0.1
+        }
+      ]
+    },
+    {
+      "id": "unlock_seismic_sense",
+      "name": "Unlock: Seismic Sense",
+      "description": "Unlocks the Seismic Sense ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "seismic_sense",
+      "effects": []
+    },
+    {
+      "id": "unlock_cave_in",
+      "name": "Unlock: Cave-In",
+      "description": "Unlocks the Cave-In ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "cave_in",
+      "effects": []
     }
   ]
 }

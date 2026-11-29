@@ -1,0 +1,158 @@
+{
+  "id": "molten_armor",
+  "name": "Molten Armor",
+  "description": "Wrap yourself in molten protection; attackers are scorched by your fiery aura.",
+  "cooldown": 22,
+  "bind": "SHIFT_RMB",
+  "unlock": "unlock_molten_armor",
+  "kitless": null,
+  "params": {
+    "seconds": 7,
+    "amount": 8
+  },
+  "tree": [
+    {
+      "id": "molten_armor_cooldown",
+      "name": "Quick Molten Armor",
+      "description": "Molten Armor cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "molten_armor.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "molten_armor_branch_a",
+      "name": "Greater Molten Armor",
+      "description": "Seconds +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "molten_armor_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "molten_armor.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "molten_armor_branch_b",
+      "name": "Focused Molten Armor",
+      "description": "Amount +2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "molten_armor_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "molten_armor.amount",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "molten_armor_branch_a_plus",
+      "name": "Deep Molten Armor",
+      "description": "Further improve seconds by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "molten_armor_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "molten_armor.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "molten_armor_branch_b_plus",
+      "name": "Refined Molten Armor",
+      "description": "Further improve amount by 2 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "molten_armor_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "molten_armor.amount",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "molten_armor_mastery",
+      "name": "Molten Armor Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "molten_armor_branch_a_plus",
+        "molten_armor_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "molten_armor.seconds",
+          "per_rank": 2
+        },
+        {
+          "param": "molten_armor.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "shield",
+      "amount": "$amount",
+      "seconds": "$seconds"
+    },
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "fire_resistance",
+      "seconds": "$seconds"
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "flame",
+      "count": 45,
+      "spread": 1
+    },
+    {
+      "do": "sound",
+      "sound": "item.armor.equip_netherite"
+    }
+  ]
+}
