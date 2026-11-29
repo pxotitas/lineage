@@ -5,47 +5,137 @@
   "cooldown": 20,
   "bind": "SHIFT_RMB",
   "unlock": null,
-  "params": {"radius": 6, "seconds": 3},
+  "params": {
+    "radius": 6,
+    "seconds": 3
+  },
   "tree": [
     {
       "id": "lullaby_tempo",
       "name": "Quick Lullaby",
       "description": "Lullaby cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "lullaby.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "lullaby.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "lb_wide",
       "name": "Soft Echo",
       "description": "Lullaby reaches 1 block further per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["lullaby_tempo"],
-      "effects": [{"param": "lullaby.radius", "per_rank": 1}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "lullaby_tempo"
+      ],
+      "effects": [
+        {
+          "param": "lullaby.radius",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "lb_long",
       "name": "Deep Sleep",
       "description": "Lullaby lasts 1s longer per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["lullaby_tempo"],
-      "effects": [{"param": "lullaby.seconds", "per_rank": 1}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "lullaby_tempo"
+      ],
+      "effects": [
+        {
+          "param": "lullaby.seconds",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "lb_cap",
       "name": "Sandman",
       "description": "Lullaby cooldown -5s and gives you Regeneration I for 6s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["lb_wide", "lb_long"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "lb_wide",
+        "lb_long"
+      ],
       "level": 30,
       "cost": 2,
       "effects": [
-        {"param": "lullaby.cooldown", "per_rank": -5},
-        {"on_cast": "regeneration", "ability": "lullaby", "seconds": 6, "amplifier": 0}
+        {
+          "param": "lullaby.cooldown",
+          "per_rank": -5
+        },
+        {
+          "on_cast": "regeneration",
+          "ability": "lullaby",
+          "seconds": 6,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "lullaby_quickstep",
+      "name": "Quickstep",
+      "description": "Casting Lullaby grants Speed for 4s (higher rank increases the effect).",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        3
+      ],
+      "requires": [
+        "lb_wide"
+      ],
+      "level": 35,
+      "effects": [
+        {
+          "on_cast": "speed",
+          "ability": "lullaby",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "lullaby_ward",
+      "name": "Resonant Ward",
+      "description": "Casting Lullaby grants 1 heart of absorption per rank for 8s.",
+      "max": 2,
+      "cost": 2,
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "lb_long"
+      ],
+      "level": 40,
+      "effects": [
+        {
+          "on_cast": "absorption",
+          "ability": "lullaby",
+          "seconds": 8,
+          "per_rank": 2
+        }
       ]
     }
   ],
@@ -85,6 +175,10 @@
       "count": 6,
       "spread": 0.4
     },
-    {"do": "sound", "sound": "block.note_block.harp", "pitch": 0.6}
+    {
+      "do": "sound",
+      "sound": "block.note_block.harp",
+      "pitch": 0.6
+    }
   ]
 }
