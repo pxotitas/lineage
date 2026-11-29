@@ -12,40 +12,86 @@
       "name": "Quick Forge Burst",
       "description": "Forge Burst cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "forge_burst.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "forge_burst.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "burst_guard",
       "name": "Molten Guard",
       "description": "After Forge Burst, Resistance I for 4s per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["forge_burst_tempo"],
-      "effects": [{"on_cast": "resistance", "ability": "forge_burst", "seconds": 4, "amplifier": 0}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "forge_burst_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "resistance",
+          "ability": "forge_burst",
+          "seconds": 4,
+          "amplifier": 0
+        }
+      ]
     },
     {
       "id": "burst_haste",
       "name": "Smith's Pace",
       "description": "After Forge Burst, Haste II for 6s per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["forge_burst_tempo"],
-      "effects": [{"on_cast": "haste", "ability": "forge_burst", "seconds": 6, "amplifier": 1}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "forge_burst_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "haste",
+          "ability": "forge_burst",
+          "seconds": 6,
+          "amplifier": 1
+        }
+      ]
     },
     {
       "id": "burst_cap",
       "name": "Supernova",
       "description": "Forge Burst cooldown -4s and gives Strength I for 6s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["burst_guard", "burst_haste"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "burst_guard",
+        "burst_haste"
+      ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
-        {"param": "forge_burst.cooldown", "per_rank": -4},
-        {"on_cast": "strength", "ability": "forge_burst", "seconds": 6, "amplifier": 0}
+        {
+          "param": "forge_burst.cooldown",
+          "per_rank": -4
+        },
+        {
+          "on_cast": "strength",
+          "ability": "forge_burst",
+          "seconds": 6,
+          "amplifier": 0
+        }
       ]
     }
   ]

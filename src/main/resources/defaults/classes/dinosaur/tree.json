@@ -117,7 +117,7 @@
         "rend"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "damage": 0.2,
@@ -241,7 +241,7 @@
         "warm_blood"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "attribute": "max_health",
@@ -368,7 +368,7 @@
         "pounce_legs"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "cooldown": -0.12
@@ -384,7 +384,7 @@
       "name": "Unlock: Tail Swipe",
       "description": "Unlocks the Tail Swipe ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         0
@@ -399,7 +399,7 @@
       "name": "Unlock: Primal Roar",
       "description": "Unlocks the Primal Roar ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         8

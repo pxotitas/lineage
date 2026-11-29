@@ -27,7 +27,7 @@
     "boomerang",
     "phase_step"
   ],
-  "passive": "Your crossbow bolts deal 25% more damage. Gold ore drops extra gold.",
+  "passive": "Your crossbow never runs out of arrows. Bolts deal 25% more damage. Gold ore drops extra gold.",
   "weakness": "1 fewer heart.",
   "abilities": [
     "dynamite",

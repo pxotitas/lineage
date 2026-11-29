@@ -79,7 +79,7 @@
         "lb_long"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "lullaby.cooldown",

@@ -80,7 +80,7 @@
         "ww_speed"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "wall_walk.duration",

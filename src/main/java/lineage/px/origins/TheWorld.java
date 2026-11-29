@@ -72,7 +72,9 @@ public final class TheWorld extends OriginClass {
 
     @Override
     protected boolean cast(Player player, Profile profile) {
-        int level = profile.level();
+        // The ability reaches its intended cap at the soft cap; levels 31-60
+        // must not keep scaling the radius and duration past their documented maxima.
+        int level = Math.min(profile.level(), Profile.SOFT_CAP);
         double radius = MIN_RADIUS + (MAX_RADIUS - MIN_RADIUS) * (level - 1) / 29.0;
         int ticks = MIN_TICKS + (MAX_TICKS - MIN_TICKS) * (level - 1) / 29;
         double multiplier = profile.rank("road_roller") > 0 ? 1.25 : 1.0;

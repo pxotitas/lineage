@@ -80,7 +80,7 @@
         "hb_heal"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "hamon_breathing.duration",

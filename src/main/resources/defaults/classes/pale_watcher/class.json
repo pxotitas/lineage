@@ -1,7 +1,7 @@
 // Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "pale_watcher",
-  "name": "Pale Watcher",
+  "name": "Pale Guardian",
   "icon": "PALE_OAK_SAPLING",
   "behavior": "pale_watcher",
   "order": 150,
@@ -25,7 +25,7 @@
     "abyssal_sight",
     "amber"
   ],
-  "passive": "Strength I at night. Creakings leave you alone. Your blade grows from wood to netherite.",
+  "passive": "Strength I at night. Creakings leave you alone. When you strike another player, nearby Creakings turn on them. Your blade grows from wood to netherite.",
   "weakness": "Weakness I outdoors during the day.",
   "abilities": [
     "watchful_eye",

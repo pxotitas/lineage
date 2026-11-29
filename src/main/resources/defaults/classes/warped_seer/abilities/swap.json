@@ -80,7 +80,7 @@
         "sw_guard"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "swap.cooldown",

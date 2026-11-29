@@ -79,7 +79,7 @@
         "erase_exit"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "time_erase.duration",

@@ -79,7 +79,7 @@
         "dp_long"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "downpour.cooldown",

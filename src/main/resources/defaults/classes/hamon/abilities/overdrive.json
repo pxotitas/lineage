@@ -5,47 +5,93 @@
   "cooldown": 10,
   "bind": "F",
   "unlock": null,
-  "params": {"damage": 6, "cost": 30, "undead": 2},
+  "params": {
+    "damage": 6,
+    "cost": 30,
+    "undead": 2
+  },
   "tree": [
     {
       "id": "overdrive_tempo",
       "name": "Quick Sunlight Yellow Overdrive",
       "description": "Sunlight Yellow Overdrive cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "overdrive.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "overdrive.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "ov_power",
       "name": "Sunlight",
       "description": "Overdrive deals 1.5 more damage per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["overdrive_tempo"],
-      "effects": [{"param": "overdrive.damage", "per_rank": 1.5}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "overdrive_tempo"
+      ],
+      "effects": [
+        {
+          "param": "overdrive.damage",
+          "per_rank": 1.5
+        }
+      ]
     },
     {
       "id": "ov_cost",
       "name": "Efficient Breath",
       "description": "Overdrive costs 5 less Hamon per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["overdrive_tempo"],
-      "effects": [{"param": "overdrive.cost", "per_rank": -5}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "overdrive_tempo"
+      ],
+      "effects": [
+        {
+          "param": "overdrive.cost",
+          "per_rank": -5
+        }
+      ]
     },
     {
       "id": "ov_cap",
       "name": "Yellow Overdrive",
       "description": "Overdrive hurts the undead even more and gives Strength I for 4s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["ov_power", "ov_cost"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "ov_power",
+        "ov_cost"
+      ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
-        {"param": "overdrive.undead", "per_rank": 0.5},
-        {"on_cast": "strength", "ability": "overdrive", "seconds": 4, "amplifier": 0}
+        {
+          "param": "overdrive.undead",
+          "per_rank": 0.5
+        },
+        {
+          "on_cast": "strength",
+          "ability": "overdrive",
+          "seconds": 4,
+          "amplifier": 0
+        }
       ]
     }
   ]

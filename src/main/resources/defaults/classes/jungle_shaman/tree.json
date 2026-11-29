@@ -119,7 +119,7 @@
         "curare"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "damage": 0.2,
@@ -243,7 +243,7 @@
         "blast_ward"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "attribute": "max_health",
@@ -373,7 +373,7 @@
         "vine_catch"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "cooldown": -0.12
@@ -389,7 +389,7 @@
       "name": "Unlock: Vine Swing",
       "description": "Unlocks the Vine Swing ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         0
@@ -404,7 +404,7 @@
       "name": "Unlock: Poison Fog",
       "description": "Unlocks the Poison Fog ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         8

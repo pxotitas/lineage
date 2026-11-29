@@ -204,6 +204,33 @@ public final class PaleWatcher extends OriginClass {
         }
     }
 
+    // The Pale Guardian can turn nearby Creakings against the player they strike.
+    // Use Creaking.activate rather than Mob#setTarget: Paper exposes this specifically
+    // to engage the Creaking's own brain/attack state.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void rallyCreakings(EntityDamageByEntityEvent event) {
+        if (!(event.getDamager() instanceof Player attacker) || !is(attacker)
+                || !(event.getEntity() instanceof Player victim) || victim.isDead()
+                || (victim.getGameMode() != GameMode.SURVIVAL && victim.getGameMode() != GameMode.ADVENTURE)) {
+            return;
+        }
+        // Defer world mutation until after the damage event has finished dispatching.
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (!victim.isOnline() || victim.isDead()
+                    || (victim.getGameMode() != GameMode.SURVIVAL && victim.getGameMode() != GameMode.ADVENTURE)) {
+                return;
+            }
+            // Use the actual Creaking target API: Mob#setTarget does not engage its special brain.
+            for (Creaking creaking : victim.getLocation().getNearbyEntitiesByType(Creaking.class, 12)) {
+                if (creaking.isValid() && !creaking.isDead()) {
+                    // A Creaking may have been paused by the Guardian's protection passive.
+                    release(creaking);
+                    creaking.activate(victim);
+                }
+            }
+        });
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player player) || !is(player) || !(event.getEntity() instanceof LivingEntity target)) {

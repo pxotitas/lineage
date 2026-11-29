@@ -21,18 +21,24 @@ public final class WarpedSeer extends OriginClass {
 
     private boolean swap(Player player, Profile profile) {
         LivingEntity target = aimed(player, (int) param(player, "swap.range", 24));
-        if (target == null || target instanceof Player other && other.isInvulnerable()) {
+        if (target == null || target instanceof Player other && other.isMarkedInvulnerable()) {
             return false;
         }
         Location mine = player.getLocation();
         Location theirs = target.getLocation();
         mine.setDirection(theirs.toVector().subtract(mine.toVector()).multiply(-1));
         theirs.setDirection(mine.toVector().subtract(theirs.toVector()).multiply(-1));
+        if (!target.teleport(mine)) {
+            return false;
+        }
+        if (!player.teleport(theirs)) {
+            target.teleport(theirs);
+            return false;
+        }
+        player.setFallDistance(0);
+        target.setFallDistance(0);
         Fx.burst(mine.clone().add(0, 1, 0), Particle.PORTAL, 40, 0.4, 0.5);
         Fx.burst(theirs.clone().add(0, 1, 0), Particle.PORTAL, 40, 0.4, 0.5);
-        target.teleport(mine);
-        player.teleport(theirs);
-        player.setFallDistance(0);
         Fx.sound(theirs, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1.2f);
         Fx.sound(mine, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 0.8f);
         return true;

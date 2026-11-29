@@ -168,6 +168,17 @@ public final class TimeStop implements Listener {
         if (zones.containsKey(caster.getUniqueId()) || frozen(caster)) {
             return null;
         }
+        Location start = caster.getLocation();
+        // A frozen entity can belong to only one zone. Reject intersecting time stops
+        // rather than letting the first zone to end thaw entities still inside another.
+        for (Zone active : zones.values()) {
+            if (active.center.getWorld() == start.getWorld()) {
+                double reach = active.radius + radius;
+                if (active.center.distanceSquared(start) <= reach * reach) {
+                    return null;
+                }
+            }
+        }
         Zone zone = new Zone(caster, radius, duration, grace, multiplier, onEnd);
         zones.put(caster.getUniqueId(), zone);
         scan(zone);

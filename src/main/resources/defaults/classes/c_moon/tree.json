@@ -130,7 +130,7 @@
         "event_horizon"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "damage": 0.2,
@@ -264,7 +264,7 @@
         "anchor_point"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "attribute": "max_health",
@@ -399,7 +399,7 @@
         "tide_lock"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "cooldown": -0.1

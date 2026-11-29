@@ -120,7 +120,7 @@
         "wither_touch"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "lifesteal": 0.08,
@@ -244,7 +244,7 @@
         "cold_flesh"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "attribute": "max_health",
@@ -375,7 +375,7 @@
         "grave_fall"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "cooldown": -0.12
@@ -387,7 +387,7 @@
       "name": "Unlock: Bone Spear",
       "description": "Unlocks the Bone Spear ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         0
@@ -402,7 +402,7 @@
       "name": "Unlock: Corpse Explosion",
       "description": "Unlocks the Corpse Explosion ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         8

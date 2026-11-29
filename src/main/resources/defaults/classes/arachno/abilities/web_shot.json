@@ -12,40 +12,86 @@
       "name": "Quick Web Shot",
       "description": "Web Shot cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "web_shot.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "web_shot.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "web_rush",
       "name": "Silk Rush",
       "description": "After Web Shot, Speed I for 4s per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["web_shot_tempo"],
-      "effects": [{"on_cast": "speed", "ability": "web_shot", "seconds": 4, "amplifier": 0}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "web_shot_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "speed",
+          "ability": "web_shot",
+          "seconds": 4,
+          "amplifier": 0
+        }
+      ]
     },
     {
       "id": "web_bite",
       "name": "Ambush",
       "description": "After Web Shot, Strength I for 3s per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["web_shot_tempo"],
-      "effects": [{"on_cast": "strength", "ability": "web_shot", "seconds": 3, "amplifier": 0}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "web_shot_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "strength",
+          "ability": "web_shot",
+          "seconds": 3,
+          "amplifier": 0
+        }
+      ]
     },
     {
       "id": "web_cap",
       "name": "Spider Queen",
       "description": "Web Shot cooldown -3s and gives 2 hearts of absorption.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["web_rush", "web_bite"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "web_rush",
+        "web_bite"
+      ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
-        {"param": "web_shot.cooldown", "per_rank": -3},
-        {"on_cast": "absorption", "ability": "web_shot", "seconds": 10, "amount": 4}
+        {
+          "param": "web_shot.cooldown",
+          "per_rank": -3
+        },
+        {
+          "on_cast": "absorption",
+          "ability": "web_shot",
+          "seconds": 10,
+          "amount": 4
+        }
       ]
     }
   ]

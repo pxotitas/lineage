@@ -80,7 +80,7 @@
         "gf_pull"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "gravity_field.duration",
