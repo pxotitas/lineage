@@ -262,3 +262,58 @@ I inspected the current Java behavior classes, not only the class descriptions. 
 6. VFX packs for gravity, time stop/erase, Hamon, Spin, rain, ice, fire, lightning, sculk, spores, roots, webs, sand and sonic attacks.
 
 The model integration must not globally replace vanilla entities or alter Lineage gameplay. Bindings should be scoped to the exact player/entity UUID and cleaned up when the ability ends, the entity dies/unloads, the player changes class, or either plugin disables.
+
+
+## JoJo-specific source and variant audit
+
+### A server-side Stand pack exists, but its assets are not reusable
+
+- Reference: https://www.minecraftresources.info/project/stands
+- The project advertises 22 animated Stands that follow players on a normal Paper server, without client mods. It lists The World, King Crimson, Killer Queen, Crazy Diamond, Weather Report, Purple Haze, Echoes Act 3, Gold Experience Requiem and other Stands.
+- It uses BetterModel, not RP Engine, and requires Paper 26.3 / Java 25.
+- Its listing explicitly marks the project **All Rights Reserved**. The author says the models and skins came from their own earlier Forge mod and were created by them.
+- Status: excellent architecture/visual reference for the desired “Stand follows the player and appears during combat” experience, but **do not copy, extract or redistribute its models, skins or code** without separate written permission.
+
+### JoJo project leads reviewed
+
+- SVM JoJo (MIT listing): https://modrinth.com/datapack/svm-jojo — six listed Stands including The World, King Crimson, Killer Queen and Weather Report; targets older Minecraft versions. Treat as a reference until the resource pack's file provenance and rights are checked.
+- Stone Block Crusaders (MIT listing): https://modrinth.com/datapack/jojo-stone-block-crusaders — 16 Part 3 Stands and a required resource pack, currently targeting 1.21.11. Treat as a visual reference until actual model files and rights are checked.
+- JCraft: Eyes of Ender: https://github.com/JCraft-EoE/jcraft-eoe — source is public, but the repository explicitly states that its code is all rights reserved. Do not reuse its models/code without permission.
+- JoJo's Bizarre Survival: https://github.com/Novarch129/JoJo-s-Bizarre-Survival — README lists many Stands and Acts, but this is a reference lead only; the actual asset licenses and redistribution permissions have not been cleared.
+- ARR resources and fan packs remain reference-only. A datapack's MIT software license does not automatically establish that every included derivative JoJo model can be redistributed as a separate server resource pack.
+
+### Variant ledger — keep separate model IDs
+
+The following are separate inventory entries, not skins silently folded into a base model:
+
+| Base Lineage / new class | Separate model or visual entry | Classification |
+|---|---|---|
+| The World | The World (base) | Base Stand |
+| The World | The World Over Heaven | Alternate / non-canon game form; keep separate if included |
+| King Crimson | King Crimson (base) | Base Stand |
+| King Crimson | Epitaph | Forehead/secondary visual component and prediction effect; not a second full Stand body |
+| November Rain | November Rain (base) | Base Stand; do not invent an evolution |
+| C-Moon | C-Moon | Base form |
+| Made in Heaven | Made in Heaven | Separate evolution from C-Moon, not a reskin |
+| Hamon | Hamon aura / Overdrive / Zoom Punch visuals | Technique VFX, not a Stand body |
+| Spin | Steel Ball / Golden Spin | Projectile and technique VFX, not a Stand body |
+| Echoes | Echoes Act 1, Act 2, Act 3 | Three distinct body models |
+| Crazy Diamond | Crazy Diamond | Base Stand |
+| Killer Queen | Killer Queen | Base Stand |
+| Killer Queen | Sheer Heart Attack | Separate autonomous sub-unit model |
+| Killer Queen | Bites the Dust | Separate ability/visual entry; not automatically a second full body |
+| Purple Haze | Purple Haze | Base Stand |
+| Purple Haze | Purple Haze Distortion | Alternate novel form; separate model |
+| Weather Report | Weather Report | Base Stand |
+| Weather Report | Heavy Weather | Separate alternate form/evolution |
+| Soft & Wet | Soft & Wet | Base Stand |
+| Soft & Wet | Go Beyond bubbles | Separate ability projectile/effect; not automatically a second full body |
+
+**Requiem rule:** none of the currently selected base Stand classes has a canonical Requiem body form in the source material. I will not invent “Requiem” versions for them. Gold Experience Requiem belongs to a Stand not in the approved Lineage scope, so it is not being added as a seventh new class. If a fan-made/non-canon Requiem variant is desired, it must be clearly labeled as such rather than presented as canon.
+
+## Immediate next candidate checks
+
+- Get the individual Razorclaw Raptor listing and verify its exact generic/GeckoLib/Bedrock format, bone count, animation names and CC BY terms. If it is not a generic Blockbench file, test conversion before selection.
+- Compare Razorclaw Raptor against the free CC BY Tricrest Horned Dino and Warplated Rex; do not select solely by title.
+- Inspect actual downloadable previews for Better Creaking, Cellar Spider Giant, Ironshod Charger, Bogstride Toad and Skeleton Lord in Blockbench, then test the exact files in RP Engine.
+- Search for a low-bone humanoid generic Blockbench rig for original Stand silhouettes. Do not adopt any JoJo-specific ARR pack as a shortcut.
