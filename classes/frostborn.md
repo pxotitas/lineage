@@ -25,7 +25,7 @@ Recarga: 15s. Segure o Glacier Axe e aperte a tecla de trocar de mão (F).
 
 ## Glacier Axe
 
-Machado de ferro, de diamante a partir do nível 20. Afiação I a V.
+Machado de ferro, de diamante a partir do nível 20. Sharpness I a V.
 
 ## Árvore de skills
 

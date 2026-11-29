@@ -25,7 +25,7 @@ Recarga: 10s. Segure o Tidecaller's Trident e aperte a tecla de trocar de mão (
 
 ## Tidecaller's Trident
 
-Tridente com Lealdade III. Empalamento I a V, Tidecaller I, Tidecaller II a partir do nível 15.
+Tridente com Loyalty III. Impaling I a V, Tidecaller I, Tidecaller II a partir do nível 15.
 
 ## Árvore de skills
 

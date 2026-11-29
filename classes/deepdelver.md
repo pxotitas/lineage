@@ -25,7 +25,7 @@ Recarga: 18s. Segure o Delver's Pick e aperte a tecla de trocar de mão (F).
 
 ## Delver's Pick
 
-Picareta de ferro, de diamante a partir do nível 20. Eficiência I a V, Vein Seeker I, II no 10 e III no 20.
+Picareta de ferro, de diamante a partir do nível 20. Efficiency I a V, Vein Seeker I, II no 10 e III no 20.
 
 ## Árvore de skills
 
@@ -37,7 +37,7 @@ Picareta de ferro, de diamante a partir do nível 20. Eficiência I a V, Vein Se
 ### Forge
 
 - **Sturdy** (3 ranks): 20% de chance por rank das ferramentas não gastarem durabilidade.
-- **Tempered** (1 rank): Sua picareta ganha +1 de Eficiência. Precisa de Sturdy.
+- **Tempered** (1 rank): Sua picareta ganha +1 de Efficiency. Precisa de Sturdy.
 
 ### Quake
 

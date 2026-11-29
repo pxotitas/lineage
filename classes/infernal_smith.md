@@ -25,7 +25,7 @@ Recarga: 16s. Segure o Bastion Axe e aperte a tecla de trocar de mão (F).
 
 ## Bastion Axe
 
-Machado de ouro, de netherite a partir do nível 20. Afiação I a V, Aspecto Flamejante I, II a partir do nível 15.
+Machado de ouro, de netherite a partir do nível 20. Sharpness I a V, Fire Aspect I, II a partir do nível 15.
 
 ## Árvore de skills
 
@@ -37,7 +37,7 @@ Machado de ouro, de netherite a partir do nível 20. Afiação I a V, Aspecto Fl
 ### Forge
 
 - **Hot Hands** (3 ranks): 15% de chance por rank dos blocos minerados saírem fundidos.
-- **Masterwork** (1 rank): Seu machado ganha +1 de Afiação. Precisa de Hot Hands.
+- **Masterwork** (1 rank): Seu machado ganha +1 de Sharpness. Precisa de Hot Hands.
 
 ### Bastion
 

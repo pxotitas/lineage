@@ -25,7 +25,7 @@ Recarga: 8s. Segure o Katana e aperte a tecla de trocar de mão (F).
 
 ## Katana
 
-Espada de netherite. Afiação III no nível 1, subindo até Afiação VIII no nível 30.
+Espada de netherite. Sharpness III no nível 1, subindo até Sharpness VIII no nível 30.
 
 ## Árvore de skills
 
