@@ -57,7 +57,12 @@ public final class CMoon extends OriginClass {
         Damage.deal(target, param(player, "gravity_inversion.damage", 4), player);
         int ticks = (int) Math.round(param(player, "gravity_inversion.duration", 2) * 20);
         target.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, ticks, (int) param(player, "gravity_inversion.strength", 3)));
-        Fx.dustRing(target.getLocation().add(0, 0.1, 0), 0.8, MOON, 1.2f, 16);
+        Location impact = target.getLocation();
+        Fx.dustRing(impact.clone().add(0, 0.1, 0), 0.8, MOON, 1.2f, 20);
+        Fx.ring(impact.clone().add(0, target.getHeight() + 0.35, 0), 0.65, Particle.END_ROD, 18);
+        Fx.line(impact.clone().add(0, 0.2, 0), impact.clone().add(0, target.getHeight() + 1.1, 0),
+                Particle.END_ROD, 0.18);
+        Fx.burst(impact.clone().add(0, target.getHeight() + 0.6, 0), Particle.REVERSE_PORTAL, 18, 0.25, 0.04);
         Fx.sound(target.getLocation(), Sound.ENTITY_SHULKER_SHOOT, 1f, 0.6f);
         return true;
     }
@@ -78,7 +83,12 @@ public final class CMoon extends OriginClass {
                     return;
                 }
                 Location center = player.getLocation().add(0, 1, 0);
-                Fx.dustRing(center, radius * left / Math.max(1.0, ticks / 5.0), MOON, 1f, 24);
+                double currentRadius = radius * left / Math.max(1.0, ticks / 5.0);
+                Fx.dustRing(center, currentRadius, MOON, 1f, 28);
+                if (left % 2 == 0) {
+                    Fx.ring(center.clone().add(0, 0.65, 0), currentRadius * 0.72, Particle.END_ROD, 16);
+                    Fx.burst(center, Particle.REVERSE_PORTAL, 5, 0.3, 0.02);
+                }
                 for (Entity entity : center.getWorld().getNearbyEntities(center, radius, radius, radius)) {
                     if (entity instanceof Item || Powers.foe(player, entity)) {
                         Vector toward = center.toVector().subtract(entity.getLocation().toVector());
@@ -121,7 +131,12 @@ public final class CMoon extends OriginClass {
                 player.setVelocity(player.getVelocity().setY(0.28));
             }
             if (player.getTicksLived() % 4 == 0) {
-                Fx.dust(player.getLocation(), MOON, 0.8f, 3, 0.3);
+                Location trail = player.getLocation();
+                Fx.dust(trail, MOON, 0.9f, 4, 0.3);
+                Fx.burst(trail.clone().add(0, 0.15, 0), Particle.END_ROD, 2, 0.18, 0.01);
+                if (player.getTicksLived() % 12 == 0) {
+                    Fx.dustRing(trail.clone().add(0, 0.08, 0), 0.65, MOON, 1f, 16);
+                }
             }
         }
     }

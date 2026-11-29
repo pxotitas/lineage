@@ -1,18 +1,38 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "jungle_shaman",
   "name": "Jungle Shaman",
   "icon": "JUNGLE_SAPLING",
   "behavior": "jungle_shaman",
   "order": 120,
-  "kit": {"material": "CROSSBOW", "name": "Blowpipe"},
+  "kit": {
+    "material": "CROSSBOW",
+    "name": "Blowpipe"
+  },
   "kitless": false,
-  "description": ["A spirit-speaker of the deep jungle, quick in the canopy."],
-  "homeland": {"type": "surface", "label": "Jungle", "biomes": ["jungle", "bamboo_jungle"]},
-  "affinities": ["seeker", "amber", "harvest"],
+  "description": [
+    "A spirit-speaker of the deep jungle, quick in the canopy."
+  ],
+  "homeland": {
+    "type": "surface",
+    "label": "Jungle",
+    "biomes": [
+      "jungle",
+      "bamboo_jungle"
+    ]
+  },
+  "affinities": [
+    "seeker",
+    "amber",
+    "harvest"
+  ],
   "passive": "Your blowpipe darts poison. Jump Boost in jungles, no fall damage on leaves. Starts with a parrot.",
   "weakness": "Explosions deal 50% more damage.",
-  "abilities": ["spirit_totem"],
+  "abilities": [
+    "spirit_totem",
+    "vine_swing",
+    "poison_fog"
+  ],
   "params": {},
   "effects": []
 }

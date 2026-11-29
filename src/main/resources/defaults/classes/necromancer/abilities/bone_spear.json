@@ -1,0 +1,156 @@
+{
+  "id": "bone_spear",
+  "name": "Bone Spear",
+  "description": "Launch a piercing bone projectile toward your target.",
+  "cooldown": 16,
+  "bind": "SHIFT_RMB",
+  "unlock": "unlock_bone_spear",
+  "kitless": null,
+  "params": {
+    "speed": 2.0,
+    "range": 18,
+    "damage": 7
+  },
+  "tree": [
+    {
+      "id": "bone_spear_cooldown",
+      "name": "Quick Bone Spear",
+      "description": "Bone Spear cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "bone_spear.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "bone_spear_branch_a",
+      "name": "Greater Bone Spear",
+      "description": "Range +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "bone_spear_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "bone_spear.range",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "bone_spear_branch_b",
+      "name": "Focused Bone Spear",
+      "description": "Damage +2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "bone_spear_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "bone_spear.damage",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "bone_spear_branch_a_plus",
+      "name": "Deep Bone Spear",
+      "description": "Further improve range by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "bone_spear_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "bone_spear.range",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "bone_spear_branch_b_plus",
+      "name": "Refined Bone Spear",
+      "description": "Further improve damage by 2 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "bone_spear_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "bone_spear.damage",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "bone_spear_mastery",
+      "name": "Bone Spear Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "bone_spear_branch_a_plus",
+        "bone_spear_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "bone_spear.range",
+          "per_rank": 2
+        },
+        {
+          "param": "bone_spear.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "projectile",
+      "entity": "arrow",
+      "speed": "$speed"
+    },
+    {
+      "do": "damage",
+      "target": "aimed",
+      "range": "$range",
+      "amount": "$damage",
+      "optional": true
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "soul",
+      "count": 20,
+      "spread": 0.5
+    }
+  ]
+}

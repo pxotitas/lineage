@@ -5,7 +5,10 @@
       "name": "Steeped",
       "description": "Potions you drink last another 15% per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
       "effects": []
     },
@@ -14,26 +17,52 @@
       "name": "Bog Hex",
       "description": "+5% damage per rank against monsters.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["steeped"],
-      "effects": [{"damage": 0.05, "vs": "monster"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "steeped"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "vs": "monster"
+        }
+      ]
     },
     {
       "id": "venom_wand",
       "name": "Venom Wand",
       "description": "+0.5 attack damage per rank while holding the wand.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["steeped"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "steeped"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "restorative",
       "name": "Restorative",
       "description": "Drinking a potion heals 2 hearts.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["venom_wand"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "venom_wand"
+      ],
       "effects": []
     },
     {
@@ -41,66 +70,131 @@
       "name": "Blight",
       "description": "Wand hits have a 8% chance per rank to apply Weakness for 3s.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["restorative"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "restorative"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "weakness", "seconds": 3, "per_rank": 0.08, "with": "kit"}]
+      "effects": [
+        {
+          "on_hit": "weakness",
+          "seconds": 3,
+          "per_rank": 0.08,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "cauldron",
       "name": "Cauldron",
       "description": "Kills heal 1 heart per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["restorative"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "restorative"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "heal", "per_rank": 2}]
+      "effects": [
+        {
+          "on_kill": "heal",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "plague",
       "name": "Plague",
       "description": "+25% damage against undead.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["blight"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "blight"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.25, "vs": "undead"}]
+      "effects": [
+        {
+          "damage": 0.25,
+          "vs": "undead"
+        }
+      ]
     },
     {
       "id": "spreading_rot",
       "name": "Spreading Rot",
       "description": "Hex radius +1 per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "hex.radius", "per_rank": 1}]
+      "effects": [
+        {
+          "param": "hex.radius",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "mudguard",
       "name": "Mudguard",
       "description": "+1 armor per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["spreading_rot"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "spreading_rot"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "toad_skin",
       "name": "Toad Skin",
       "description": "+1 max health per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["spreading_rot"],
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "spreading_rot"
+      ],
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "wither_hex",
       "name": "Withering Hex",
       "description": "Hex also applies Wither.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["toad_skin"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "toad_skin"
+      ],
       "effects": []
     },
     {
@@ -108,38 +202,74 @@
       "name": "Antidote",
       "description": "Take 12% less poison and magic damage per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["wither_hex"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "wither_hex"
+      ],
       "level": 20,
-      "effects": [{"resist": "poison|magic", "per_rank": 0.12}]
+      "effects": [
+        {
+          "resist": "poison|magic",
+          "per_rank": 0.12
+        }
+      ]
     },
     {
       "id": "grimoire",
       "name": "Grimoire",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["wither_hex"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "wither_hex"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "coven",
       "name": "Coven",
       "description": "+4 max health and Regeneration in swamps.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["antidote"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "antidote"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "regeneration", "when": "homeland"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 4
+        },
+        {
+          "potion": "regeneration",
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "witch_sight",
       "name": "Witch Sight",
       "description": "Night Vision at night.",
       "max": 1,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +278,52 @@
       "name": "Slime Bounce",
       "description": "Take 15% less fall damage per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["witch_sight"],
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "witch_sight"
+      ],
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "swamp_stride",
       "name": "Swamp Stride",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["witch_sight"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "witch_sight"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "bog_walk",
       "name": "Bog Walk",
       "description": "Speed II in swamps.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["swamp_stride"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "swamp_stride"
+      ],
       "effects": []
     },
     {
@@ -175,31 +331,91 @@
       "name": "Lily Pad",
       "description": "+15% water movement per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["bog_walk"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "bog_walk"
+      ],
       "level": 20,
-      "effects": [{"attribute": "water_movement_efficiency", "per_rank": 0.15}]
+      "effects": [
+        {
+          "attribute": "water_movement_efficiency",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "frog_leap",
       "name": "Frog Leap",
       "description": "+5% jump strength per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["bog_walk"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "bog_walk"
+      ],
       "level": 25,
-      "effects": [{"attribute": "jump_strength", "per_rank": 0.05, "op": "multiply"}]
+      "effects": [
+        {
+          "attribute": "jump_strength",
+          "per_rank": 0.05,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "hag",
       "name": "Old Hag",
       "description": "All cooldowns -12%.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["lily_pad"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "lily_pad"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.12}]
+      "effects": [
+        {
+          "cooldown": -0.12
+        }
+      ]
+    },
+    {
+      "id": "unlock_brew_toss",
+      "name": "Unlock: Brew Toss",
+      "description": "Unlocks the Brew Toss ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "brew_toss",
+      "effects": []
+    },
+    {
+      "id": "unlock_toad_hex",
+      "name": "Unlock: Toad Hex",
+      "description": "Unlocks the Toad Hex ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "toad_hex",
+      "effects": []
     }
   ]
 }

@@ -5,35 +5,68 @@
       "name": "Chronos",
       "description": "Za Warudo cooldown -10s per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
-      "effects": [{"param": "za_warudo.cooldown", "per_rank": -10}]
+      "effects": [
+        {
+          "param": "za_warudo.cooldown",
+          "per_rank": -10
+        }
+      ]
     },
     {
       "id": "stand_rush",
       "name": "Stand Rush",
       "description": "+4% attack speed per rank.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["chronos"],
-      "effects": [{"attribute": "attack_speed", "per_rank": 0.04, "op": "multiply"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "chronos"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_speed",
+          "per_rank": 0.04,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "muda",
       "name": "MUDA",
       "description": "+5% damage per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["chronos"],
-      "effects": [{"damage": 0.05}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "chronos"
+      ],
+      "effects": [
+        {
+          "damage": 0.05
+        }
+      ]
     },
     {
       "id": "counterpart",
       "name": "Counterpart",
       "description": "You can move for 2s inside another World's stopped time.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["muda"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "muda"
+      ],
       "effects": []
     },
     {
@@ -41,38 +74,72 @@
       "name": "Vampire Fang",
       "description": "Hits have a 6% chance per rank to apply Weakness for 3s.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["counterpart"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "counterpart"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "weakness", "seconds": 3, "per_rank": 0.06}]
+      "effects": [
+        {
+          "on_hit": "weakness",
+          "seconds": 3,
+          "per_rank": 0.06
+        }
+      ]
     },
     {
       "id": "blood_feast",
       "name": "Blood Feast",
       "description": "Kills heal 1 heart per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["counterpart"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "counterpart"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "heal", "per_rank": 2}]
+      "effects": [
+        {
+          "on_kill": "heal",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "wryyy",
       "name": "WRYYY",
       "description": "+20% damage at night.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["vampire_fang"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "vampire_fang"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.2, "when": "night"}]
+      "effects": [
+        {
+          "damage": 0.2,
+          "when": "night"
+        }
+      ]
     },
     {
       "id": "knife_barrage",
       "name": "Knife Barrage",
       "description": "Swinging your blade in stopped time throws 1 knife per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +148,51 @@
       "name": "Sunshade",
       "description": "Take 10% less fire damage per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["knife_barrage"],
-      "effects": [{"resist": "fire", "per_rank": 0.1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "knife_barrage"
+      ],
+      "effects": [
+        {
+          "resist": "fire",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "undying",
       "name": "Undying",
       "description": "+1 max health per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["knife_barrage"],
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "knife_barrage"
+      ],
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "road_roller",
       "name": "Road Roller",
       "description": "Damage dealt in stopped time lands 25% harder.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["undying"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "undying"
+      ],
       "effects": []
     },
     {
@@ -108,38 +200,74 @@
       "name": "Stone Mask",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["road_roller"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "road_roller"
+      ],
       "level": 20,
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "diary",
       "name": "Diary",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["road_roller"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "road_roller"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "heaven_body",
       "name": "Body of Heaven",
       "description": "+6 max health and Resistance I at night.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["dio_skin"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "dio_skin"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 6}, {"potion": "resistance", "when": "night"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 6
+        },
+        {
+          "potion": "resistance",
+          "when": "night"
+        }
+      ]
     },
     {
       "id": "blood_drain",
       "name": "Blood Drain",
       "description": "Melee hits heal another 5% of the damage per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +276,53 @@
       "name": "Stand Reach",
       "description": "+0.5 entity reach per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["blood_drain"],
-      "effects": [{"attribute": "entity_interaction_range", "per_rank": 0.5}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "blood_drain"
+      ],
+      "effects": [
+        {
+          "attribute": "entity_interaction_range",
+          "per_rank": 0.5
+        }
+      ]
     },
     {
       "id": "vampire_step",
       "name": "Vampire Step",
       "description": "+3% movement speed per rank at night.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["blood_drain"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply", "when": "night"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "blood_drain"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply",
+          "when": "night"
+        }
+      ]
     },
     {
       "id": "night_lord",
       "name": "Night Lord",
       "description": "Strength I at night.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["vampire_step"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "vampire_step"
+      ],
       "effects": []
     },
     {
@@ -175,31 +330,90 @@
       "name": "Levitate",
       "description": "Take 15% less fall damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["night_lord"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "night_lord"
+      ],
       "level": 20,
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "the_world_over",
       "name": "Over Heaven",
       "description": "+1 luck per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["night_lord"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "night_lord"
+      ],
       "level": 25,
-      "effects": [{"attribute": "luck", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "luck",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "time_master",
       "name": "Time Master",
       "description": "All cooldowns -10%.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["levitate"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "levitate"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.1}]
+      "effects": [
+        {
+          "cooldown": -0.1
+        }
+      ]
+    },
+    {
+      "id": "unlock_knife_throw",
+      "name": "Unlock: Knife Throw",
+      "description": "Unlocks the Knife Throw ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "knife_throw",
+      "effects": []
+    },
+    {
+      "id": "unlock_road_roller",
+      "name": "Unlock: Road Roller",
+      "description": "Unlocks the Road Roller ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "road_roller",
+      "effects": []
     }
   ]
 }

@@ -1,18 +1,37 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "world",
   "name": "The World",
   "icon": "CLOCK",
   "behavior": "world",
   "order": 170,
-  "kit": {"material": "IRON_SWORD", "name": "Vampire's Knife"},
+  "kit": {
+    "material": "IRON_SWORD",
+    "name": "Vampire's Knife"
+  },
   "kitless": true,
-  "description": ["A vampire lord who learned to seize the seconds themselves."],
-  "homeland": {"type": "surface", "label": "Dark Forest", "biomes": ["dark_forest"]},
-  "affinities": ["recall", "momentum", "phase_step"],
+  "description": [
+    "A vampire lord who learned to seize the seconds themselves."
+  ],
+  "homeland": {
+    "type": "surface",
+    "label": "Dark Forest",
+    "biomes": [
+      "dark_forest"
+    ]
+  },
+  "affinities": [
+    "recall",
+    "momentum",
+    "phase_step"
+  ],
   "passive": "Regeneration I at night. Melee hits heal you for 10% of the damage.",
   "weakness": "Weakness I in direct sunlight.",
-  "abilities": ["za_warudo"],
+  "abilities": [
+    "za_warudo",
+    "knife_throw",
+    "road_roller"
+  ],
   "params": {},
   "effects": []
 }

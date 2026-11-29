@@ -81,6 +81,9 @@ public final class TheWorld extends OriginClass {
         if (zone == null) {
             return false;
         }
+        Fx.dustRing(center.clone().add(0, 0.12, 0), 1.1, org.bukkit.Color.fromRGB(255, 205, 65), 1.5f, 28);
+        Fx.ring(center.clone().add(0, 1.2, 0), 1.4, Particle.END_ROD, 24);
+        Fx.burst(center.clone().add(0, 1, 0), Particle.REVERSE_PORTAL, 28, 0.55, 0.05);
         Fx.sound(center, Sound.BLOCK_BELL_USE, 2f, 0.5f);
         Fx.sound(center, Sound.BLOCK_BEACON_DEACTIVATE, 2f, 0.6f);
         player.showTitle(Title.title(Component.text("THE WORLD", NamedTextColor.GOLD, TextDecoration.BOLD),
@@ -90,6 +93,7 @@ public final class TheWorld extends OriginClass {
         }
         wave(center, radius);
         new BukkitRunnable() {
+            int pulse;
             @Override
             public void run() {
                 TimeStop.Zone active = timeStop.zone(player);
@@ -99,6 +103,14 @@ public final class TheWorld extends OriginClass {
                 }
                 player.sendActionBar(Text.plain("⏸ Time stopped · " + String.format("%.1f", active.remaining() / 20.0) + "s",
                         NamedTextColor.GOLD));
+                if (++pulse % 3 == 0) {
+                    Location aura = player.getLocation();
+                    Fx.dust(aura.clone().add(0, 1, 0), org.bukkit.Color.fromRGB(255, 205, 65), 1.2f, 5, 0.32);
+                    Fx.burst(aura.clone().add(0, 1.2, 0), Particle.END_ROD, 3, 0.28, 0.01);
+                }
+                if (pulse % 10 == 0) {
+                    Fx.dustRing(player.getLocation().add(0, 0.1, 0), 0.85, org.bukkit.Color.fromRGB(255, 205, 65), 1f, 20);
+                }
             }
         }.runTaskTimer(plugin, 2L, 2L);
         return true;

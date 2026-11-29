@@ -1,0 +1,161 @@
+{
+  "id": "cave_in",
+  "name": "Cave-In",
+  "description": "A shockwave erupts from the ground, damaging and launching nearby enemies.",
+  "cooldown": 20,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_cave_in",
+  "kitless": null,
+  "params": {
+    "radius": 6,
+    "damage": 8,
+    "power": 1.1
+  },
+  "tree": [
+    {
+      "id": "cave_in_cooldown",
+      "name": "Quick Cave-In",
+      "description": "Cave-In cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "cave_in.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "cave_in_branch_a",
+      "name": "Greater Cave-In",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "cave_in_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "cave_in.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "cave_in_branch_b",
+      "name": "Focused Cave-In",
+      "description": "Power +0.2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "cave_in_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "cave_in.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cave_in_branch_a_plus",
+      "name": "Deep Cave-In",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "cave_in_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "cave_in.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "cave_in_branch_b_plus",
+      "name": "Refined Cave-In",
+      "description": "Further improve power by 0.2 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "cave_in_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "cave_in.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cave_in_mastery",
+      "name": "Cave-In Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "cave_in_branch_a_plus",
+        "cave_in_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "cave_in.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "cave_in.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "damage",
+      "target": "area",
+      "radius": "$radius",
+      "amount": "$damage"
+    },
+    {
+      "do": "launch",
+      "target": "area",
+      "radius": "$radius",
+      "power": "$power",
+      "up": 0.8
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "block",
+      "count": 70,
+      "spread": 2
+    },
+    {
+      "do": "sound",
+      "sound": "entity.iron_golem.attack"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "entangling_roots",
+  "name": "Entangling Roots",
+  "description": "Roots seize nearby enemies, slowing and weakening them.",
+  "cooldown": 16,
+  "bind": "SHIFT_RMB",
+  "unlock": "unlock_entangling_roots",
+  "kitless": null,
+  "params": {
+    "radius": 6,
+    "seconds": 5,
+    "amplifier": 1
+  },
+  "tree": [
+    {
+      "id": "entangling_roots_cooldown",
+      "name": "Quick Entangling Roots",
+      "description": "Entangling Roots cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "entangling_roots.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "entangling_roots_branch_a",
+      "name": "Greater Entangling Roots",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "entangling_roots_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "entangling_roots.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "entangling_roots_branch_b",
+      "name": "Focused Entangling Roots",
+      "description": "Seconds +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "entangling_roots_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "entangling_roots.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "entangling_roots_branch_a_plus",
+      "name": "Deep Entangling Roots",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "entangling_roots_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "entangling_roots.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "entangling_roots_branch_b_plus",
+      "name": "Refined Entangling Roots",
+      "description": "Further improve seconds by 1 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "entangling_roots_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "entangling_roots.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "entangling_roots_mastery",
+      "name": "Entangling Roots Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "entangling_roots_branch_a_plus",
+        "entangling_roots_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "entangling_roots.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "entangling_roots.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "effect": "slowness",
+      "seconds": "$seconds",
+      "amplifier": 2
+    },
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "effect": "weakness",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "happy_villager",
+      "count": 35,
+      "spread": 2
+    },
+    {
+      "do": "sound",
+      "sound": "block.grass.break"
+    }
+  ]
+}

@@ -1,18 +1,38 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "sculk_warden",
   "name": "Sculk Warden",
   "icon": "SCULK_SHRIEKER",
   "behavior": "sculk_warden",
   "order": 80,
-  "kit": {"material": "IRON_SWORD", "name": "Echo Blade"},
+  "kit": {
+    "material": "IRON_SWORD",
+    "name": "Echo Blade"
+  },
   "kitless": false,
-  "description": ["A listener from the deep dark. The sculk knows you as one of its own."],
-  "homeland": {"type": "cave", "label": "Deep Dark", "y": -48, "biomes": ["deep_dark"]},
-  "affinities": ["echo_strike", "abyssal_sight", "featherstep"],
+  "description": [
+    "A listener from the deep dark. The sculk knows you as one of its own."
+  ],
+  "homeland": {
+    "type": "cave",
+    "label": "Deep Dark",
+    "y": -48,
+    "biomes": [
+      "deep_dark"
+    ]
+  },
+  "affinities": [
+    "echo_strike",
+    "abyssal_sight",
+    "featherstep"
+  ],
   "passive": "You never trigger sculk and Darkness can't affect you.",
   "weakness": "Slowness I in direct sunlight.",
-  "abilities": ["sonic_shriek"],
+  "abilities": [
+    "sonic_shriek",
+    "echolocate",
+    "sculk_grasp"
+  ],
   "params": {},
   "effects": []
 }

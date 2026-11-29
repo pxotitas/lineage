@@ -1,0 +1,162 @@
+{
+  "id": "primal_roar",
+  "name": "Primal Roar",
+  "description": "Terrify nearby enemies, leaving them weak and slow.",
+  "cooldown": 22,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_primal_roar",
+  "kitless": null,
+  "params": {
+    "radius": 9,
+    "seconds": 5
+  },
+  "tree": [
+    {
+      "id": "primal_roar_cooldown",
+      "name": "Quick Primal Roar",
+      "description": "Primal Roar cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "primal_roar.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "primal_roar_branch_a",
+      "name": "Greater Primal Roar",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "primal_roar_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "primal_roar.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "primal_roar_branch_b",
+      "name": "Focused Primal Roar",
+      "description": "Seconds +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "primal_roar_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "primal_roar.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "primal_roar_branch_a_plus",
+      "name": "Deep Primal Roar",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "primal_roar_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "primal_roar.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "primal_roar_branch_b_plus",
+      "name": "Refined Primal Roar",
+      "description": "Further improve seconds by 1 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "primal_roar_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "primal_roar.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "primal_roar_mastery",
+      "name": "Primal Roar Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "primal_roar_branch_a_plus",
+        "primal_roar_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "primal_roar.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "primal_roar.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "effect": "weakness",
+      "seconds": "$seconds",
+      "amplifier": 1
+    },
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "effect": "slowness",
+      "seconds": "$seconds"
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "sonic_boom",
+      "count": 1,
+      "spread": 0
+    },
+    {
+      "do": "sound",
+      "sound": "entity.warden.roar"
+    }
+  ]
+}

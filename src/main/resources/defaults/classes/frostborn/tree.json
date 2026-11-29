@@ -5,7 +5,10 @@
       "name": "Deep Freeze",
       "description": "Glacial Prison lasts 0.5s longer per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
       "effects": []
     },
@@ -14,26 +17,52 @@
       "name": "Heft",
       "description": "+0.5 attack damage per rank while holding the axe.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["deep_freeze"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "deep_freeze"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "frostbite_edge",
       "name": "Frostbite Edge",
       "description": "+5% axe damage per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["deep_freeze"],
-      "effects": [{"damage": 0.05, "with": "kit"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "deep_freeze"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "shatter",
       "name": "Shatter",
       "description": "The shatter deals 3 more damage and slows mobs around it.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["frostbite_edge"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "frostbite_edge"
+      ],
       "effects": []
     },
     {
@@ -41,38 +70,74 @@
       "name": "Rime",
       "description": "Axe hits have a 10% chance per rank to freeze the target.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["shatter"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "shatter"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "freeze", "seconds": 3, "per_rank": 0.1, "with": "kit"}]
+      "effects": [
+        {
+          "on_hit": "freeze",
+          "seconds": 3,
+          "per_rank": 0.1,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "cold_kill",
       "name": "Cold Kill",
       "description": "Kills give 1 heart of absorption per rank for 10s.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["shatter"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "shatter"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "absorption", "per_rank": 2, "seconds": 10}]
+      "effects": [
+        {
+          "on_kill": "absorption",
+          "per_rank": 2,
+          "seconds": 10
+        }
+      ]
     },
     {
       "id": "avalanche",
       "name": "Avalanche",
       "description": "+25% damage against burning mobs.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["rime"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "rime"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.25, "vs": "burning"}]
+      "effects": [
+        {
+          "damage": 0.25,
+          "vs": "burning"
+        }
+      ]
     },
     {
       "id": "chill_edge",
       "name": "Chill Edge",
       "description": "Axe hits slow the target for 1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +146,51 @@
       "name": "Snow Blood",
       "description": "+1 max health per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["chill_edge"],
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "chill_edge"
+      ],
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "thick_fur",
       "name": "Thick Fur",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["chill_edge"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "chill_edge"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "brittle",
       "name": "Brittle",
       "description": "Frozen or slowed mobs take +40% damage from your axe.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["thick_fur"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "thick_fur"
+      ],
       "effects": []
     },
     {
@@ -108,38 +198,72 @@
       "name": "Hearth",
       "description": "Take 8% less fire damage per rank (eases your weakness).",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["brittle"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "brittle"
+      ],
       "level": 20,
-      "effects": [{"resist": "fire", "per_rank": 0.08}]
+      "effects": [
+        {
+          "resist": "fire",
+          "per_rank": 0.08
+        }
+      ]
     },
     {
       "id": "glacier",
       "name": "Glacier",
       "description": "+10% knockback resistance per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["brittle"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "brittle"
+      ],
       "level": 25,
-      "effects": [{"attribute": "knockback_resistance", "per_rank": 0.1}]
+      "effects": [
+        {
+          "attribute": "knockback_resistance",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "yeti",
       "name": "Yeti",
       "description": "+4 max health in cold biomes.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["hearth"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "hearth"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 4, "when": "homeland"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 4,
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "cold_blood",
       "name": "Cold Blood",
       "description": "Regeneration in cold biomes.",
       "max": 1,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +272,52 @@
       "name": "Powder Feet",
       "description": "Take 15% less fall damage per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["cold_blood"],
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "cold_blood"
+      ],
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "snowstep",
       "name": "Snowstep",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["cold_blood"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "cold_blood"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "winter_hide",
       "name": "Winter's Hide",
       "description": "+4 armor in cold biomes.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["snowstep"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "snowstep"
+      ],
       "effects": []
     },
     {
@@ -175,31 +325,94 @@
       "name": "Frozen Lungs",
       "description": "+1 oxygen per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["winter_hide"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "winter_hide"
+      ],
       "level": 20,
-      "effects": [{"attribute": "oxygen_bonus", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "oxygen_bonus",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "ice_scholar",
       "name": "Ice Scholar",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["winter_hide"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "winter_hide"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "blizzard_born",
       "name": "Blizzard Born",
       "description": "Speed I and Strength I in cold biomes.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["frozen_lungs"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "frozen_lungs"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"potion": "speed", "when": "homeland"}, {"potion": "strength", "when": "homeland"}]
+      "effects": [
+        {
+          "potion": "speed",
+          "when": "homeland"
+        },
+        {
+          "potion": "strength",
+          "when": "homeland"
+        }
+      ]
+    },
+    {
+      "id": "unlock_frost_nova",
+      "name": "Unlock: Frost Nova",
+      "description": "Unlocks the Frost Nova ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "frost_nova",
+      "effects": []
+    },
+    {
+      "id": "unlock_ice_wall",
+      "name": "Unlock: Ice Wall",
+      "description": "Unlocks the Ice Wall ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "ice_wall",
+      "effects": []
     }
   ]
 }

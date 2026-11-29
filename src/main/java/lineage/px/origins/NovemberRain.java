@@ -44,7 +44,9 @@ public final class NovemberRain extends OriginClass {
                 }
                 Location top = target.getLocation().add(0, target.getHeight() + 4, 0);
                 Fx.burst(top, Particle.FALLING_WATER, 60, 0.4, 0);
-                Fx.line(top, target.getLocation().add(0, target.getHeight(), 0), Particle.SPLASH, 0.4);
+                Fx.line(top, target.getLocation().add(0, target.getHeight(), 0), Particle.SPLASH, 0.22);
+                Fx.line(top, target.getLocation().add(0, 0.1, 0), Particle.END_ROD, 0.35);
+                Fx.dustRing(target.getLocation().add(0, 0.12, 0), 1.1, org.bukkit.Color.fromRGB(70, 190, 175), 1.1f, 22);
                 Damage.deal(target, damage, player);
                 target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 15, 1));
                 target.setVelocity(target.getVelocity().setY(Math.min(-0.3, target.getVelocity().getY())));
@@ -70,7 +72,9 @@ public final class NovemberRain extends OriginClass {
                 }
                 Location center = player.getLocation();
                 if (left % 4 == 0) {
-                    Fx.ring(center.clone().add(0, 3, 0), radius, Particle.FALLING_WATER, 24);
+                    Fx.ring(center.clone().add(0, 3, 0), radius, Particle.FALLING_WATER, 28);
+                    Fx.dustRing(center.clone().add(0, 0.12, 0), radius, org.bukkit.Color.fromRGB(70, 190, 175), 0.9f, 24);
+                    Fx.burst(center.clone().add(0, 2.6, 0), Particle.SPLASH, 8, radius * 0.45, 0.02);
                 }
                 for (Entity entity : center.getWorld().getNearbyEntities(center, radius, radius, radius)) {
                     if (entity instanceof Projectile shot && !player.equals(shot.getShooter())) {
@@ -93,6 +97,8 @@ public final class NovemberRain extends OriginClass {
             target.setVelocity(new Vector(0, -1.2, 0));
             Fx.burst(target.getLocation().add(0, target.getHeight() + 1, 0), Particle.FALLING_WATER, 80, 0.3, 0);
             Fx.burst(target.getLocation(), Particle.SPLASH, 40, 0.6, 0.1);
+            Fx.dustRing(target.getLocation().add(0, 0.12, 0), 1.5, org.bukkit.Color.fromRGB(70, 190, 175), 1.5f, 28);
+            Fx.ring(target.getLocation().add(0, 0.18, 0), 2.1, Particle.SPLASH, 24);
             Fx.sound(target.getLocation(), Sound.ENTITY_GENERIC_SPLASH, 1.5f, 0.5f);
             return true;
         }
@@ -110,5 +116,8 @@ public final class NovemberRain extends OriginClass {
         if (player.getWorld().hasStorm() && player.getLocation().getBlock().getLightFromSky() >= 15) {
             Powers.heal(player, param(player, "rain_heal", 0.5));
         }
+    }
+    @Override
+    public void disable() {
     }
 }

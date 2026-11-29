@@ -1,0 +1,152 @@
+{
+  "id": "pounce",
+  "name": "Pounce",
+  "description": "Spring forward with a predatory leap.",
+  "cooldown": 14,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_pounce",
+  "kitless": null,
+  "params": {
+    "power": 1.5,
+    "up": 0.65
+  },
+  "tree": [
+    {
+      "id": "pounce_cooldown",
+      "name": "Quick Pounce",
+      "description": "Pounce cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "pounce.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "pounce_branch_a",
+      "name": "Greater Pounce",
+      "description": "Power +0.2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "pounce_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "pounce.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "pounce_branch_b",
+      "name": "Focused Pounce",
+      "description": "Up +0.1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "pounce_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "pounce.up",
+          "per_rank": 0.1
+        }
+      ]
+    },
+    {
+      "id": "pounce_branch_a_plus",
+      "name": "Deep Pounce",
+      "description": "Further improve power by 0.2 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "pounce_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "pounce.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "pounce_branch_b_plus",
+      "name": "Refined Pounce",
+      "description": "Further improve up by 0.1 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "pounce_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "pounce.up",
+          "per_rank": 0.1
+        }
+      ]
+    },
+    {
+      "id": "pounce_mastery",
+      "name": "Pounce Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "pounce_branch_a_plus",
+        "pounce_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "pounce.power",
+          "per_rank": 0.4
+        },
+        {
+          "param": "pounce.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "dash",
+      "power": "$power",
+      "up": "$up"
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "crit",
+      "count": 30,
+      "spread": 1
+    },
+    {
+      "do": "sound",
+      "sound": "entity.spider.step"
+    }
+  ]
+}

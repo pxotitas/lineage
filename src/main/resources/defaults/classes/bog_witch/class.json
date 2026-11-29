@@ -1,21 +1,49 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "bog_witch",
   "name": "Bog Witch",
   "icon": "CAULDRON",
   "behavior": "bog_witch",
   "order": 60,
-  "kit": {"material": "STICK", "name": "Hex Wand"},
+  "kit": {
+    "material": "STICK",
+    "name": "Hex Wand"
+  },
   "kitless": false,
-  "description": ["A brewer from the mangroves who knows every root and rot."],
-  "homeland": {"type": "surface", "label": "Mangrove Swamp", "biomes": ["mangrove_swamp"]},
-  "affinities": ["amber", "soulbound", "magnetism"],
+  "description": [
+    "A brewer from the mangroves who knows every root and rot."
+  ],
+  "homeland": {
+    "type": "surface",
+    "label": "Mangrove Swamp",
+    "biomes": [
+      "mangrove_swamp"
+    ]
+  },
+  "affinities": [
+    "amber",
+    "soulbound",
+    "magnetism"
+  ],
   "passive": "Potions you drink last 50% longer. Slimes and witches leave you alone. Your wand hits sting with poison.",
   "weakness": "1 fewer heart.",
-  "abilities": ["hex"],
+  "abilities": [
+    "hex",
+    "brew_toss",
+    "toad_hex"
+  ],
   "params": {},
   "effects": [
-    {"attribute": "attack_damage", "per_rank": 3, "when": "holding_kit"},
-    {"on_hit": "poison", "seconds": 2, "chance": 0.35, "with": "kit"}
+    {
+      "attribute": "attack_damage",
+      "per_rank": 3,
+      "when": "holding_kit"
+    },
+    {
+      "on_hit": "poison",
+      "seconds": 2,
+      "chance": 0.35,
+      "with": "kit"
+    }
   ]
 }

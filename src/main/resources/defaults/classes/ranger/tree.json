@@ -5,7 +5,10 @@
       "name": "Steady Aim",
       "description": "+10% arrow damage per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
       "effects": []
     },
@@ -14,26 +17,51 @@
       "name": "Trophy Hunter",
       "description": "+5% damage per rank against bosses.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["steady_aim"],
-      "effects": [{"damage": 0.05, "vs": "boss"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "steady_aim"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "vs": "boss"
+        }
+      ]
     },
     {
       "id": "fletcher",
       "name": "Fletcher",
       "description": "+5% arrow damage per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["steady_aim"],
-      "effects": [{"damage": 0.05, "with": "projectile"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "steady_aim"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "projectile"
+        }
+      ]
     },
     {
       "id": "barrage",
       "name": "Barrage",
       "description": "Volley fires 3 more arrows.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["fletcher"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "fletcher"
+      ],
       "effects": []
     },
     {
@@ -41,38 +69,74 @@
       "name": "Crippling Shot",
       "description": "Arrows have a 8% chance per rank to slow the target.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["barrage"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "barrage"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "slowness", "seconds": 2, "per_rank": 0.08, "with": "projectile"}]
+      "effects": [
+        {
+          "on_hit": "slowness",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "projectile"
+        }
+      ]
     },
     {
       "id": "field_dressing",
       "name": "Field Dressing",
       "description": "Kills restore 1 hunger per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["barrage"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "barrage"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "food", "per_rank": 1}]
+      "effects": [
+        {
+          "on_kill": "food",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "apex",
       "name": "Apex Hunter",
       "description": "+20% damage against animals and monsters at range.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["crippling"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "crippling"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.2, "vs": "monster|animal", "with": "projectile"}]
+      "effects": [
+        {
+          "damage": 0.2,
+          "vs": "monster|animal",
+          "with": "projectile"
+        }
+      ]
     },
     {
       "id": "pack_bond",
       "name": "Pack Bond",
       "description": "Your wolves near you get Regeneration, and Strength at rank 3.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +145,50 @@
       "name": "Woodsman",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["pack_bond"],
-      "effects": [{"xp": 0.05}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "pack_bond"
+      ],
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "leather_coat",
       "name": "Leather Coat",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["pack_bond"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "pack_bond"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "call_of_the_pack",
       "name": "Call of the Pack",
       "description": "Volley sends your wolves after the nearest hostile mob.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["leather_coat"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "leather_coat"
+      ],
       "effects": []
     },
     {
@@ -108,38 +196,75 @@
       "name": "Bushcraft",
       "description": "+1 max health per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["call_of_the_pack"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "call_of_the_pack"
+      ],
       "level": 20,
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "evasion",
       "name": "Evasion",
       "description": "Take 8% less projectile damage per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["call_of_the_pack"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "call_of_the_pack"
+      ],
       "level": 25,
-      "effects": [{"resist": "projectile", "per_rank": 0.08}]
+      "effects": [
+        {
+          "resist": "projectile",
+          "per_rank": 0.08
+        }
+      ]
     },
     {
       "id": "alpha",
       "name": "Alpha",
       "description": "+4 max health and Resistance I in forests.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["bushcraft"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "bushcraft"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "resistance", "when": "homeland"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 4
+        },
+        {
+          "potion": "resistance",
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "forager",
       "name": "Forager",
       "description": "You get hungry 15% slower per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +273,52 @@
       "name": "Rough Terrain",
       "description": "+0.25 step height per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["forager"],
-      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "forager"
+      ],
+      "effects": [
+        {
+          "attribute": "step_height",
+          "per_rank": 0.25
+        }
+      ]
     },
     {
       "id": "trailblazer",
       "name": "Trailblazer",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["forager"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "forager"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "night_eyes",
       "name": "Night Eyes",
       "description": "Night Vision at night.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["trailblazer"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "trailblazer"
+      ],
       "effects": []
     },
     {
@@ -175,31 +326,94 @@
       "name": "Tree Drop",
       "description": "Take 15% less fall damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["night_eyes"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "night_eyes"
+      ],
       "level": 20,
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "keen_scent",
       "name": "Keen Scent",
       "description": "+1 luck per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["night_eyes"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "night_eyes"
+      ],
       "level": 25,
-      "effects": [{"attribute": "luck", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "luck",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "wild_hunt",
       "name": "Wild Hunt",
       "description": "All cooldowns -12% and Strength I at night.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["tree_drop"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "tree_drop"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.12}, {"potion": "strength", "when": "night"}]
+      "effects": [
+        {
+          "cooldown": -0.12
+        },
+        {
+          "potion": "strength",
+          "when": "night"
+        }
+      ]
+    },
+    {
+      "id": "unlock_bear_trap",
+      "name": "Unlock: Bear Trap",
+      "description": "Unlocks the Bear Trap ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "bear_trap",
+      "effects": []
+    },
+    {
+      "id": "unlock_hawk_eye",
+      "name": "Unlock: Hawk Eye",
+      "description": "Unlocks the Hawk Eye ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "hawk_eye",
+      "effects": []
     }
   ]
 }

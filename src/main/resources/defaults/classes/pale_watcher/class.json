@@ -1,18 +1,37 @@
-// Lineage definition. See the docs for every field. Keep "id" as it is: players are saved by it.
+// Lineage definition. Keep the id stable: player data is stored against it.
 {
   "id": "pale_watcher",
   "name": "Pale Watcher",
   "icon": "PALE_OAK_SAPLING",
   "behavior": "pale_watcher",
   "order": 150,
-  "kit": {"material": "WOODEN_SWORD", "name": "Pale Blade"},
+  "kit": {
+    "material": "WOODEN_SWORD",
+    "name": "Pale Blade"
+  },
   "kitless": false,
-  "description": ["A watcher of the pale garden. You see best when the world is dark."],
-  "homeland": {"type": "surface", "label": "Pale Garden", "biomes": ["pale_garden"]},
-  "affinities": ["backstab", "abyssal_sight", "amber"],
+  "description": [
+    "A watcher of the pale garden. You see best when the world is dark."
+  ],
+  "homeland": {
+    "type": "surface",
+    "label": "Pale Garden",
+    "biomes": [
+      "pale_garden"
+    ]
+  },
+  "affinities": [
+    "backstab",
+    "abyssal_sight",
+    "amber"
+  ],
   "passive": "Strength I at night. Creakings leave you alone. Your blade grows from wood to netherite.",
   "weakness": "Weakness I outdoors during the day.",
-  "abilities": ["watchful_eye"],
+  "abilities": [
+    "watchful_eye",
+    "creaking_form",
+    "root_snare"
+  ],
   "params": {},
   "effects": []
 }

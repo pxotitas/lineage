@@ -1,0 +1,164 @@
+{
+  "id": "wild_shape",
+  "name": "Wild Shape",
+  "description": "Call on the strength of the wild, empowering your body for a short time.",
+  "cooldown": 24,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_wild_shape",
+  "kitless": null,
+  "params": {
+    "seconds": 8,
+    "amplifier": 0
+  },
+  "tree": [
+    {
+      "id": "wild_shape_cooldown",
+      "name": "Quick Wild Shape",
+      "description": "Wild Shape cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "wild_shape.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "wild_shape_branch_a",
+      "name": "Greater Wild Shape",
+      "description": "Seconds +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "wild_shape_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "wild_shape.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "wild_shape_branch_b",
+      "name": "Focused Wild Shape",
+      "description": "Amplifier +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "wild_shape_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "wild_shape.amplifier",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "wild_shape_branch_a_plus",
+      "name": "Deep Wild Shape",
+      "description": "Further improve seconds by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "wild_shape_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "wild_shape.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "wild_shape_branch_b_plus",
+      "name": "Refined Wild Shape",
+      "description": "Further improve amplifier by 1 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "wild_shape_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "wild_shape.amplifier",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "wild_shape_mastery",
+      "name": "Wild Shape Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "wild_shape_branch_a_plus",
+        "wild_shape_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "wild_shape.seconds",
+          "per_rank": 2
+        },
+        {
+          "param": "wild_shape.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "strength",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "resistance",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "potion",
+      "target": "self",
+      "effect": "speed",
+      "seconds": "$seconds",
+      "amplifier": "$amplifier"
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "spore_blossom_air",
+      "count": 35,
+      "spread": 1
+    }
+  ]
+}

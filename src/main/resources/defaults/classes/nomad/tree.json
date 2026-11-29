@@ -5,35 +5,69 @@
       "name": "Dune Reach",
       "description": "Sandstorm radius +1 per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
-      "effects": [{"param": "sandstorm.radius", "per_rank": 1}]
+      "effects": [
+        {
+          "param": "sandstorm.radius",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "quiver",
       "name": "Desert Quiver",
       "description": "+5% arrow damage per rank against monsters.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["dune_reach"],
-      "effects": [{"damage": 0.05, "vs": "monster", "with": "projectile"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "dune_reach"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "vs": "monster",
+          "with": "projectile"
+        }
+      ]
     },
     {
       "id": "sand_sight",
       "name": "Sand Sight",
       "description": "+6% arrow damage per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["dune_reach"],
-      "effects": [{"damage": 0.06, "with": "projectile"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "dune_reach"
+      ],
+      "effects": [
+        {
+          "damage": 0.06,
+          "with": "projectile"
+        }
+      ]
     },
     {
       "id": "scouring",
       "name": "Scouring Wind",
       "description": "Sandstorm deals 1 damage every second.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["sand_sight"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "sand_sight"
+      ],
       "effects": []
     },
     {
@@ -41,38 +75,74 @@
       "name": "Dust Devil",
       "description": "Arrows have a 8% chance per rank to blind the target for 2s.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["scouring"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "scouring"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "blindness", "seconds": 2, "per_rank": 0.08, "with": "projectile"}]
+      "effects": [
+        {
+          "on_hit": "blindness",
+          "seconds": 2,
+          "per_rank": 0.08,
+          "with": "projectile"
+        }
+      ]
     },
     {
       "id": "scavenger",
       "name": "Scavenger",
       "description": "Kills restore 1 hunger per rank.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["scouring"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "scouring"
+      ],
       "level": 25,
-      "effects": [{"on_kill": "food", "per_rank": 1}]
+      "effects": [
+        {
+          "on_kill": "food",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "mirage_shot",
       "name": "Mirage Shot",
       "description": "+20% arrow damage at night.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["dust_devil"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "dust_devil"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"damage": 0.2, "with": "projectile", "when": "night"}]
+      "effects": [
+        {
+          "damage": 0.2,
+          "with": "projectile",
+          "when": "night"
+        }
+      ]
     },
     {
       "id": "sunstride",
       "name": "Sunstride",
       "description": "Speed I while standing in daylight.",
       "max": 1,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +151,51 @@
       "name": "Cloth Wrap",
       "description": "+1 armor per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["sunstride"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "sunstride"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "heat_skin",
       "name": "Heat Skin",
       "description": "Take another 10% less fire damage per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["sunstride"],
-      "effects": [{"resist": "fire", "per_rank": 0.1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "sunstride"
+      ],
+      "effects": [
+        {
+          "resist": "fire",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "sun_blessed",
       "name": "Sun Blessed",
       "description": "Slow regeneration while in daylight.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["heat_skin"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "heat_skin"
+      ],
       "effects": []
     },
     {
@@ -108,38 +203,74 @@
       "name": "Oasis",
       "description": "Regeneration while standing in water in the desert.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["sun_blessed"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "sun_blessed"
+      ],
       "level": 20,
-      "effects": [{"potion": "regeneration", "when": "homeland&water"}]
+      "effects": [
+        {
+          "potion": "regeneration",
+          "when": "homeland&water"
+        }
+      ]
     },
     {
       "id": "caravan",
       "name": "Caravan",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["sun_blessed"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "sun_blessed"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "pharaoh",
       "name": "Pharaoh",
       "description": "Resistance I and Strength I in deserts.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["oasis"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "oasis"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"potion": "resistance", "when": "homeland"}, {"potion": "strength", "when": "homeland"}]
+      "effects": [
+        {
+          "potion": "resistance",
+          "when": "homeland"
+        },
+        {
+          "potion": "strength",
+          "when": "homeland"
+        }
+      ]
     },
     {
       "id": "vanish",
       "name": "Vanish",
       "description": "Sandstorm makes you invisible for 2s + 1s per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +279,52 @@
       "name": "Long Stride",
       "description": "+0.25 step height per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["vanish"],
-      "effects": [{"attribute": "step_height", "per_rank": 0.25}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "vanish"
+      ],
+      "effects": [
+        {
+          "attribute": "step_height",
+          "per_rank": 0.25
+        }
+      ]
     },
     {
       "id": "dune_runner",
       "name": "Dune Runner",
       "description": "+3% movement speed per rank.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["vanish"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "vanish"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply"
+        }
+      ]
     },
     {
       "id": "ambush",
       "name": "Ambush",
       "description": "Arrows shot while invisible deal +30% damage.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["dune_runner"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "dune_runner"
+      ],
       "effects": []
     },
     {
@@ -175,31 +332,90 @@
       "name": "Sand Step",
       "description": "Take 15% less fall damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["ambush"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "ambush"
+      ],
       "level": 20,
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "camel_lungs",
       "name": "Camel Lungs",
       "description": "+1 oxygen per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["ambush"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "ambush"
+      ],
       "level": 25,
-      "effects": [{"attribute": "oxygen_bonus", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "oxygen_bonus",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "sirocco",
       "name": "Sirocco",
       "description": "All cooldowns -10%.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["sand_step"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "sand_step"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.1}]
+      "effects": [
+        {
+          "cooldown": -0.1
+        }
+      ]
+    },
+    {
+      "id": "unlock_mirage",
+      "name": "Unlock: Mirage",
+      "description": "Unlocks the Mirage ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "mirage",
+      "effects": []
+    },
+    {
+      "id": "unlock_dune_dash",
+      "name": "Unlock: Dune Dash",
+      "description": "Unlocks the Dune Dash ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "dune_dash",
+      "effects": []
     }
   ]
 }

@@ -113,6 +113,9 @@ public final class ScriptContext {
         if (living instanceof Player && !Json.bool(args, "players", false)) {
             return false;
         }
+        if (Json.bool(args, "player_only", false) && !(living instanceof Player)) {
+            return false;
+        }
         if (living instanceof Tameable pet && player.equals(pet.getOwner())) {
             return false;
         }

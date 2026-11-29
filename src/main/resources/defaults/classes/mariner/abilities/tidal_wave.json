@@ -1,0 +1,161 @@
+{
+  "id": "tidal_wave",
+  "name": "Tidal Wave",
+  "description": "Send a powerful wave outward, throwing enemies back.",
+  "cooldown": 18,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_tidal_wave",
+  "kitless": null,
+  "params": {
+    "radius": 6,
+    "power": 1.5
+  },
+  "tree": [
+    {
+      "id": "tidal_wave_cooldown",
+      "name": "Quick Tidal Wave",
+      "description": "Tidal Wave cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "tidal_wave.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "tidal_wave_branch_a",
+      "name": "Greater Tidal Wave",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "tidal_wave_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "tidal_wave.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "tidal_wave_branch_b",
+      "name": "Focused Tidal Wave",
+      "description": "Power +0.2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "tidal_wave_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "tidal_wave.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "tidal_wave_branch_a_plus",
+      "name": "Deep Tidal Wave",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "tidal_wave_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "tidal_wave.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "tidal_wave_branch_b_plus",
+      "name": "Refined Tidal Wave",
+      "description": "Further improve power by 0.2 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "tidal_wave_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "tidal_wave.power",
+          "per_rank": 0.2
+        }
+      ]
+    },
+    {
+      "id": "tidal_wave_mastery",
+      "name": "Tidal Wave Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "tidal_wave_branch_a_plus",
+        "tidal_wave_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "tidal_wave.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "tidal_wave.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "launch",
+      "target": "area",
+      "radius": "$radius",
+      "power": "$power",
+      "up": 0.65
+    },
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "effect": "slowness",
+      "seconds": 2
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "splash",
+      "count": 90,
+      "spread": 3
+    },
+    {
+      "do": "sound",
+      "sound": "entity.player.splash.high_speed"
+    }
+  ]
+}

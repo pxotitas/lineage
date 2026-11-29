@@ -1,0 +1,160 @@
+{
+  "id": "mirage",
+  "name": "Mirage",
+  "description": "Create a brief distraction: nearby enemies are weakened and lose their momentum.",
+  "cooldown": 18,
+  "bind": "SHIFT_RMB",
+  "unlock": "unlock_mirage",
+  "kitless": null,
+  "params": {
+    "radius": 7,
+    "seconds": 4,
+    "count": 1
+  },
+  "tree": [
+    {
+      "id": "mirage_cooldown",
+      "name": "Quick Mirage",
+      "description": "Mirage cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "mirage.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "mirage_branch_a",
+      "name": "Greater Mirage",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "mirage_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "mirage.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "mirage_branch_b",
+      "name": "Focused Mirage",
+      "description": "Seconds +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "mirage_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "mirage.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "mirage_branch_a_plus",
+      "name": "Deep Mirage",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "mirage_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "mirage.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "mirage_branch_b_plus",
+      "name": "Refined Mirage",
+      "description": "Further improve seconds by 1 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "mirage_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "mirage.seconds",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "mirage_mastery",
+      "name": "Mirage Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "mirage_branch_a_plus",
+        "mirage_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "mirage.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "mirage.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "decoy",
+      "seconds": "$seconds",
+      "count": "$count"
+    },
+    {
+      "do": "potion",
+      "target": "area",
+      "radius": "$radius",
+      "effect": "weakness",
+      "seconds": "$seconds"
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "cloud",
+      "count": 45,
+      "spread": 2
+    },
+    {
+      "do": "sound",
+      "sound": "entity.evoker.cast_spell"
+    }
+  ]
+}

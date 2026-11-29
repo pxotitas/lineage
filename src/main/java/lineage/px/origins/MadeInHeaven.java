@@ -55,7 +55,16 @@ public final class MadeInHeaven extends OriginClass {
                         foe.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 15, 2));
                     }
                 }
-                Fx.dust(player.getLocation().add(0, 1, 0), HEAVEN, 1f, 2, 0.4);
+                Location at = player.getLocation();
+                Fx.dust(at.clone().add(0, 1, 0), HEAVEN, 1.1f, 4, 0.35);
+                if (left % 4 == 0) {
+                    Fx.ring(at.clone().add(0, 0.15, 0), 0.8 + Math.sin(left * 0.22) * 0.18,
+                            Particle.END_ROD, 20);
+                    Fx.burst(at.clone().add(0, 1.1, 0), Particle.REVERSE_PORTAL, 5, 0.22, 0.02);
+                }
+                if (left % 10 == 0) {
+                    Fx.dustRing(at.clone().add(0, 0.08, 0), 1.15, HEAVEN, 1.15f, 24);
+                }
             }
         }.runTaskTimer(plugin, 0L, 1L);
         return true;
@@ -74,7 +83,13 @@ public final class MadeInHeaven extends OriginClass {
                     cancel();
                     return;
                 }
-                Vector direction = player.getLocation().getDirection().setY(0).normalize();
+                Location origin = player.getLocation();
+                Vector direction = origin.getDirection().setY(0).normalize();
+                Fx.dustRing(origin.clone().add(0, 0.12, 0), 0.75, HEAVEN, 1.25f, 18);
+                Fx.burst(origin.clone().add(0, 1, 0), Particle.REVERSE_PORTAL, 14, 0.28, 0.04);
+                Fx.line(origin.clone().add(0, 1, 0),
+                        origin.clone().add(direction.clone().multiply(2.8)).add(0, 1, 0),
+                        Particle.END_ROD, 0.22);
                 player.setVelocity(direction.multiply(1.5).setY(0.1));
                 player.setFallDistance(0);
                 Set<UUID> struck = new HashSet<>();
@@ -118,12 +133,20 @@ public final class MadeInHeaven extends OriginClass {
                     cancel();
                     return;
                 }
-                Fx.dust(from.clone().add(0, 1, 0), HEAVEN, 1.4f, 20, 0.3);
+                Fx.dustRing(from.clone().add(0, 0.1, 0), 0.9, HEAVEN, 1.3f, 24);
+                Fx.burst(from.clone().add(0, 1, 0), Particle.REVERSE_PORTAL, 24, 0.35, 0.08);
+                Fx.line(from.clone().add(0, 1, 0), to.clone().add(0, 1, 0), Particle.END_ROD, 0.3);
                 player.teleport(to);
                 player.setFallDistance(0);
+                Fx.dustRing(to.clone().add(0, 0.1, 0), 1.0, HEAVEN, 1.5f, 28);
+                Fx.burst(to.clone().add(0, 1, 0), Particle.END_ROD, 18, 0.3, 0.08);
+                Fx.burst(to.clone().add(0, 1, 0), Particle.REVERSE_PORTAL, 16, 0.25, 0.04);
                 Fx.sound(to, Sound.ENTITY_ENDERMAN_TELEPORT, 0.6f, 1.8f);
             }
         }.runTaskTimer(plugin, 0L, 4L);
         return true;
+    }
+    @Override
+    public void disable() {
     }
 }

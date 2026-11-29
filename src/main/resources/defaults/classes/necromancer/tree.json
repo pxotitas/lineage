@@ -5,7 +5,10 @@
       "name": "Legion",
       "description": "Raise 1 more thrall per rank.",
       "max": 3,
-      "pos": [0, 1],
+      "pos": [
+        0,
+        1
+      ],
       "requires": [],
       "effects": []
     },
@@ -14,26 +17,52 @@
       "name": "Grave Blade",
       "description": "+0.5 attack damage per rank while holding the scythe.",
       "max": 2,
-      "pos": [1, 0],
-      "requires": ["legion"],
-      "effects": [{"attribute": "attack_damage", "per_rank": 0.5, "when": "holding_kit"}]
+      "pos": [
+        1,
+        0
+      ],
+      "requires": [
+        "legion"
+      ],
+      "effects": [
+        {
+          "attribute": "attack_damage",
+          "per_rank": 0.5,
+          "when": "holding_kit"
+        }
+      ]
     },
     {
       "id": "reaper",
       "name": "Reaper",
       "description": "+5% scythe damage per rank.",
       "max": 3,
-      "pos": [1, 1],
-      "requires": ["legion"],
-      "effects": [{"damage": 0.05, "with": "kit"}]
+      "pos": [
+        1,
+        1
+      ],
+      "requires": [
+        "legion"
+      ],
+      "effects": [
+        {
+          "damage": 0.05,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "wither_knights",
       "name": "Wither Knights",
       "description": "Your thralls rise as wither skeletons.",
       "max": 1,
-      "pos": [2, 1],
-      "requires": ["reaper"],
+      "pos": [
+        2,
+        1
+      ],
+      "requires": [
+        "reaper"
+      ],
       "effects": []
     },
     {
@@ -41,38 +70,73 @@
       "name": "Wither Touch",
       "description": "Scythe hits have a 8% chance per rank to apply Wither for 3s.",
       "max": 3,
-      "pos": [3, 1],
-      "requires": ["wither_knights"],
+      "pos": [
+        3,
+        1
+      ],
+      "requires": [
+        "wither_knights"
+      ],
       "level": 20,
-      "effects": [{"on_hit": "wither", "seconds": 3, "per_rank": 0.08, "with": "kit"}]
+      "effects": [
+        {
+          "on_hit": "wither",
+          "seconds": 3,
+          "per_rank": 0.08,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "bone_meal",
       "name": "Bone Meal",
       "description": "+5% damage per rank against undead.",
       "max": 2,
-      "pos": [3, 2],
-      "requires": ["wither_knights"],
+      "pos": [
+        3,
+        2
+      ],
+      "requires": [
+        "wither_knights"
+      ],
       "level": 25,
-      "effects": [{"damage": 0.05, "vs": "undead"}]
+      "effects": [
+        {
+          "damage": 0.05,
+          "vs": "undead"
+        }
+      ]
     },
     {
       "id": "soul_reap",
       "name": "Soul Reap",
       "description": "Scythe hits heal 8% of the damage.",
       "max": 1,
-      "pos": [4, 1],
-      "requires": ["wither_touch"],
+      "pos": [
+        4,
+        1
+      ],
+      "requires": [
+        "wither_touch"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"lifesteal": 0.08, "with": "kit"}]
+      "effects": [
+        {
+          "lifesteal": 0.08,
+          "with": "kit"
+        }
+      ]
     },
     {
       "id": "soul_harvest",
       "name": "Soul Harvest",
       "description": "Kills by you or your thralls heal 1 heart per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
       "effects": []
     },
@@ -81,26 +145,51 @@
       "name": "Marrow",
       "description": "+1 max health per rank.",
       "max": 2,
-      "pos": [1, 3],
-      "requires": ["soul_harvest"],
-      "effects": [{"attribute": "max_health", "per_rank": 1}]
+      "pos": [
+        1,
+        3
+      ],
+      "requires": [
+        "soul_harvest"
+      ],
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "ossified",
       "name": "Ossified",
       "description": "+1 armor per rank.",
       "max": 3,
-      "pos": [1, 4],
-      "requires": ["soul_harvest"],
-      "effects": [{"attribute": "armor", "per_rank": 1}]
+      "pos": [
+        1,
+        4
+      ],
+      "requires": [
+        "soul_harvest"
+      ],
+      "effects": [
+        {
+          "attribute": "armor",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "phylactery",
       "name": "Phylactery",
       "description": "Once every 10 minutes, survive a killing blow with 2 hearts.",
       "max": 1,
-      "pos": [2, 4],
-      "requires": ["ossified"],
+      "pos": [
+        2,
+        4
+      ],
+      "requires": [
+        "ossified"
+      ],
       "effects": []
     },
     {
@@ -108,38 +197,74 @@
       "name": "Cold Flesh",
       "description": "Take 10% less wither and poison damage per rank.",
       "max": 3,
-      "pos": [3, 4],
-      "requires": ["phylactery"],
+      "pos": [
+        3,
+        4
+      ],
+      "requires": [
+        "phylactery"
+      ],
       "level": 20,
-      "effects": [{"resist": "wither|poison", "per_rank": 0.1}]
+      "effects": [
+        {
+          "resist": "wither|poison",
+          "per_rank": 0.1
+        }
+      ]
     },
     {
       "id": "tome",
       "name": "Black Tome",
       "description": "+5% lineage XP per rank.",
       "max": 2,
-      "pos": [3, 5],
-      "requires": ["phylactery"],
+      "pos": [
+        3,
+        5
+      ],
+      "requires": [
+        "phylactery"
+      ],
       "level": 25,
-      "effects": [{"xp": 0.05}]
+      "effects": [
+        {
+          "xp": 0.05
+        }
+      ]
     },
     {
       "id": "lich",
       "name": "Lich",
       "description": "+4 max health and Resistance I at night.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["cold_flesh"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "cold_flesh"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"attribute": "max_health", "per_rank": 4}, {"potion": "resistance", "when": "night"}]
+      "effects": [
+        {
+          "attribute": "max_health",
+          "per_rank": 4
+        },
+        {
+          "potion": "resistance",
+          "when": "night"
+        }
+      ]
     },
     {
       "id": "grave_chill",
       "name": "Grave Chill",
       "description": "Thrall hits slow the target for 1s per rank.",
       "max": 3,
-      "pos": [0, 7],
+      "pos": [
+        0,
+        7
+      ],
       "requires": [],
       "effects": []
     },
@@ -148,26 +273,53 @@
       "name": "Long Scythe",
       "description": "+0.5 entity reach per rank.",
       "max": 2,
-      "pos": [1, 6],
-      "requires": ["grave_chill"],
-      "effects": [{"attribute": "entity_interaction_range", "per_rank": 0.5}]
+      "pos": [
+        1,
+        6
+      ],
+      "requires": [
+        "grave_chill"
+      ],
+      "effects": [
+        {
+          "attribute": "entity_interaction_range",
+          "per_rank": 0.5
+        }
+      ]
     },
     {
       "id": "shade_walk",
       "name": "Shade Walk",
       "description": "+3% movement speed per rank at night.",
       "max": 3,
-      "pos": [1, 7],
-      "requires": ["grave_chill"],
-      "effects": [{"attribute": "movement_speed", "per_rank": 0.03, "op": "multiply", "when": "night"}]
+      "pos": [
+        1,
+        7
+      ],
+      "requires": [
+        "grave_chill"
+      ],
+      "effects": [
+        {
+          "attribute": "movement_speed",
+          "per_rank": 0.03,
+          "op": "multiply",
+          "when": "night"
+        }
+      ]
     },
     {
       "id": "death_pact",
       "name": "Death Pact",
       "description": "Fallen thralls burst in soul fire, hurting enemies nearby.",
       "max": 1,
-      "pos": [2, 7],
-      "requires": ["shade_walk"],
+      "pos": [
+        2,
+        7
+      ],
+      "requires": [
+        "shade_walk"
+      ],
       "effects": []
     },
     {
@@ -175,31 +327,90 @@
       "name": "Grave Fall",
       "description": "Take 15% less fall damage per rank.",
       "max": 3,
-      "pos": [3, 7],
-      "requires": ["death_pact"],
+      "pos": [
+        3,
+        7
+      ],
+      "requires": [
+        "death_pact"
+      ],
       "level": 20,
-      "effects": [{"resist": "fall", "per_rank": 0.15}]
+      "effects": [
+        {
+          "resist": "fall",
+          "per_rank": 0.15
+        }
+      ]
     },
     {
       "id": "omen",
       "name": "Omen",
       "description": "+1 luck per rank.",
       "max": 2,
-      "pos": [3, 8],
-      "requires": ["death_pact"],
+      "pos": [
+        3,
+        8
+      ],
+      "requires": [
+        "death_pact"
+      ],
       "level": 25,
-      "effects": [{"attribute": "luck", "per_rank": 1}]
+      "effects": [
+        {
+          "attribute": "luck",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "dark_ritual",
       "name": "Dark Ritual",
       "description": "All cooldowns -12%.",
       "max": 1,
-      "pos": [4, 7],
-      "requires": ["grave_fall"],
+      "pos": [
+        4,
+        7
+      ],
+      "requires": [
+        "grave_fall"
+      ],
       "level": 35,
       "cost": 3,
-      "effects": [{"cooldown": -0.12}]
+      "effects": [
+        {
+          "cooldown": -0.12
+        }
+      ]
+    },
+    {
+      "id": "unlock_bone_spear",
+      "name": "Unlock: Bone Spear",
+      "description": "Unlocks the Bone Spear ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        0
+      ],
+      "requires": [],
+      "level": 20,
+      "unlocks": "bone_spear",
+      "effects": []
+    },
+    {
+      "id": "unlock_corpse_explosion",
+      "name": "Unlock: Corpse Explosion",
+      "description": "Unlocks the Corpse Explosion ability.",
+      "max": 1,
+      "cost": 2,
+      "pos": [
+        0,
+        8
+      ],
+      "requires": [],
+      "level": 30,
+      "unlocks": "corpse_explosion",
+      "effects": []
     }
   ]
 }

@@ -1,0 +1,160 @@
+{
+  "id": "petal_storm",
+  "name": "Petal Storm",
+  "description": "Spin your katana in a wide sweep, damaging nearby enemies.",
+  "cooldown": 18,
+  "bind": "SHIFT_LMB",
+  "unlock": "unlock_petal_storm",
+  "kitless": null,
+  "params": {
+    "radius": 5,
+    "damage": 7
+  },
+  "tree": [
+    {
+      "id": "petal_storm_cooldown",
+      "name": "Quick Petal Storm",
+      "description": "Petal Storm cooldown -2s per rank.",
+      "max": 3,
+      "pos": [
+        0,
+        4
+      ],
+      "requires": [],
+      "effects": [
+        {
+          "param": "petal_storm.cooldown",
+          "per_rank": -2
+        }
+      ]
+    },
+    {
+      "id": "petal_storm_branch_a",
+      "name": "Greater Petal Storm",
+      "description": "Radius +1 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        2
+      ],
+      "requires": [
+        "petal_storm_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "petal_storm.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "petal_storm_branch_b",
+      "name": "Focused Petal Storm",
+      "description": "Damage +2 per rank.",
+      "max": 3,
+      "pos": [
+        2,
+        6
+      ],
+      "requires": [
+        "petal_storm_cooldown"
+      ],
+      "effects": [
+        {
+          "param": "petal_storm.damage",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "petal_storm_branch_a_plus",
+      "name": "Deep Petal Storm",
+      "description": "Further improve radius by 1 per rank.",
+      "max": 3,
+      "pos": [
+        4,
+        2
+      ],
+      "requires": [
+        "petal_storm_branch_a"
+      ],
+      "effects": [
+        {
+          "param": "petal_storm.radius",
+          "per_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "petal_storm_branch_b_plus",
+      "name": "Refined Petal Storm",
+      "description": "Further improve damage by 2 per rank.",
+      "max": 2,
+      "pos": [
+        4,
+        6
+      ],
+      "requires": [
+        "petal_storm_branch_b"
+      ],
+      "effects": [
+        {
+          "param": "petal_storm.damage",
+          "per_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "petal_storm_mastery",
+      "name": "Petal Storm Mastery",
+      "description": "Increase its main parameter and reduce cooldown by another 3s.",
+      "max": 1,
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "petal_storm_branch_a_plus",
+        "petal_storm_branch_b_plus"
+      ],
+      "effects": [
+        {
+          "param": "petal_storm.radius",
+          "per_rank": 2
+        },
+        {
+          "param": "petal_storm.cooldown",
+          "per_rank": -3
+        }
+      ],
+      "cost": 3,
+      "level": 35
+    }
+  ],
+  "script": [
+    {
+      "do": "damage",
+      "target": "area",
+      "radius": "$radius",
+      "amount": "$damage"
+    },
+    {
+      "do": "launch",
+      "target": "area",
+      "radius": "$radius",
+      "power": 0.7,
+      "up": 0.25
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "cherry_leaves",
+      "count": 70,
+      "spread": 3
+    },
+    {
+      "do": "sound",
+      "sound": "entity.player.attack.sweep"
+    }
+  ]
+}
