@@ -1,0 +1,3272 @@
+gui:
+  class_select:
+    title: "Escolha sua linhagem"
+    title_rebirth: "Escolha uma nova linhagem"
+    header_rebirth:
+      - "A Estrela do Renascimento permite"
+      - "recomeçar com outra linhagem."
+      - ""
+      - "Seu nível e suas habilidades serão reiniciados."
+    header_new:
+      - "Escolha a linhagem que você levará"
+      - "durante o restante deste mundo."
+      - ""
+      - "Para trocá-la depois, será necessária uma Estrela do Renascimento."
+    current: "Sua linhagem atual"
+    choose: "Clique para escolher"
+    previous: "Página anterior"
+    next: "Próxima página"
+    header_herobrine:
+      - "Escolha uma linhagem para a qual retornar."
+      - "O progresso salvo das suas classes será preservado."
+      - ""
+      - "Trocar para ou de Herobrine é gratuito."
+  confirm:
+    title: "Tornar-se {class}?"
+    become: "Tornar-se {class}"
+    homeland: "Você será levado para {homeland}."
+    rebirth: "Usa uma Estrela do Renascimento. Seu nível e suas habilidades serão reiniciados."
+    rebirth_required: "Para trocar depois, será necessária uma Estrela do Renascimento."
+    back: "Voltar"
+    need_rebirth: "Você precisa de uma Estrela do Renascimento para trocar de linhagem."
+    secret_switch: "O progresso das duas classes será preservado. Nenhuma Estrela do Renascimento será consumida."
+  profile:
+    level: "{class}, nível {level}"
+    skill_tree: "Árvore de habilidades"
+    points: "{points} ponto(s) para gastar"
+    binds: "Teclas e configurações"
+    binds_description: "Escolha qual tecla ativa cada habilidade."
+    click_open: "Clique para abrir"
+    cooldown: "Recarga: {seconds}s"
+    bind: "Tecla: {bind}"
+    locked: "Desbloqueada na árvore de habilidades"
+    upgrades: "Clique para ver melhorias"
+    evolve: "Evoluir para {class}"
+    evolution: "Evolução: {class}"
+    mastered: "Você dominou todas as habilidades."
+    evolution_level: "Recomece no nível 1 como {class},"
+    keep_passives: "mantendo as passivas de {class}."
+    evolve_click: "Clique para evoluir"
+    evolution_requirements: "Domine todos os nós de todas as árvores para desbloquear."
+    item_back: "Recuperar seu item de linhagem"
+    item_missing: "Você não está com ele."
+    affinity: "Afinidade: {affinity}"
+    affinity_level: "Você recebe +1 nível a partir do nível 15 de linhagem."
+    max_level: "Nível máximo"
+    xp_progress: "{xp} / {next} XP"
+    change_lineage: "Trocar de linhagem"
+    change_lineage_description: "Troque para outra linhagem. Trocar para ou de Herobrine preserva o progresso e não consome uma Estrela do Renascimento."
+  skill_tree:
+    title: "Habilidades de {class}"
+    upgrades: "Melhorias de {ability}"
+    back: "Voltar"
+    points: "{points} ponto(s) de habilidade"
+    points_explanation: "1 ponto por nível até o 30; depois, 2 por nível."
+    spent: "Gastos: {spent} / {total} para dominar tudo."
+    class_tree: "Árvore de {class}"
+    learn_first: "Aprenda {node} primeiro."
+    unlocks: "Desbloqueia {ability}"
+    rank: "Nível {rank} / {max}"
+    points_each: "({cost} pontos cada)"
+    locked: "Bloqueado: {reason}"
+    maxed: "No máximo"
+    learn: "Clique para aprender ({cost} ponto(s))"
+    requires_level: "Requer nível de linhagem {level}"
+    requires_node: "Requer {node}"
+    not_enough_points: "Pontos insuficientes"
+  bind:
+    title: "Teclas e configurações"
+    bind: "Tecla: {bind}"
+    empty_hand: "Com as duas mãos vazias: {bind}"
+    kitless: "Funciona com o item da linhagem ou com a mão vazia."
+    kit: "Funciona com o item da linhagem."
+    not_learned: "Ainda não aprendida"
+    next: "Clique esquerdo: próxima tecla"
+    default: "Clique direito: padrão ({bind})"
+    empty_hand_casting: "Habilidades com mão vazia: {state}"
+    empty_hand_description:
+      - "Linhagens que não precisam de uma arma"
+      - "podem usar habilidades com a mão principal vazia."
+    cooldown_display: "Exibição de recarga: {mode}"
+    hud: "hud: barra de ação enquanto algo recarrega"
+    cast: "cast: somente ao usar uma habilidade"
+    off: "off: nada"
+    reset: "Redefinir teclas"
+    back: "Voltar"
+    on: "ativado"
+    off_state: "desativado"
+  class_lore:
+    homeland: "Terra natal: {homeland}"
+    ability: "Habilidade"
+    unlockable: "Desbloqueável"
+    passive: "Passiva"
+    weakness: "Fraqueza"
+    affinity: "Afinidade: {affinity}"
+messages:
+  choose_lineage: "Escolha uma linhagem primeiro com /class."
+  language_changed: "Idioma alterado para {language}."
+  language_invalid: "Idiomas disponíveis: en, ptbr, es."
+classes:
+  apiarist:
+    description:
+      - "Um apicultor dos prados, nunca sozinho."
+    passive: "As abelhas nunca se voltam contra você e as garrafas de mel curam 3 corações. Regeneração em prados. Sua equipe bate forte."
+    weakness: "A fumaça incomoda: o fogo machuca 25% mais."
+    tree:
+      stinger:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      wax_club:
+        description: "+0,5 de dano de ataque por classificação com seu item de linhagem."
+      venom_sac:
+        description: "Os acertos têm 8% de chance por classificação de envenenar o alvo por 2s."
+      honey_drain:
+        description: "Os acertos curam você em 6% do dano."
+      hornet:
+        description: "+6% de dano por classificação contra monstros."
+      nectar:
+        description: "As mortes curam 1 coração por classificação."
+      queen_wrath:
+        description: "+20% de dano no Prado."
+      beeswax:
+        description: "+1 de armadura por classificação."
+      royal_blood:
+        description: "+1 de saúde máxima por classificação."
+      smoker:
+        description: "Receba 8% menos dano de projétil por classificação."
+      hive_guard:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      comb_wall:
+        description: "+10% de resistência a repulsão por classificação."
+      keeper:
+        description: "+5% de XP de linhagem por classificação."
+      queen_body:
+        description: "+6 de saúde máxima."
+      pollinate:
+        description: "+3% de velocidade de movimento por classificação."
+      flutter:
+        description: "Receba 15% menos dano de queda por classificação."
+      meadow_walk:
+        description: "+0,25 altura do degrau por classificação."
+      wildflower:
+        description: "Velocidade I no Prado."
+      buzz:
+        description: "Todos os cooldowns -4% por classificação."
+      clover:
+        description: "+1 de sorte por classificação."
+      swarm_season:
+        description: "Todos os cooldowns -10% e Regeneração no Prado."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      hive_mind:
+        description: "Marque uma multidão: ela brilha, todas as suas abelhas vão atrás dela e ela sofre 20% a mais de dano de você."
+        tree:
+          hive_mind_tempo:
+            description: "Tempo de recarga da Hive Mind -1s por classificação."
+          hm_focus:
+            description: "Sua marca leva outros 10% por classificação."
+          hm_long:
+            description: "A marca dura 3s a mais por classificação."
+          hm_cap:
+            description: "Hive Mind chega a 8 blocos a mais e seu tempo de recarga cai 3s."
+          hive_mind_quickstep:
+            description: "Lançar Hive Mind concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          hive_mind_ward:
+            description: "Lançar Hive Mind concede 1 coração de absorção por classificação por 8s."
+      royal_jelly:
+        description: "Salpique mel ao seu redor: você e os jogadores próximos se regeneram e eliminam os efeitos, os mobs ficam mais lentos."
+        tree:
+          royal_jelly_tempo:
+            description: "Tempo de recarga da Geléia Real -1s por classificação."
+          rj_wide:
+            description: "A Geléia Real atinge 1 bloco a mais por classificação."
+          rj_long:
+            description: "Os efeitos duram 2s a mais por classificação."
+          rj_cap:
+            description: "O tempo de espera da Geléia Real é de -5s e oferece 2 corações de absorção."
+          royal_jelly_quickstep:
+            description: "Lançar Geléia Real concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          royal_jelly_ward:
+            description: "Lançar Geléia Real concede 1 coração de absorção por classificação por 8s."
+      swarm:
+        description: "Solte abelhas amigáveis que perseguem a multidão que você vê ou sua marca."
+        tree:
+          swarm_tempo:
+            description: "Tempo de espera do enxame -1s por classificação."
+          sw_hive:
+            description: "Mais uma abelha por classificação."
+          sw_sting:
+            description: "Picadas de abelha causam 1 dano a mais por classificação."
+          sw_cap:
+            description: "As abelhas ficam 6s a mais e o tempo de espera do Swarm cai 3s."
+  arachno:
+    description:
+      - "Criado entre as aranhas do pântano, você sobe, morde e gira como uma delas."
+    passive: "Entre em uma parede para escalá-la, esgueire-se para se agarrar. As aranhas são amigáveis ​​e o veneno não pode atingir você."
+    weakness: "Bane of Artrópodes machuca você como machuca aranhas."
+    tree:
+      venom_fangs:
+        description: "Fang atinge veneno por 1s por classificação."
+      chelicerae:
+        description: "+0,5 de dano de ataque por classificação enquanto segura a presa."
+      fang_edge:
+        description: "+5% de dano de presas por classificação."
+      necrotic_bite:
+        description: "Alvos envenenados recebem 30% mais dano de suas presas."
+      paralysis:
+        description: "Acertos de presas têm 8% de chance por classificação de retardar fortemente o alvo."
+      drain:
+        description: "Os acertos de Fang curam 4% do dano por classificação."
+      broodmother:
+        description: "+20% de dano à noite."
+      strong_silk:
+        description: "As armadilhas duram 1s a mais por classificação."
+      exoskeleton:
+        description: "+1 de saúde máxima por classificação."
+      carapace:
+        description: "+1 de armadura por classificação."
+      reel:
+        description: "Capturar uma multidão também a atrai para você."
+      silk_padding:
+        description: "Receba 15% menos dano de queda por classificação."
+      nest:
+        description: "+5% de XP de linhagem por classificação."
+      arachnid_body:
+        description: "+4 de saúde máxima e resistência I à noite."
+      wall_runner:
+        description: "Suba 20% mais rápido por classificação."
+      many_legs:
+        description: "+0,25 altura do degrau por classificação."
+      skitter:
+        description: "+3% de velocidade de movimento por classificação."
+      eight_eyes:
+        description: "Visão Noturna."
+      hunter_leap:
+        description: "+5% de força de salto por classificação."
+      trapdoor:
+        description: "+0,5 de alcance de entidade por classificação."
+      web_weaver:
+        description: "Todos os cooldowns -12% e Velocidade I em pântanos."
+      unlock_web_field:
+        description: "Desbloqueia a habilidade Web Field."
+      unlock_pounce:
+        description: "Desbloqueia a habilidade Pounce."
+    abilities:
+      pounce:
+        description: "Avance com um salto predatório."
+        tree:
+          pounce_cooldown:
+            description: "Tempo de recarga do ataque -2s por classificação."
+          pounce_branch_a:
+            description: "Poder +0,2 por classificação."
+          pounce_branch_b:
+            description: "Até +0,1 por classificação."
+          pounce_branch_a_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          pounce_branch_b_plus:
+            description: "Melhore ainda mais em 0,1 por classificação."
+          pounce_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      web_field:
+        description: "Cubra a área ao seu redor com uma teia espectral que retarda os inimigos."
+        tree:
+          web_field_cooldown:
+            description: "Tempo de espera do Web Field -2s por classificação."
+          web_field_branch_a:
+            description: "Raio +1 por classificação."
+          web_field_branch_b:
+            description: "Segundos +1 por classificação."
+          web_field_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          web_field_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          web_field_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      web_shot:
+        description: "Capture o mob que você está vendo em teias por 3s ou vá até o bloco que você está olhando."
+        tree:
+          web_shot_tempo:
+            description: "Tempo de espera do Web Shot -1s por classificação."
+          web_rush:
+            description: "Após Web Shot, Speed I por 4s por classificação."
+          web_bite:
+            description: "Após Web Shot, Força I por 3s por classificação."
+          web_cap:
+            description: "Tempo de recarga do Web Shot -3s e dá 2 corações de absorção."
+  bard:
+    description:
+      - "Um músico errante vindo dos antigos bosques de bétulas."
+      - "Feito inteiramente em JSON, por exemplo."
+    passive: "Sua música eleva você: +10% de XP de linhagem e Sorte II."
+    weakness: "Frágil: 1 coração a menos."
+    tree:
+      sharp_note:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      crescendo:
+        description: "+0,5 de dano de ataque por classificação com seu item de linhagem."
+      dissonance:
+        description: "Os acertos têm 8% de chance por classificação de atordoar o alvo por 2s."
+      refrain:
+        description: "Os acertos curam você em 6% do dano."
+      fortissimo:
+        description: "+6% de dano por classificação contra monstros."
+      encore:
+        description: "As mortes curam 1 coração por classificação."
+      magnum_opus:
+        description: "+20% de dano na Floresta de Bétulas Antigas."
+      tuned_body:
+        description: "+1 de armadura por classificação."
+      harmony:
+        description: "+1 de saúde máxima por classificação."
+      deflecting_tune:
+        description: "Receba 8% menos dano de projétil por classificação."
+      steady_hands:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      low_note:
+        description: "+10% de resistência a repulsão por classificação."
+      muse:
+        description: "+5% de XP de linhagem por classificação."
+      anthem:
+        description: "+6 de saúde máxima."
+      tempo:
+        description: "+3% de velocidade de movimento por classificação."
+      soft_landing_bard:
+        description: "Receba 15% menos dano de queda por classificação."
+      dance:
+        description: "+0,25 altura do degrau por classificação."
+      birch_song:
+        description: "Velocidade I na Floresta de Bétulas Antigas."
+      rhythm:
+        description: "Todos os cooldowns -4% por classificação."
+      lucky_tune:
+        description: "+1 de sorte por classificação."
+      grand_tour:
+        description: "Todos os cooldowns -10% e regeneração na Old Growth Birch Forest."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      battle_hymn:
+        description: "Toque uma canção de guerra: você e jogadores próximos recebem Força I e Velocidade I."
+        tree:
+          battle_hymn_tempo:
+            description: "Tempo de recarga do Hino de Batalha -2s por classificação."
+          bh_long:
+            description: "O Hino de Batalha dura 3s a mais por classificação."
+          bh_wide:
+            description: "Battle Hymn atinge 3 blocos a mais por classificação."
+          bh_cap:
+            description: "Battle Hymn também oferece Resistance I e seu cooldown cai 6s."
+      discord:
+        description: "Um acorde azedo: os inimigos ao seu redor estão enfraquecidos, atordoados e brilhantes."
+        tree:
+          discord_tempo:
+            description: "Tempo de espera do Discord -1s por classificação."
+          dc_long:
+            description: "A discórdia dura 2s a mais por classificação."
+          dc_wide:
+            description: "A discórdia atinge 2 blocos a mais por classificação."
+          dc_cap:
+            description: "Discord também fica mais lento e seu tempo de espera cai 3s."
+          discord_quickstep:
+            description: "Lançar Discórdia concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          discord_ward:
+            description: "Lançar Discórdia concede 1 coração de absorção por classificação por 8s."
+      lullaby:
+        description: "Uma música suave: multidões ao seu redor adormecem por alguns segundos."
+        tree:
+          lullaby_tempo:
+            description: "Tempo de espera da canção de ninar -1s por classificação."
+          lb_wide:
+            description: "A canção de ninar atinge 1 bloco a mais por classificação."
+          lb_long:
+            description: "A canção de ninar dura 1s a mais por classificação."
+          lb_cap:
+            description: "O tempo de espera da canção de ninar é de -5s e oferece Regeneração I por 6s."
+          lullaby_quickstep:
+            description: "Lançar Lullaby concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          lullaby_ward:
+            description: "Lançar Lullaby concede 1 coração de absorção por classificação por 8s."
+  beastmaster:
+    description:
+      - "Um cavaleiro da savana. Cada animal responde a você."
+    passive: "Os cavalos são domesticados instantaneamente e são mais rápidos e resistentes sob você. Você sofre 15% menos dano enquanto anda. Começa com um cavalo."
+    weakness: "O dano corpo a corpo a pé é 10% menor."
+    tree:
+      gallop:
+        description: "Sua montaria é 5% mais rápida por classificação."
+      whip:
+        description: "+0,5 de dano de ataque por classificação enquanto mantém a liderança."
+      horse_lord:
+        description: "+6% de dano por classificação durante a condução."
+      barding:
+        description: "Sua montaria sofre 50% menos dano."
+      lancer:
+        description: "Acertos durante a pilotagem têm 8% de chance por classificação de lançar o alvo."
+      hunt_meal:
+        description: "As mortes restauram 1 fome por classificação."
+      cavalry:
+        description: "+25% de dano ao andar e correr."
+      fertile:
+        description: "15% de chance por classificação de animais criados terem gêmeos."
+      tough_hide:
+        description: "+1 de saúde máxima por classificação."
+      saddle_armor:
+        description: "+1 de armadura por classificação."
+      shepherd:
+        description: "Os animais que você mata caem em dobro."
+      rider_grit:
+        description: "Receba outros 6% a menos de dano por classificação enquanto cavalga."
+      rancher:
+        description: "+5% de XP de linhagem por classificação."
+      herd_heart:
+        description: "+4 de saúde máxima e regeneração durante a condução."
+      trample:
+        description: "Stampede causa mais 2 danos por classificação."
+      long_reach:
+        description: "+0,5 de alcance de entidade por classificação."
+      trail_rider:
+        description: "+3% de velocidade de movimento por classificação."
+      crush:
+        description: "Stampede derruba ainda mais os mobs e os retarda."
+      stirrups:
+        description: "Receba 15% menos dano de queda por classificação."
+      lucky_horseshoe:
+        description: "+1 de sorte por classificação."
+      wild_call:
+        description: "Todos os cooldowns -12% e Velocidade I nas savanas."
+      unlock_call_the_herd:
+        description: "Desbloqueia a habilidade Call the Herd."
+      unlock_whistle:
+        description: "Desbloqueia a habilidade Whistle."
+    abilities:
+      call_the_herd:
+        description: "Convoque uma matilha temporária de lobos leais para lutar ao seu lado."
+        tree:
+          call_the_herd_cooldown:
+            description: "Tempo de espera do rebanho -2s por classificação."
+          call_the_herd_branch_a:
+            description: "Segundos +1 por classificação."
+          call_the_herd_branch_b:
+            description: "Conte +1 por classificação."
+          call_the_herd_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          call_the_herd_branch_b_plus:
+            description: "Melhore ainda mais a contagem em 1 por classificação."
+          call_the_herd_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      stampede:
+        description: "Enquanto cavalga, avance e atropele todos os monstros em seu caminho."
+        tree:
+          stampede_tempo:
+            description: "Tempo de recarga do Stampede -1s por classificação."
+          stampede_guard:
+            description: "Após Stampede, Resistance I por 4s por classificação."
+          stampede_heal:
+            description: "Stampede cura 1 coração por classificação."
+          stampede_cap:
+            description: "O cooldown do Stampede é de -3s e dá Força I por 6s."
+      whistle:
+        description: "Chame um companheiro temporário de cavalo para o seu lado."
+        tree:
+          whistle_cooldown:
+            description: "Tempo de espera do apito -2s por classificação."
+          whistle_branch_a:
+            description: "Segundos +1 por classificação."
+          whistle_branch_b:
+            description: "Conte +1 por classificação."
+          whistle_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          whistle_branch_b_plus:
+            description: "Melhore ainda mais a contagem em 1 por classificação."
+          whistle_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  bog_witch:
+    description:
+      - "Um cervejeiro dos manguezais que conhece cada raiz e podridão."
+    passive: "As poções que você bebe duram 50% mais. Slimes e bruxas deixam você em paz. Sua varinha atinge a picada com veneno."
+    weakness: "1 coração a menos."
+    tree:
+      steeped:
+        description: "As poções que você bebe duram mais 15% por classificação."
+      bog_hex:
+        description: "+5% de dano por classificação contra monstros."
+      venom_wand:
+        description: "+0,5 de dano de ataque por classificação enquanto segura a varinha."
+      restorative:
+        description: "Beber uma poção cura 2 corações."
+      blight:
+        description: "Os acertos da varinha têm 8% de chance por classificação de aplicar Fraqueza por 3s."
+      cauldron:
+        description: "As mortes curam 1 coração por classificação."
+      plague:
+        description: "+25% de dano contra mortos-vivos."
+      spreading_rot:
+        description: "Raio hexadecimal +1 por classificação."
+      mudguard:
+        description: "+1 de armadura por classificação."
+      toad_skin:
+        description: "+1 de saúde máxima por classificação."
+      wither_hex:
+        description: "Hex também aplica Wither."
+      antidote:
+        description: "Receba 12% menos veneno e dano mágico por classificação."
+      grimoire:
+        description: "+5% de XP de linhagem por classificação."
+      coven:
+        description: "+4 de saúde máxima e regeneração em pântanos."
+      witch_sight:
+        description: "Visão noturna à noite."
+      slime_bounce:
+        description: "Receba 15% menos dano de queda por classificação."
+      swamp_stride:
+        description: "+3% de velocidade de movimento por classificação."
+      bog_walk:
+        description: "Velocidade II em pântanos."
+      lily_pad:
+        description: "+15% de movimento de água por classificação."
+      frog_leap:
+        description: "+5% de força de salto por classificação."
+      hag:
+        description: "Todos os tempos de recarga -12%."
+      unlock_brew_toss:
+        description: "Desbloqueia a habilidade Brew Toss."
+      unlock_toad_hex:
+        description: "Desbloqueia a habilidade Toad Hex."
+    abilities:
+      brew_toss:
+        description: "Lance uma mistura volátil no inimigo que você está olhando."
+        tree:
+          brew_toss_cooldown:
+            description: "Cooldown do Brew Toss -2s por classificação."
+          brew_toss_branch_a:
+            description: "Alcance +1 por classificação."
+          brew_toss_branch_b:
+            description: "Segundos +1 por classificação."
+          brew_toss_branch_a_plus:
+            description: "Melhore ainda mais o alcance em 1 por classificação."
+          brew_toss_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          brew_toss_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      hex:
+        description: "Amaldiçoe o local que você está olhando com uma nuvem de veneno e fraqueza."
+        tree:
+          hex_tempo:
+            description: "Tempo de recarga hexadecimal -1s por classificação."
+          hex_reach:
+            description: "Raio hexadecimal +1 por classificação."
+          hex_ward:
+            description: "Após Hex, Resistance I por 4s por classificação."
+          hex_cap:
+            description: "Raio hexadecimal +2 e cura 3 corações."
+      toad_hex:
+        description: "Amaldiçoe seu alvo com fraqueza, lentidão e uma explosão de bruxaria."
+        tree:
+          toad_hex_cooldown:
+            description: "Tempo de recarga do Toad Hex -2s por classificação."
+          toad_hex_branch_a:
+            description: "Alcance +1 por classificação."
+          toad_hex_branch_b:
+            description: "Segundos +1 por classificação."
+          toad_hex_branch_a_plus:
+            description: "Melhore ainda mais o alcance em 1 por classificação."
+          toad_hex_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          toad_hex_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  c_moon:
+    description:
+      - "Um Stand que vira a gravidade do avesso."
+      - "Domine-o completamente e ele evoluirá."
+    passive: "A gravidade se curva ao seu redor: metade do dano de queda e +2 de dano com a mão vazia."
+    weakness: "Explosões machucam você 30% mais."
+    tree:
+      inversion:
+        description: "+5% de dano com a mão vazia por classificação."
+      heavy_hand:
+        description: "+0,5 de dano de ataque por classificação com a mão vazia."
+      turn_inside:
+        description: "Os acertos têm 8% de chance por classificação de levantar o alvo por 2s."
+      orbit:
+        description: "Os acertos curam você em 6% do dano."
+      event_horizon:
+        description: "+6% de dano por classificação contra monstros."
+      new_moon:
+        description: "As mortes curam 1 coração por classificação."
+      singularity:
+        description: "+20% de dano nos Picos Rochosos."
+      center_mass:
+        description: "+1 de armadura por classificação."
+      dense:
+        description: "+1 de saúde máxima por classificação."
+      deflect:
+        description: "Receba 8% menos dano de projétil por classificação."
+      lunar_shell:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      anchor_point:
+        description: "+10% de resistência a repulsão por classificação."
+      green_baby:
+        description: "+5% de XP de linhagem por classificação."
+      full_moon:
+        description: "+6 de saúde máxima."
+      low_gravity:
+        description: "+3% de velocidade de movimento por classificação."
+      feather_fall:
+        description: "Receba 15% menos dano de queda por classificação."
+      moon_step:
+        description: "+0,25 altura do degrau por classificação."
+      peak_climber:
+        description: "Velocidade I nos Picos Pedregosos."
+      tide_lock:
+        description: "Todos os cooldowns -4% por classificação."
+      cosmic_luck:
+        description: "+1 de sorte por classificação."
+      escape_velocity:
+        description: "Todos os cooldowns -10% e Regeneração nos Picos Pedregosos."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      gravity_field:
+        description: "Por alguns segundos, mobs e itens ao seu redor caem em sua direção."
+        tree:
+          gravity_field_tempo:
+            description: "Cooldown do Campo Gravitacional -1s por classificação."
+          gf_wide:
+            description: "O Campo Gravitacional atinge 2 blocos a mais por classificação."
+          gf_pull:
+            description: "O Campo Gravitacional puxa com mais força por classificação."
+          gf_cap:
+            description: "O Campo Gravitacional dura 2s a mais e seu tempo de recarga cai 3s."
+          gravity_field_quickstep:
+            description: "Lançar Campo Gravitacional concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          gravity_field_ward:
+            description: "Lançar Campo Gravitacional concede 1 coração de absorção por classificação por 8s."
+      gravity_inversion:
+        description: "Dê um soco no alvo e vire sua gravidade de cabeça para baixo: ele flutua e depois cai."
+        tree:
+          gravity_inversion_tempo:
+            description: "Cooldown da Inversão de Gravidade -1s por classificação."
+          gi_power:
+            description: "A Inversão de Gravidade causa 1,5 a mais de dano por classificação."
+          gi_long:
+            description: "O alvo flutua 0,5s a mais por graduação."
+          gi_cap:
+            description: "O alvo voa mais rápido e o tempo de espera cai 2s."
+      wall_walk:
+        description: "Suba pelas paredes por alguns segundos. Olhe diretamente para cima para cair no teto."
+        tree:
+          wall_walk_tempo:
+            description: "Tempo de recarga do Wall Walk -1s por classificação."
+          ww_long:
+            description: "Wall Walk dura 2s a mais por classificação."
+          ww_speed:
+            description: "Lançar Wall Walk dá Velocidade I por 6s por classificação."
+          ww_cap:
+            description: "Wall Walk dura 3s a mais e seu tempo de recarga cai 5s."
+          wall_walk_quickstep:
+            description: "Lançar Wall Walk concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          wall_walk_ward:
+            description: "Lançar Wall Walk concede 1 coração de absorção por classificação por 8s."
+  deepdelver:
+    description:
+      - "Um mineiro que nasceu debaixo da pedra e nunca mais saiu."
+    passive: "Night Vision e Haste I underground, onde você também causa 15% a mais de dano."
+    weakness: "Fraqueza I sob luz solar direta."
+    tree:
+      rich_vein:
+        description: "10% de chance por classificação de minérios cairem em dobro."
+      miners_eye:
+        description: "+0,5 de alcance de bloco por classificação."
+      pick_fighter:
+        description: "+0,5 de dano de ataque por classificação enquanto segura a picareta."
+      prospector:
+        description: "A mineração de minérios dá XP de linhagem dupla."
+      rockfall:
+        description: "Acertos de escolha têm 8% de chance por classificação de retardar o alvo."
+      ore_glutton:
+        description: "+5% de XP de linhagem por classificação."
+      cave_king:
+        description: "+20% de dano subterrâneo."
+      sturdy:
+        description: "20% de chance por classificação das ferramentas não perderem durabilidade."
+      blast_proof:
+        description: "Receba 12% menos dano de explosão por classificação."
+      stone_skin:
+        description: "+1 de armadura por classificação."
+      tempered:
+        description: "Sua picareta recebe +1 de Eficiência."
+      bedrock:
+        description: "+10% de resistência a repulsão por classificação."
+      dust_lungs:
+        description: "+1 oxigênio por classificação."
+      golem_heart:
+        description: "+4 de saúde máxima e resistência I no subsolo."
+      aftershock:
+        description: "Raio de tremor +1 por classificação."
+      climber:
+        description: "+0,25 altura do degrau por classificação."
+      tunnel_rat:
+        description: "+3% de velocidade de movimento por nível subterrâneo."
+      fault_line:
+        description: "Tremor causa mais 4 de dano."
+      cave_drop:
+        description: "Receba 15% menos dano de queda por classificação."
+      lucky_strike:
+        description: "+1 de sorte por classificação."
+      deep_haste:
+        description: "Haste II subterrâneo e todos os cooldowns -10%."
+      unlock_seismic_sense:
+        description: "Desbloqueia a habilidade Sentido Sísmico."
+      unlock_cave_in:
+        description: "Desbloqueia a habilidade Cave-In."
+    abilities:
+      cave_in:
+        description: "Uma onda de choque irrompe do solo, causando dano e lançando inimigos próximos."
+        tree:
+          cave_in_cooldown:
+            description: "Cooldown de Cave-In -2s por classificação."
+          cave_in_branch_a:
+            description: "Raio +1 por classificação."
+          cave_in_branch_b:
+            description: "Poder +0,2 por classificação."
+          cave_in_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          cave_in_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          cave_in_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      seismic_sense:
+        description: "Revele criaturas hostis próximas com um breve pulso brilhante."
+        tree:
+          seismic_sense_cooldown:
+            description: "Tempo de recarga do Sentido Sísmico -2s por classificação."
+          seismic_sense_branch_a:
+            description: "Raio +1 por classificação."
+          seismic_sense_branch_b:
+            description: "Segundos +1 por classificação."
+          seismic_sense_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          seismic_sense_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          seismic_sense_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      tremor:
+        description: "Bata no chão, derrubando e atordoando mobs ao seu redor."
+        tree:
+          tremor_tempo:
+            description: "Tempo de recarga do tremor -1s por classificação."
+          tremor_guard:
+            description: "Após Tremor, Resistência I por 4s por graduação."
+          tremor_rush:
+            description: "Após Tremor, Haste II e Speed I por 4s por classificação."
+          tremor_cap:
+            description: "Tempo de recarga do tremor -4s e dá 3 corações de absorção."
+  dinosaur:
+    description:
+      - "Portador de um vírus antigo. A fera dentro de você sai sempre que você deixa."
+    passive: "Carne crua te enche como carne cozida. Impulso de Salto I."
+    weakness: "Sangue frio: Lentidão I em biomas frios."
+    tree:
+      ferocity:
+        description: "Os ataques do Raptor causam 1 dano a mais por classificação."
+      bite_force:
+        description: "+0,5 de dano de ataque por classificação."
+      raptor_claws:
+        description: "+5% de dano por classificação."
+      contagion:
+        description: "Os golpes do Raptor deixam Lentidão e Fraqueza por 5s."
+      rend:
+        description: "Os acertos têm 8% de chance por classificação de fazer o alvo sangrar (Wither) por 2s."
+      feast:
+        description: "As mortes restauram 2 de fome por classificação."
+      apex_predator:
+        description: "+20% de dano contra animais e monstros."
+      keen_eyes:
+        description: "Você vê coisas em movimento 6 blocos adiante por classificação."
+      fossil:
+        description: "+10% de resistência a repulsão por classificação."
+      scales:
+        description: "+1 de saúde máxima por classificação."
+      stillness:
+        description: "Ficar parado na forma de raptor torna você invisível."
+      warm_blood:
+        description: "Receba 10% menos dano de congelamento por classificação."
+      extinct:
+        description: "+5% de XP de linhagem por classificação."
+      rex_heart:
+        description: "+6 de saúde máxima."
+      thick_hide:
+        description: "+1 de armadura por classificação."
+      tail_balance:
+        description: "Receba 15% menos dano de queda por classificação."
+      sprinter:
+        description: "+3% de velocidade de movimento por classificação."
+      ancient_blood:
+        description: "Transformar cura 6 corações."
+      pounce_legs:
+        description: "+5% de força de salto por classificação."
+      swamp_stomp:
+        description: "+0,25 altura do degrau por classificação."
+      primal_instinct:
+        description: "Todos os cooldowns -12% e Velocidade I em cavernas exuberantes."
+      unlock_tail_swipe:
+        description: "Desbloqueia a habilidade Tail Swipe."
+      unlock_primal_roar:
+        description: "Desbloqueia a habilidade Primal Roar."
+    abilities:
+      primal_roar:
+        description: "Aterroriza os inimigos próximos, deixando-os fracos e lentos."
+        tree:
+          primal_roar_cooldown:
+            description: "Tempo de recarga do Primal Roar -2s por classificação."
+          primal_roar_branch_a:
+            description: "Raio +1 por classificação."
+          primal_roar_branch_b:
+            description: "Segundos +1 por classificação."
+          primal_roar_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          primal_roar_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          primal_roar_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      scary_monsters:
+        description: "Transforme-se em um raptor por 12s: maior, mais rápido e mais forte, e tudo que se move ao seu redor brilha."
+        tree:
+          scary_monsters_tempo:
+            description: "Cooldown de Monstros Assustadores -3s por classificação."
+          monster_hide:
+            description: "Transformar dá Resistência I por 6s por classificação."
+          monster_heal:
+            description: "Transformar cura 2 corações por classificação."
+          monster_cap:
+            description: "Cooldown de Monstros Assustadores -8s e dá Força I por 10s."
+      tail_swipe:
+        description: "Passe a cauda ao seu redor, causando dano e repelindo os inimigos."
+        tree:
+          tail_swipe_cooldown:
+            description: "Tempo de recarga do Tail Swipe -2s por classificação."
+          tail_swipe_branch_a:
+            description: "Raio +1 por classificação."
+          tail_swipe_branch_b:
+            description: "Poder +0,2 por classificação."
+          tail_swipe_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          tail_swipe_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          tail_swipe_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  druid:
+    description:
+      - "Guardião das florestas de flores. As coisas crescem por onde você anda."
+    passive: "As colheitas perto de você crescem mais rápido, as abelhas nunca atacam você e você se regenera em florestas floridas. Sua equipe bate forte e pode desacelerar."
+    weakness: "Fraqueza eu estou no Nether."
+    tree:
+      verdant:
+        description: "Raio da aura de crescimento +1 por classificação."
+      sap:
+        description: "Os acertos da equipe curam 4% do dano por classificação."
+      thorn_staff:
+        description: "+0,5 de dano de ataque por classificação enquanto segura o cajado."
+      overgrowth:
+        description: "A aura de crescimento funciona duas vezes mais."
+      briar:
+        description: "Os acertos do cajado têm 8% de chance por classificação de envenenar por 3s."
+      compost:
+        description: "As mortes curam 1 coração por classificação."
+      wrath_of_oak:
+        description: "+20% de dano com seu cajado."
+      mending_bloom:
+        description: "Bloom cura mais 1 coração por classificação."
+      dew:
+        description: "Receba 10% menos veneno e dano mágico por classificação."
+      barkskin:
+        description: "+1 de armadura por classificação."
+      cleanse:
+        description: "Bloom remove efeitos nocivos."
+      deep_roots:
+        description: "+10% de resistência a repulsão por classificação."
+      seasons:
+        description: "+5% de XP de linhagem por classificação."
+      heartwood:
+        description: "+4 de saúde máxima."
+      bramble:
+        description: "Mobs que acertam você sofrem 1 de dano por classificação."
+      fern_step:
+        description: "+0,25 altura do degrau por classificação."
+      pollen:
+        description: "+3% de velocidade de movimento por classificação."
+      entangle:
+        description: "Bloom enraíza mobs hostis ao seu redor por 3s."
+      canopy:
+        description: "Receba 15% menos dano de queda por classificação."
+      wild_luck:
+        description: "+1 de sorte por classificação."
+      grove_keeper:
+        description: "Todos os tempos de recarga -12%."
+      unlock_entangling_roots:
+        description: "Desbloqueia a habilidade Raízes Enredantes."
+      unlock_wild_shape:
+        description: "Desbloqueia a habilidade Wild Shape."
+    abilities:
+      bloom:
+        description: "Cure a si mesmo e aos jogadores próximos com uma explosão de flores."
+        tree:
+          bloom_tempo:
+            description: "Cooldown de Bloom -1s por classificação."
+          bloom_wide:
+            description: "Bloom alcança 1 bloco a mais por classificação."
+          bloom_shell:
+            description: "Bloom oferece 2 corações de absorção por classificação."
+          bloom_cap:
+            description: "Bloom cura mais 2 corações e lhe dá Resistência I por 5s."
+      entangling_roots:
+        description: "As raízes capturam os inimigos próximos, desacelerando-os e enfraquecendo-os."
+        tree:
+          entangling_roots_cooldown:
+            description: "Tempo de recarga de Raízes Enredantes -2s por classificação."
+          entangling_roots_branch_a:
+            description: "Raio +1 por classificação."
+          entangling_roots_branch_b:
+            description: "Segundos +1 por classificação."
+          entangling_roots_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          entangling_roots_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          entangling_roots_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      wild_shape:
+        description: "Invoque a força da natureza, capacitando seu corpo por um curto período de tempo."
+        tree:
+          wild_shape_cooldown:
+            description: "Tempo de recarga da Forma Selvagem -2s por classificação."
+          wild_shape_branch_a:
+            description: "Segundos +1 por classificação."
+          wild_shape_branch_b:
+            description: "Amplificador +1 por classificação."
+          wild_shape_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          wild_shape_branch_b_plus:
+            description: "Melhore ainda mais o amplificador em 1 por classificação."
+          wild_shape_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  frostborn:
+    description:
+      - "Nascido nos picos congelados, o frio corre nas veias."
+    passive: "Imune ao congelamento. Biomas frios oferecem Resistência I."
+    weakness: "Fogo e lava causam 50% mais dano."
+    tree:
+      deep_freeze:
+        description: "Prisão Glacial dura 0,5s a mais por classificação."
+      heft:
+        description: "+0,5 de dano de ataque por classificação enquanto segura o machado."
+      frostbite_edge:
+        description: "+5% de dano de machado por classificação."
+      shatter:
+        description: "O estilhaçamento causa mais 3 danos e retarda os mobs ao seu redor."
+      rime:
+        description: "Acertos de machado têm 10% de chance por classificação de congelar o alvo."
+      cold_kill:
+        description: "As mortes dão 1 coração de absorção por classificação por 10s."
+      avalanche:
+        description: "+25% de dano contra mobs em chamas."
+      chill_edge:
+        description: "Golpes de machado retardam o alvo por 1s por classificação."
+      snow_blood:
+        description: "+1 de saúde máxima por classificação."
+      thick_fur:
+        description: "+1 de armadura por classificação."
+      brittle:
+        description: "Mobs congelados ou lentos recebem +40% de dano do seu machado."
+      hearth:
+        description: "Receba 8% menos dano de fogo por classificação (alivia sua fraqueza)."
+      glacier:
+        description: "+10% de resistência a repulsão por classificação."
+      yeti:
+        description: "+4 de saúde máxima em biomas frios."
+      cold_blood:
+        description: "Regeneração em biomas frios."
+      powder_feet:
+        description: "Receba 15% menos dano de queda por classificação."
+      snowstep:
+        description: "+3% de velocidade de movimento por classificação."
+      winter_hide:
+        description: "+4 de armadura em biomas frios."
+      frozen_lungs:
+        description: "+1 oxigênio por classificação."
+      ice_scholar:
+        description: "+5% de XP de linhagem por classificação."
+      blizzard_born:
+        description: "Velocidade I e Força I em biomas frios."
+      unlock_frost_nova:
+        description: "Desbloqueia a habilidade Frost Nova."
+      unlock_ice_wall:
+        description: "Desbloqueia a habilidade Ice Wall."
+    abilities:
+      frost_nova:
+        description: "Libera um anel congelante que causa dano e lentidão aos inimigos próximos."
+        tree:
+          frost_nova_cooldown:
+            description: "Cooldown da Frost Nova -2s por classificação."
+          frost_nova_branch_a:
+            description: "Raio +1 por classificação."
+          frost_nova_branch_b:
+            description: "Dano +2 por classificação."
+          frost_nova_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          frost_nova_branch_b_plus:
+            description: "Melhore ainda mais o dano em 2 por classificação."
+          frost_nova_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      glacial_prison:
+        description: "Levante a multidão que você está olhando e prenda-a dentro do gelo, depois quebre-a."
+        tree:
+          glacial_prison_tempo:
+            description: "Tempo de recarga da Prisão Glacial -1s por classificação."
+          prison_guard:
+            description: "Após a Prisão Glacial, Resistência I por 4s por classificação."
+          prison_chill:
+            description: "Após a Prisão Glacial, Velocidade I por 4s por classificação."
+          prison_cap:
+            description: "Cooldown da Prisão Glacial -4s e concede 3 corações de absorção."
+      ice_wall:
+        description: "Crie uma proteção defensiva contra congelamento ao seu redor, garantindo proteção temporária."
+        tree:
+          ice_wall_cooldown:
+            description: "Cooldown da Parede de Gelo -2s por classificação."
+          ice_wall_branch_a:
+            description: "Segundos +1 por classificação."
+          ice_wall_branch_b:
+            description: "Largura +1 por classificação."
+          ice_wall_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          ice_wall_branch_b_plus:
+            description: "Melhore ainda mais a largura em 1 por classificação."
+          ice_wall_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  gunslinger:
+    description:
+      - "Um fora-da-lei das terras áridas, rápido no empate."
+    passive: "Sua besta nunca fica sem flechas. Os parafusos causam 25% mais dano. O minério de ouro deixa cair ouro extra."
+    weakness: "1 coração a menos."
+    tree:
+      deadeye:
+        description: "+5% de dano de raio por classificação."
+      bounty:
+        description: "+6% de dano por classificação contra jogadores e Illagers."
+      hair_trigger:
+        description: "+5% de dano de raio por classificação."
+      headshot:
+        description: "Parafusos que atingiram a cabeça +50%."
+      kneecap:
+        description: "Os parafusos têm 10% de chance por classificação de retardar o alvo por 2s."
+      trophy_belt:
+        description: "As mortes curam 1 coração por classificação."
+      high_noon:
+        description: "+30% de dano de raio enquanto estiver no sol."
+      bigger_bang:
+        description: "A explosão de dinamite é mais forte por classificação."
+      grit:
+        description: "+1 de saúde máxima por classificação."
+      duster:
+        description: "+1 de armadura por classificação."
+      bundle:
+        description: "Jogue três palitos de uma vez."
+      blast_proof:
+        description: "Receba 15% menos dano de explosão por classificação."
+      wanted:
+        description: "+5% de XP de linhagem por classificação."
+      iron_will:
+        description: "+6 de saúde máxima e Resistência I enquanto estiver abaixo de 40% de saúde."
+      drifter:
+        description: "Velocidade I em terras áridas e desertos."
+      quick_feet:
+        description: "+0,25 altura do degrau por classificação."
+      spurs:
+        description: "+3% de velocidade de movimento por classificação."
+      getaway:
+        description: "As mortes dão a você Velocidade II por 3s."
+      rolling:
+        description: "Receba 15% menos dano de queda por classificação."
+      gamblers_luck:
+        description: "+1 de sorte por classificação."
+      desperado:
+        description: "Todos os cooldowns -15% e Força I nas terras áridas."
+      unlock_fan_the_hammer:
+        description: "Desbloqueia a habilidade Ventilar o Martelo."
+      unlock_lasso:
+        description: "Desbloqueia a habilidade Laço."
+    abilities:
+      dynamite:
+        description: "Jogue uma banana de dinamite que explode multidões, mas nunca quebra blocos."
+        tree:
+          dynamite_tempo:
+            description: "Tempo de recarga da dinamite -1s por classificação."
+          dynamite_fuse:
+            description: "Dinamite explode 5 ticks mais cedo por classificação."
+          dynamite_power:
+            description: "Dinamite explode com mais força por classificação."
+          dynamite_cap:
+            description: "Tempo de recarga da dinamite -3s e lança mais um bastão."
+      fan_the_hammer:
+        description: "Dispare seis tiros rápidos em uma rajada certeira."
+        tree:
+          fan_the_hammer_cooldown:
+            description: "Fan the Hammer cooldown -2s por classificação."
+          fan_the_hammer_branch_a:
+            description: "Conte +1 por classificação."
+          fan_the_hammer_branch_b:
+            description: "Velocidade +0,2 por classificação."
+          fan_the_hammer_branch_a_plus:
+            description: "Melhore ainda mais a contagem em 1 por classificação."
+          fan_the_hammer_branch_b_plus:
+            description: "Melhore ainda mais a velocidade em 0,2 por classificação."
+          fan_the_hammer_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      lasso:
+        description: "Prenda o inimigo que você está olhando e puxe-o em sua direção."
+        tree:
+          lasso_cooldown:
+            description: "Tempo de espera do laço -2s por classificação."
+          lasso_branch_a:
+            description: "Alcance +1 por classificação."
+          lasso_branch_b:
+            description: "Poder +0,2 por classificação."
+          lasso_branch_a_plus:
+            description: "Melhore ainda mais o alcance em 1 por classificação."
+          lasso_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          lasso_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  hamon:
+    description:
+      - "A ondulação do sol, transportada pela sua respiração."
+    passive: "Regeneração sob luz solar e +20% de dano contra mortos-vivos. Hamon enche sozinho, mais rápido ao sol."
+    weakness: "Você não consegue respirar Hamon debaixo d'água e a água deixa você mais lento."
+    tree:
+      ripple:
+        description: "+5% de dano com a mão vazia por classificação."
+      sendo:
+        description: "+0,5 de dano de ataque por classificação com a mão vazia."
+      scarlet:
+        description: "Os acertos têm 8% de chance por classificação de colocar fogo no alvo por 2s."
+      turquoise:
+        description: "Os acertos curam você em 6% do dano."
+      metal_silver:
+        description: "+6% de dano por classificação contra monstros."
+      clacker:
+        description: "As mortes curam 1 coração por classificação."
+      sun_fist:
+        description: "+20% de dano nas Planícies dos Girassóis."
+      breath:
+        description: "+1 de armadura por classificação."
+      mask_of_stone:
+        description: "+1 de saúde máxima por classificação."
+      pillar_guard:
+        description: "Receba 8% menos dano de projétil por classificação."
+      inner_sun:
+        description: "Hamon recarrega 0,5 mais rápido por segundo."
+      rooted_stance:
+        description: "+10% de resistência a repulsão por classificação."
+      training:
+        description: "+5% de XP de linhagem por classificação."
+      ultimate_breath:
+        description: "+6 de saúde máxima."
+      sun_step:
+        description: "+3% de velocidade de movimento por classificação."
+      ripple_walk:
+        description: "Receba 15% menos dano de queda por classificação."
+      water_walk:
+        description: "+0,25 altura do degrau por classificação."
+      sunflower:
+        description: "Velocidade I nas Planícies dos Girassóis."
+      breath_rhythm:
+        description: "Todos os cooldowns -4% por classificação."
+      lucky_clover:
+        description: "+1 de sorte por classificação."
+      sunlight_body:
+        description: "Todos os cooldowns -10% e Regeneração nas Planícies de Girassol."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      hamon_breathing:
+        description: "Fique parado e respire: preenche sua barra Hamon e cura você enquanto você fica parado."
+        tree:
+          hamon_breathing_tempo:
+            description: "Hamon Cooldown de respiração -1s por classificação."
+          hb_gain:
+            description: "Cada respiração dá mais 4 Hamon por classificação."
+          hb_heal:
+            description: "Cada respiração cura 0,25 corações a mais por classificação."
+          hb_cap:
+            description: "A respiração dura 2s a mais e seu tempo de recarga cai 3s."
+          hamon_breathing_quickstep:
+            description: "Lançar Hamon Breathing concede Speed por 4s (classificação mais alta aumenta o efeito)."
+          hamon_breathing_ward:
+            description: "Lançar Hamon Breathing concede 1 coração de absorção por classificação por 8s."
+      overdrive:
+        description: "Um soco de pura luz solar. Usa 30 Hamon para potência total e atinge os mortos-vivos com o dobro da força."
+        tree:
+          overdrive_tempo:
+            description: "Tempo de recarga do Overdrive Amarelo Luz Solar -1s por classificação."
+          ov_power:
+            description: "Overdrive causa 1,5 a mais de dano por classificação."
+          ov_cost:
+            description: "Overdrive custa 5 Hamon a menos por classificação."
+          ov_cap:
+            description: "Overdrive fere ainda mais os mortos-vivos e dá Força I por 4s."
+      zoom_punch:
+        description: "Desloque o braço para socar algo a 6 quarteirões de distância. Usa 15 Hamon para potência total."
+        tree:
+          zoom_punch_tempo:
+            description: "Tempo de recarga do Zoom Punch -1s por classificação."
+          zp_power:
+            description: "Zoom Punch causa 1,5 a mais de dano por classificação."
+          zp_reach:
+            description: "Zoom Punch atinge 1 bloco a mais por classificação."
+          zp_cap:
+            description: "Zoom Punch custa 8 a menos Hamon e seu cooldown cai 2s."
+          zoom_punch_quickstep:
+            description: "Lançar Zoom Punch concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          zoom_punch_ward:
+            description: "Lançar Zoom Punch concede 1 coração de absorção por classificação por 8s."
+  herobrine:
+    description:
+      - "Uma presença de além do mundo. O invisível pode desaparecer, assombrar e invocar a tempestade."
+    passive: "Night Stalker: ganhe Velocidade I enquanto o nível de luz ao redor for 7 ou inferior."
+    weakness: "Exposição à luz solar: receba 20% a mais de dano sob a luz direta do dia."
+    tree:
+      unseen_step:
+        description: "+1% de velocidade de movimento por classificação."
+      unlock_haunt:
+        description: "Desbloquear Assombração."
+      unlock_lightning:
+        description: "Desbloqueie Chame a Tempestade."
+      shadow_vitality:
+        description: "+1 de saúde máxima por classificação."
+      void_resistance:
+        description: "Recebe 10% menos dano de murchamento e veneno por classificação."
+      sunless_heart:
+        description: "Fortaleça a escuridão que alimenta sua passiva."
+      night_terror:
+        description: "Haunt cega os alvos por +1 segundo por classificação."
+      herobrine_presence:
+        description: "Haunt cria uma isca adicional por classificação."
+    abilities:
+      blink:
+        description: "Desapareça e reapareça onde seu olhar alcança."
+        tree:
+          blink_range:
+            description: "Alcance de piscada +1 bloco por classificação."
+          blink_cooldown:
+            description: "Tempo de espera do piscar -1 segundo por classificação."
+          afterimage:
+            description: "Deixe uma breve imagem residual visual ao piscar."
+          blink_mastery:
+            description: "Alcance de piscada +3 e tempo de espera -2 segundos."
+      haunt:
+        description: "Crie silhuetas falsas e desoriente os inimigos próximos."
+        tree:
+          haunt_duration:
+            description: "As iscas duram +1 segundo por classificação."
+          haunt_count:
+            description: "Crie uma isca adicional por classificação."
+          blind_duration:
+            description: "A cegueira dura +1 segundo por graduação."
+          haunt_mastery:
+            description: "Crie mais duas iscas e prolongue sua duração."
+      lightning:
+        description: "Invoque um raio sobrenatural nos inimigos próximos."
+        tree:
+          lightning_damage:
+            description: "Dano de raio +2 por classificação."
+          lightning_radius:
+            description: "Raio de ataque +1 bloco por classificação."
+          lightning_chain:
+            description: "Dano de raio +1 por classificação."
+          storm_mastery:
+            description: "Golpeie com mais força e mais longe; tempo de espera -3 segundos."
+  iceologer:
+    description:
+      - "Um mago illager da taiga nevada que joga geleiras em qualquer um que esteja no caminho."
+    passive: "Illagers, devastadores e vexes não irão atacar você. A neve em pó não pode congelar você."
+    weakness: "Os aldeões não negociarão com você e os golens de ferro atacarão você à primeira vista."
+    tree:
+      heavy_ice:
+        description: "Ice Chunk causa mais 2 danos por classificação."
+      cold_aim:
+        description: "+5% de dano por classificação contra monstros."
+      frost_bolt:
+        description: "+5% de dano de raio por classificação."
+      hailstorm:
+        description: "Mais dois pedaços caem ao redor do alvo."
+      frost_touch:
+        description: "Os parafusos têm 10% de chance por classificação de congelar o alvo."
+      frozen_meal:
+        description: "As mortes dão 1 coração de absorção por classificação por 10s."
+      illager_lord:
+        description: "+20% de dano contra jogadores e golens."
+      biting_cold:
+        description: "Mobs esmagados ficam lentos por mais 1s por classificação."
+      cold_blood_ice:
+        description: "Receba 10% menos dano de congelamento por classificação."
+      frost_robes:
+        description: "+1 de armadura por classificação."
+      frozen_solid:
+        description: "Mobs esmagados ficam congelados no lugar por 1,5s."
+      evoker_ward:
+        description: "Receba 10% menos dano mágico por classificação."
+      raid_captain:
+        description: "+5% de XP de linhagem por classificação."
+      winter_heart:
+        description: "+4 de saúde máxima e resistência I em taigas nevadas."
+      chill_aura:
+        description: "Multidões hostis dentro de 2 blocos, +1 por classificação, recebem Lentidão I."
+      drift_step:
+        description: "+0,25 altura do degrau por classificação."
+      ice_skate:
+        description: "+3% de velocidade de movimento por classificação."
+      winter_ward:
+        description: "Lançar Ice Chunk lhe dá Resistência I por 5s."
+      snow_fall:
+        description: "Receba 15% menos dano de queda por classificação."
+      vex_luck:
+        description: "+1 de sorte por classificação."
+      mob_vote:
+        description: "Todos os cooldowns -12% e Velocidade I em taigas nevadas."
+      unlock_blizzard:
+        description: "Desbloqueia a habilidade Blizzard."
+      unlock_vex_summon:
+        description: "Desbloqueia a habilidade Vex Summon."
+    abilities:
+      blizzard:
+        description: "Invoca uma nevasca localizada que congela e causa danos aos inimigos próximos."
+        tree:
+          blizzard_cooldown:
+            description: "Cooldown da Blizzard -2s por classificação."
+          blizzard_branch_a:
+            description: "Raio +1 por classificação."
+          blizzard_branch_b:
+            description: "Dano +2 por classificação."
+          blizzard_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          blizzard_branch_b_plus:
+            description: "Melhore ainda mais o dano em 2 por classificação."
+          blizzard_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      ice_chunk:
+        description: "Invoque um bloco de gelo sobre a multidão que você está olhando. Ele os segue e depois desaba."
+        tree:
+          ice_chunk_tempo:
+            description: "Cooldown do Ice Chunk -1s por classificação."
+          chunk_guard:
+            description: "Após Ice Chunk, Resistance I por 3s por classificação."
+          chunk_rush:
+            description: "Após Ice Chunk, Speed I por 3s por classificação."
+          chunk_cap:
+            description: "Cooldown do Ice Chunk -3s e cura 2 corações."
+      vex_summon:
+        description: "Chame um vex temporário para assediar seus inimigos."
+        tree:
+          vex_summon_cooldown:
+            description: "Tempo de recarga da Invocação Vex -2s por classificação."
+          vex_summon_branch_a:
+            description: "Segundos +1 por classificação."
+          vex_summon_branch_b:
+            description: "Conte +1 por classificação."
+          vex_summon_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          vex_summon_branch_b_plus:
+            description: "Melhore ainda mais a contagem em 1 por classificação."
+          vex_summon_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  infernal_smith:
+    description:
+      - "Um ferreiro das florestas carmesim, criado entre porquinhos e lava."
+    passive: "Resistência Permanente ao Fogo. Piglins deixam você em paz."
+    weakness: "Água e chuva machucam você."
+    tree:
+      searing:
+        description: "Forge Burst causa 2 pontos de dano a mais por classificação."
+      heavy_hammer:
+        description: "+0,5 de dano de ataque por classificação enquanto segura o machado."
+      hot_iron:
+        description: "+5% de dano de machado por classificação."
+      magma_heart:
+        description: "Forge Burst também cura 1 coração por mob atingido."
+      slag:
+        description: "Acertos de machado têm 8% de chance por classificação de retardar o alvo."
+      bellows:
+        description: "As mortes dão 1 coração de absorção por classificação por 10s."
+      anvil_fury:
+        description: "+25% de dano contra mobs em chamas."
+      hot_hands:
+        description: "15% de chance por classificação de blocos minados serem fundidos."
+      blast_apron:
+        description: "Receba 12% menos dano de explosão por classificação."
+      chainmail:
+        description: "+1 de armadura por classificação."
+      masterwork:
+        description: "Seu machado recebe +1 de Afiação."
+      tempered_steel:
+        description: "+1 de resistência de armadura por classificação."
+      rain_cloak:
+        description: "Receba 15% menos dano de afogamento por classificação."
+      forge_heart:
+        description: "+4 de saúde máxima e Força I no Nether."
+      bulwark:
+        description: "+2 de armadura por classificação no Nether."
+      long_tongs:
+        description: "+0,5 de alcance de bloco por classificação."
+      ember_run:
+        description: "+3% de velocidade de movimento por classificação no Nether."
+      unyielding:
+        description: "+50% de resistência ao empurrão."
+      ash_fall:
+        description: "Receba 15% menos dano de queda por classificação."
+      quench:
+        description: "+5% de XP de linhagem por classificação."
+      master_smith:
+        description: "Todos os cooldowns são de -12% e +10% de XP de linhagem."
+      unlock_molten_armor:
+        description: "Desbloqueia a habilidade Molten Armor."
+      unlock_anvil_drop:
+        description: "Desbloqueia a habilidade Anvil Drop."
+    abilities:
+      anvil_drop:
+        description: "Esmaga o chão com um forte impacto que causa danos e cambaleia os inimigos próximos."
+        tree:
+          anvil_drop_cooldown:
+            description: "Tempo de recarga do Anvil Drop -2s por classificação."
+          anvil_drop_branch_a:
+            description: "Raio +1 por classificação."
+          anvil_drop_branch_b:
+            description: "Poder +0,2 por classificação."
+          anvil_drop_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          anvil_drop_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          anvil_drop_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      forge_burst:
+        description: "Entre em erupção em chamas, queimando e lançando todas as multidões ao seu redor."
+        tree:
+          forge_burst_tempo:
+            description: "Tempo de recarga do Forge Burst -1s por classificação."
+          burst_guard:
+            description: "Após Forge Burst, Resistance I por 4s por classificação."
+          burst_haste:
+            description: "Após Forge Burst, Haste II por 6s por classificação."
+          burst_cap:
+            description: "Cooldown do Forge Burst -4s e dá Força I por 6s."
+      molten_armor:
+        description: "Envolva-se em proteção fundida; os atacantes são queimados por sua aura de fogo."
+        tree:
+          molten_armor_cooldown:
+            description: "Tempo de recarga da Armadura Derretida -2s por classificação."
+          molten_armor_branch_a:
+            description: "Segundos +1 por classificação."
+          molten_armor_branch_b:
+            description: "Quantidade +2 por classificação."
+          molten_armor_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          molten_armor_branch_b_plus:
+            description: "Melhore ainda mais a quantidade em 2 por classificação."
+          molten_armor_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  jungle_shaman:
+    description:
+      - "Um orador espiritual da selva profunda, rápido nas copas das árvores."
+    passive: "Sua zarabatana lança veneno. Jump Boost nas selvas, sem danos de queda nas folhas. Começa com um papagaio."
+    weakness: "Explosões causam 50% mais dano."
+    tree:
+      toxin:
+        description: "O veneno do dardo dura 2s a mais por classificação."
+      fang_paste:
+        description: "+5% de dano por classificação contra monstros."
+      dart_tip:
+        description: "+5% de dano de dardo por classificação."
+      rot:
+        description: "Mobs envenenados recebem +20% de dano de você."
+      curare:
+        description: "Os dardos têm 8% de chance por classificação de retardar o alvo."
+      offering:
+        description: "As mortes curam 1 coração por classificação."
+      jaguar:
+        description: "+20% de dano à noite."
+      leap:
+        description: "Impulso de salto mais forte nas selvas por classificação."
+      jungle_blood:
+        description: "Receba 10% menos dano de veneno por classificação."
+      vine_armor:
+        description: "+1 de armadura por classificação."
+      glide:
+        description: "Esgueire-se no ar para cair lentamente."
+      blast_ward:
+        description: "Receba 10% menos dano de explosão por classificação (alivia sua fraqueza)."
+      elder:
+        description: "+5% de XP de linhagem por classificação."
+      spirit_host:
+        description: "+4 de saúde máxima e regeneração nas selvas."
+      ancestors:
+        description: "Spirit Totem dura 2s a mais por classificação."
+      tree_climber:
+        description: "+0,25 altura do degrau por classificação."
+      canopy_run:
+        description: "+3% de velocidade de movimento por classificação."
+      spirit_bloom:
+        description: "Spirit Totem também oferece Regeneração II."
+      vine_catch:
+        description: "Receba 15% menos dano de queda por classificação."
+      parrot_luck:
+        description: "+1 de sorte por classificação."
+      ancestral:
+        description: "Todos os cooldowns -12% e Velocidade I nas selvas."
+      unlock_vine_swing:
+        description: "Desbloqueia a habilidade Vine Swing."
+      unlock_poison_fog:
+        description: "Desbloqueia a habilidade Névoa Venenosa."
+    abilities:
+      poison_fog:
+        description: "Libera uma nuvem tóxica que envenena e enfraquece os inimigos próximos."
+        tree:
+          poison_fog_cooldown:
+            description: "Tempo de recarga da Névoa Venenosa -2s por classificação."
+          poison_fog_branch_a:
+            description: "Raio +1 por classificação."
+          poison_fog_branch_b:
+            description: "Segundos +1 por classificação."
+          poison_fog_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          poison_fog_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          poison_fog_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      spirit_totem:
+        description: "Crie um totem que cura jogadores e envenena mobs ao seu redor."
+        tree:
+          spirit_totem_tempo:
+            description: "Tempo de recarga do Totem Espiritual -2s por classificação."
+          totem_ward:
+            description: "Depois do Totem Espiritual, Resistência I por 4s por classificação."
+          totem_vigor:
+            description: "Depois do Totem Espiritual, Força I por 4s por classificação."
+          totem_cap:
+            description: "Cooldown do Spirit Totem -5s e dá 3 corações de absorção."
+      vine_swing:
+        description: "Lance-se para frente em um arco amplo."
+        tree:
+          vine_swing_cooldown:
+            description: "Tempo de recarga do Vine Swing -2s por classificação."
+          vine_swing_branch_a:
+            description: "Poder +0,2 por classificação."
+          vine_swing_branch_b:
+            description: "Até +0,1 por classificação."
+          vine_swing_branch_a_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          vine_swing_branch_b_plus:
+            description: "Melhore ainda mais em 0,1 por classificação."
+          vine_swing_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  king_crimson:
+    description:
+      - "Um Stand que apaga o próprio tempo."
+      - "Apenas o resultado permanece."
+    passive: "Seu Stand luta por você: +3 de dano com a mão vazia e 8% de chance de evitar ataques corpo a corpo."
+    weakness: "Arrogância: 2 armaduras a menos."
+    tree:
+      crimson_fist:
+        description: "+5% de dano com a mão vazia por classificação."
+      chop:
+        description: "+0,5 de dano de ataque por classificação com a mão vazia."
+      bloodline:
+        description: "Os acertos têm 8% de chance por classificação de fazer o alvo sangrar (Wither) por 2s."
+      vein_rip:
+        description: "Os acertos curam você em 6% do dano."
+      overwhelm:
+        description: "+6% de dano por classificação contra monstros."
+      boss_mind:
+        description: "As mortes curam 1 coração por classificação."
+      emperor:
+        description: "+20% de dano na Costa Pedregosa."
+      passione:
+        description: "+1 de armadura por classificação."
+      doppio:
+        description: "+1 de saúde máxima por classificação."
+      sixth_sense:
+        description: "+2% de chance por classificação de evitar ataques corpo a corpo."
+      survivor:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      unshaken:
+        description: "+10% de resistência a repulsão por classificação."
+      capo:
+        description: "+5% de XP de linhagem por classificação."
+      eternal_boss:
+        description: "+6 de saúde máxima."
+      stalker:
+        description: "+3% de velocidade de movimento por classificação."
+      shadow_drop:
+        description: "Receba 15% menos dano de queda por classificação."
+      skip_step:
+        description: "+0,25 altura do degrau por classificação."
+      sardinia:
+        description: "Velocidade I na Costa Pedregosa."
+      prophecy:
+        description: "Todos os cooldowns -4% por classificação."
+      fortune:
+        description: "+1 de sorte por classificação."
+      climax:
+        description: "Todos os cooldowns -10% e Regeneração na Costa Pedregosa."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      epitaph:
+        description: "Veja os próximos segundos: mobs próximos brilham e o próximo golpe em você erra quando você aparece atrás do atacante."
+        tree:
+          epitaph_tempo:
+            description: "Tempo de recarga do epitáfio -1s por classificação."
+          epi_long:
+            description: "Epitáfio dura 1s a mais por graduação."
+          epi_wide:
+            description: "Epitáfio revela mobs 4 quarteirões a mais por classificação."
+          epi_cap:
+            description: "O cooldown do epitáfio é de -4s e o lançamento dá Speed ​​II por 5s."
+          epitaph_quickstep:
+            description: "Lançar Epitáfio concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          epitaph_ward:
+            description: "Lançar Epitáfio concede 1 coração de absorção por classificação por 8s."
+      impalement:
+        description: "Passe o braço do seu Stand pelo alvo: dano pesado e sangramento."
+        tree:
+          impalement_tempo:
+            description: "Tempo de recarga do empalamento -1s por classificação."
+          imp_depth:
+            description: "Empalamento causa mais 2 pontos de dano por classificação."
+          imp_bleed:
+            description: "O sangramento dura 1s a mais por classificação."
+          imp_cap:
+            description: "O empalamento alcança 2 quarteirões adiante e cura 2 corações."
+      time_erase:
+        description: "Apague alguns segundos: você não pode ser visto, atingido ou alvejado, e projéteis passam por você. Seu primeiro golpe depois de acertar com mais força."
+        tree:
+          time_erase_tempo:
+            description: "Tempo de espera do Apagamento de Tempo -2s por classificação."
+          erase_long:
+            description: "O Apagamento de Tempo dura 0,5s a mais por classificação."
+          erase_exit:
+            description: "O primeiro golpe após o Time Erase causa outros 20% por classificação."
+          erase_cap:
+            description: "Time Erase dura mais 2 segundos e seu tempo de espera cai 6s."
+          time_erase_quickstep:
+            description: "Lançar Time Erase concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          time_erase_ward:
+            description: "Lançar Time Erase concede 1 coração de absorção por classificação por 8s."
+  made_in_heaven:
+    description:
+      - "C-Moon, completo. O próprio tempo acelera para você."
+    passive: "Velocidade I em todos os momentos e +3 de dano com a mão vazia. Você mantém cada C-Moon passivo."
+    weakness: "Você mantém a fraqueza de C-Moon para explosões."
+    tree:
+      acceleration:
+        description: "+5% de dano com a mão vazia por classificação."
+      blur:
+        description: "+0,5 de dano de ataque por classificação com a mão vazia."
+      afterimage:
+        description: "Os acertos têm 8% de chance por classificação de retardar o alvo por 2s."
+      lightspeed:
+        description: "Os acertos curam você em 6% do dano."
+      time_skip:
+        description: "+6% de dano por classificação contra monstros."
+      new_universe:
+        description: "As mortes curam 1 coração por classificação."
+      heaven_reached:
+        description: "+20% de dano nos Picos Rochosos."
+      pucci:
+        description: "+1 de armadura por classificação."
+      green_dolphin:
+        description: "+1 de saúde máxima por classificação."
+      fated:
+        description: "Receba 8% menos dano de projétil por classificação."
+      resolve_of_heaven:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      prime:
+        description: "+10% de resistência a repulsão por classificação."
+      diary_of_dio:
+        description: "+5% de XP de linhagem por classificação."
+      universe_reset:
+        description: "+6 de saúde máxima."
+      velocity:
+        description: "+3% de velocidade de movimento por classificação."
+      landing:
+        description: "Receba 15% menos dano de queda por classificação."
+      stride:
+        description: "+0,25 altura do degrau por classificação."
+      peak_speed:
+        description: "Velocidade I nos Picos Pedregosos."
+      clockwork:
+        description: "Todos os cooldowns -4% por classificação."
+      lucky_number:
+        description: "+1 de sorte por classificação."
+      time_lord:
+        description: "Todos os cooldowns -10% e Regeneração nos Picos Pedregosos."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      accelerate:
+        description: "Você acelera, tudo ao seu redor fica mais lento e o céu passa correndo por alguns segundos."
+        tree:
+          accelerate_tempo:
+            description: "Acelere o cooldown -4s por classificação."
+          acc_long:
+            description: "A aceleração dura 2s a mais por classificação."
+          acc_wide:
+            description: "Acelerar retarda mobs em mais 10 quarteirões por classificação."
+          acc_cap:
+            description: "Acelere o cooldown -15s e conjurá-lo dá Força I por 10s."
+      afterimage_rush:
+        description: "Quatro travessões em um segundo, cortando tudo que você passa."
+        tree:
+          afterimage_rush_tempo:
+            description: "Tempo de espera do Afterimage Rush -1s por classificação."
+          ar_power:
+            description: "Cada avanço causa 1,5 a mais de dano por classificação."
+          ar_more:
+            description: "Mais um traço por classificação."
+          ar_cap:
+            description: "O cooldown do Afterimage Rush é de -3s e dá Resistência I por 4s."
+          afterimage_rush_quickstep:
+            description: "Lançar Afterimage Rush concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          afterimage_rush_ward:
+            description: "Lançar Afterimage Rush concede 1 coração de absorção por classificação por 8s."
+      heavens_step:
+        description: "Uma cadeia de piscadas curtas ao longo da sua visão."
+        tree:
+          heavens_step_tempo:
+            description: "Tempo de recarga do Heaven's Step -1s por classificação."
+          hst_more:
+            description: "Mais uma piscada por classificação."
+          hst_far:
+            description: "Cada piscada avança 2 blocos por classificação."
+          hst_cap:
+            description: "O cooldown do Heaven's Step é de -3s e dá 2 corações de absorção."
+          heavens_step_quickstep:
+            description: "Lançar Heaven's Step concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          heavens_step_ward:
+            description: "Lançar Heaven's Step concede 1 coração de absorção por classificação por 8s."
+  magmaborn:
+    description:
+      - "Nasceu nos deltas basálticos, meio rocha e meio fogo."
+    passive: "Fogo e lava não podem te machucar. Força I no Nether. Seu núcleo de magma bate como uma pedra."
+    weakness: "A água retarda você e rouba seu ar."
+    tree:
+      molten_fist:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      cinder:
+        description: "+0,5 de dano de ataque por classificação com seu item de linhagem."
+      scorch:
+        description: "Os acertos têm 8% de chance por classificação de colocar fogo no alvo por 2s."
+      obsidian_core:
+        description: "Os acertos curam você em 6% do dano."
+      lava_burst:
+        description: "+6% de dano por classificação contra monstros."
+      ash_feast:
+        description: "As mortes curam 1 coração por classificação."
+      volcano:
+        description: "+20% de dano nos Deltas de Basalto."
+      basalt_skin:
+        description: "+1 de armadura por classificação."
+      magma_blood:
+        description: "+1 de saúde máxima por classificação."
+      cooled_crust:
+        description: "Receba 8% menos dano de projétil por classificação."
+      pumice:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      heavy_rock:
+        description: "+10% de resistência a repulsão por classificação."
+      geode:
+        description: "+5% de XP de linhagem por classificação."
+      mantle:
+        description: "+6 de saúde máxima."
+      lava_surf:
+        description: "+3% de velocidade de movimento por classificação."
+      soft_magma:
+        description: "Receba 15% menos dano de queda por classificação."
+      delta_step:
+        description: "+0,25 altura do degrau por classificação."
+      nether_born:
+        description: "Velocidade I nos Deltas de Basalto."
+      eruption_cycle:
+        description: "Todos os cooldowns -4% por classificação."
+      ruby_luck:
+        description: "+1 de sorte por classificação."
+      caldera:
+        description: "Todos os cooldowns -10% e Regeneração nos Deltas de Basalto."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      bounce:
+        description: "Salte como um cubo de magma. O pouso bate no chão, ferindo e queimando multidões ao seu redor. Nenhum dano de queda."
+        tree:
+          bounce_tempo:
+            description: "Tempo de espera de salto -1s por classificação."
+          bo_slam:
+            description: "A batida causa 1,5 a mais de dano por classificação."
+          bo_wide:
+            description: "A batida atinge 1 bloco a mais por classificação."
+          bo_cap:
+            description: "O salto aumenta e seu tempo de espera cai 2s."
+          bounce_quickstep:
+            description: "Lançar Bounce concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          bounce_ward:
+            description: "Lançar Bounce concede 1 coração de absorção por classificação por 8s."
+      eruption:
+        description: "Um gêiser de magma explode sob o local que você olha, queimando e lançando tudo ali."
+        tree:
+          eruption_tempo:
+            description: "Tempo de espera da erupção -1s por classificação."
+          er_heat:
+            description: "A erupção causa 1,5 a mais de dano por classificação."
+          er_wide:
+            description: "Raio de erupção +0,5 por classificação."
+          er_cap:
+            description: "As queimaduras duram 3s a mais e o tempo de espera da Erupção cai 3s."
+      magma_shell:
+        description: "Endureça em magma: absorção e Resistência I, e qualquer coisa que atingir você pegará fogo."
+        tree:
+          magma_shell_tempo:
+            description: "Tempo de recarga do Magma Shell -2s por classificação."
+          ms_long:
+            description: "Magma Shell dura 2s a mais por classificação."
+          ms_hard:
+            description: "Magma Shell dá mais 1 coração de absorção por classificação."
+          ms_cap:
+            description: "Os atacantes queimam 3s a mais e o tempo de recarga do Magma Shell cai 5s."
+          magma_shell_quickstep:
+            description: "Lançar Magma Shell concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          magma_shell_ward:
+            description: "Lançar Magma Shell concede 1 coração de absorção por classificação por 8s."
+  mariner:
+    description:
+      - "Criado pelas marés, em casa em qualquer costa."
+    passive: "Respiração na Água e Graça do Golfinho enquanto estiver na água."
+    weakness: "Fraqueza I em biomas secos e no Nether."
+    tree:
+      current:
+        description: "Riptide Surge lança você ainda mais por classificação."
+      harpooner:
+        description: "+0,5 de dano de ataque por classificação enquanto segura o tridente."
+      tide_edge:
+        description: "+5% de dano de tridente por classificação."
+      breaker:
+        description: "Mobs pelos quais você passa durante uma onda sofrem 6 de dano."
+      undertow:
+        description: "Os acertos do Tridente têm 8% de chance por classificação de retardar o alvo."
+      fish_feast:
+        description: "As mortes restauram 1 fome por classificação."
+      leviathan:
+        description: "+25% de dano contra criaturas aquáticas."
+      squall:
+        description: "+10% de dano do tridente por classificação enquanto chove."
+      drowned_lungs:
+        description: "+2 oxigênio por classificação."
+      coral_skin:
+        description: "+1 de armadura por classificação."
+      thunderhead:
+        description: "Sua onda termina com um raio."
+      salt_blood:
+        description: "Regeneração na água."
+      sea_legs:
+        description: "+5% de XP de linhagem por classificação."
+      kraken:
+        description: "+4 de saúde máxima e Força I enquanto estiver na água."
+      plunder:
+        description: "10% de chance por classificação de encontrar um item extra em baús de saque."
+      diver:
+        description: "+20% de velocidade de mineração subaquática por classificação."
+      swift_current:
+        description: "+15% de movimento de água por classificação."
+      salvage:
+        description: "Afogado, você mata pode derrubar esmeraldas."
+      spray:
+        description: "Receba 15% menos dano de queda por classificação."
+      fair_winds:
+        description: "+3% de velocidade de movimento por classificação."
+      storm_born:
+        description: "Todos os cooldowns -12% e Velocidade I na chuva."
+      unlock_whirlpool:
+        description: "Desbloqueia a habilidade Whirlpool."
+      unlock_tidal_wave:
+        description: "Desbloqueia a habilidade Tidal Wave."
+    abilities:
+      riptide_surge:
+        description: "Lance-se para frente como uma correnteza, mesmo em terra firme."
+        tree:
+          riptide_surge_tempo:
+            description: "Tempo de recarga do Riptide Surge -1s por classificação."
+          surge_shield:
+            description: "Após Riptide Surge, Resistance I por 3s por classificação."
+          surge_heal:
+            description: "Riptide Surge cura 1 coração por classificação."
+          surge_cap:
+            description: "O tempo de recarga do Riptide Surge é de -3s e dá Força I por 5s."
+      tidal_wave:
+        description: "Envie uma onda poderosa para fora, jogando os inimigos para trás."
+        tree:
+          tidal_wave_cooldown:
+            description: "Cooldown do Tidal Wave -2s por classificação."
+          tidal_wave_branch_a:
+            description: "Raio +1 por classificação."
+          tidal_wave_branch_b:
+            description: "Poder +0,2 por classificação."
+          tidal_wave_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          tidal_wave_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          tidal_wave_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      whirlpool:
+        description: "Uma corrente se forma ao seu redor e arrasta os inimigos próximos para dentro."
+        tree:
+          whirlpool_cooldown:
+            description: "Tempo de recarga do Whirlpool -2s por classificação."
+          whirlpool_branch_a:
+            description: "Raio +1 por classificação."
+          whirlpool_branch_b:
+            description: "Poder +0,2 por classificação."
+          whirlpool_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          whirlpool_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          whirlpool_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+  necromancer:
+    description:
+      - "Um coveiro dos vales de areia da alma que nunca deixa os mortos descansarem."
+    passive: "Mobs mortos-vivos deixam você em paz até você atacá-los. Sua foice bate com mais força do que uma enxada deveria."
+    weakness: "Poções de cura e regeneração curam você 50% menos."
+    tree:
+      legion:
+        description: "Crie mais 1 servo por classificação."
+      grave_blade:
+        description: "+0,5 de dano de ataque por classificação enquanto segura a foice."
+      reaper:
+        description: "+5% de dano de foice por classificação."
+      wither_knights:
+        description: "Seus escravos se erguem como esqueletos murchos."
+      wither_touch:
+        description: "Os acertos da foice têm 8% de chance por classificação de aplicar Wither por 3s."
+      bone_meal:
+        description: "+5% de dano por classificação contra mortos-vivos."
+      soul_reap:
+        description: "Os golpes da foice curam 8% do dano."
+      soul_harvest:
+        description: "As mortes feitas por você ou por seus escravos curam 1 coração por graduação."
+      marrow:
+        description: "+1 de saúde máxima por classificação."
+      ossified:
+        description: "+1 de armadura por classificação."
+      phylactery:
+        description: "Uma vez a cada 10 minutos, sobreviva a um golpe mortal com 2 corações."
+      cold_flesh:
+        description: "Recebe 10% menos dano de murchamento e veneno por classificação."
+      tome:
+        description: "+5% de XP de linhagem por classificação."
+      lich:
+        description: "+4 de saúde máxima e resistência I à noite."
+      grave_chill:
+        description: "Golpes de Thrall retardam o alvo por 1s por classificação."
+      long_scythe:
+        description: "+0,5 de alcance de entidade por classificação."
+      shade_walk:
+        description: "+3% de velocidade de movimento por classificação à noite."
+      death_pact:
+        description: "Os escravos caídos explodem em fogo da alma, ferindo os inimigos próximos."
+      grave_fall:
+        description: "Receba 15% menos dano de queda por classificação."
+      omen:
+        description: "+1 de sorte por classificação."
+      dark_ritual:
+        description: "Todos os tempos de recarga -12%."
+      unlock_bone_spear:
+        description: "Desbloqueia a habilidade Bone Spear."
+      unlock_corpse_explosion:
+        description: "Desbloqueia a habilidade Explosão de Cadáver."
+    abilities:
+      bone_spear:
+        description: "Lance um projétil ósseo perfurante em direção ao seu alvo."
+        tree:
+          bone_spear_cooldown:
+            description: "Tempo de recarga da Lança Óssea -2s por classificação."
+          bone_spear_branch_a:
+            description: "Alcance +1 por classificação."
+          bone_spear_branch_b:
+            description: "Dano +2 por classificação."
+          bone_spear_branch_a_plus:
+            description: "Melhore ainda mais o alcance em 1 por classificação."
+          bone_spear_branch_b_plus:
+            description: "Melhore ainda mais o dano em 2 por classificação."
+          bone_spear_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      corpse_explosion:
+        description: "Detona a energia escura ao seu redor, causando dano e enfraquecendo os inimigos próximos."
+        tree:
+          corpse_explosion_cooldown:
+            description: "Tempo de recarga da Explosão de Cadáver -2s por classificação."
+          corpse_explosion_branch_a:
+            description: "Raio +1 por classificação."
+          corpse_explosion_branch_b:
+            description: "Dano +2 por classificação."
+          corpse_explosion_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          corpse_explosion_branch_b_plus:
+            description: "Melhore ainda mais o dano em 2 por classificação."
+          corpse_explosion_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      raise_dead:
+        description: "Crie 2 escravos mortos-vivos por 20 anos que lutem contra tudo o que você luta."
+        tree:
+          raise_dead_tempo:
+            description: "Tempo de recarga de Raise Dead -2s por classificação."
+          raise_ward:
+            description: "Ressuscitar os mortos dá Resistência I por 5s por classificação."
+          raise_feed:
+            description: "Ressuscitar os mortos cura 2 corações por classificação."
+          raise_cap:
+            description: "O cooldown de Raise Dead é de -8s e dá Força I por 10s."
+  nomad:
+    description:
+      - "Um andarilho das dunas que nunca fica sem estrada."
+    passive: "Calor e fogo causam metade do dano. Cascas deixam você em paz."
+    weakness: "Lentidão I em biomas frios."
+    tree:
+      dune_reach:
+        description: "Raio da tempestade de areia +1 por classificação."
+      quiver:
+        description: "+5% de dano de flecha por classificação contra monstros."
+      sand_sight:
+        description: "+6% de dano de flecha por classificação."
+      scouring:
+        description: "Tempestade de areia causa 1 de dano por segundo."
+      dust_devil:
+        description: "As flechas têm 8% de chance por classificação de cegar o alvo por 2s."
+      scavenger:
+        description: "As mortes restauram 1 fome por classificação."
+      mirage_shot:
+        description: "+20% de dano de flecha à noite."
+      sunstride:
+        description: "Velocidade I enquanto está à luz do dia."
+      cloth_wrap:
+        description: "+1 de armadura por classificação."
+      heat_skin:
+        description: "Receba mais 10% a menos de dano de fogo por classificação."
+      sun_blessed:
+        description: "Regeneração lenta durante o dia."
+      oasis:
+        description: "Regeneração em pé na água no deserto."
+      caravan:
+        description: "+5% de XP de linhagem por classificação."
+      pharaoh:
+        description: "Resistência I e Força I em desertos."
+      vanish:
+        description: "Tempestade de areia torna você invisível por 2s + 1s por classificação."
+      long_stride:
+        description: "+0,25 altura do degrau por classificação."
+      dune_runner:
+        description: "+3% de velocidade de movimento por classificação."
+      ambush:
+        description: "Flechas disparadas enquanto estão invisíveis causam +30% de dano."
+      sand_step:
+        description: "Receba 15% menos dano de queda por classificação."
+      camel_lungs:
+        description: "+1 oxigênio por classificação."
+      sirocco:
+        description: "Todos os tempos de recarga -10%."
+      unlock_mirage:
+        description: "Desbloqueia a habilidade Mirage."
+      unlock_dune_dash:
+        description: "Desbloqueia a habilidade Dune Dash."
+    abilities:
+      dune_dash:
+        description: "Monte uma rajada de vento do deserto na direção que você enfrenta."
+        tree:
+          dune_dash_cooldown:
+            description: "Tempo de espera do Dune Dash -2s por classificação."
+          dune_dash_branch_a:
+            description: "Poder +0,2 por classificação."
+          dune_dash_branch_b:
+            description: "Até +0,1 por classificação."
+          dune_dash_branch_a_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          dune_dash_branch_b_plus:
+            description: "Melhore ainda mais em 0,1 por classificação."
+          dune_dash_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      mirage:
+        description: "Crie uma breve distração: os inimigos próximos ficam enfraquecidos e perdem o ímpeto."
+        tree:
+          mirage_cooldown:
+            description: "Tempo de recarga da Miragem -2s por classificação."
+          mirage_branch_a:
+            description: "Raio +1 por classificação."
+          mirage_branch_b:
+            description: "Segundos +1 por classificação."
+          mirage_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          mirage_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          mirage_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      sandstorm:
+        description: "Crie uma tempestade de areia ao seu redor que cega e retarda mobs por 4s."
+        tree:
+          sandstorm_tempo:
+            description: "Tempo de recarga da tempestade de areia -1s por classificação."
+          storm_eye:
+            description: "Após Tempestade de Areia, Velocidade I por 4s por classificação."
+          storm_veil:
+            description: "Após a Tempestade de Areia, 2 corações de absorção por classificação."
+          storm_cap:
+            description: "Raio da tempestade de areia +2 e cooldown -3s."
+  november_rain:
+    description:
+      - "Um Stand que transforma chuva em martelos."
+    passive: "A chuva cura você e lhe dá Força I. Seu Stand atinge +2 com a mão vazia."
+    weakness: "Ar seco: Fraqueza I no Nether."
+    tree:
+      drizzle:
+        description: "+5% de dano com a mão vazia por classificação."
+      hail_fist:
+        description: "+0,5 de dano de ataque por classificação com a mão vazia."
+      soaked:
+        description: "Os acertos têm 8% de chance por classificação de retardar o alvo por 2s."
+      deluge_drink:
+        description: "Os acertos curam você em 6% do dano."
+      flood:
+        description: "+6% de dano por classificação contra monstros."
+      cloudburst:
+        description: "As mortes curam 1 coração por classificação."
+      monsoon:
+        description: "+20% de dano na Selva Esparsa."
+      wet_skin:
+        description: "+1 de armadura por classificação."
+      puddle:
+        description: "+1 de saúde máxima por classificação."
+      raincoat:
+        description: "Receba 8% menos dano de projétil por classificação."
+      shelter:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      mudslide:
+        description: "+10% de resistência a repulsão por classificação."
+      forecast:
+        description: "+5% de XP de linhagem por classificação."
+      eye_of_storm:
+        description: "+6 de saúde máxima."
+      runoff:
+        description: "+3% de velocidade de movimento por classificação."
+      splash_down:
+        description: "Receba 15% menos dano de queda por classificação."
+      stream:
+        description: "+0,25 altura do degrau por classificação."
+      jungle_mist:
+        description: "Velocidade I na selva esparsa."
+      petrichor:
+        description: "Todos os cooldowns -4% por classificação."
+      rainbow:
+        description: "+1 de sorte por classificação."
+      endless_rain:
+        description: "Todos os cooldowns -10% e Regeneração na Selva Esparsa."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      crush:
+        description: "Uma enorme queda esmaga um único alvo no chão ou quebra o bloco que você olha."
+        tree:
+          crush_tempo:
+            description: "Tempo de espera do esmagamento -1s por classificação."
+          cr_weight:
+            description: "Esmagar causa mais 2 danos por classificação."
+          cr_break:
+            description: "Crush quebra blocos mais difíceis por classificação."
+          cr_cap:
+            description: "Esmague os pinos por mais 2s e seu tempo de recarga cai 3s."
+          crush_quickstep:
+            description: "Lançar Crush concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          crush_ward:
+            description: "Lançar Crush concede 1 coração de absorção por classificação por 8s."
+      downpour:
+        description: "Uma cortina de chuva ao seu redor derruba todos os projéteis inimigos no ar."
+        tree:
+          downpour_tempo:
+            description: "Cooldown de chuva torrencial -1s por classificação."
+          dp_wide:
+            description: "Raio de chuva +1 por classificação."
+          dp_long:
+            description: "A chuva torrencial dura 2s a mais por classificação."
+          dp_cap:
+            description: "Cooldown de Downpour -4s e conjurá-lo dá Resistência I por 6s."
+          downpour_quickstep:
+            description: "Lançar Downpour concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          downpour_ward:
+            description: "Lançar Downpour concede 1 coração de absorção por classificação por 8s."
+      heavy_rain:
+        description: "Uma coluna de chuva esmagadora cai sobre o alvo, ferindo-o e retardando-o. Isso nunca toca você."
+        tree:
+          heavy_rain_tempo:
+            description: "Tempo de recarga de Chuva Forte -1s por classificação."
+          hr_drops:
+            description: "Cada queda causa 0,5 a mais de dano por classificação."
+          hr_long:
+            description: "Heavy Rain dura 1s a mais por classificação."
+          hr_cap:
+            description: "Heavy Rain chega a 8 quarteirões a mais e seu tempo de recarga cai 3s."
+  pale_watcher:
+    description:
+      - "Um observador do jardim pálido. Você vê melhor quando o mundo está escuro."
+    passive: "Força eu à noite. Os rangidos deixam você em paz. Quando você ataca outro jogador, rangidos próximos se voltam contra ele. Sua lâmina cresce de madeira para netherita."
+    weakness: "Fraqueza estou ao ar livre durante o dia."
+    tree:
+      night_hunter:
+        description: "+5% de dano por classificação à noite."
+      bark_blade:
+        description: "+0,5 de dano de ataque por graduação enquanto segura a lâmina."
+      hollow_edge:
+        description: "+5% de dano de lâmina por classificação."
+      pale_sight:
+        description: "Visão noturna à noite."
+      splinter:
+        description: "Acertos de lâmina têm 8% de chance por classificação de retardar o alvo."
+      sap_drink:
+        description: "As mortes curam 1 coração por classificação."
+      heartwood_hunt:
+        description: "+25% de dano à noite."
+      grasping:
+        description: "Acertar sua marca o retarda por 1s por classificação."
+      moss_cloak:
+        description: "Receba 8% menos dano de projétil por classificação."
+      pale_bark:
+        description: "+1 de armadura por classificação."
+      bind:
+        description: "Marcar um mob também o enraíza por 2s."
+      rooted:
+        description: "+10% de resistência a repulsão por classificação."
+      vigil:
+        description: "+5% de XP de linhagem por classificação."
+      creaking_heart:
+        description: "+4 de saúde máxima e resistência I à noite."
+      long_gaze:
+        description: "A marca dura 3s a mais por classificação."
+      long_arms:
+        description: "+0,5 de alcance de entidade por classificação."
+      stalk:
+        description: "+3% de velocidade de movimento por classificação à noite."
+      piercing_gaze:
+        description: "Sua marca sofre mais +25% de dano."
+      soft_moss:
+        description: "Receba 15% menos dano de queda por classificação."
+      eyeblossom:
+        description: "+1 de sorte por classificação."
+      unblinking:
+        description: "Todos os cooldowns -12% e Velocidade I à noite."
+      unlock_creaking_form:
+        description: "Desbloqueia a habilidade Forma Rachada."
+      unlock_root_snare:
+        description: "Desbloqueia a habilidade Root Snare."
+    abilities:
+      creaking_form:
+        description: "Fique quieto e protegido, ganhando invisibilidade e forte resistência brevemente."
+        tree:
+          creaking_form_cooldown:
+            description: "Tempo de espera da Forma Rachada -2s por classificação."
+          creaking_form_branch_a:
+            description: "Segundos +1 por classificação."
+          creaking_form_branch_b:
+            description: "Amplificador +1 por classificação."
+          creaking_form_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          creaking_form_branch_b_plus:
+            description: "Melhore ainda mais o amplificador em 1 por classificação."
+          creaking_form_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      root_snare:
+        description: "Raízes surgem abaixo do alvo, mantendo-o no lugar."
+        tree:
+          root_snare_cooldown:
+            description: "Tempo de recarga do Root Snare -2s por classificação."
+          root_snare_branch_a:
+            description: "Alcance +1 por classificação."
+          root_snare_branch_b:
+            description: "Segundos +1 por classificação."
+          root_snare_branch_a_plus:
+            description: "Melhore ainda mais o alcance em 1 por classificação."
+          root_snare_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          root_snare_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      watchful_eye:
+        description: "Marque a multidão que você está olhando. Ele brilha e sofre mais 2 de dano, mais 25%, de você."
+        tree:
+          watchful_eye_tempo:
+            description: "Tempo de recarga do Olho Vigilante -1s por classificação."
+          eye_haste:
+            description: "Após Olho Observador, Velocidade I por 4s por classificação."
+          eye_fury:
+            description: "Após Olho Observador, Força I por 3s por graduação."
+          eye_cap:
+            description: "O cooldown do Olho Vigilante é de -3s e dá 2 corações de absorção."
+  ranger:
+    description:
+      - "Um caçador de taiga que nunca anda sozinho."
+    passive: "Velocidade I em florestas. Começa com um lobo domesticado."
+    weakness: "Lentidão I enquanto uso um peitoral de ferro, diamante ou netherita."
+    tree:
+      steady_aim:
+        description: "+10% de dano de flecha por classificação."
+      trophy:
+        description: "+5% de dano por classificação contra chefes."
+      fletcher:
+        description: "+5% de dano de flecha por classificação."
+      barrage:
+        description: "Volley dispara mais 3 flechas."
+      crippling:
+        description: "As flechas têm 8% de chance por classificação de retardar o alvo."
+      field_dressing:
+        description: "As mortes restauram 1 fome por classificação."
+      apex:
+        description: "+20% de dano contra animais e monstros ao alcance."
+      pack_bond:
+        description: "Seus lobos perto de você obtêm Regeneração e Força no nível 3."
+      woodsman:
+        description: "+5% de XP de linhagem por classificação."
+      leather_coat:
+        description: "+1 de armadura por classificação."
+      call_of_the_pack:
+        description: "Volley envia seus lobos atrás da multidão hostil mais próxima."
+      bushcraft:
+        description: "+1 de saúde máxima por classificação."
+      evasion:
+        description: "Receba 8% menos dano de projétil por classificação."
+      alpha:
+        description: "+4 de saúde máxima e Resistência I em florestas."
+      forager:
+        description: "Você fica com fome 15% mais lento por classificação."
+      rough_terrain:
+        description: "+0,25 altura do degrau por classificação."
+      trailblazer:
+        description: "+3% de velocidade de movimento por classificação."
+      night_eyes:
+        description: "Visão noturna à noite."
+      tree_drop:
+        description: "Receba 15% menos dano de queda por classificação."
+      keen_scent:
+        description: "+1 de sorte por classificação."
+      wild_hunt:
+        description: "Todos os cooldowns -12% e Força I à noite."
+      unlock_bear_trap:
+        description: "Desbloqueia a habilidade Bear Trap."
+      unlock_hawk_eye:
+        description: "Desbloqueia a habilidade Hawk Eye."
+    abilities:
+      bear_trap:
+        description: "Capture o inimigo que você está olhando, retardando-o e causando dano."
+        tree:
+          bear_trap_cooldown:
+            description: "Tempo de recarga da Bear Trap -2s por classificação."
+          bear_trap_branch_a:
+            description: "Raio +1 por classificação."
+          bear_trap_branch_b:
+            description: "Alcance +1 por classificação."
+          bear_trap_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          bear_trap_branch_b_plus:
+            description: "Melhore ainda mais o alcance em 1 por classificação."
+          bear_trap_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      hawk_eye:
+        description: "Aguce seus sentidos com visão aprimorada e mão firme."
+        tree:
+          hawk_eye_cooldown:
+            description: "Tempo de recarga do Hawk Eye -2s por classificação."
+          hawk_eye_branch_a:
+            description: "Segundos +1 por classificação."
+          hawk_eye_branch_b:
+            description: "Amplificador +1 por classificação."
+          hawk_eye_branch_a_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          hawk_eye_branch_b_plus:
+            description: "Melhore ainda mais o amplificador em 1 por classificação."
+          hawk_eye_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      volley:
+        description: "Dispare um leque de flechas na sua frente."
+        tree:
+          volley_tempo:
+            description: "Tempo de recarga do voleio -1s por classificação."
+          volley_swift:
+            description: "Depois do Volley, Velocidade I por 4s por graduação."
+          volley_focus:
+            description: "Após Voleio, Força I por 3s por graduação."
+          volley_cap:
+            description: "O cooldown do voleio é de -4s e cura 2 corações."
+  samurai:
+    description:
+      - "Uma lâmina disciplinada vinda dos cerejeiros."
+    passive: "Ataca 10% mais rápido."
+    weakness: "2 armaduras a menos."
+    tree:
+      keen_edge:
+        description: "+5% de dano com sua katana por classificação."
+      whetstone:
+        description: "+0,5 de dano de ataque por classificação enquanto segura a katana."
+      blade_dance:
+        description: "+4% de velocidade de ataque por classificação."
+      iaijutsu:
+        description: "O primeiro acerto em um mob com saúde total causa +30%."
+      crimson_cut:
+        description: "Os acertos da Katana têm 6% de chance por classificação de fazer o alvo sangrar (Wither) por 2s."
+      executioner:
+        description: "As mortes curam 1 coração por classificação."
+      thousand_cuts:
+        description: "+12% de dano de katana contra monstros com saúde total ou chefes."
+      focus:
+        description: "Tempo de recarga do Sakura Dash -1s por classificação."
+      posture:
+        description: "+1 de armadura por classificação."
+      breath_control:
+        description: "Todos os cooldowns -3% por classificação."
+      stillness:
+        description: "Ficar parado por 2s concede Resistência I."
+      meditation:
+        description: "Regeneração enquanto se esgueira."
+      ronin:
+        description: "+5% de XP de linhagem por classificação."
+      mushin:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      petal_step:
+        description: "Sakura Dash percorre mais 2 blocos por classificação."
+      soft_landing:
+        description: "Receba 15% menos dano de queda por classificação."
+      light_feet:
+        description: "+3% de velocidade de movimento por classificação."
+      blossom_ward:
+        description: "Sakura Dash concede 2 corações de absorção."
+      cherry_veil:
+        description: "Receba 6% menos dano de projétil por classificação."
+      sakura_wind:
+        description: "+0,25 altura do degrau por classificação."
+      kensei:
+        description: "Velocidade I e Força I em cerejeiras."
+      unlock_iai_counter:
+        description: "Desbloqueia a habilidade Iai Counter."
+      unlock_petal_storm:
+        description: "Desbloqueia a habilidade Petal Storm."
+    abilities:
+      iai_counter:
+        description: "Assuma uma postura cautelosa. O próximo golpe recebido é suavizado e seu contra-ataque fortalece você."
+        tree:
+          iai_counter_cooldown:
+            description: "Tempo de recarga do Contador Iai -2s por classificação."
+          iai_counter_branch_a:
+            description: "Dano +2 por classificação."
+          iai_counter_branch_b:
+            description: "Segundos +1 por classificação."
+          iai_counter_branch_a_plus:
+            description: "Melhore ainda mais o dano em 2 por classificação."
+          iai_counter_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          iai_counter_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      petal_storm:
+        description: "Gire sua katana em uma ampla varredura, causando dano aos inimigos próximos."
+        tree:
+          petal_storm_cooldown:
+            description: "Tempo de recarga da Tempestade de Pétalas -2s por classificação."
+          petal_storm_branch_a:
+            description: "Raio +1 por classificação."
+          petal_storm_branch_b:
+            description: "Dano +2 por classificação."
+          petal_storm_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          petal_storm_branch_b_plus:
+            description: "Melhore ainda mais o dano em 2 por classificação."
+          petal_storm_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      sakura_dash:
+        description: "Avance através dos inimigos, cortando tudo que você passa."
+        tree:
+          sakura_dash_tempo:
+            description: "Tempo de recarga do Sakura Dash -1s por classificação."
+          dash_wake:
+            description: "Após Sakura Dash, Speed II por 3s por rank."
+          dash_resolve:
+            description: "Depois de Sakura Dash, Força I por 4s por classificação."
+          dash_zen:
+            description: "Sakura Dash cooldown mais -2s e cura 2 corações."
+  sculk_warden:
+    description:
+      - "Um ouvinte da escuridão profunda. O sculk conhece você como um dos seus."
+    passive: "Você nunca ativa o sculk e a Escuridão não pode afetá-lo."
+    weakness: "Lentidão I sob luz solar direta."
+    tree:
+      resonance:
+        description: "Sonic Shriek causa mais 2 danos por classificação."
+      vibration:
+        description: "+0,5 de dano de ataque por graduação enquanto segura a lâmina."
+      echo_edge:
+        description: "+5% de dano de espada por classificação."
+      reverberation:
+        description: "O grito ecoa mais uma vez um segundo depois."
+      deafen:
+        description: "Acertos de espada têm 8% de chance por classificação de conceder Escuridão por 3s."
+      soul_feed:
+        description: "As mortes curam 1 coração por classificação."
+      warden_wrath:
+        description: "+20% de dano no escuro (subterrâneo)."
+      muffled:
+        description: "Esgueirar-se 10% mais rápido por classificação."
+      catalyst:
+        description: "+5% de XP de linhagem por classificação."
+      sculk_hide:
+        description: "+1 de armadura por classificação."
+      shadow:
+        description: "Esgueirar-se no escuro torna você invisível."
+      ancient_city:
+        description: "+10% de resistência a repulsão por classificação."
+      hushed:
+        description: "Receba 10% menos dano de projétil por classificação."
+      warden_body:
+        description: "+6 de saúde máxima."
+      bellow:
+        description: "Tempo de recarga do Sonic Shriek -2s por classificação."
+      wide_ears:
+        description: "+0,5 de alcance de entidade por classificação."
+      silent_step:
+        description: "+3% de velocidade de movimento por nível subterrâneo."
+      dread:
+        description: "Mobs gritados recebem Escuridão e Fraqueza por 5s."
+      soft_steps:
+        description: "Receba 15% menos dano de queda por classificação."
+      sculk_lungs:
+        description: "+1 oxigênio por classificação."
+      deep_dark:
+        description: "Força I e Resistência I no subsolo."
+      unlock_echolocate:
+        description: "Desbloqueia a habilidade Ecolocalizar."
+      unlock_sculk_grasp:
+        description: "Desbloqueia a habilidade de agarrar Sculk."
+    abilities:
+      echolocate:
+        description: "Envie um pulso sônico que descreve os inimigos próximos."
+        tree:
+          echolocate_cooldown:
+            description: "Cooldown de Ecolocalização -2s por classificação."
+          echolocate_branch_a:
+            description: "Raio +1 por classificação."
+          echolocate_branch_b:
+            description: "Segundos +1 por classificação."
+          echolocate_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          echolocate_branch_b_plus:
+            description: "Melhore ainda mais os segundos em 1 por classificação."
+          echolocate_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      sculk_grasp:
+        description: "A energia Sculk atrai os inimigos próximos em sua direção e os enfraquece."
+        tree:
+          sculk_grasp_cooldown:
+            description: "Sculk Cooldown do agarramento -2s por classificação."
+          sculk_grasp_branch_a:
+            description: "Raio +1 por classificação."
+          sculk_grasp_branch_b:
+            description: "Poder +0,2 por classificação."
+          sculk_grasp_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          sculk_grasp_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          sculk_grasp_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      sonic_shriek:
+        description: "Solte um estrondo sônico em uma linha que atinge tudo em seu caminho."
+        tree:
+          sonic_shriek_tempo:
+            description: "Tempo de recarga do Sonic Shriek -1s por classificação."
+          shriek_guard:
+            description: "Após Sonic Shriek, Resistance I por 4s por classificação."
+          shriek_feed:
+            description: "Sonic Shriek cura 1 coração por classificação."
+          shriek_cap:
+            description: "O cooldown do Sonic Shriek é de -4s e dá Força I por 5s."
+  spin:
+    description:
+      - "Um jóquei que aprendeu o Golden Spin."
+    passive: "Velocidade I durante a condução. Seus giros geram 50% mais enquanto você anda ou corre."
+    weakness: "1 coração a menos."
+    tree:
+      rotation:
+        description: "+5% de dano com qualquer arma por classificação."
+      scan:
+        description: "+0,5 de dano de ataque por classificação com qualquer arma."
+      spasm:
+        description: "Os acertos têm 8% de chance por classificação de atordoar o alvo por 2s."
+      golden_ratio:
+        description: "Os acertos curam você em 6% do dano."
+      infinite_rotation:
+        description: "+6% de dano por classificação contra monstros."
+      zeppeli:
+        description: "As mortes curam 1 coração por classificação."
+      ball_breaker:
+        description: "+20% de dano nas Planícies."
+      jockey:
+        description: "+1 de armadura por classificação."
+      reins:
+        description: "+1 de saúde máxima por classificação."
+      saddle_sore:
+        description: "Receba 8% menos dano de projétil por classificação."
+      steel_body:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      stirrups:
+        description: "+10% de resistência a repulsão por classificação."
+      race_log:
+        description: "+5% de XP de linhagem por classificação."
+      corpse_part:
+        description: "+6 de saúde máxima."
+      gallop:
+        description: "+3% de velocidade de movimento por classificação."
+      dismount:
+        description: "Receba 15% menos dano de queda por classificação."
+      hurdle:
+        description: "+0,25 altura do degrau por classificação."
+      steel_run:
+        description: "Velocidade I nas Planícies."
+      pacing:
+        description: "Todos os cooldowns -4% por classificação."
+      horseshoe_luck:
+        description: "+1 de sorte por classificação."
+      finish_line:
+        description: "Todos os cooldowns -10% e Regeneração nas Planícies."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      golden_spin:
+        description: "Um lançamento perfeito que perfura tudo em linha. Mais forte ao andar ou correr."
+        tree:
+          golden_spin_tempo:
+            description: "Tempo de recarga do Golden Spin -1s por classificação."
+          gs_power:
+            description: "Golden Spin causa mais 2 danos por classificação."
+          gs_range:
+            description: "Golden Spin voa 5 blocos a mais por classificação."
+          gs_cap:
+            description: "Bônus de equitação e corrida +30% e cooldown do Golden Spin -3s."
+          golden_spin_quickstep:
+            description: "Lançar Golden Spin concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          golden_spin_ward:
+            description: "Lançar Golden Spin concede 1 coração de absorção por classificação por 8s."
+      healing_spin:
+        description: "Gire você mesmo: cure, livre-se dos efeitos nocivos e regenere-se."
+        tree:
+          healing_spin_tempo:
+            description: "Tempo de recarga do Healing Spin -2s por classificação."
+          hs_heal:
+            description: "Healing Spin cura mais 1 coração por classificação."
+          hs_regen:
+            description: "A regeneração dura 2s a mais por classificação."
+          hs_cap:
+            description: "O cooldown do Healing Spin é de -6s e dá 2 corações de absorção."
+          healing_spin_quickstep:
+            description: "Lançar Healing Spin concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          healing_spin_ward:
+            description: "Lançar Healing Spin concede 1 coração de absorção por classificação por 8s."
+      steel_ball:
+        description: "Jogue uma bola de aço giratória. O alvo se contorce e desacelera, e a bola volta para você."
+        tree:
+          steel_ball_tempo:
+            description: "Tempo de recarga da Bola de Aço -1s por classificação."
+          sb_weight:
+            description: "Steel Ball causa 1 dano a mais por classificação."
+          sb_spasm:
+            description: "Os espasmos duram 0,5s a mais por graduação."
+          sb_cap:
+            description: "Steel Ball voa mais rápido e seu cooldown cai 1s."
+  sporeling:
+    description:
+      - "Cresceu, não nasceu, nas tranquilas ilhas de cogumelos."
+    passive: "Regeneração no micélio. Mobs hostis não podem aparecer a menos de 16 quarteirões de você. O veneno machuca você pela metade e os golpes da sua mochila podem envenenar. Clique com o botão direito na sua mochila para uma refeição."
+    weakness: "Você fica com fome 15% mais rápido."
+    tree:
+      spore_reach:
+        description: "Raio da nuvem de esporos +1 por classificação."
+      decay:
+        description: "Os acertos de Satchel curam 4% do dano por classificação."
+      spore_fist:
+        description: "+0,5 de dano de ataque por classificação enquanto segura a mochila."
+      choking:
+        description: "Spore Cloud também retarda mobs."
+      mold:
+        description: "Acertos de Satchel têm 8% de chance por classificação de aplicar Fraqueza por 3s."
+      rot_feast:
+        description: "As mortes curam 1 coração por classificação."
+      fruiting:
+        description: "+20% de dano contra mortos-vivos."
+      nourish:
+        description: "Tempo de espera da refeição de mochila -10s por classificação."
+      cushion:
+        description: "Receba 15% menos dano de queda por classificação."
+      spongy:
+        description: "+1 de saúde máxima por classificação."
+      digest:
+        description: "Comer qualquer comida cura 2 corações."
+      fungal_plate:
+        description: "+1 de armadura por classificação."
+      colony:
+        description: "+5% de XP de linhagem por classificação."
+      mycelium_mind:
+        description: "+4 de saúde máxima e Resistência I em campos de cogumelos."
+      thick_cap:
+        description: "Spore Cloud oferece 1 coração de absorção por classificação."
+      gills:
+        description: "+1 oxigênio por classificação."
+      drift:
+        description: "+3% de velocidade de movimento por classificação."
+      mycelial:
+        description: "Sua zona livre de monstros cresce para 32 quarteirões."
+      bounce:
+        description: "+5% de força de salto por classificação."
+      symbiosis:
+        description: "+1 de sorte por classificação."
+      bloom_cycle:
+        description: "Todos os tempos de recarga -12%."
+      unlock_mycelium_patch:
+        description: "Desbloqueia a habilidade Mycelium Patch."
+      unlock_shroom_launch:
+        description: "Desbloqueia a habilidade Shroom Launch."
+    abilities:
+      mycelium_patch:
+        description: "Crie um pulso restaurador que cura você e aliados próximos."
+        tree:
+          mycelium_patch_cooldown:
+            description: "Cooldown do Mycelium Patch -2s por classificação."
+          mycelium_patch_branch_a:
+            description: "Raio +1 por classificação."
+          mycelium_patch_branch_b:
+            description: "Quantidade +2 por classificação."
+          mycelium_patch_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          mycelium_patch_branch_b_plus:
+            description: "Melhore ainda mais a quantidade em 2 por classificação."
+          mycelium_patch_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      shroom_launch:
+        description: "Use uma explosão de cogumelo para se lançar para cima e para frente."
+        tree:
+          shroom_launch_cooldown:
+            description: "Tempo de espera do lançamento do Shroom -2s por classificação."
+          shroom_launch_branch_a:
+            description: "Poder +0,2 por classificação."
+          shroom_launch_branch_b:
+            description: "Até +0,1 por classificação."
+          shroom_launch_branch_a_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          shroom_launch_branch_b_plus:
+            description: "Melhore ainda mais em 0,1 por classificação."
+          shroom_launch_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      spore_cloud:
+        description: "Explode em uma nuvem de esporos que envenena e confunde multidões."
+        tree:
+          spore_cloud_tempo:
+            description: "Tempo de espera do Spore Cloud -1s por classificação."
+          cloud_wide:
+            description: "Raio da nuvem de esporos +1 por classificação."
+          cloud_regen:
+            description: "Após Spore Cloud, Regeneração I por 4s por classificação."
+          cloud_cap:
+            description: "Tempo de recarga do Spore Cloud -4s e raio +2."
+  stormcaller:
+    description:
+      - "Um xamã das colinas varridas pelo vento que fala com as tempestades."
+      - "Feito inteiramente em JSON, por exemplo."
+    passive: "Os relâmpagos mal tocam você e as tempestades lhe dão Velocidade I. Sua vara bate com força."
+    weakness: "Condutas de água: você sofre 25% a mais de dano enquanto está na água."
+    tree:
+      static_rod:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      charged:
+        description: "+0,5 de dano de ataque por classificação com seu item de linhagem."
+      arc:
+        description: "Os acertos têm 8% de chance por classificação de retardar o alvo por 2s."
+      conduit:
+        description: "Os acertos curam você em 6% do dano."
+      overcharge:
+        description: "+6% de dano por classificação contra monstros."
+      ozone:
+        description: "As mortes curam 1 coração por classificação."
+      thunder_god:
+        description: "+20% de dano nas Colinas Varridas pelo Vento."
+      grounded:
+        description: "+1 de armadura por classificação."
+      insulated:
+        description: "+1 de saúde máxima por classificação."
+      windbreak:
+        description: "Receba 8% menos dano de projétil por classificação."
+      eye_storm:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      stand_firm:
+        description: "+10% de resistência a repulsão por classificação."
+      barometer:
+        description: "+5% de XP de linhagem por classificação."
+      storm_body:
+        description: "+6 de saúde máxima."
+      gale:
+        description: "+3% de velocidade de movimento por classificação."
+      updraft_fall:
+        description: "Receba 15% menos dano de queda por classificação."
+      crosswind:
+        description: "+0,25 altura do degrau por classificação."
+      hilltop:
+        description: "Velocidade I nas Colinas Varridas pelo Vento."
+      jet_stream:
+        description: "Todos os cooldowns -4% por classificação."
+      four_leaf:
+        description: "+1 de sorte por classificação."
+      hurricane:
+        description: "Todos os cooldowns -10% e Regeneração nas Colinas Varridas pelo Vento."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      lightning_lance:
+        description: "Chame um raio sobre a multidão que você olha."
+        tree:
+          lightning_lance_tempo:
+            description: "Tempo de recarga da Lança Relâmpago -1s por classificação."
+          ll_power:
+            description: "Lightning Lance causa 1,5 a mais de dano por classificação."
+          ll_reach:
+            description: "Lightning Lance atinge 8 blocos a mais por classificação."
+          ll_cap:
+            description: "O raio também atordoa (Slowness III) e o tempo de espera cai 3s."
+      tailwind:
+        description: "Um vento nas suas costas: você e jogadores próximos recebem Speed II e Jump Boost II."
+        tree:
+          tailwind_tempo:
+            description: "Cooldown do Tailwind -1s por classificação."
+          tw_long:
+            description: "Tailwind dura 2s a mais por classificação."
+          tw_strength:
+            description: "Tailwind também dá Força I."
+          tw_cap:
+            description: "O cooldown do Tailwind é de -5s e oferece 2 corações de absorção."
+          tailwind_quickstep:
+            description: "Lançar Tailwind concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          tailwind_ward:
+            description: "Lançar Tailwind concede 1 coração de absorção por classificação por 8s."
+      thunderclap:
+        description: "Uma onda de choque de trovão que machuca e joga para trás tudo ao seu redor."
+        tree:
+          thunderclap_tempo:
+            description: "Tempo de recarga do Thunderclap -1s por classificação."
+          tc_wide:
+            description: "Thunderclap atinge 1 bloco a mais por classificação."
+          tc_power:
+            description: "Thunderclap causa 1,5 a mais de dano por classificação."
+          tc_cap:
+            description: "Thunderclap é lançado com mais força e seu tempo de recarga cai 3s."
+          thunderclap_quickstep:
+            description: "Lançar Thunderclap concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          thunderclap_ward:
+            description: "Lançar Thunderclap concede 1 coração de absorção por classificação por 8s."
+  warped_seer:
+    description:
+      - "Um vidente da floresta distorcida, meio enderman de coração."
+    passive: "Endermen ficam calmos perto de você e as pérolas ender nunca fazem mal. Sua vara bate forte e pode cegar."
+    weakness: "Água e chuva queimam você como um enderman."
+    tree:
+      void_touch:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      warp_strike:
+        description: "+0,5 de dano de ataque por classificação com seu item de linhagem."
+      end_gaze:
+        description: "Os acertos têm 8% de chance por classificação de cegar o alvo por 2s."
+      pearl_heart:
+        description: "Os acertos curam você em 6% do dano."
+      rift:
+        description: "+6% de dano por classificação contra monstros."
+      shard_feast:
+        description: "As mortes curam 1 coração por classificação."
+      dimension_tear:
+        description: "+20% de dano na Floresta Deformada."
+      fungal_robe:
+        description: "+1 de armadura por classificação."
+      shroomlight:
+        description: "+1 de saúde máxima por classificação."
+      phase_skin:
+        description: "Receba 8% menos dano de projétil por classificação."
+      dry_cloak:
+        description: "Resistência I enquanto estiver abaixo de 40% da saúde."
+      stalk_root:
+        description: "+10% de resistência a repulsão por classificação."
+      vision:
+        description: "+5% de XP de linhagem por classificação."
+      ender_body:
+        description: "+6 de saúde máxima."
+      warp_walk:
+        description: "+3% de velocidade de movimento por classificação."
+      slow_fall:
+        description: "Receba 15% menos dano de queda por classificação."
+      nylium_step:
+        description: "+0,25 altura do degrau por classificação."
+      warped_home:
+        description: "Velocidade I na Floresta Deformada."
+      quick_sight:
+        description: "Todos os cooldowns -4% por classificação."
+      strider_luck:
+        description: "+1 de sorte por classificação."
+      omniscience:
+        description: "Todos os cooldowns -10% e Regeneração na Floresta Deformada."
+      late_mastery:
+        description: "+5% de dano com seu item de linhagem por classificação."
+      unyielding:
+        description: "Receba 5% menos dano de todas as fontes."
+    abilities:
+      blink:
+        description: "Teleporte-se até 16 quarteirões até o local que você olha."
+        tree:
+          blink_tempo:
+            description: "Tempo de espera do piscar -1s por classificação."
+          bl_far:
+            description: "Blink atinge 3 blocos a mais por classificação."
+          bl_speed:
+            description: "Depois de piscar, acelere I por 3s por classificação."
+          bl_cap:
+            description: "Blink atinge 6 blocos a mais e seu tempo de espera cai 2s."
+      stare:
+        description: "Fixe os olhos na multidão: ela congela, enfraquece e brilha."
+        tree:
+          stare_tempo:
+            description: "Recarga do olhar fixo -1s por classificação."
+          st_long:
+            description: "O olhar fixo dura 1s a mais por graduação."
+          st_power:
+            description: "Após Stare, Força I por 3s por graduação."
+          st_cap:
+            description: "Stare chega a 8 quarteirões a mais e seu tempo de espera cai 3s."
+          stare_quickstep:
+            description: "Lançar Stare concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          stare_ward:
+            description: "Lançar Stare concede 1 coração de absorção por classificação por 8s."
+      swap:
+        description: "Troque de lugar com o mob ou jogador que você está olhando."
+        tree:
+          swap_tempo:
+            description: "Tempo de recarga de troca -1s por classificação."
+          sw_far:
+            description: "A troca atinge 6 blocos a mais por classificação."
+          sw_guard:
+            description: "Após a Troca, Resistência I por 3s por classificação."
+          sw_cap:
+            description: "Troca o cooldown -4s e dá 2 corações de absorção."
+          swap_quickstep:
+            description: "Casting Swap concede Velocidade por 4s (classificação mais alta aumenta o efeito)."
+          swap_ward:
+            description: "Casting Swap concede 1 coração de absorção por classificação por 8s."
+  world:
+    description:
+      - "Um lorde vampiro que aprendeu a aproveitar os segundos sozinho."
+    passive: "Regeneração I à noite. Acertos corpo a corpo curam você em 10% do dano."
+    weakness: "Fraqueza I sob luz solar direta."
+    tree:
+      chronos:
+        description: "Tempo de recarga de Za Warudo -10s por classificação."
+      stand_rush:
+        description: "+4% de velocidade de ataque por classificação."
+      muda:
+        description: "+5% de dano por classificação."
+      counterpart:
+        description: "Você pode se mover por 2s dentro do tempo parado de outro mundo."
+      vampire_fang:
+        description: "Os acertos têm 6% de chance por classificação de aplicar Fraqueza por 3s."
+      blood_feast:
+        description: "As mortes curam 1 coração por classificação."
+      wryyy:
+        description: "+20% de dano à noite."
+      knife_barrage:
+        description: "Balançar sua lâmina no tempo parado lança 1 faca por graduação."
+      sun_shade:
+        description: "Receba 10% menos dano de fogo por classificação."
+      undying:
+        description: "+1 de saúde máxima por classificação."
+      road_roller:
+        description: "O dano causado no tempo parado é 25% mais difícil."
+      dio_skin:
+        description: "+1 de armadura por classificação."
+      diary:
+        description: "+5% de XP de linhagem por classificação."
+      heaven_body:
+        description: "+6 de saúde máxima e resistência I à noite."
+      blood_drain:
+        description: "Acertos corpo a corpo curam outros 5% do dano por classificação."
+      far_reach:
+        description: "+0,5 de alcance de entidade por classificação."
+      vampire_step:
+        description: "+3% de velocidade de movimento por classificação à noite."
+      night_lord:
+        description: "Força eu à noite."
+      levitate:
+        description: "Receba 15% menos dano de queda por classificação."
+      the_world_over:
+        description: "+1 de sorte por classificação."
+      time_master:
+        description: "Todos os tempos de recarga -10%."
+      unlock_knife_throw:
+        description: "Desbloqueia a habilidade de arremesso de faca."
+      unlock_road_roller:
+        description: "Desbloqueia a habilidade Road Roller."
+    abilities:
+      knife_throw:
+        description: "Jogue uma rápida saraivada de facas na direção que você enfrenta."
+        tree:
+          knife_throw_cooldown:
+            description: "Tempo de recarga do lançamento de faca -2s por classificação."
+          knife_throw_branch_a:
+            description: "Conte +1 por classificação."
+          knife_throw_branch_b:
+            description: "Velocidade +0,2 por classificação."
+          knife_throw_branch_a_plus:
+            description: "Melhore ainda mais a contagem em 1 por classificação."
+          knife_throw_branch_b_plus:
+            description: "Melhore ainda mais a velocidade em 0,2 por classificação."
+          knife_throw_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      road_roller:
+        description: "Salte e caia com uma onda de choque devastadora ao seu redor."
+        tree:
+          road_roller_cooldown:
+            description: "Tempo de recarga do Road Roller -2s por classificação."
+          road_roller_branch_a:
+            description: "Raio +1 por classificação."
+          road_roller_branch_b:
+            description: "Poder +0,2 por classificação."
+          road_roller_branch_a_plus:
+            description: "Melhore ainda mais o raio em 1 por classificação."
+          road_roller_branch_b_plus:
+            description: "Melhore ainda mais o poder em 0,2 por classificação."
+          road_roller_mastery:
+            description: "Aumente seu parâmetro principal e reduza o tempo de espera em mais 3s."
+      za_warudo:
+        description: "Pare o tempo. Tudo dentro de 20 blocos congela por 3s, crescendo para 200 blocos e 9s no nível máximo. O dano que você causa aos terrenos quando o tempo flui novamente."
+        tree:
+          za_warudo_tempo:
+            description: "Tempo de recarga de Za Warudo -5s por classificação."
+          zw_haste:
+            description: "Parar o tempo dá Velocidade II por 4s por classificação."
+          zw_strength:
+            description: "Parar o tempo dá Força I por 4s por graduação."
+          zw_cap:
+            description: "O cooldown de Za Warudo é de -15s e dá 4 corações de absorção."
+
+enchantments:
+  abyssal_sight:
+    name: "Visão Abissal"
+    description:
+      - "Multidões subterrâneas e hostis dentro de 16"
+      - "blocos recebem um marcador que você pode ver"
+      - "através das paredes."
+  amber:
+    name: "Âmbar"
+    description:
+      - "Acertos podem selar o alvo em âmbar,"
+      - "segurando-o no lugar."
+      - "Chance: 8% por nível"
+      - "Duração: 1s por nível"
+  anchor:
+    name: "Âncora"
+    description:
+      - "Enquanto se esgueira você não pode ser derrubado"
+      - "de volta e você obtém a Resistência I."
+  backstab:
+    name: "Punhalada nas costas"
+    description:
+      - "Golpes por trás causam dano extra."
+      - "Bônus: 15% por nível"
+  boomerang:
+    name: "Bumerangue"
+    description:
+      - "Clique com o botão direito no ar para lançar um giro"
+      - "cópia do machado. Ele corta multidões"
+      - "na ida e na volta."
+      - "Dano: 7, tempo de espera: 2s"
+  echo_strike:
+    name: "Golpe de Eco"
+    description:
+      - "Cada terceiro hit libera um eco sonoro"
+      - "que repete parte do dano"
+      - "para tudo dentro de 3 quarteirões."
+      - "Eco: 25% do acerto por nível"
+  ember_trail:
+    name: "Trilha das Brasas"
+    description:
+      - "Correr deixa um rastro de brasas"
+      - "que incendeia outros mobs."
+      - "Nunca queima você ou o mundo."
+      - "Queima: 2s por nível"
+  excavation:
+    name: "Escavação"
+    description:
+      - "Mina uma área 3x3 ao redor do quarteirão."
+      - "O Nível II também vai um quarteirão mais fundo."
+      - "Esgueire-se para minerar um único bloco."
+  featherstep:
+    name: "Passo Pena"
+    description:
+      - "Você não pisoteia terras agrícolas, sculk"
+      - "sensores não ouvem você e caem"
+      - "o dano é reduzido pela metade."
+  frostbite:
+    name: "Congelamento"
+    description:
+      - "As flechas congelam o que atingem, como"
+      - "neve em pó e diminua a velocidade."
+      - "Congelar: 2s por nível"
+      - "Lentidão: nível"
+  grapple:
+    name: "Agarrar"
+    description:
+      - "Enrole enquanto o gancho está preso"
+      - "um bloco para se puxar em direção a ele."
+      - "Recarga: 1,5s"
+  graviton:
+    name: "Gráviton"
+    description:
+      - "Ataques esmagadores atraem mobs próximos para"
+      - "o ponto de impacto."
+      - "Raio: 3 + 1 por nível"
+      - "Dano extra: 1 por nível"
+  harvest:
+    name: "Colheita"
+    description:
+      - "Clique com o botão direito em uma cultura cultivada para colher"
+      - "e replantar a área ao seu redor."
+      - "Área: 3x3, 5x5 no nível II"
+  hemorrhage:
+    name: "Hemorragia"
+    description:
+      - "Golpes podem abrir uma ferida que sangra"
+      - "por alguns segundos."
+      - "Chance: 20% + 10% por nível"
+      - "Duração: 2s + 1s por nível"
+  last_breath:
+    name: "Último suspiro"
+    description:
+      - "Um golpe que te mataria te deixa"
+      - "em um só coração, em vez disso, com alguns"
+      - "absorção. Recarga: 10 minutos."
+      - "Os totens são usados primeiro."
+  magnetism:
+    name: "Magnetismo"
+    description:
+      - "Puxa itens caídos próximos e"
+      - "experiência em relação a você."
+      - "Raio: 3 + 2 por nível"
+      - "Esgueirar-se para pausá-lo."
+  mirror:
+    name: "Espelho"
+    description:
+      - "Projéteis que você bloqueia são enviados de volta"
+      - "em quem os disparou."
+  momentum:
+    name: "Momento"
+    description:
+      - "Os golpes foram acertados dentro de 2 segundos de cada"
+      - "outras pilhas acumuladas, até 5."
+      - "Cada pilha: +4% de dano por nível"
+  phase_step:
+    name: "Etapa de fase"
+    description:
+      - "Salte enquanto se esgueira para piscar"
+      - "6 quarteirões na direção que você está enfrentando."
+      - "Tempo de espera: 5s"
+  recall:
+    name: "Lembre-se"
+    description:
+      - "Clique com o botão direito e fique parado por 5"
+      - "segundos para retornar ao último lugar"
+      - "morreu. Funciona uma vez por morte."
+  ricochet:
+    name: "Ricochete"
+    description:
+      - "Flechas que atingem uma multidão saltam para o"
+      - "próximo mais próximo dentro de 8 quarteirões."
+      - "Saltos: 1 por nível"
+  seeker:
+    name: "Buscador"
+    description:
+      - "As setas se curvam em direção à multidão hostil"
+      - "mais próximo do seu objetivo, até 30 blocos."
+  smelting_touch:
+    name: "Toque de Fundição"
+    description:
+      - "Os blocos minerados já foram fundidos,"
+      - "como se tivessem passado por uma fornalha."
+  soul_siphon:
+    name: "Sifão de Alma"
+    description:
+      - "As mortes deixam um orbe de alma para trás."
+      - "Entrar nele cura você."
+      - "Só o assassino pode aguentar."
+      - "Cura: 1 coração por nível"
+  soulbound:
+    name: "Vinculado à alma"
+    description:
+      - "O item permanece com você quando você morre."
+      - "O encantamento se esgota quando"
+      - "isso acontece."
+  stormbrand:
+    name: "Marca da Tempestade"
+    description:
+      - "Cada quinto golpe invoca um raio"
+      - "que acorrenta até 3 mobs próximos."
+      - "Dano em cadeia: 2 por nível"
+  tidecaller:
+    name: "Invocador das Marés"
+    description:
+      - "Um tridente lançado que pousa enquanto"
+      - "chove, ou na água, abre um redemoinho"
+      - "que atrai mobs por 3 segundos."
+      - "Raio: 4 + 2 por nível"
+  timber:
+    name: "Madeira"
+    description:
+      - "Quebrar um tronco derruba a árvore inteira."
+      - "Funciona apenas em árvores naturais com folhas."
+      - "Esgueirar-se para quebrar um único tronco."
+  updraft:
+    name: "Atualização"
+    description:
+      - "Enquanto desliza, toque duas vezes em esgueirar-se para"
+      - "uma rajada de vento que o empurra para frente."
+      - "Tempo de espera: 6s, 4s no nível II"
+  vein_seeker:
+    name: "Buscador de veias"
+    description:
+      - "Lembra o último minério que você extraiu."
+      - "Esgueire-se e clique com o botão direito para delinear esse minério"
+      - "próximo, através das paredes, por 5 segundos."
+      - "Raio: 6 + 3 por nível, tempo de espera: 10s"

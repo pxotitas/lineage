@@ -2,6 +2,7 @@ package lineage.px.listener;
 
 import arcana.px.util.Text;
 import lineage.px.Lineage;
+import lineage.px.LineagePlugin;
 import lineage.px.data.Profile;
 import lineage.px.menu.ClassSelectMenu;
 import lineage.px.origin.Kits;
@@ -14,15 +15,14 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
 import java.util.Iterator;
 
 public final class SessionListener implements Listener {
-    private final Plugin plugin;
+    private final LineagePlugin plugin;
     private final Lineage lineage;
 
-    public SessionListener(Plugin plugin, Lineage lineage) {
+    public SessionListener(LineagePlugin plugin, Lineage lineage) {
         this.plugin = plugin;
         this.lineage = lineage;
     }
@@ -36,7 +36,7 @@ public final class SessionListener implements Listener {
         }
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             if (player.isOnline() && !Profile.of(player).hasClass()) {
-                player.sendMessage(Text.info("Choose your lineage with /class."));
+                player.sendMessage(Text.info(plugin.language().text(player, "messages.choose_lineage", "Choose your lineage with /class.")));
                 new ClassSelectMenu(lineage, player).open(player);
             }
         }, 40L);

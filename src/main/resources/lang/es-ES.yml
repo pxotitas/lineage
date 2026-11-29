@@ -1,0 +1,3272 @@
+gui:
+  class_select:
+    title: "Elige tu linaje"
+    title_rebirth: "Elige un nuevo linaje"
+    header_rebirth:
+      - "La Estrella del Renacimiento te permite"
+      - "empezar de nuevo con otro linaje."
+      - ""
+      - "Tu nivel y tus habilidades se reiniciarán."
+    header_new:
+      - "Elige el linaje que llevarás"
+      - "durante el resto de este mundo."
+      - ""
+      - "Cambiarlo más tarde requiere una Estrella del Renacimiento."
+    current: "Tu linaje actual"
+    choose: "Haz clic para elegir"
+    previous: "Página anterior"
+    next: "Página siguiente"
+    header_herobrine:
+      - "Elige un linaje al que regresar."
+      - "Se conserva el progreso guardado de tus clases."
+      - ""
+      - "Cambiar hacia o desde Herobrine es gratis."
+  confirm:
+    title: "¿Convertirte en {class}?"
+    become: "Convertirte en {class}"
+    homeland: "Serás llevado a {homeland}."
+    rebirth: "Usa una Estrella del Renacimiento. Tu nivel y tus habilidades se reiniciarán."
+    rebirth_required: "Cambiarlo más tarde requiere una Estrella del Renacimiento."
+    back: "Volver"
+    need_rebirth: "Necesitas una Estrella del Renacimiento para cambiar de linaje."
+    secret_switch: "Se conserva el progreso de ambas clases. No se consume ninguna Estrella del Renacimiento."
+  profile:
+    level: "{class}, nivel {level}"
+    skill_tree: "Árbol de habilidades"
+    points: "{points} punto(s) disponibles"
+    binds: "Teclas y ajustes"
+    binds_description: "Elige qué tecla activa cada habilidad."
+    click_open: "Haz clic para abrir"
+    cooldown: "Recarga: {seconds}s"
+    bind: "Tecla: {bind}"
+    locked: "Desbloqueada en el árbol de habilidades"
+    upgrades: "Haz clic para ver mejoras"
+    evolve: "Evolucionar a {class}"
+    evolution: "Evolución: {class}"
+    mastered: "Has dominado todas las habilidades."
+    evolution_level: "Empieza de nuevo en el nivel 1 como {class},"
+    keep_passives: "conservando las pasivas de {class}."
+    evolve_click: "Haz clic para evolucionar"
+    evolution_requirements: "Domina todos los nodos de todos los árboles para desbloquearlo."
+    item_back: "Recuperar tu objeto de linaje"
+    item_missing: "No lo llevas contigo."
+    affinity: "Afinidad: {affinity}"
+    affinity_level: "Obtienes +1 nivel desde el nivel 15 de linaje."
+    max_level: "Nivel máximo"
+    xp_progress: "{xp} / {next} XP"
+    change_lineage: "Cambiar de linaje"
+    change_lineage_description: "Cambia a otro linaje. Cambiar hacia o desde Herobrine conserva el progreso y no consume una Estrella del Renacimiento."
+  skill_tree:
+    title: "Habilidades de {class}"
+    upgrades: "Mejoras de {ability}"
+    back: "Volver"
+    points: "{points} punto(s) de habilidad"
+    points_explanation: "1 punto por nivel hasta el 30; después, 2 por nivel."
+    spent: "Gastados: {spent} / {total} para dominarlo todo."
+    class_tree: "Árbol de {class}"
+    learn_first: "Aprende {node} primero."
+    unlocks: "Desbloquea {ability}"
+    rank: "Rango {rank} / {max}"
+    points_each: "({cost} puntos cada uno)"
+    locked: "Bloqueado: {reason}"
+    maxed: "Al máximo"
+    learn: "Haz clic para aprender ({cost} punto(s))"
+    requires_level: "Requiere nivel de linaje {level}"
+    requires_node: "Requiere {node}"
+    not_enough_points: "Puntos insuficientes"
+  bind:
+    title: "Teclas y ajustes"
+    bind: "Tecla: {bind}"
+    empty_hand: "Con ambas manos vacías: {bind}"
+    kitless: "Funciona con el objeto de linaje o con la mano vacía."
+    kit: "Funciona con el objeto de linaje."
+    not_learned: "Aún no aprendida"
+    next: "Clic izquierdo: siguiente tecla"
+    default: "Clic derecho: predeterminada ({bind})"
+    empty_hand_casting: "Habilidades con la mano vacía: {state}"
+    empty_hand_description:
+      - "Los linajes que no necesitan un arma"
+      - "pueden usar habilidades con la mano principal vacía."
+    cooldown_display: "Indicador de recarga: {mode}"
+    hud: "hud: barra de acción mientras algo se recarga"
+    cast: "cast: solo al usar una habilidad"
+    off: "off: nada"
+    reset: "Restablecer teclas"
+    back: "Volver"
+    on: "activado"
+    off_state: "desactivado"
+  class_lore:
+    homeland: "Lugar de origen: {homeland}"
+    ability: "Habilidad"
+    unlockable: "Desbloqueable"
+    passive: "Pasiva"
+    weakness: "Debilidad"
+    affinity: "Afinidad: {affinity}"
+messages:
+  choose_lineage: "Elige primero un linaje con /class."
+  language_changed: "Idioma cambiado a {language}."
+  language_invalid: "Idiomas disponibles: en, ptbr, es."
+classes:
+  apiarist:
+    description:
+      - "Un apicultor de la pradera, nunca solo."
+    passive: "Las abejas nunca se vuelven contra ti y las botellas de miel curan 3 corazones. Regeneración en prados. Tu bastón golpea fuerte."
+    weakness: "El humo te molesta: el fuego te daña un 25% más."
+    tree:
+      stinger:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      wax_club:
+        description: "+0,5 de daño de ataque por rango con tu objeto de linaje."
+      venom_sac:
+        description: "Los golpes tienen un 8% de probabilidad por rango de envenenar al objetivo durante 2 segundos."
+      honey_drain:
+        description: "Los golpes te curan el 6% del daño."
+      hornet:
+        description: "+6% de daño por rango contra monstruos."
+      nectar:
+        description: "Las muertes curan 1 corazón por rango."
+      queen_wrath:
+        description: "+20% de daño en la Pradera."
+      beeswax:
+        description: "+1 armadura por rango."
+      royal_blood:
+        description: "+1 salud máxima por rango."
+      smoker:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      hive_guard:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      comb_wall:
+        description: "+10 % de resistencia al retroceso por rango."
+      keeper:
+        description: "+5% de XP de linaje por rango."
+      queen_body:
+        description: "+6 salud máxima."
+      pollinate:
+        description: "+3% de velocidad de movimiento por rango."
+      flutter:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      meadow_walk:
+        description: "+0,25 de altura de escalón por rango."
+      wildflower:
+        description: "Velocidad I en la Pradera."
+      buzz:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      clover:
+        description: "+1 suerte por rango."
+      swarm_season:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en la pradera."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      hive_mind:
+        description: "Marca una mafia: brilla, todas tus abejas van tras ella y recibe un 20% más de daño de tu parte."
+        tree:
+          hive_mind_tempo:
+            description: "Tiempo de reutilización de Hive Mind -1 s por rango."
+          hm_focus:
+            description: "Tu nota se lleva otro 10% por rango."
+          hm_long:
+            description: "La marca dura 3 segundos más por rango."
+          hm_cap:
+            description: "Hive Mind llega 8 bloques más lejos y su tiempo de reutilización cae 3 s."
+          hive_mind_quickstep:
+            description: "Lanzar Hive Mind otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          hive_mind_ward:
+            description: "Lanzar Hive Mind otorga 1 corazón de absorción por rango durante 8 segundos."
+      royal_jelly:
+        description: "Salpica miel a tu alrededor: tú y los jugadores cercanos se regeneran y eliminan los efectos, las turbas se ralentizan."
+        tree:
+          royal_jelly_tempo:
+            description: "Tiempo de reutilización de Royal Jelly -1 s por rango."
+          rj_wide:
+            description: "Royal Jelly alcanza 1 bloque más por rango."
+          rj_long:
+            description: "Los efectos duran 2 s más por rango."
+          rj_cap:
+            description: "Tiempo de reutilización de Royal Jelly -5 s y te da 2 corazones de absorción."
+          royal_jelly_quickstep:
+            description: "Lanzar Royal Jelly otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          royal_jelly_ward:
+            description: "Lanzar Royal Jelly otorga 1 corazón de absorción por rango durante 8 segundos."
+      swarm:
+        description: "Libera abejas amigables que persiguen a la multitud que miras o a tu marca."
+        tree:
+          swarm_tempo:
+            description: "Tiempo de reutilización del enjambre -1 s por rango."
+          sw_hive:
+            description: "Una abeja más por rango."
+          sw_sting:
+            description: "Las picaduras de abeja causan 1 daño más por rango."
+          sw_cap:
+            description: "Las abejas permanecen 6 segundos más y el tiempo de reutilización del Enjambre disminuye 3 segundos."
+  arachno:
+    description:
+      - "Criado entre las arañas del pantano, trepas, muerdes y giras como una de ellas."
+    passive: "Camina hacia una pared para escalarla, escápate para agarrarte. Las arañas son amigables y el veneno no puede tocarte."
+    weakness: "Bane of Arthropods te duele como a las arañas."
+    tree:
+      venom_fangs:
+        description: "Fang golpea el veneno por 1 segundo por rango."
+      chelicerae:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene el colmillo."
+      fang_edge:
+        description: "+5% de daño de colmillos por rango."
+      necrotic_bite:
+        description: "Los objetivos envenenados reciben un 30% más de daño de tu colmillo."
+      paralysis:
+        description: "Los golpes de colmillo tienen un 8% de probabilidad por rango de ralentizar mucho al objetivo."
+      drain:
+        description: "Los golpes de colmillo curan el 4% del daño por rango."
+      broodmother:
+        description: "+20% de daño por la noche."
+      strong_silk:
+        description: "Las trampas duran 1 s más por rango."
+      exoskeleton:
+        description: "+1 salud máxima por rango."
+      carapace:
+        description: "+1 armadura por rango."
+      reel:
+        description: "Atrapar a una multitud también la atrae hacia ti."
+      silk_padding:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      nest:
+        description: "+5% de XP de linaje por rango."
+      arachnid_body:
+        description: "+4 salud máxima y Resistencia I por la noche."
+      wall_runner:
+        description: "Sube un 20% más rápido por rango."
+      many_legs:
+        description: "+0,25 de altura de escalón por rango."
+      skitter:
+        description: "+3% de velocidad de movimiento por rango."
+      eight_eyes:
+        description: "Visión nocturna."
+      hunter_leap:
+        description: "+5 % de fuerza de salto por rango."
+      trapdoor:
+        description: "+0,5 alcance de entidad por rango."
+      web_weaver:
+        description: "Todos los tiempos de reutilización -12% y Velocidad I en pantanos."
+      unlock_web_field:
+        description: "Desbloquea la habilidad Campo web."
+      unlock_pounce:
+        description: "Desbloquea la habilidad de Abalanzarse."
+    abilities:
+      pounce:
+        description: "Salta hacia adelante con un salto depredador."
+        tree:
+          pounce_cooldown:
+            description: "Tiempo de reutilización de ataque -2 s por rango."
+          pounce_branch_a:
+            description: "Poder +0,2 por rango."
+          pounce_branch_b:
+            description: "Hasta +0,1 por rango."
+          pounce_branch_a_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          pounce_branch_b_plus:
+            description: "Mejora aún más en 0,1 por rango."
+          pounce_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      web_field:
+        description: "Cubre el área a tu alrededor con una red espectral que ralentiza a los enemigos."
+        tree:
+          web_field_cooldown:
+            description: "Tiempo de reutilización del campo web -2 s por rango."
+          web_field_branch_a:
+            description: "Radio +1 por rango."
+          web_field_branch_b:
+            description: "Segundos +1 por rango."
+          web_field_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          web_field_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          web_field_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      web_shot:
+        description: "Atrapa a la mafia que estás mirando en redes durante 3 segundos o deslízate hacia el bloque que estás mirando."
+        tree:
+          web_shot_tempo:
+            description: "Tiempo de reutilización de Web Shot -1 s por rango."
+          web_rush:
+            description: "Después de Web Shot, Velocidad I durante 4 segundos por rango."
+          web_bite:
+            description: "Después de Web Shot, Fuerza I durante 3 segundos por rango."
+          web_cap:
+            description: "Tiempo de reutilización de Web Shot -3s y otorga 2 corazones de absorción."
+  bard:
+    description:
+      - "Un músico errante de los viejos bosques de abedules."
+      - "Hecho íntegramente en JSON, a modo de ejemplo."
+    passive: "Tu música te eleva: +10 % de XP de linaje y suerte II."
+    weakness: "Frágil: 1 corazón menos."
+    tree:
+      sharp_note:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      crescendo:
+        description: "+0,5 de daño de ataque por rango con tu objeto de linaje."
+      dissonance:
+        description: "Los golpes tienen un 8% de probabilidad por rango de aturdir al objetivo durante 2 segundos."
+      refrain:
+        description: "Los golpes te curan el 6% del daño."
+      fortissimo:
+        description: "+6% de daño por rango contra monstruos."
+      encore:
+        description: "Las muertes curan 1 corazón por rango."
+      magnum_opus:
+        description: "+20% de daño en el antiguo bosque de abedules."
+      tuned_body:
+        description: "+1 armadura por rango."
+      harmony:
+        description: "+1 salud máxima por rango."
+      deflecting_tune:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      steady_hands:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      low_note:
+        description: "+10 % de resistencia al retroceso por rango."
+      muse:
+        description: "+5% de XP de linaje por rango."
+      anthem:
+        description: "+6 salud máxima."
+      tempo:
+        description: "+3% de velocidad de movimiento por rango."
+      soft_landing_bard:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      dance:
+        description: "+0,25 de altura de escalón por rango."
+      birch_song:
+        description: "Velocidad I en el antiguo bosque de abedules."
+      rhythm:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      lucky_tune:
+        description: "+1 suerte por rango."
+      grand_tour:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en el antiguo bosque de abedules."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      battle_hymn:
+        description: "Toca una canción de guerra: tú y los jugadores cercanos obtenéis Fuerza I y Velocidad I."
+        tree:
+          battle_hymn_tempo:
+            description: "Tiempo de reutilización del himno de batalla: -2 s por rango."
+          bh_long:
+            description: "El himno de batalla dura 3 s más por rango."
+          bh_wide:
+            description: "Battle Hymn alcanza 3 bloques más por rango."
+          bh_cap:
+            description: "Battle Hymn también otorga Resistencia I y su tiempo de reutilización cae 6 segundos."
+      discord:
+        description: "Un acorde amargo: los enemigos a tu alrededor están debilitados, aturdidos y brillando."
+        tree:
+          discord_tempo:
+            description: "Tiempo de reutilización de discordia -1 s por rango."
+          dc_long:
+            description: "La discordia dura 2 segundos más por rango."
+          dc_wide:
+            description: "Discord alcanza 2 bloques más por rango."
+          dc_cap:
+            description: "Discord también se ralentiza y su tiempo de reutilización cae 3 segundos."
+          discord_quickstep:
+            description: "Lanzar Discord otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          discord_ward:
+            description: "Lanzar Discord otorga 1 corazón de absorción por rango durante 8 segundos."
+      lullaby:
+        description: "Una canción suave: las turbas a tu alrededor se quedan dormidas durante unos segundos."
+        tree:
+          lullaby_tempo:
+            description: "Tiempo de reutilización de canción de cuna -1 s por rango."
+          lb_wide:
+            description: "Lullaby alcanza 1 bloque más por rango."
+          lb_long:
+            description: "La canción de cuna dura 1 s más por rango."
+          lb_cap:
+            description: "Tiempo de reutilización de canción de cuna -5 s y te otorga Regeneración I durante 6 s."
+          lullaby_quickstep:
+            description: "Lanzar Lullaby otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          lullaby_ward:
+            description: "Lanzar Lullaby otorga 1 corazón de absorción por rango durante 8 s."
+  beastmaster:
+    description:
+      - "Un jinete de la sabana. Cada animal te responde."
+    passive: "Los caballos se domestican instantáneamente y son más rápidos y resistentes debajo de ti. Recibes un 15% menos de daño mientras conduces. Comienza con un caballo."
+    weakness: "El daño cuerpo a cuerpo a pie es un 10% menor."
+    tree:
+      gallop:
+        description: "Tu montura es un 5% más rápida por rango."
+      whip:
+        description: "+0,5 de daño de ataque por rango mientras se mantiene el liderazgo."
+      horse_lord:
+        description: "+6% de daño por rango mientras conduces."
+      barding:
+        description: "Tu montura recibe un 50% menos de daño."
+      lancer:
+        description: "Los golpes mientras se conduce tienen un 8% de probabilidad por rango de lanzar el objetivo."
+      hunt_meal:
+        description: "Las muertes restauran 1 hambre por rango."
+      cavalry:
+        description: "+25 % de daño al montar y correr."
+      fertile:
+        description: "15% de probabilidad por rango de que los animales criados tengan gemelos."
+      tough_hide:
+        description: "+1 salud máxima por rango."
+      saddle_armor:
+        description: "+1 armadura por rango."
+      shepherd:
+        description: "Los animales que matas caen el doble."
+      rider_grit:
+        description: "Recibe otro 6% menos de daño por rango mientras conduces."
+      rancher:
+        description: "+5% de XP de linaje por rango."
+      herd_heart:
+        description: "+4 salud máxima y regeneración mientras conduces."
+      trample:
+        description: "Estampida causa 2 daños más por rango."
+      long_reach:
+        description: "+0,5 alcance de entidad por rango."
+      trail_rider:
+        description: "+3% de velocidad de movimiento por rango."
+      crush:
+        description: "Stampede golpea aún más a las turbas y las ralentiza."
+      stirrups:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      lucky_horseshoe:
+        description: "+1 suerte por rango."
+      wild_call:
+        description: "Todos los tiempos de reutilización -12% y Velocidad I en sabanas."
+      unlock_call_the_herd:
+        description: "Desbloquea la habilidad Llamar a la manada."
+      unlock_whistle:
+        description: "Desbloquea la habilidad Silbar."
+    abilities:
+      call_the_herd:
+        description: "Invoca una manada temporal de lobos leales para que luchen a tu lado."
+        tree:
+          call_the_herd_cooldown:
+            description: "Llame al tiempo de reutilización de la manada -2 segundos por rango."
+          call_the_herd_branch_a:
+            description: "Segundos +1 por rango."
+          call_the_herd_branch_b:
+            description: "Cuente +1 por rango."
+          call_the_herd_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          call_the_herd_branch_b_plus:
+            description: "Mejorar aún más el recuento en 1 por rango."
+          call_the_herd_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      stampede:
+        description: "Mientras conduces, carga hacia adelante y pisotea a todos los mobs que encuentres en tu camino."
+        tree:
+          stampede_tempo:
+            description: "Tiempo de reutilización de estampida -1 s por rango."
+          stampede_guard:
+            description: "Después de Stampede, Resistance I por 4 segundos por rango."
+          stampede_heal:
+            description: "Estampida te cura 1 corazón por rango."
+          stampede_cap:
+            description: "Tiempo de reutilización de la estampida -3 s y otorga Fuerza I durante 6 s."
+      whistle:
+        description: "Llama a un compañero caballo temporal a tu lado."
+        tree:
+          whistle_cooldown:
+            description: "Tiempo de reutilización del silbato: -2 s por rango."
+          whistle_branch_a:
+            description: "Segundos +1 por rango."
+          whistle_branch_b:
+            description: "Cuente +1 por rango."
+          whistle_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          whistle_branch_b_plus:
+            description: "Mejorar aún más el recuento en 1 por rango."
+          whistle_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  bog_witch:
+    description:
+      - "Un cervecero de los manglares que conoce cada raíz y cada podredumbre."
+    passive: "Las pociones que bebes duran un 50% más. Los limos y las brujas te dejan en paz. Tu varita golpea con veneno."
+    weakness: "1 corazón menos."
+    tree:
+      steeped:
+        description: "Las pociones que bebes duran otro 15% por rango."
+      bog_hex:
+        description: "+5% de daño por rango contra monstruos."
+      venom_wand:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene la varita."
+      restorative:
+        description: "Beber una poción cura 2 corazones."
+      blight:
+        description: "Los golpes de varita tienen un 8% de probabilidad por rango de aplicar debilidad durante 3 segundos."
+      cauldron:
+        description: "Las muertes curan 1 corazón por rango."
+      plague:
+        description: "+25% de daño contra muertos vivientes."
+      spreading_rot:
+        description: "Radio hexagonal +1 por rango."
+      mudguard:
+        description: "+1 armadura por rango."
+      toad_skin:
+        description: "+1 salud máxima por rango."
+      wither_hex:
+        description: "Hexadecimal también se aplica Wither."
+      antidote:
+        description: "Recibe un 12% menos de veneno y daño mágico por rango."
+      grimoire:
+        description: "+5% de XP de linaje por rango."
+      coven:
+        description: "+4 salud máxima y regeneración en pantanos."
+      witch_sight:
+        description: "Visión nocturna por la noche."
+      slime_bounce:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      swamp_stride:
+        description: "+3% de velocidad de movimiento por rango."
+      bog_walk:
+        description: "Velocidad II en pantanos."
+      lily_pad:
+        description: "+15 % de movimiento de agua por rango."
+      frog_leap:
+        description: "+5 % de fuerza de salto por rango."
+      hag:
+        description: "Todos los tiempos de reutilización -12%."
+      unlock_brew_toss:
+        description: "Desbloquea la habilidad Brew Toss."
+      unlock_toad_hex:
+        description: "Desbloquea la habilidad Toad Hex."
+    abilities:
+      brew_toss:
+        description: "Lanza una bebida volátil al enemigo que estás mirando."
+        tree:
+          brew_toss_cooldown:
+            description: "Tiempo de reutilización de Brew Toss -2 s por rango."
+          brew_toss_branch_a:
+            description: "Rango +1 por rango."
+          brew_toss_branch_b:
+            description: "Segundos +1 por rango."
+          brew_toss_branch_a_plus:
+            description: "Mejora aún más el alcance en 1 por rango."
+          brew_toss_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          brew_toss_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      hex:
+        description: "Maldice el lugar que estás mirando con una nube de veneno y debilidad."
+        tree:
+          hex_tempo:
+            description: "Enfriamiento de maleficio -1 s por rango."
+          hex_reach:
+            description: "Radio hexagonal +1 por rango."
+          hex_ward:
+            description: "Después de Hex, Resistencia I por 4 segundos por rango."
+          hex_cap:
+            description: "Radio de maleficio +2 y te cura 3 corazones."
+      toad_hex:
+        description: "Maldice a tu objetivo con debilidad, lentitud y un estallido de brujería."
+        tree:
+          toad_hex_cooldown:
+            description: "Tiempo de reutilización de Toad Hex -2 s por rango."
+          toad_hex_branch_a:
+            description: "Rango +1 por rango."
+          toad_hex_branch_b:
+            description: "Segundos +1 por rango."
+          toad_hex_branch_a_plus:
+            description: "Mejora aún más el alcance en 1 por rango."
+          toad_hex_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          toad_hex_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  c_moon:
+    description:
+      - "Un Stand que pone la gravedad al revés."
+      - "Dominalo por completo y evolucionará."
+    passive: "La gravedad se dobla a tu alrededor: la mitad del daño por caída y +2 de daño con la mano vacía."
+    weakness: "Las explosiones te hacen daño un 30% más."
+    tree:
+      inversion:
+        description: "+5% de daño con la mano vacía por rango."
+      heavy_hand:
+        description: "+0,5 de daño de ataque por rango con la mano vacía."
+      turn_inside:
+        description: "Los golpes tienen un 8% de probabilidad por rango de levantar al objetivo durante 2 segundos."
+      orbit:
+        description: "Los golpes te curan el 6% del daño."
+      event_horizon:
+        description: "+6% de daño por rango contra monstruos."
+      new_moon:
+        description: "Las muertes curan 1 corazón por rango."
+      singularity:
+        description: "+20% de daño en Stony Peaks."
+      center_mass:
+        description: "+1 armadura por rango."
+      dense:
+        description: "+1 salud máxima por rango."
+      deflect:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      lunar_shell:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      anchor_point:
+        description: "+10 % de resistencia al retroceso por rango."
+      green_baby:
+        description: "+5% de XP de linaje por rango."
+      full_moon:
+        description: "+6 salud máxima."
+      low_gravity:
+        description: "+3% de velocidad de movimiento por rango."
+      feather_fall:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      moon_step:
+        description: "+0,25 de altura de escalón por rango."
+      peak_climber:
+        description: "Velocidad I en Stony Peaks."
+      tide_lock:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      cosmic_luck:
+        description: "+1 suerte por rango."
+      escape_velocity:
+        description: "Todos los tiempos de reutilización -10% y regeneración en Stony Peaks."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      gravity_field:
+        description: "Durante unos segundos, las turbas y los objetos que te rodean caen hacia ti."
+        tree:
+          gravity_field_tempo:
+            description: "Tiempo de reutilización del campo gravitacional -1 s por rango."
+          gf_wide:
+            description: "Gravity Field alcanza 2 bloques más por rango."
+          gf_pull:
+            description: "Gravity Field tira más fuerte por rango."
+          gf_cap:
+            description: "Gravity Field dura 2 s más y su tiempo de reutilización disminuye 3 s."
+          gravity_field_quickstep:
+            description: "Lanzar Campo de gravedad otorga velocidad durante 4 segundos (un rango más alto aumenta el efecto)."
+          gravity_field_ward:
+            description: "Lanzar Gravity Field otorga 1 corazón de absorción por rango durante 8 s."
+      gravity_inversion:
+        description: "Golpea al objetivo y cambia su gravedad: se aleja flotando y luego cae."
+        tree:
+          gravity_inversion_tempo:
+            description: "Tiempo de reutilización de inversión de gravedad -1 s por rango."
+          gi_power:
+            description: "La inversión de gravedad causa 1,5 más de daño por rango."
+          gi_long:
+            description: "El objetivo flota 0,5 s más por rango."
+          gi_cap:
+            description: "El objetivo vuela más rápido y el tiempo de reutilización cae 2 s."
+      wall_walk:
+        description: "Sube las paredes durante unos segundos. Mire hacia arriba para caer al techo."
+        tree:
+          wall_walk_tempo:
+            description: "Tiempo de reutilización de Wall Walk -1 s por rango."
+          ww_long:
+            description: "Wall Walk dura 2 s más por rango."
+          ww_speed:
+            description: "Lanzar Wall Walk otorga Velocidad I durante 6 segundos por rango."
+          ww_cap:
+            description: "Wall Walk dura 3 segundos más y su tiempo de reutilización cae 5 segundos."
+          wall_walk_quickstep:
+            description: "Lanzar Wall Walk otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          wall_walk_ward:
+            description: "Lanzar Wall Walk otorga 1 corazón de absorción por rango durante 8 segundos."
+  deepdelver:
+    description:
+      - "Un minero que nació bajo la piedra y nunca se fue."
+    passive: "Night Vision y Haste I bajo tierra, donde también infliges un 15% más de daño."
+    weakness: "Debilidad I a la luz solar directa."
+    tree:
+      rich_vein:
+        description: "10% de probabilidad por rango de que los minerales caigan el doble."
+      miners_eye:
+        description: "+0,5 alcance de bloqueo por rango."
+      pick_fighter:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene el pico."
+      prospector:
+        description: "La extracción de minerales proporciona XP de doble linaje."
+      rockfall:
+        description: "Los golpes seleccionados tienen un 8% de probabilidad por rango de ralentizar al objetivo."
+      ore_glutton:
+        description: "+5% de XP de linaje por rango."
+      cave_king:
+        description: "+20% de daño bajo tierra."
+      sturdy:
+        description: "20 % de probabilidad por rango de que las herramientas no pierdan durabilidad."
+      blast_proof:
+        description: "Recibe un 12 % menos de daño por explosión por rango."
+      stone_skin:
+        description: "+1 armadura por rango."
+      tempered:
+        description: "Tu pico obtiene +1 de eficiencia."
+      bedrock:
+        description: "+10 % de resistencia al retroceso por rango."
+      dust_lungs:
+        description: "+1 oxígeno por rango."
+      golem_heart:
+        description: "+4 salud máxima y Resistencia I bajo tierra."
+      aftershock:
+        description: "Radio de temblor +1 por rango."
+      climber:
+        description: "+0,25 de altura de escalón por rango."
+      tunnel_rat:
+        description: "+3% de velocidad de movimiento por rango subterráneo."
+      fault_line:
+        description: "El temblor causa 4 daños más."
+      cave_drop:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      lucky_strike:
+        description: "+1 suerte por rango."
+      deep_haste:
+        description: "Haste II bajo tierra y todos los tiempos de reutilización -10%."
+      unlock_seismic_sense:
+        description: "Desbloquea la habilidad Sentido sísmico."
+      unlock_cave_in:
+        description: "Desbloquea la habilidad Derrumbe."
+    abilities:
+      cave_in:
+        description: "Una onda de choque surge del suelo, dañando y lanzando a los enemigos cercanos."
+        tree:
+          cave_in_cooldown:
+            description: "Tiempo de reutilización de derrumbe -2 s por rango."
+          cave_in_branch_a:
+            description: "Radio +1 por rango."
+          cave_in_branch_b:
+            description: "Poder +0,2 por rango."
+          cave_in_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          cave_in_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          cave_in_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      seismic_sense:
+        description: "Revela criaturas hostiles cercanas con un breve pulso brillante."
+        tree:
+          seismic_sense_cooldown:
+            description: "Tiempo de reutilización de Sentido sísmico -2 s por rango."
+          seismic_sense_branch_a:
+            description: "Radio +1 por rango."
+          seismic_sense_branch_b:
+            description: "Segundos +1 por rango."
+          seismic_sense_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          seismic_sense_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          seismic_sense_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      tremor:
+        description: "Golpea el suelo, derribando y aturdiendo a las turbas a tu alrededor."
+        tree:
+          tremor_tempo:
+            description: "Tiempo de reutilización de temblor -1 s por rango."
+          tremor_guard:
+            description: "Después de Temblor, Resistencia I por 4 segundos por rango."
+          tremor_rush:
+            description: "Después de Tremor, Haste II y Speed I durante 4 segundos por rango."
+          tremor_cap:
+            description: "Tiempo de reutilización de Temblor -4s y otorga 3 corazones de absorción."
+  dinosaur:
+    description:
+      - "Portador de un virus antiguo. La bestia de dentro sale cada vez que se lo permites."
+    passive: "La carne cruda te llena como la carne cocida. Impulso de salto I."
+    weakness: "De sangre fría: Lentitud I en biomas fríos."
+    tree:
+      ferocity:
+        description: "Los golpes de Raptor causan 1 daño más por rango."
+      bite_force:
+        description: "+0,5 de daño de ataque por rango."
+      raptor_claws:
+        description: "+5% de daño por rango."
+      contagion:
+        description: "Los golpes de Raptor dejan lentitud y debilidad durante 5 segundos."
+      rend:
+        description: "Los golpes tienen un 8% de probabilidad por rango de hacer sangrar al objetivo (Wither) durante 2 segundos."
+      feast:
+        description: "Las muertes restauran 2 de hambre por rango."
+      apex_predator:
+        description: "+20% de daño contra animales y monstruos."
+      keen_eyes:
+        description: "Ves mover cosas 6 cuadras más por rango."
+      fossil:
+        description: "+10 % de resistencia al retroceso por rango."
+      scales:
+        description: "+1 salud máxima por rango."
+      stillness:
+        description: "Quedarse quieto en forma de ave rapaz te vuelve invisible."
+      warm_blood:
+        description: "Recibe un 10% menos de daño por congelación por rango."
+      extinct:
+        description: "+5% de XP de linaje por rango."
+      rex_heart:
+        description: "+6 salud máxima."
+      thick_hide:
+        description: "+1 armadura por rango."
+      tail_balance:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      sprinter:
+        description: "+3% de velocidad de movimiento por rango."
+      ancient_blood:
+        description: "Transformar cura 6 corazones."
+      pounce_legs:
+        description: "+5 % de fuerza de salto por rango."
+      swamp_stomp:
+        description: "+0,25 de altura de escalón por rango."
+      primal_instinct:
+        description: "Todos los tiempos de reutilización -12% y Velocidad I en cuevas exuberantes."
+      unlock_tail_swipe:
+        description: "Desbloquea la habilidad de deslizar la cola."
+      unlock_primal_roar:
+        description: "Desbloquea la habilidad Primal Roar."
+    abilities:
+      primal_roar:
+        description: "Aterroriza a los enemigos cercanos, dejándolos débiles y lentos."
+        tree:
+          primal_roar_cooldown:
+            description: "Tiempo de reutilización de Primal Roar -2 s por rango."
+          primal_roar_branch_a:
+            description: "Radio +1 por rango."
+          primal_roar_branch_b:
+            description: "Segundos +1 por rango."
+          primal_roar_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          primal_roar_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          primal_roar_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      scary_monsters:
+        description: "Conviértete en un ave rapaz durante 12 segundos: más grande, más rápido y más fuerte, y todo lo que se mueve a tu alrededor brillará."
+        tree:
+          scary_monsters_tempo:
+            description: "Tiempo de reutilización de Scary Monsters -3 segundos por rango."
+          monster_hide:
+            description: "La transformación otorga Resistencia I por 6 segundos por rango."
+          monster_heal:
+            description: "La transformación cura 2 corazones por rango."
+          monster_cap:
+            description: "Tiempo de reutilización de Scary Monsters -8 s y otorga Fuerza I durante 10 s."
+      tail_swipe:
+        description: "Mueve tu cola a tu alrededor, dañando y derribando a los enemigos."
+        tree:
+          tail_swipe_cooldown:
+            description: "Tiempo de reutilización de Tail Swipe -2 s por rango."
+          tail_swipe_branch_a:
+            description: "Radio +1 por rango."
+          tail_swipe_branch_b:
+            description: "Poder +0,2 por rango."
+          tail_swipe_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          tail_swipe_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          tail_swipe_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  druid:
+    description:
+      - "Guardián de los bosques de flores. Las cosas crecen por donde caminas."
+    passive: "Los cultivos cerca de ti crecen más rápido, las abejas nunca te atacan y te regeneras en bosques de flores. Su personal golpea fuerte y puede frenar."
+    weakness: "Debilidad I en el Nether."
+    tree:
+      verdant:
+        description: "Radio de aura de crecimiento +1 por rango."
+      sap:
+        description: "Los golpes del bastón curan el 4% del daño por rango."
+      thorn_staff:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene el bastón."
+      overgrowth:
+        description: "El aura de crecimiento actúa con el doble de frecuencia."
+      briar:
+        description: "Los golpes del bastón tienen un 8% de probabilidad por rango de envenenar durante 3 segundos."
+      compost:
+        description: "Las muertes curan 1 corazón por rango."
+      wrath_of_oak:
+        description: "+20% de daño con tu bastón."
+      mending_bloom:
+        description: "Bloom cura 1 corazón más por rango."
+      dew:
+        description: "Recibe un 10% menos de veneno y daño mágico por rango."
+      barkskin:
+        description: "+1 armadura por rango."
+      cleanse:
+        description: "Bloom elimina los efectos nocivos."
+      deep_roots:
+        description: "+10 % de resistencia al retroceso por rango."
+      seasons:
+        description: "+5% de XP de linaje por rango."
+      heartwood:
+        description: "+4 salud máxima."
+      bramble:
+        description: "Los mobs que te golpean reciben 1 daño por rango."
+      fern_step:
+        description: "+0,25 de altura de escalón por rango."
+      pollen:
+        description: "+3% de velocidad de movimiento por rango."
+      entangle:
+        description: "Bloom enraíza a mobs hostiles a tu alrededor durante 3 s."
+      canopy:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      wild_luck:
+        description: "+1 suerte por rango."
+      grove_keeper:
+        description: "Todos los tiempos de reutilización -12%."
+      unlock_entangling_roots:
+        description: "Desbloquea la habilidad Raíces enredadoras."
+      unlock_wild_shape:
+        description: "Desbloquea la habilidad Forma salvaje."
+    abilities:
+      bloom:
+        description: "Cúrate a ti mismo y a los jugadores cercanos con una explosión de flores."
+        tree:
+          bloom_tempo:
+            description: "Tiempo de reutilización de Bloom -1 s por rango."
+          bloom_wide:
+            description: "Bloom avanza 1 bloque más por rango."
+          bloom_shell:
+            description: "Bloom te da 2 corazones de absorción por rango."
+          bloom_cap:
+            description: "Bloom cura 2 corazones más y te otorga Resistencia I por 5 segundos."
+      entangling_roots:
+        description: "Las raíces atrapan a los enemigos cercanos, ralentizándolos y debilitándolos."
+        tree:
+          entangling_roots_cooldown:
+            description: "Tiempo de reutilización de Raíces enredadoras -2 s por rango."
+          entangling_roots_branch_a:
+            description: "Radio +1 por rango."
+          entangling_roots_branch_b:
+            description: "Segundos +1 por rango."
+          entangling_roots_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          entangling_roots_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          entangling_roots_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      wild_shape:
+        description: "Invoca la fuerza de lo salvaje, potenciando tu cuerpo por un corto tiempo."
+        tree:
+          wild_shape_cooldown:
+            description: "Tiempo de reutilización de forma salvaje -2 s por rango."
+          wild_shape_branch_a:
+            description: "Segundos +1 por rango."
+          wild_shape_branch_b:
+            description: "Amplificador +1 por rango."
+          wild_shape_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          wild_shape_branch_b_plus:
+            description: "Mejora aún más el amplificador en 1 por rango."
+          wild_shape_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  frostborn:
+    description:
+      - "Nacido en las cumbres heladas, el frío corre por tus venas."
+    passive: "Inmune a la congelación. Los biomas fríos te dan Resistencia I."
+    weakness: "El fuego y la lava causan un 50% más de daño."
+    tree:
+      deep_freeze:
+        description: "La Prisión Glacial dura 0,5 s más por rango."
+      heft:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene el hacha."
+      frostbite_edge:
+        description: "+5% de daño de hacha por rango."
+      shatter:
+        description: "El fragmento causa 3 daños más y ralentiza a los mobs a su alrededor."
+      rime:
+        description: "Los golpes de hacha tienen un 10% de probabilidad por rango de congelar al objetivo."
+      cold_kill:
+        description: "Las muertes otorgan 1 corazón de absorción por rango durante 10 segundos."
+      avalanche:
+        description: "+25% de daño contra mobs en llamas."
+      chill_edge:
+        description: "Los golpes de hacha ralentizan al objetivo 1 s por rango."
+      snow_blood:
+        description: "+1 salud máxima por rango."
+      thick_fur:
+        description: "+1 armadura por rango."
+      brittle:
+        description: "Los mobs congelados o ralentizados reciben +40% de daño de tu hacha."
+      hearth:
+        description: "Recibe un 8% menos de daño de fuego por rango (alivia tu debilidad)."
+      glacier:
+        description: "+10 % de resistencia al retroceso por rango."
+      yeti:
+        description: "+4 salud máxima en biomas fríos."
+      cold_blood:
+        description: "Regeneración en biomas fríos."
+      powder_feet:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      snowstep:
+        description: "+3% de velocidad de movimiento por rango."
+      winter_hide:
+        description: "+4 armadura en biomas fríos."
+      frozen_lungs:
+        description: "+1 oxígeno por rango."
+      ice_scholar:
+        description: "+5% de XP de linaje por rango."
+      blizzard_born:
+        description: "Velocidad I y Fuerza I en biomas fríos."
+      unlock_frost_nova:
+        description: "Desbloquea la habilidad Frost Nova."
+      unlock_ice_wall:
+        description: "Desbloquea la habilidad Muro de Hielo."
+    abilities:
+      frost_nova:
+        description: "Libera un anillo helado que daña y ralentiza a los enemigos cercanos."
+        tree:
+          frost_nova_cooldown:
+            description: "Tiempo de reutilización de Frost Nova -2 s por rango."
+          frost_nova_branch_a:
+            description: "Radio +1 por rango."
+          frost_nova_branch_b:
+            description: "Daño +2 por rango."
+          frost_nova_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          frost_nova_branch_b_plus:
+            description: "Mejora aún más el daño en 2 por rango."
+          frost_nova_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      glacial_prison:
+        description: "Levanta la mafia que estás mirando y enciérrala dentro del hielo, luego destrozala."
+        tree:
+          glacial_prison_tempo:
+            description: "Tiempo de reutilización de la Prisión Glacial -1 s por rango."
+          prison_guard:
+            description: "Después de la Prisión Glacial, Resistencia I por 4 segundos por rango."
+          prison_chill:
+            description: "Después de Glacial Prison, Velocidad I durante 4 segundos por rango."
+          prison_cap:
+            description: "Tiempo de reutilización de la Prisión Glacial -4 segundos y otorga 3 corazones de absorción."
+      ice_wall:
+        description: "Levanta una barrera defensiva contra las heladas a tu alrededor, lo que te otorga protección temporal."
+        tree:
+          ice_wall_cooldown:
+            description: "Tiempo de reutilización de Ice Wall -2 s por rango."
+          ice_wall_branch_a:
+            description: "Segundos +1 por rango."
+          ice_wall_branch_b:
+            description: "Ancho +1 por rango."
+          ice_wall_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          ice_wall_branch_b_plus:
+            description: "Mejore aún más el ancho en 1 por rango."
+          ice_wall_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  gunslinger:
+    description:
+      - "Un forajido de las tierras baldías, rápido en el sorteo."
+    passive: "Tu ballesta nunca se queda sin flechas. Los rayos causan un 25% más de daño. El mineral de oro arroja oro extra."
+    weakness: "1 corazón menos."
+    tree:
+      deadeye:
+        description: "+5% de daño de rayo por rango."
+      bounty:
+        description: "+6% de daño por rango contra jugadores e aldeanos."
+      hair_trigger:
+        description: "+5% de daño de rayo por rango."
+      headshot:
+        description: "Los rayos que golpean la cabeza reparten +50%."
+      kneecap:
+        description: "Los rayos tienen un 10% de probabilidad por rango de ralentizar al objetivo durante 2 segundos."
+      trophy_belt:
+        description: "Las muertes curan 1 corazón por rango."
+      high_noon:
+        description: "+30 % de daño del rayo mientras estás bajo el sol."
+      bigger_bang:
+        description: "La explosión de dinamita es más fuerte por rango."
+      grit:
+        description: "+1 salud máxima por rango."
+      duster:
+        description: "+1 armadura por rango."
+      bundle:
+        description: "Lanza tres palos a la vez."
+      blast_proof:
+        description: "Recibe un 15 % menos de daño por explosión por rango."
+      wanted:
+        description: "+5% de XP de linaje por rango."
+      iron_will:
+        description: "+6 de salud máxima y Resistencia I mientras estés por debajo del 40% de salud."
+      drifter:
+        description: "Velocidad I en tierras baldías y desiertos."
+      quick_feet:
+        description: "+0,25 de altura de escalón por rango."
+      spurs:
+        description: "+3% de velocidad de movimiento por rango."
+      getaway:
+        description: "Las muertes te dan Velocidad II durante 3 segundos."
+      rolling:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      gamblers_luck:
+        description: "+1 suerte por rango."
+      desperado:
+        description: "Todos los tiempos de reutilización -15% y Fuerza I en las tierras baldías."
+      unlock_fan_the_hammer:
+        description: "Desbloquea la habilidad Fan the Hammer."
+      unlock_lasso:
+        description: "Desbloquea la habilidad Lazo."
+    abilities:
+      dynamite:
+        description: "Lanza un cartucho de dinamita que destruye a las turbas pero nunca rompe bloques."
+        tree:
+          dynamite_tempo:
+            description: "Tiempo de reutilización de dinamita -1 s por rango."
+          dynamite_fuse:
+            description: "La dinamita explota 5 ticks antes por rango."
+          dynamite_power:
+            description: "La dinamita explota con más fuerza por rango."
+          dynamite_cap:
+            description: "Tiempo de reutilización de dinamita -3 segundos y lanza un palo más."
+      fan_the_hammer:
+        description: "Realiza seis disparos rápidos en una ráfaga cerrada."
+        tree:
+          fan_the_hammer_cooldown:
+            description: "Tiempo de reutilización de Fan the Hammer -2 s por rango."
+          fan_the_hammer_branch_a:
+            description: "Cuente +1 por rango."
+          fan_the_hammer_branch_b:
+            description: "Velocidad +0,2 por rango."
+          fan_the_hammer_branch_a_plus:
+            description: "Mejorar aún más el recuento en 1 por rango."
+          fan_the_hammer_branch_b_plus:
+            description: "Mejora aún más la velocidad en 0,2 por rango."
+          fan_the_hammer_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      lasso:
+        description: "Engancha al enemigo que estás mirando y tira de él hacia ti."
+        tree:
+          lasso_cooldown:
+            description: "Enfriamiento de lazo -2 segundos por rango."
+          lasso_branch_a:
+            description: "Rango +1 por rango."
+          lasso_branch_b:
+            description: "Poder +0,2 por rango."
+          lasso_branch_a_plus:
+            description: "Mejora aún más el alcance en 1 por rango."
+          lasso_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          lasso_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  hamon:
+    description:
+      - "La onda del sol, llevada por tu aliento."
+    passive: "Regeneración a la luz del sol y +20% de daño contra muertos vivientes. Hamon se llena solo, más rápido bajo el sol."
+    weakness: "No puedes respirar Hamon bajo el agua y el agua te frena."
+    tree:
+      ripple:
+        description: "+5% de daño con la mano vacía por rango."
+      sendo:
+        description: "+0,5 de daño de ataque por rango con la mano vacía."
+      scarlet:
+        description: "Los golpes tienen un 8% de probabilidad por rango de prender fuego al objetivo durante 2 segundos."
+      turquoise:
+        description: "Los golpes te curan el 6% del daño."
+      metal_silver:
+        description: "+6% de daño por rango contra monstruos."
+      clacker:
+        description: "Las muertes curan 1 corazón por rango."
+      sun_fist:
+        description: "+20% de daño en las Llanuras de los Girasoles."
+      breath:
+        description: "+1 armadura por rango."
+      mask_of_stone:
+        description: "+1 salud máxima por rango."
+      pillar_guard:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      inner_sun:
+        description: "Hamon recarga 0,5 más rápido por segundo."
+      rooted_stance:
+        description: "+10 % de resistencia al retroceso por rango."
+      training:
+        description: "+5% de XP de linaje por rango."
+      ultimate_breath:
+        description: "+6 salud máxima."
+      sun_step:
+        description: "+3% de velocidad de movimiento por rango."
+      ripple_walk:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      water_walk:
+        description: "+0,25 de altura de escalón por rango."
+      sunflower:
+        description: "Velocidad I en las Llanuras de los Girasoles."
+      breath_rhythm:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      lucky_clover:
+        description: "+1 suerte por rango."
+      sunlight_body:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en las Llanuras de los Girasoles."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      hamon_breathing:
+        description: "Quédate quieto y respira: llena tu barra Hamon y te cura mientras te quedas quieto."
+        tree:
+          hamon_breathing_tempo:
+            description: "Hamon Tiempo de reutilización de respiración -1 s por rango."
+          hb_gain:
+            description: "Cada respiración da 4 Hamon más por rango."
+          hb_heal:
+            description: "Cada respiración cura 0,25 corazones más por rango."
+          hb_cap:
+            description: "La respiración dura 2 s más y su tiempo de reutilización disminuye 3 s."
+          hamon_breathing_quickstep:
+            description: "Lanzar Hamon Respiración otorga velocidad durante 4 segundos (un rango más alto aumenta el efecto)."
+          hamon_breathing_ward:
+            description: "Lanzar Hamon Respiración otorga 1 corazón de absorción por rango durante 8 segundos."
+      overdrive:
+        description: "Un golpe de pura luz del sol. Utiliza 30 Hamon para obtener máxima potencia y golpea a los muertos vivientes con el doble de fuerza."
+        tree:
+          overdrive_tempo:
+            description: "Tiempo de reutilización de Overdrive amarillo luz solar -1 s por rango."
+          ov_power:
+            description: "Overdrive causa 1,5 más daño por rango."
+          ov_cost:
+            description: "Overdrive cuesta 5 Hamon menos por rango."
+          ov_cap:
+            description: "Overdrive hiere aún más a los no-muertos y les otorga Fuerza I durante 4 segundos."
+      zoom_punch:
+        description: "Disloca tu brazo para golpear algo a 6 cuadras de distancia. Utiliza 15 Hamon para máxima potencia."
+        tree:
+          zoom_punch_tempo:
+            description: "Tiempo de reutilización de Zoom Punch -1 s por rango."
+          zp_power:
+            description: "Zoom Punch inflige 1,5 más de daño por rango."
+          zp_reach:
+            description: "Zoom Punch alcanza 1 bloque más por rango."
+          zp_cap:
+            description: "Zoom Punch cuesta 8 Hamon menos y su tiempo de reutilización cae 2 s."
+          zoom_punch_quickstep:
+            description: "Lanzar Zoom Punch otorga velocidad durante 4 segundos (un rango más alto aumenta el efecto)."
+          zoom_punch_ward:
+            description: "Lanzar Zoom Punch otorga 1 corazón de absorción por rango durante 8 segundos."
+  herobrine:
+    description:
+      - "Una presencia más allá del mundo. Lo invisible puede desaparecer, acechar y provocar la tormenta."
+    passive: "Night Stalker: gana Velocidad I mientras el nivel de luz circundante es 7 o menos."
+    weakness: "Exposición a la luz solar: sufre un 20% más de daño bajo la luz directa del día."
+    tree:
+      unseen_step:
+        description: "+1% de velocidad de movimiento por rango."
+      unlock_haunt:
+        description: "Desbloquea Haunt."
+      unlock_lightning:
+        description: "Desbloquea Llamar a la tormenta."
+      shadow_vitality:
+        description: "+1 salud máxima por rango."
+      void_resistance:
+        description: "Recibe un 10 % menos de daño por marchitamiento y veneno por rango."
+      sunless_heart:
+        description: "Fortalece la oscuridad que alimenta tu pasiva."
+      night_terror:
+        description: "Embrujar ciega a los objetivos durante +1 segundo por rango."
+      herobrine_presence:
+        description: "Haunt crea un señuelo adicional por rango."
+    abilities:
+      blink:
+        description: "Desaparece y reaparece donde llega tu mirada."
+        tree:
+          blink_range:
+            description: "Rango de parpadeo +1 bloque por rango."
+          blink_cooldown:
+            description: "Tiempo de reutilización de parpadeo: -1 segundo por rango."
+          afterimage:
+            description: "Deja una breve imagen visual al parpadear."
+          blink_mastery:
+            description: "Rango de parpadeo +3 y tiempo de reutilización -2 segundos."
+      haunt:
+        description: "Crea siluetas falsas y desorienta a los enemigos cercanos."
+        tree:
+          haunt_duration:
+            description: "Los señuelos duran +1 segundo por rango."
+          haunt_count:
+            description: "Crea un señuelo adicional por rango."
+          blind_duration:
+            description: "La ceguera dura +1 segundo por rango."
+          haunt_mastery:
+            description: "Crea dos señuelos más y extiende su duración."
+      lightning:
+        description: "Invoca un rayo sobrenatural sobre los enemigos cercanos."
+        tree:
+          lightning_damage:
+            description: "Daño por rayo +2 por rango."
+          lightning_radius:
+            description: "Radio de ataque +1 bloque por rango."
+          lightning_chain:
+            description: "Daño por rayo +1 por rango."
+          storm_mastery:
+            description: "Golpea más fuerte y más lejos; tiempo de reutilización -3 segundos."
+  iceologer:
+    description:
+      - "Un mago illager de la taiga nevada que arroja glaciares sobre cualquiera que se interponga en su camino."
+    passive: "Illagers, devastadores y vexes no te atacarán. La nieve en polvo no puede congelarte."
+    weakness: "Los aldeanos no comerciarán contigo y los golems de hierro te atacarán en cuanto te vean."
+    tree:
+      heavy_ice:
+        description: "Ice Chunk causa 2 daños más por rango."
+      cold_aim:
+        description: "+5% de daño por rango contra monstruos."
+      frost_bolt:
+        description: "+5% de daño de rayo por rango."
+      hailstorm:
+        description: "Dos trozos más caen alrededor del objetivo."
+      frost_touch:
+        description: "Los rayos tienen un 10% de probabilidad por rango de congelar al objetivo."
+      frozen_meal:
+        description: "Las muertes otorgan 1 corazón de absorción por rango durante 10 segundos."
+      illager_lord:
+        description: "+20% de daño contra jugadores y golems."
+      biting_cold:
+        description: "Los mobs aplastados permanecen ralentizados 1 s más por rango."
+      cold_blood_ice:
+        description: "Recibe un 10% menos de daño por congelación por rango."
+      frost_robes:
+        description: "+1 armadura por rango."
+      frozen_solid:
+        description: "Los mobs aplastados se congelan en su lugar durante 1,5 s."
+      evoker_ward:
+        description: "Recibe un 10% menos de daño mágico por rango."
+      raid_captain:
+        description: "+5% de XP de linaje por rango."
+      winter_heart:
+        description: "+4 salud máxima y Resistencia I en taigas nevadas."
+      chill_aura:
+        description: "Mobs hostiles dentro de 2 bloques, +1 por rango, obtienen Lentitud I."
+      drift_step:
+        description: "+0,25 de altura de escalón por rango."
+      ice_skate:
+        description: "+3% de velocidad de movimiento por rango."
+      winter_ward:
+        description: "Lanzar Ice Chunk te otorga Resistencia I durante 5 segundos."
+      snow_fall:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      vex_luck:
+        description: "+1 suerte por rango."
+      mob_vote:
+        description: "Todos los tiempos de reutilización -12% y Velocidad I en taigas nevadas."
+      unlock_blizzard:
+        description: "Desbloquea la habilidad Blizzard."
+      unlock_vex_summon:
+        description: "Desbloquea la habilidad de invocación Vex."
+    abilities:
+      blizzard:
+        description: "Invoca una tormenta de nieve localizada que congela y daña a los enemigos cercanos."
+        tree:
+          blizzard_cooldown:
+            description: "Tiempo de reutilización de Blizzard -2 s por rango."
+          blizzard_branch_a:
+            description: "Radio +1 por rango."
+          blizzard_branch_b:
+            description: "Daño +2 por rango."
+          blizzard_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          blizzard_branch_b_plus:
+            description: "Mejora aún más el daño en 2 por rango."
+          blizzard_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      ice_chunk:
+        description: "Invoca un bloque de hielo sobre la mafia que estás mirando. Los sigue y luego se derrumba."
+        tree:
+          ice_chunk_tempo:
+            description: "Tiempo de reutilización de Ice Chunk -1 s por rango."
+          chunk_guard:
+            description: "Después de Ice Chunk, Resistencia I por 3 segundos por rango."
+          chunk_rush:
+            description: "Después de Ice Chunk, Velocidad I durante 3 segundos por rango."
+          chunk_cap:
+            description: "Tiempo de reutilización de Ice Chunk -3s y te cura 2 corazones."
+      vex_summon:
+        description: "Llama a un vex temporal para acosar a tus enemigos."
+        tree:
+          vex_summon_cooldown:
+            description: "Tiempo de reutilización de invocación Vex -2 s por rango."
+          vex_summon_branch_a:
+            description: "Segundos +1 por rango."
+          vex_summon_branch_b:
+            description: "Cuente +1 por rango."
+          vex_summon_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          vex_summon_branch_b_plus:
+            description: "Mejorar aún más el recuento en 1 por rango."
+          vex_summon_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  infernal_smith:
+    description:
+      - "Un herrero de los bosques carmesí, criado entre piglins y lava."
+    passive: "Resistencia al fuego permanente. Los Piglins te dejan en paz."
+    weakness: "El agua y la lluvia te hacen daño."
+    tree:
+      searing:
+        description: "Forge Burst inflige 2 daños más por rango."
+      heavy_hammer:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene el hacha."
+      hot_iron:
+        description: "+5% de daño de hacha por rango."
+      magma_heart:
+        description: "Forge Burst también te cura 1 corazón por cada golpe de mob."
+      slag:
+        description: "Los golpes de hacha tienen un 8% de probabilidad por rango de ralentizar al objetivo."
+      bellows:
+        description: "Las muertes otorgan 1 corazón de absorción por rango durante 10 segundos."
+      anvil_fury:
+        description: "+25% de daño contra mobs en llamas."
+      hot_hands:
+        description: "15% de probabilidad por rango de que los bloques minados se fundan."
+      blast_apron:
+        description: "Recibe un 12 % menos de daño por explosión por rango."
+      chainmail:
+        description: "+1 armadura por rango."
+      masterwork:
+        description: "Tu hacha obtiene +1 de nitidez."
+      tempered_steel:
+        description: "+1 dureza de armadura por rango."
+      rain_cloak:
+        description: "Recibe un 15% menos de daño por ahogamiento por rango."
+      forge_heart:
+        description: "+4 salud máxima y Fuerza I en el Nether."
+      bulwark:
+        description: "+2 de armadura por rango en el Nether."
+      long_tongs:
+        description: "+0,5 alcance de bloqueo por rango."
+      ember_run:
+        description: "+3% de velocidad de movimiento por rango en el Nether."
+      unyielding:
+        description: "+50% de resistencia al retroceso."
+      ash_fall:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      quench:
+        description: "+5% de XP de linaje por rango."
+      master_smith:
+        description: "Todos los tiempos de reutilización -12 % y +10 % de XP de linaje."
+      unlock_molten_armor:
+        description: "Desbloquea la habilidad Armadura Fundida."
+      unlock_anvil_drop:
+        description: "Desbloquea la habilidad Anvil Drop."
+    abilities:
+      anvil_drop:
+        description: "Golpea el suelo con un fuerte impacto que daña y hace tambalear a los enemigos cercanos."
+        tree:
+          anvil_drop_cooldown:
+            description: "Tiempo de reutilización de Anvil Drop -2 s por rango."
+          anvil_drop_branch_a:
+            description: "Radio +1 por rango."
+          anvil_drop_branch_b:
+            description: "Poder +0,2 por rango."
+          anvil_drop_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          anvil_drop_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          anvil_drop_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      forge_burst:
+        description: "Estalla en llamas, quemando y lanzando a todas las turbas a tu alrededor."
+        tree:
+          forge_burst_tempo:
+            description: "Tiempo de reutilización de Forge Burst -1 s por rango."
+          burst_guard:
+            description: "Después de Forge Burst, Resistencia I por 4 segundos por rango."
+          burst_haste:
+            description: "Después de Forge Burst, Haste II por 6 segundos por rango."
+          burst_cap:
+            description: "Tiempo de reutilización de Forge Burst -4 s y otorga Fuerza I durante 6 s."
+      molten_armor:
+        description: "Envuélvete en protección fundida; Los atacantes son quemados por tu aura de fuego."
+        tree:
+          molten_armor_cooldown:
+            description: "Tiempo de reutilización de armadura fundida -2 s por rango."
+          molten_armor_branch_a:
+            description: "Segundos +1 por rango."
+          molten_armor_branch_b:
+            description: "Importe +2 por rango."
+          molten_armor_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          molten_armor_branch_b_plus:
+            description: "Mejora aún más la cantidad en 2 por rango."
+          molten_armor_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  jungle_shaman:
+    description:
+      - "Un espíritu hablante de la jungla profunda, rápido en el dosel."
+    passive: "Tu cerbatana lanza veneno. Jump Boost en junglas, sin daños por caída de hojas. Comienza con un loro."
+    weakness: "Las explosiones causan un 50% más de daño."
+    tree:
+      toxin:
+        description: "El veneno de dardo dura 2 s más por rango."
+      fang_paste:
+        description: "+5% de daño por rango contra monstruos."
+      dart_tip:
+        description: "+5% de daño de dardos por rango."
+      rot:
+        description: "Los mobs envenenados reciben +20% de daño de tu parte."
+      curare:
+        description: "Los dardos tienen un 8% de posibilidades por rango de ralentizar al objetivo."
+      offering:
+        description: "Las muertes curan 1 corazón por rango."
+      jaguar:
+        description: "+20% de daño por la noche."
+      leap:
+        description: "Mayor impulso de salto en junglas por rango."
+      jungle_blood:
+        description: "Recibe un 10% menos de daño por veneno por rango."
+      vine_armor:
+        description: "+1 armadura por rango."
+      glide:
+        description: "Métete sigilosamente en el aire para caer lentamente."
+      blast_ward:
+        description: "Recibe un 10% menos de daño de explosión por rango (alivia tu debilidad)."
+      elder:
+        description: "+5% de XP de linaje por rango."
+      spirit_host:
+        description: "+4 salud máxima y regeneración en junglas."
+      ancestors:
+        description: "Spirit Totem dura 2 s más por rango."
+      tree_climber:
+        description: "+0,25 de altura de escalón por rango."
+      canopy_run:
+        description: "+3% de velocidad de movimiento por rango."
+      spirit_bloom:
+        description: "Spirit Totem también otorga Regeneración II."
+      vine_catch:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      parrot_luck:
+        description: "+1 suerte por rango."
+      ancestral:
+        description: "Todos los tiempos de reutilización -12% y Velocidad I en junglas."
+      unlock_vine_swing:
+        description: "Desbloquea la habilidad Vine Swing."
+      unlock_poison_fog:
+        description: "Desbloquea la habilidad Niebla venenosa."
+    abilities:
+      poison_fog:
+        description: "Libera una nube tóxica que envenena y debilita a los enemigos cercanos."
+        tree:
+          poison_fog_cooldown:
+            description: "Tiempo de reutilización de Poison Fog -2 s por rango."
+          poison_fog_branch_a:
+            description: "Radio +1 por rango."
+          poison_fog_branch_b:
+            description: "Segundos +1 por rango."
+          poison_fog_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          poison_fog_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          poison_fog_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      spirit_totem:
+        description: "Levanta un tótem que cura a los jugadores y envenena a las turbas a su alrededor."
+        tree:
+          spirit_totem_tempo:
+            description: "Tiempo de reutilización del Tótem espiritual -2 s por rango."
+          totem_ward:
+            description: "Después de Spirit Totem, Resistencia I por 4 segundos por rango."
+          totem_vigor:
+            description: "Después de Spirit Totem, Fuerza I por 4 segundos por rango."
+          totem_cap:
+            description: "Tiempo de reutilización de Spirit Totem -5s y otorga 3 corazones de absorción."
+      vine_swing:
+        description: "Lánzate hacia adelante formando un amplio arco."
+        tree:
+          vine_swing_cooldown:
+            description: "Tiempo de reutilización de Vine Swing -2 s por rango."
+          vine_swing_branch_a:
+            description: "Poder +0,2 por rango."
+          vine_swing_branch_b:
+            description: "Hasta +0,1 por rango."
+          vine_swing_branch_a_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          vine_swing_branch_b_plus:
+            description: "Mejora aún más en 0,1 por rango."
+          vine_swing_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  king_crimson:
+    description:
+      - "Un Stand que borra el tiempo mismo."
+      - "Sólo queda el resultado."
+    passive: "Tu Stand lucha por ti: +3 de daño con la mano vacía y un 8% de probabilidad de esquivar golpes cuerpo a cuerpo."
+    weakness: "Arrogancia: 2 armaduras menos."
+    tree:
+      crimson_fist:
+        description: "+5% de daño con la mano vacía por rango."
+      chop:
+        description: "+0,5 de daño de ataque por rango con la mano vacía."
+      bloodline:
+        description: "Los golpes tienen un 8% de probabilidad por rango de hacer sangrar al objetivo (Wither) durante 2 segundos."
+      vein_rip:
+        description: "Los golpes te curan el 6% del daño."
+      overwhelm:
+        description: "+6% de daño por rango contra monstruos."
+      boss_mind:
+        description: "Las muertes curan 1 corazón por rango."
+      emperor:
+        description: "+20% de daño en Stony Shore."
+      passione:
+        description: "+1 armadura por rango."
+      doppio:
+        description: "+1 salud máxima por rango."
+      sixth_sense:
+        description: "+2% de probabilidad por rango de esquivar golpes cuerpo a cuerpo."
+      survivor:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      unshaken:
+        description: "+10 % de resistencia al retroceso por rango."
+      capo:
+        description: "+5% de XP de linaje por rango."
+      eternal_boss:
+        description: "+6 salud máxima."
+      stalker:
+        description: "+3% de velocidad de movimiento por rango."
+      shadow_drop:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      skip_step:
+        description: "+0,25 de altura de escalón por rango."
+      sardinia:
+        description: "Velocidad I en Stony Shore."
+      prophecy:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      fortune:
+        description: "+1 suerte por rango."
+      climax:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en Stony Shore."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      epitaph:
+        description: "Mira los siguientes segundos: los mobs cercanos brillan y el siguiente golpe falla cuando apareces detrás del atacante."
+        tree:
+          epitaph_tempo:
+            description: "Enfriamiento de epitafio -1 s por rango."
+          epi_long:
+            description: "El epitafio dura 1 s más por rango."
+          epi_wide:
+            description: "Epitafio revela mobs 4 bloques más por rango."
+          epi_cap:
+            description: "Tiempo de reutilización del epitafio -4 s y lanzarlo otorga Velocidad II durante 5 s."
+          epitaph_quickstep:
+            description: "Lanzar Epitafio otorga velocidad durante 4 segundos (un rango más alto aumenta el efecto)."
+          epitaph_ward:
+            description: "Lanzar Epitafio otorga 1 corazón de absorción por rango durante 8 segundos."
+      impalement:
+        description: "Conduce el brazo de tu Stand a través del objetivo: daño grave y sangrado."
+        tree:
+          impalement_tempo:
+            description: "Tiempo de reutilización de empalamiento -1 s por rango."
+          imp_depth:
+            description: "Empalamiento causa 2 daños más por rango."
+          imp_bleed:
+            description: "El sangrado dura 1 s más por rango."
+          imp_cap:
+            description: "Empalamiento llega 2 bloques más lejos y te cura 2 corazones."
+      time_erase:
+        description: "Borra unos segundos: no te pueden ver, golpear ni apuntar, y los proyectiles te atraviesan. Tu primer golpe después de que aterrice con más fuerza."
+        tree:
+          time_erase_tempo:
+            description: "Tiempo de reutilización de borrado de tiempo: -2 s por rango."
+          erase_long:
+            description: "El borrado de tiempo dura 0,5 s más por rango."
+          erase_exit:
+            description: "El primer golpe después de Time Erase genera otro 20% por rango."
+          erase_cap:
+            description: "Time Erase dura 2 segundos más y su tiempo de reutilización cae 6 s."
+          time_erase_quickstep:
+            description: "Lanzar Time Erase otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          time_erase_ward:
+            description: "Lanzar Time Erase otorga 1 corazón de absorción por rango durante 8 segundos."
+  made_in_heaven:
+    description:
+      - "C-Moon, completo. El tiempo mismo se acelera para ti."
+    passive: "Velocidad I en todo momento y +3 de daño con la mano vacía. Mantienes todos los C-Moon pasivos."
+    weakness: "Mantienes la debilidad de C-Moon a las explosiones."
+    tree:
+      acceleration:
+        description: "+5% de daño con la mano vacía por rango."
+      blur:
+        description: "+0,5 de daño de ataque por rango con la mano vacía."
+      afterimage:
+        description: "Los golpes tienen un 8% de probabilidad por rango de ralentizar al objetivo durante 2 segundos."
+      lightspeed:
+        description: "Los golpes te curan el 6% del daño."
+      time_skip:
+        description: "+6% de daño por rango contra monstruos."
+      new_universe:
+        description: "Las muertes curan 1 corazón por rango."
+      heaven_reached:
+        description: "+20% de daño en Stony Peaks."
+      pucci:
+        description: "+1 armadura por rango."
+      green_dolphin:
+        description: "+1 salud máxima por rango."
+      fated:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      resolve_of_heaven:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      prime:
+        description: "+10 % de resistencia al retroceso por rango."
+      diary_of_dio:
+        description: "+5% de XP de linaje por rango."
+      universe_reset:
+        description: "+6 salud máxima."
+      velocity:
+        description: "+3% de velocidad de movimiento por rango."
+      landing:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      stride:
+        description: "+0,25 de altura de escalón por rango."
+      peak_speed:
+        description: "Velocidad I en Stony Peaks."
+      clockwork:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      lucky_number:
+        description: "+1 suerte por rango."
+      time_lord:
+        description: "Todos los tiempos de reutilización -10% y regeneración en Stony Peaks."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      accelerate:
+        description: "Aceleras, todo a tu alrededor se ralentiza y el cielo pasa veloz durante unos segundos."
+        tree:
+          accelerate_tempo:
+            description: "Acelera el tiempo de reutilización -4 segundos por rango."
+          acc_long:
+            description: "La aceleración dura 2 segundos más por rango."
+          acc_wide:
+            description: "Acelerar ralentiza a los mobs 10 bloques más por rango."
+          acc_cap:
+            description: "Acelera el tiempo de reutilización -15 s y lanzarlo otorga Fuerza I durante 10 s."
+      afterimage_rush:
+        description: "Cuatro guiones en un segundo, cortando todo lo que pasas."
+        tree:
+          afterimage_rush_tempo:
+            description: "Tiempo de reutilización de Afterimage Rush -1 s por rango."
+          ar_power:
+            description: "Cada carrera inflige 1,5 daños más por rango."
+          ar_more:
+            description: "Un guión más por rango."
+          ar_cap:
+            description: "Tiempo de reutilización de Afterimage Rush -3 s y otorga Resistencia I durante 4 s."
+          afterimage_rush_quickstep:
+            description: "Lanzar Afterimage Rush otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          afterimage_rush_ward:
+            description: "Lanzar Afterimage Rush otorga 1 corazón de absorción por rango durante 8 segundos."
+      heavens_step:
+        description: "Una cadena de breves parpadeos a lo largo de tu vista."
+        tree:
+          heavens_step_tempo:
+            description: "Tiempo de reutilización de Heaven's Step -1 s por rango."
+          hst_more:
+            description: "Un parpadeo más por rango."
+          hst_far:
+            description: "Cada parpadeo avanza 2 bloques más por rango."
+          hst_cap:
+            description: "Tiempo de reutilización de Heaven's Step -3s y otorga 2 corazones de absorción."
+          heavens_step_quickstep:
+            description: "Lanzar Heaven's Step otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          heavens_step_ward:
+            description: "Lanzar Heaven's Step otorga 1 corazón de absorción por rango durante 8 segundos."
+  magmaborn:
+    description:
+      - "Nacido en los deltas basálticos, mitad roca y mitad fuego."
+    passive: "El fuego y la lava no pueden hacerte daño. Fuerza I en el Nether. Tu núcleo de magma golpea como una roca."
+    weakness: "El agua te frena y te roba el aire."
+    tree:
+      molten_fist:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      cinder:
+        description: "+0,5 de daño de ataque por rango con tu objeto de linaje."
+      scorch:
+        description: "Los golpes tienen un 8% de probabilidad por rango de prender fuego al objetivo durante 2 segundos."
+      obsidian_core:
+        description: "Los golpes te curan el 6% del daño."
+      lava_burst:
+        description: "+6% de daño por rango contra monstruos."
+      ash_feast:
+        description: "Las muertes curan 1 corazón por rango."
+      volcano:
+        description: "+20% de daño en los Deltas de Basalto."
+      basalt_skin:
+        description: "+1 armadura por rango."
+      magma_blood:
+        description: "+1 salud máxima por rango."
+      cooled_crust:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      pumice:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      heavy_rock:
+        description: "+10 % de resistencia al retroceso por rango."
+      geode:
+        description: "+5% de XP de linaje por rango."
+      mantle:
+        description: "+6 salud máxima."
+      lava_surf:
+        description: "+3% de velocidad de movimiento por rango."
+      soft_magma:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      delta_step:
+        description: "+0,25 de altura de escalón por rango."
+      nether_born:
+        description: "Velocidad I en los Deltas del Basalto."
+      eruption_cycle:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      ruby_luck:
+        description: "+1 suerte por rango."
+      caldera:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en los deltas de basalto."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      bounce:
+        description: "Salta como un cubo de magma. El aterrizaje golpea el suelo, hiriendo y quemando a las turbas a tu alrededor. Sin daños por caída."
+        tree:
+          bounce_tempo:
+            description: "Tiempo de reutilización de rebote -1 s por rango."
+          bo_slam:
+            description: "El golpe causa 1,5 más de daño por rango."
+          bo_wide:
+            description: "El slam alcanza 1 bloque más por rango."
+          bo_cap:
+            description: "El rebote aumenta y su tiempo de reutilización cae 2 segundos."
+          bounce_quickstep:
+            description: "Lanzar Rebote otorga velocidad durante 4 segundos (un rango más alto aumenta el efecto)."
+          bounce_ward:
+            description: "Lanzar Bounce otorga 1 corazón de absorción por rango durante 8 s."
+      eruption:
+        description: "Un géiser de magma estalla debajo del lugar que miras, quemando y lanzando todo lo que hay allí."
+        tree:
+          eruption_tempo:
+            description: "Tiempo de reutilización de erupción -1 s por rango."
+          er_heat:
+            description: "La erupción causa 1,5 más de daño por rango."
+          er_wide:
+            description: "Radio de erupción +0,5 por rango."
+          er_cap:
+            description: "Las quemaduras duran 3 segundos más y el tiempo de reutilización de Erupción disminuye 3 segundos."
+      magma_shell:
+        description: "Endurecerse hasta convertirse en magma: absorción y Resistencia I, y cualquier cosa que te golpee se incendia."
+        tree:
+          magma_shell_tempo:
+            description: "Tiempo de reutilización de Magma Shell -2 s por rango."
+          ms_long:
+            description: "Magma Shell dura 2 segundos más por rango."
+          ms_hard:
+            description: "Magma Shell otorga 1 corazón más de absorción por rango."
+          ms_cap:
+            description: "Los atacantes queman 3 segundos más y el tiempo de reutilización de Magma Shell cae 5 segundos."
+          magma_shell_quickstep:
+            description: "Lanzar Magma Shell otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          magma_shell_ward:
+            description: "Lanzar Magma Shell otorga 1 corazón de absorción por rango durante 8 s."
+  mariner:
+    description:
+      - "Levantado por las mareas, en casa en cualquier orilla."
+    passive: "Respiración en el agua y Gracia del delfín mientras estás en el agua."
+    weakness: "Debilidad I en biomas secos y en el Nether."
+    tree:
+      current:
+        description: "Riptide Surge te lanza más por rango."
+      harpooner:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene el tridente."
+      tide_edge:
+        description: "+5% de daño de tridente por rango."
+      breaker:
+        description: "Los mobs que atraviesas durante una oleada reciben 6 daños."
+      undertow:
+        description: "Los golpes de tridente tienen un 8% de probabilidad por rango de ralentizar al objetivo."
+      fish_feast:
+        description: "Las muertes restauran 1 hambre por rango."
+      leviathan:
+        description: "+25% de daño contra mobs acuáticos."
+      squall:
+        description: "+10% de daño de tridente por rango mientras llueve."
+      drowned_lungs:
+        description: "+2 oxígeno por rango."
+      coral_skin:
+        description: "+1 armadura por rango."
+      thunderhead:
+        description: "Tu oleada termina con un rayo."
+      salt_blood:
+        description: "Regeneración en el agua."
+      sea_legs:
+        description: "+5% de XP de linaje por rango."
+      kraken:
+        description: "+4 salud máxima y fuerza I mientras estás en el agua."
+      plunder:
+        description: "10% de probabilidad por rango de encontrar un elemento adicional en los cofres de botín."
+      diver:
+        description: "+20% de velocidad de minería bajo el agua por rango."
+      swift_current:
+        description: "+15 % de movimiento de agua por rango."
+      salvage:
+        description: "Ahogado que matas puedes soltar esmeraldas."
+      spray:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      fair_winds:
+        description: "+3% de velocidad de movimiento por rango."
+      storm_born:
+        description: "Todos los tiempos de reutilización -12% y Velocidad I bajo la lluvia."
+      unlock_whirlpool:
+        description: "Desbloquea la habilidad Whirlpool."
+      unlock_tidal_wave:
+        description: "Desbloquea la habilidad Tidal Wave."
+    abilities:
+      riptide_surge:
+        description: "Lánzate hacia adelante como una corriente revuelta, incluso en tierra firme."
+        tree:
+          riptide_surge_tempo:
+            description: "Tiempo de reutilización de Riptide Surge -1 s por rango."
+          surge_shield:
+            description: "Después de Riptide Surge, Resistencia I por 3 segundos por rango."
+          surge_heal:
+            description: "Riptide Surge cura 1 corazón por rango."
+          surge_cap:
+            description: "Tiempo de reutilización de Riptide Surge -3 s y otorga Fuerza I durante 5 s."
+      tidal_wave:
+        description: "Envía una ola poderosa hacia afuera, haciendo retroceder a los enemigos."
+        tree:
+          tidal_wave_cooldown:
+            description: "Tiempo de reutilización de Tidal Wave -2 s por rango."
+          tidal_wave_branch_a:
+            description: "Radio +1 por rango."
+          tidal_wave_branch_b:
+            description: "Poder +0,2 por rango."
+          tidal_wave_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          tidal_wave_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          tidal_wave_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      whirlpool:
+        description: "Se forma una corriente a tu alrededor y arrastra a los enemigos cercanos hacia adentro."
+        tree:
+          whirlpool_cooldown:
+            description: "Tiempo de reutilización de Whirlpool -2 s por rango."
+          whirlpool_branch_a:
+            description: "Radio +1 por rango."
+          whirlpool_branch_b:
+            description: "Poder +0,2 por rango."
+          whirlpool_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          whirlpool_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          whirlpool_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+  necromancer:
+    description:
+      - "Un guardián de tumbas de los valles de arena del alma que nunca deja descansar a los muertos."
+    passive: "Las turbas de muertos vivientes te dejan en paz hasta que los atacas. Tu guadaña golpea más fuerte de lo que debería hacerlo una azada."
+    weakness: "Las pociones curativas y la regeneración te curan un 50% menos."
+    tree:
+      legion:
+        description: "Levanta 1 esclavo más por rango."
+      grave_blade:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene la guadaña."
+      reaper:
+        description: "+5% de daño de guadaña por rango."
+      wither_knights:
+        description: "Tus esclavos se levantan como esqueletos marchitos."
+      wither_touch:
+        description: "Los golpes de guadaña tienen un 8% de probabilidad por rango de aplicar Wither durante 3 segundos."
+      bone_meal:
+        description: "+5% de daño por rango contra muertos vivientes."
+      soul_reap:
+        description: "Los golpes de guadaña curan el 8% del daño."
+      soul_harvest:
+        description: "Las muertes tuyas o de tus esclavos curan 1 corazón por rango."
+      marrow:
+        description: "+1 salud máxima por rango."
+      ossified:
+        description: "+1 armadura por rango."
+      phylactery:
+        description: "Una vez cada 10 minutos, sobrevive a un golpe mortal con 2 corazones."
+      cold_flesh:
+        description: "Recibe un 10 % menos de daño por marchitamiento y veneno por rango."
+      tome:
+        description: "+5% de XP de linaje por rango."
+      lich:
+        description: "+4 salud máxima y Resistencia I por la noche."
+      grave_chill:
+        description: "Los golpes de esclavo ralentizan al objetivo 1 s por rango."
+      long_scythe:
+        description: "+0,5 alcance de entidad por rango."
+      shade_walk:
+        description: "+3% de velocidad de movimiento por rango durante la noche."
+      death_pact:
+        description: "Los esclavos caídos estallan en fuego de alma, hiriendo a los enemigos cercanos."
+      grave_fall:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      omen:
+        description: "+1 suerte por rango."
+      dark_ritual:
+        description: "Todos los tiempos de reutilización -12%."
+      unlock_bone_spear:
+        description: "Desbloquea la habilidad Lanza de Hueso."
+      unlock_corpse_explosion:
+        description: "Desbloquea la habilidad Explosión de cadáver."
+    abilities:
+      bone_spear:
+        description: "Lanza un proyectil perforante de hueso hacia tu objetivo."
+        tree:
+          bone_spear_cooldown:
+            description: "Tiempo de reutilización de Lanza de hueso -2 s por rango."
+          bone_spear_branch_a:
+            description: "Rango +1 por rango."
+          bone_spear_branch_b:
+            description: "Daño +2 por rango."
+          bone_spear_branch_a_plus:
+            description: "Mejora aún más el alcance en 1 por rango."
+          bone_spear_branch_b_plus:
+            description: "Mejora aún más el daño en 2 por rango."
+          bone_spear_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      corpse_explosion:
+        description: "Detona energía oscura a tu alrededor, dañando y debilitando a los enemigos cercanos."
+        tree:
+          corpse_explosion_cooldown:
+            description: "Tiempo de reutilización de Explosión de cadáver -2 s por rango."
+          corpse_explosion_branch_a:
+            description: "Radio +1 por rango."
+          corpse_explosion_branch_b:
+            description: "Daño +2 por rango."
+          corpse_explosion_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          corpse_explosion_branch_b_plus:
+            description: "Mejora aún más el daño en 2 por rango."
+          corpse_explosion_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      raise_dead:
+        description: "Levanta 2 esclavos no-muertos por 20 que luchen contra lo que sea que luches."
+        tree:
+          raise_dead_tempo:
+            description: "Tiempo de reutilización de Raise Dead -2 s por rango."
+          raise_ward:
+            description: "Resucitar a los muertos otorga Resistencia I por 5 segundos por rango."
+          raise_feed:
+            description: "Resucitar a los muertos cura 2 corazones por rango."
+          raise_cap:
+            description: "Tiempo de reutilización de Raise Dead -8 s y otorga Fuerza I durante 10 s."
+  nomad:
+    description:
+      - "Un vagabundo de las dunas que nunca se queda sin camino."
+    passive: "El calor y el fuego causan la mitad del daño. Las cáscaras te dejan en paz."
+    weakness: "Lentitud I en biomas fríos."
+    tree:
+      dune_reach:
+        description: "Radio de tormenta de arena +1 por rango."
+      quiver:
+        description: "+5% de daño de flecha por rango contra monstruos."
+      sand_sight:
+        description: "+6% de daño de flecha por rango."
+      scouring:
+        description: "Tormenta de arena causa 1 daño cada segundo."
+      dust_devil:
+        description: "Las flechas tienen un 8% de posibilidades por rango de cegar al objetivo durante 2 segundos."
+      scavenger:
+        description: "Las muertes restauran 1 hambre por rango."
+      mirage_shot:
+        description: "+20% de daño de flechas por la noche."
+      sunstride:
+        description: "Velocidad I estando parado a la luz del día."
+      cloth_wrap:
+        description: "+1 armadura por rango."
+      heat_skin:
+        description: "Recibe otro 10% menos de daño de fuego por rango."
+      sun_blessed:
+        description: "Regeneración lenta durante el día."
+      oasis:
+        description: "Regeneración estando parado en el agua en el desierto."
+      caravan:
+        description: "+5% de XP de linaje por rango."
+      pharaoh:
+        description: "Resistencia I y Fuerza I en desiertos."
+      vanish:
+        description: "Sandstorm te hace invisible durante 2 s + 1 s por rango."
+      long_stride:
+        description: "+0,25 de altura de escalón por rango."
+      dune_runner:
+        description: "+3% de velocidad de movimiento por rango."
+      ambush:
+        description: "Las flechas disparadas mientras eres invisible infligen +30 % de daño."
+      sand_step:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      camel_lungs:
+        description: "+1 oxígeno por rango."
+      sirocco:
+        description: "Todos los tiempos de reutilización -10%."
+      unlock_mirage:
+        description: "Desbloquea la habilidad Mirage."
+      unlock_dune_dash:
+        description: "Desbloquea la habilidad Dune Dash."
+    abilities:
+      dune_dash:
+        description: "Monta una ráfaga de viento del desierto en la dirección hacia la que miras."
+        tree:
+          dune_dash_cooldown:
+            description: "Tiempo de reutilización de Dune Dash -2 s por rango."
+          dune_dash_branch_a:
+            description: "Poder +0,2 por rango."
+          dune_dash_branch_b:
+            description: "Hasta +0,1 por rango."
+          dune_dash_branch_a_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          dune_dash_branch_b_plus:
+            description: "Mejora aún más en 0,1 por rango."
+          dune_dash_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      mirage:
+        description: "Crea una breve distracción: los enemigos cercanos se debilitan y pierden su impulso."
+        tree:
+          mirage_cooldown:
+            description: "Tiempo de reutilización de Mirage -2 s por rango."
+          mirage_branch_a:
+            description: "Radio +1 por rango."
+          mirage_branch_b:
+            description: "Segundos +1 por rango."
+          mirage_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          mirage_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          mirage_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      sandstorm:
+        description: "Levanta una tormenta de arena a tu alrededor que ciega y ralentiza a los mobs durante 4 segundos."
+        tree:
+          sandstorm_tempo:
+            description: "Tiempo de reutilización de tormenta de arena -1 s por rango."
+          storm_eye:
+            description: "Después de Sandstorm, Velocidad I durante 4 segundos por rango."
+          storm_veil:
+            description: "Después de Sandstorm, 2 corazones de absorción por rango."
+          storm_cap:
+            description: "Radio de tormenta de arena +2 y tiempo de reutilización -3 s."
+  november_rain:
+    description:
+      - "Un Stand que convierte la lluvia en martillos."
+    passive: "La lluvia te cura y te da Fuerza I. Tu Stand alcanza +2 con la mano vacía."
+    weakness: "Aire seco: Debilidad I en el Nether."
+    tree:
+      drizzle:
+        description: "+5% de daño con la mano vacía por rango."
+      hail_fist:
+        description: "+0,5 de daño de ataque por rango con la mano vacía."
+      soaked:
+        description: "Los golpes tienen un 8% de probabilidad por rango de ralentizar al objetivo durante 2 segundos."
+      deluge_drink:
+        description: "Los golpes te curan el 6% del daño."
+      flood:
+        description: "+6% de daño por rango contra monstruos."
+      cloudburst:
+        description: "Las muertes curan 1 corazón por rango."
+      monsoon:
+        description: "+20% de daño en Sparse Jungle."
+      wet_skin:
+        description: "+1 armadura por rango."
+      puddle:
+        description: "+1 salud máxima por rango."
+      raincoat:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      shelter:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      mudslide:
+        description: "+10 % de resistencia al retroceso por rango."
+      forecast:
+        description: "+5% de XP de linaje por rango."
+      eye_of_storm:
+        description: "+6 salud máxima."
+      runoff:
+        description: "+3% de velocidad de movimiento por rango."
+      splash_down:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      stream:
+        description: "+0,25 de altura de escalón por rango."
+      jungle_mist:
+        description: "Velocidad I en la Selva Escasa."
+      petrichor:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      rainbow:
+        description: "+1 suerte por rango."
+      endless_rain:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en la jungla dispersa."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      crush:
+        description: "Una gran caída aplasta a un solo objetivo contra el suelo o destroza el bloque que miras."
+        tree:
+          crush_tempo:
+            description: "Tiempo de reutilización de aplastamiento -1 s por rango."
+          cr_weight:
+            description: "Crush causa 2 daños más por rango."
+          cr_break:
+            description: "Crush rompe bloques más difíciles por rango."
+          cr_cap:
+            description: "Aplasta pines durante 2 s más y su tiempo de reutilización disminuye 3 s."
+          crush_quickstep:
+            description: "Lanzar Crush otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          crush_ward:
+            description: "Lanzar Crush otorga 1 corazón de absorción por rango durante 8 segundos."
+      downpour:
+        description: "Una cortina de lluvia a tu alrededor derriba todos los proyectiles enemigos."
+        tree:
+          downpour_tempo:
+            description: "Tiempo de reutilización de aguacero -1 s por rango."
+          dp_wide:
+            description: "Radio de aguacero +1 por rango."
+          dp_long:
+            description: "El aguacero dura 2 segundos más por rango."
+          dp_cap:
+            description: "Tiempo de reutilización de aguacero -4 s y lanzarlo otorga Resistencia I durante 6 s."
+          downpour_quickstep:
+            description: "Lanzar Downpour otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          downpour_ward:
+            description: "Lanzar Downpour otorga 1 corazón de absorción por rango durante 8 s."
+      heavy_rain:
+        description: "Una columna de lluvia aplastante cae sobre el objetivo, hiriéndolo y ralentizándolo. Nunca te toca."
+        tree:
+          heavy_rain_tempo:
+            description: "Tiempo de reutilización de Heavy Rain -1 s por rango."
+          hr_drops:
+            description: "Cada gota causa 0,5 más de daño por rango."
+          hr_long:
+            description: "Heavy Rain dura 1 s más por rango."
+          hr_cap:
+            description: "Heavy Rain llega 8 bloques más lejos y su tiempo de reutilización cae 3 segundos."
+  pale_watcher:
+    description:
+      - "Un observador del jardín pálido. Se ve mejor cuando el mundo está oscuro."
+    passive: "Fuerza I por la noche. Los crujidos te dejan en paz. Cuando golpeas a otro jugador, los Crujidos cercanos se vuelven contra él. Tu espada crece desde la madera hasta la netherita."
+    weakness: "Debilidad al aire libre durante el día."
+    tree:
+      night_hunter:
+        description: "+5% de daño por rango por la noche."
+      bark_blade:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene la espada."
+      hollow_edge:
+        description: "+5% de daño de espada por rango."
+      pale_sight:
+        description: "Visión nocturna por la noche."
+      splinter:
+        description: "Los golpes con espada tienen un 8% de probabilidad por rango de ralentizar al objetivo."
+      sap_drink:
+        description: "Las muertes curan 1 corazón por rango."
+      heartwood_hunt:
+        description: "+25% de daño por la noche."
+      grasping:
+        description: "Alcanzar tu objetivo lo ralentiza 1 segundo por rango."
+      moss_cloak:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      pale_bark:
+        description: "+1 armadura por rango."
+      bind:
+        description: "Marcar a un mob también lo inmoviliza durante 2 s."
+      rooted:
+        description: "+10 % de resistencia al retroceso por rango."
+      vigil:
+        description: "+5% de XP de linaje por rango."
+      creaking_heart:
+        description: "+4 salud máxima y Resistencia I por la noche."
+      long_gaze:
+        description: "La marca dura 3 segundos más por rango."
+      long_arms:
+        description: "+0,5 alcance de entidad por rango."
+      stalk:
+        description: "+3% de velocidad de movimiento por rango durante la noche."
+      piercing_gaze:
+        description: "Tu marca sufre otro +25% de daño."
+      soft_moss:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      eyeblossom:
+        description: "+1 suerte por rango."
+      unblinking:
+        description: "Todos los tiempos de reutilización -12% y Velocidad I por la noche."
+      unlock_creaking_form:
+        description: "Desbloquea la habilidad Forma crujiente."
+      unlock_root_snare:
+        description: "Desbloquea la habilidad Root Snare."
+    abilities:
+      creaking_form:
+        description: "Quedarse quieto y en guardia, ganando invisibilidad y una fuerte resistencia brevemente."
+        tree:
+          creaking_form_cooldown:
+            description: "Tiempo de reutilización de Forma crujiente -2 s por rango."
+          creaking_form_branch_a:
+            description: "Segundos +1 por rango."
+          creaking_form_branch_b:
+            description: "Amplificador +1 por rango."
+          creaking_form_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          creaking_form_branch_b_plus:
+            description: "Mejora aún más el amplificador en 1 por rango."
+          creaking_form_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      root_snare:
+        description: "Las raíces brotan debajo del objetivo, manteniéndolo en su lugar."
+        tree:
+          root_snare_cooldown:
+            description: "Tiempo de reutilización de Root Snare -2 s por rango."
+          root_snare_branch_a:
+            description: "Rango +1 por rango."
+          root_snare_branch_b:
+            description: "Segundos +1 por rango."
+          root_snare_branch_a_plus:
+            description: "Mejora aún más el alcance en 1 por rango."
+          root_snare_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          root_snare_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      watchful_eye:
+        description: "Marca la mafia que estás mirando. Brilla y recibe 2 daños más, más un 25% de tu parte."
+        tree:
+          watchful_eye_tempo:
+            description: "Tiempo de reutilización de Watchful Eye -1 s por rango."
+          eye_haste:
+            description: "Después de Watchful Eye, Velocidad I durante 4 segundos por rango."
+          eye_fury:
+            description: "Después de Watchful Eye, Fuerza I durante 3 segundos por rango."
+          eye_cap:
+            description: "Tiempo de reutilización de Watchful Eye -3s y otorga 2 corazones de absorción."
+  ranger:
+    description:
+      - "Un cazador de la taiga que nunca camina solo."
+    passive: "Velocidad I en bosques. Comienza con un lobo domesticado."
+    weakness: "Lentitud I mientras lleva una coraza de hierro, diamante o netherita."
+    tree:
+      steady_aim:
+        description: "+10 % de daño de flecha por rango."
+      trophy:
+        description: "+5% de daño por rango contra jefes."
+      fletcher:
+        description: "+5% de daño de flecha por rango."
+      barrage:
+        description: "Volley dispara 3 flechas más."
+      crippling:
+        description: "Las flechas tienen un 8% de probabilidad por rango de ralentizar al objetivo."
+      field_dressing:
+        description: "Las muertes restauran 1 hambre por rango."
+      apex:
+        description: "+20% de daño contra animales y monstruos a distancia."
+      pack_bond:
+        description: "Tus lobos cerca de ti obtienen Regeneración y Fuerza en el rango 3."
+      woodsman:
+        description: "+5% de XP de linaje por rango."
+      leather_coat:
+        description: "+1 armadura por rango."
+      call_of_the_pack:
+        description: "Volley envía a tus lobos tras la turba hostil más cercana."
+      bushcraft:
+        description: "+1 salud máxima por rango."
+      evasion:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      alpha:
+        description: "+4 salud máxima y Resistencia I en bosques."
+      forager:
+        description: "Te da hambre un 15% más lento por rango."
+      rough_terrain:
+        description: "+0,25 de altura de escalón por rango."
+      trailblazer:
+        description: "+3% de velocidad de movimiento por rango."
+      night_eyes:
+        description: "Visión nocturna por la noche."
+      tree_drop:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      keen_scent:
+        description: "+1 suerte por rango."
+      wild_hunt:
+        description: "Todos los tiempos de reutilización -12% y Fuerza I por la noche."
+      unlock_bear_trap:
+        description: "Desbloquea la habilidad Trampa para osos."
+      unlock_hawk_eye:
+        description: "Desbloquea la habilidad Ojo de Halcón."
+    abilities:
+      bear_trap:
+        description: "Atrapa al enemigo que estás mirando, ralentizándolo y causándole daño."
+        tree:
+          bear_trap_cooldown:
+            description: "Tiempo de reutilización de Trampa para osos -2 segundos por rango."
+          bear_trap_branch_a:
+            description: "Radio +1 por rango."
+          bear_trap_branch_b:
+            description: "Rango +1 por rango."
+          bear_trap_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          bear_trap_branch_b_plus:
+            description: "Mejora aún más el alcance en 1 por rango."
+          bear_trap_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      hawk_eye:
+        description: "Agudiza tus sentidos con una visión mejorada y un pulso firme."
+        tree:
+          hawk_eye_cooldown:
+            description: "Tiempo de reutilización de Hawk Eye -2 s por rango."
+          hawk_eye_branch_a:
+            description: "Segundos +1 por rango."
+          hawk_eye_branch_b:
+            description: "Amplificador +1 por rango."
+          hawk_eye_branch_a_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          hawk_eye_branch_b_plus:
+            description: "Mejora aún más el amplificador en 1 por rango."
+          hawk_eye_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      volley:
+        description: "Dispara un abanico de flechas frente a ti."
+        tree:
+          volley_tempo:
+            description: "Tiempo de reutilización de volea -1 s por rango."
+          volley_swift:
+            description: "Después de Volley, Velocidad I durante 4 segundos por rango."
+          volley_focus:
+            description: "Después de Volea, Fuerza I durante 3 segundos por rango."
+          volley_cap:
+            description: "Tiempo de reutilización de volea -4s y te cura 2 corazones."
+  samurai:
+    description:
+      - "Una espada disciplinada de los cerezos."
+    passive: "Ataca un 10% más rápido."
+    weakness: "2 armaduras menos."
+    tree:
+      keen_edge:
+        description: "+5% de daño con tu katana por rango."
+      whetstone:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene la katana."
+      blade_dance:
+        description: "+4% de velocidad de ataque por rango."
+      iaijutsu:
+        description: "El primer golpe a un mob con toda la salud inflige un +30 %."
+      crimson_cut:
+        description: "Los golpes de katana tienen un 6% de probabilidad por rango de hacer sangrar al objetivo (Wither) durante 2 segundos."
+      executioner:
+        description: "Las muertes curan 1 corazón por rango."
+      thousand_cuts:
+        description: "+12 % de daño de katana contra mobs con salud completa o jefes."
+      focus:
+        description: "Tiempo de reutilización de Sakura Dash -1 s por rango."
+      posture:
+        description: "+1 armadura por rango."
+      breath_control:
+        description: "Todos los tiempos de reutilización -3% por rango."
+      stillness:
+        description: "Quedarse quieto durante 2 segundos otorga Resistencia I."
+      meditation:
+        description: "Regeneración mientras te escabulles."
+      ronin:
+        description: "+5% de XP de linaje por rango."
+      mushin:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      petal_step:
+        description: "Sakura Dash recorre 2 bloques más por rango."
+      soft_landing:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      light_feet:
+        description: "+3% de velocidad de movimiento por rango."
+      blossom_ward:
+        description: "Sakura Dash otorga 2 corazones de absorción."
+      cherry_veil:
+        description: "Recibe un 6 % menos de daño de proyectil por rango."
+      sakura_wind:
+        description: "+0,25 de altura de escalón por rango."
+      kensei:
+        description: "Velocidad I y Fuerza I en cerezos."
+      unlock_iai_counter:
+        description: "Desbloquea la habilidad Iai Counter."
+      unlock_petal_storm:
+        description: "Desbloquea la habilidad Tormenta de pétalos."
+    abilities:
+      iai_counter:
+        description: "Adopte una postura cautelosa. El siguiente golpe entrante se suaviza y tu contraataque te fortalece."
+        tree:
+          iai_counter_cooldown:
+            description: "Tiempo de reutilización del contador Iai -2 s por rango."
+          iai_counter_branch_a:
+            description: "Daño +2 por rango."
+          iai_counter_branch_b:
+            description: "Segundos +1 por rango."
+          iai_counter_branch_a_plus:
+            description: "Mejora aún más el daño en 2 por rango."
+          iai_counter_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          iai_counter_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      petal_storm:
+        description: "Gira tu katana en un amplio barrido, dañando a los enemigos cercanos."
+        tree:
+          petal_storm_cooldown:
+            description: "Tiempo de reutilización de Petal Storm -2 s por rango."
+          petal_storm_branch_a:
+            description: "Radio +1 por rango."
+          petal_storm_branch_b:
+            description: "Daño +2 por rango."
+          petal_storm_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          petal_storm_branch_b_plus:
+            description: "Mejora aún más el daño en 2 por rango."
+          petal_storm_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      sakura_dash:
+        description: "Avanza a través de los enemigos, cortando todo lo que pases."
+        tree:
+          sakura_dash_tempo:
+            description: "Tiempo de reutilización de Sakura Dash -1 s por rango."
+          dash_wake:
+            description: "Después de Sakura Dash, Velocidad II por 3 segundos por rango."
+          dash_resolve:
+            description: "Después de Sakura Dash, Fuerza I por 4 segundos por rango."
+          dash_zen:
+            description: "Sakura Dash recupera otros -2 segundos y cura 2 corazones."
+  sculk_warden:
+    description:
+      - "Un oyente desde la profunda oscuridad. El sculk te conoce como uno de los suyos."
+    passive: "Nunca activas sculk y la Oscuridad no puede afectarte."
+    weakness: "Lentitud I bajo la luz solar directa."
+    tree:
+      resonance:
+        description: "Sonic Shriek causa 2 daños más por rango."
+      vibration:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene la espada."
+      echo_edge:
+        description: "+5% de daño de espada por rango."
+      reverberation:
+        description: "El grito resuena una vez más un segundo después."
+      deafen:
+        description: "Los golpes de espada tienen un 8% de probabilidad por rango de generar Oscuridad durante 3 segundos."
+      soul_feed:
+        description: "Las muertes curan 1 corazón por rango."
+      warden_wrath:
+        description: "+20% de daño en la oscuridad (bajo tierra)."
+      muffled:
+        description: "Escabullirse un 10% más rápido por rango."
+      catalyst:
+        description: "+5% de XP de linaje por rango."
+      sculk_hide:
+        description: "+1 armadura por rango."
+      shadow:
+        description: "Escabullirse en la oscuridad te hace invisible."
+      ancient_city:
+        description: "+10 % de resistencia al retroceso por rango."
+      hushed:
+        description: "Recibe un 10 % menos de daño de proyectil por rango."
+      warden_body:
+        description: "+6 salud máxima."
+      bellow:
+        description: "Tiempo de reutilización de Sonic Shriek -2 s por rango."
+      wide_ears:
+        description: "+0,5 alcance de entidad por rango."
+      silent_step:
+        description: "+3% de velocidad de movimiento por rango subterráneo."
+      dread:
+        description: "Las turbas que gritan obtienen Oscuridad y Debilidad durante 5 segundos."
+      soft_steps:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      sculk_lungs:
+        description: "+1 oxígeno por rango."
+      deep_dark:
+        description: "Fuerza I y Resistencia I bajo tierra."
+      unlock_echolocate:
+        description: "Desbloquea la habilidad Ecolocalización."
+      unlock_sculk_grasp:
+        description: "Desbloquea la habilidad de agarre Sculk."
+    abilities:
+      echolocate:
+        description: "Envía un pulso sónico que delinea a los enemigos cercanos."
+        tree:
+          echolocate_cooldown:
+            description: "Tiempo de reutilización de ecolocalización -2 s por rango."
+          echolocate_branch_a:
+            description: "Radio +1 por rango."
+          echolocate_branch_b:
+            description: "Segundos +1 por rango."
+          echolocate_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          echolocate_branch_b_plus:
+            description: "Mejora aún más los segundos en 1 por rango."
+          echolocate_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      sculk_grasp:
+        description: "La energía Sculk atrae a los enemigos cercanos hacia ti y los debilita."
+        tree:
+          sculk_grasp_cooldown:
+            description: "Sculk Consigue un tiempo de reutilización de -2 s por rango."
+          sculk_grasp_branch_a:
+            description: "Radio +1 por rango."
+          sculk_grasp_branch_b:
+            description: "Poder +0,2 por rango."
+          sculk_grasp_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          sculk_grasp_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          sculk_grasp_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      sonic_shriek:
+        description: "Libera un boom sónico en una línea que golpea todo a su paso."
+        tree:
+          sonic_shriek_tempo:
+            description: "Tiempo de reutilización de Sonic Shriek -1 s por rango."
+          shriek_guard:
+            description: "Después de Sonic Shriek, Resistance I por 4 segundos por rango."
+          shriek_feed:
+            description: "Sonic Shriek cura 1 corazón por rango."
+          shriek_cap:
+            description: "Sonic Shriek tiene un tiempo de reutilización de -4 segundos y otorga Fuerza I durante 5 segundos."
+  spin:
+    description:
+      - "Un jockey que aprendió el Golden Spin."
+    passive: "Velocidad I mientras conduce. Tus giros ofrecen un 50 % más mientras conduces o corres."
+    weakness: "1 corazón menos."
+    tree:
+      rotation:
+        description: "+5% de daño con cualquier arma por rango."
+      scan:
+        description: "+0,5 de daño de ataque por rango con cualquier arma."
+      spasm:
+        description: "Los golpes tienen un 8% de probabilidad por rango de aturdir al objetivo durante 2 segundos."
+      golden_ratio:
+        description: "Los golpes te curan el 6% del daño."
+      infinite_rotation:
+        description: "+6% de daño por rango contra monstruos."
+      zeppeli:
+        description: "Las muertes curan 1 corazón por rango."
+      ball_breaker:
+        description: "+20% de daño en las Llanuras."
+      jockey:
+        description: "+1 armadura por rango."
+      reins:
+        description: "+1 salud máxima por rango."
+      saddle_sore:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      steel_body:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      stirrups:
+        description: "+10 % de resistencia al retroceso por rango."
+      race_log:
+        description: "+5% de XP de linaje por rango."
+      corpse_part:
+        description: "+6 salud máxima."
+      gallop:
+        description: "+3% de velocidad de movimiento por rango."
+      dismount:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      hurdle:
+        description: "+0,25 de altura de escalón por rango."
+      steel_run:
+        description: "Velocidad I en las Llanuras."
+      pacing:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      horseshoe_luck:
+        description: "+1 suerte por rango."
+      finish_line:
+        description: "Todos los tiempos de reutilización -10% y Regeneración en las Llanuras."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      golden_spin:
+        description: "Un lanzamiento perfecto que atraviesa todo en línea. Más fuerte mientras montas o corres."
+        tree:
+          golden_spin_tempo:
+            description: "Tiempo de reutilización de Golden Spin -1 s por rango."
+          gs_power:
+            description: "Golden Spin inflige 2 daños más por rango."
+          gs_range:
+            description: "Golden Spin vuela 5 bloques más por rango."
+          gs_cap:
+            description: "Bonificación de montar y correr +30% y tiempo de reutilización de Golden Spin -3s."
+          golden_spin_quickstep:
+            description: "Lanzar Golden Spin otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          golden_spin_ward:
+            description: "Lanzar Golden Spin otorga 1 corazón de absorción por rango durante 8 segundos."
+      healing_spin:
+        description: "Gira el giro sobre ti mismo: cúrate, libérate de los efectos nocivos y regenera."
+        tree:
+          healing_spin_tempo:
+            description: "Tiempo de reutilización del giro curativo: -2 s por rango."
+          hs_heal:
+            description: "Healing Spin cura 1 corazón más por rango."
+          hs_regen:
+            description: "La regeneración dura 2 s más por rango."
+          hs_cap:
+            description: "Tiempo de reutilización de Healing Spin -6s y otorga 2 corazones de absorción."
+          healing_spin_quickstep:
+            description: "Lanzar Healing Spin otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          healing_spin_ward:
+            description: "Lanzar Healing Spin otorga 1 corazón de absorción por rango durante 8 s."
+      steel_ball:
+        description: "Lanza una bola de acero giratoria. El objetivo se contrae, se ralentiza y la pelota regresa hacia ti."
+        tree:
+          steel_ball_tempo:
+            description: "Tiempo de reutilización de la bola de acero -1 s por rango."
+          sb_weight:
+            description: "Steel Ball inflige 1 daño más por rango."
+          sb_spasm:
+            description: "Los espasmos duran 0,5 s más por rango."
+          sb_cap:
+            description: "Steel Ball vuela más rápido y su tiempo de reutilización disminuye 1 s."
+  sporeling:
+    description:
+      - "Crecido, no nacido, en las tranquilas islas de los hongos."
+    passive: "Regeneración sobre micelio. Las turbas hostiles no pueden aparecer a menos de 16 cuadras de ti. El veneno te hace daño la mitad y los golpes de tu cartera pueden envenenarte. Haz clic derecho en tu bolso para comer."
+    weakness: "Te da hambre un 15% más rápido."
+    tree:
+      spore_reach:
+        description: "Radio de nube de esporas +1 por rango."
+      decay:
+        description: "Los golpes de Satchel curan el 4% del daño por rango."
+      spore_fist:
+        description: "+0,5 de daño de ataque por rango mientras se sostiene la cartera."
+      choking:
+        description: "Spore Cloud también ralentiza a las turbas."
+      mold:
+        description: "Los golpes de cartera tienen un 8% de probabilidad por rango de aplicar debilidad durante 3 segundos."
+      rot_feast:
+        description: "Las muertes curan 1 corazón por rango."
+      fruiting:
+        description: "+20% de daño contra muertos vivientes."
+      nourish:
+        description: "Tiempo de reutilización de la comida de cartera: 10 segundos por rango."
+      cushion:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      spongy:
+        description: "+1 salud máxima por rango."
+      digest:
+        description: "Comer cualquier alimento cura 2 corazones."
+      fungal_plate:
+        description: "+1 armadura por rango."
+      colony:
+        description: "+5% de XP de linaje por rango."
+      mycelium_mind:
+        description: "+4 salud máxima y Resistencia I en campos de hongos."
+      thick_cap:
+        description: "Spore Cloud te da 1 corazón de absorción por rango."
+      gills:
+        description: "+1 oxígeno por rango."
+      drift:
+        description: "+3% de velocidad de movimiento por rango."
+      mycelial:
+        description: "Tu zona libre de mafias crece a 32 bloques."
+      bounce:
+        description: "+5 % de fuerza de salto por rango."
+      symbiosis:
+        description: "+1 suerte por rango."
+      bloom_cycle:
+        description: "Todos los tiempos de reutilización -12%."
+      unlock_mycelium_patch:
+        description: "Desbloquea la habilidad Mycelium Patch."
+      unlock_shroom_launch:
+        description: "Desbloquea la habilidad Lanzamiento de hongos."
+    abilities:
+      mycelium_patch:
+        description: "Crea un pulso restaurador que te cura a ti y a tus aliados cercanos."
+        tree:
+          mycelium_patch_cooldown:
+            description: "Tiempo de reutilización del parche de micelio: -2 s por rango."
+          mycelium_patch_branch_a:
+            description: "Radio +1 por rango."
+          mycelium_patch_branch_b:
+            description: "Importe +2 por rango."
+          mycelium_patch_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          mycelium_patch_branch_b_plus:
+            description: "Mejora aún más la cantidad en 2 por rango."
+          mycelium_patch_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      shroom_launch:
+        description: "Utilice una ráfaga de hongo elástica para lanzarse hacia arriba y hacia adelante."
+        tree:
+          shroom_launch_cooldown:
+            description: "Tiempo de reutilización de lanzamiento de hongos -2 segundos por rango."
+          shroom_launch_branch_a:
+            description: "Poder +0,2 por rango."
+          shroom_launch_branch_b:
+            description: "Hasta +0,1 por rango."
+          shroom_launch_branch_a_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          shroom_launch_branch_b_plus:
+            description: "Mejora aún más en 0,1 por rango."
+          shroom_launch_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      spore_cloud:
+        description: "Estalla en una nube de esporas que envenena y confunde a las turbas."
+        tree:
+          spore_cloud_tempo:
+            description: "Tiempo de reutilización de Spore Cloud -1 s por rango."
+          cloud_wide:
+            description: "Radio de nube de esporas +1 por rango."
+          cloud_regen:
+            description: "Después de Spore Cloud, Regeneración I por 4 segundos por rango."
+          cloud_cap:
+            description: "Tiempo de reutilización de Spore Cloud -4 s y radio +2."
+  stormcaller:
+    description:
+      - "Un chamán de las colinas azotadas por el viento que habla con las tormentas."
+      - "Hecho íntegramente en JSON, a modo de ejemplo."
+    passive: "Los rayos apenas te tocan y las tormentas te dan Velocidad I. Tu caña golpea fuerte."
+    weakness: "Conductos de agua: recibes un 25% más de daño mientras estás en el agua."
+    tree:
+      static_rod:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      charged:
+        description: "+0,5 de daño de ataque por rango con tu objeto de linaje."
+      arc:
+        description: "Los golpes tienen un 8% de probabilidad por rango de ralentizar al objetivo durante 2 segundos."
+      conduit:
+        description: "Los golpes te curan el 6% del daño."
+      overcharge:
+        description: "+6% de daño por rango contra monstruos."
+      ozone:
+        description: "Las muertes curan 1 corazón por rango."
+      thunder_god:
+        description: "+20% de daño en las Colinas azotadas por el viento."
+      grounded:
+        description: "+1 armadura por rango."
+      insulated:
+        description: "+1 salud máxima por rango."
+      windbreak:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      eye_storm:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      stand_firm:
+        description: "+10 % de resistencia al retroceso por rango."
+      barometer:
+        description: "+5% de XP de linaje por rango."
+      storm_body:
+        description: "+6 salud máxima."
+      gale:
+        description: "+3% de velocidad de movimiento por rango."
+      updraft_fall:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      crosswind:
+        description: "+0,25 de altura de escalón por rango."
+      hilltop:
+        description: "Velocidad I en las colinas azotadas por el viento."
+      jet_stream:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      four_leaf:
+        description: "+1 suerte por rango."
+      hurricane:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en las colinas azotadas por el viento."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      lightning_lance:
+        description: "Invoca un rayo sobre la mafia que miras."
+        tree:
+          lightning_lance_tempo:
+            description: "Tiempo de reutilización de Lightning Lance -1 s por rango."
+          ll_power:
+            description: "Lightning Lance inflige 1,5 más de daño por rango."
+          ll_reach:
+            description: "Lightning Lance alcanza 8 bloques más por rango."
+          ll_cap:
+            description: "El rayo también aturde (Lentitud III) y el tiempo de reutilización cae 3 segundos."
+      tailwind:
+        description: "Un viento a tu espalda: tú y los jugadores cercanos obtenéis Speed II y Jump Boost II."
+        tree:
+          tailwind_tempo:
+            description: "Tiempo de reutilización del viento de cola -1 s por rango."
+          tw_long:
+            description: "El viento de cola dura 2 segundos más por rango."
+          tw_strength:
+            description: "Tailwind también otorga Fuerza I."
+          tw_cap:
+            description: "Tiempo de reutilización de viento de cola -5 s y te da 2 corazones de absorción."
+          tailwind_quickstep:
+            description: "Lanzar Tailwind otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          tailwind_ward:
+            description: "Lanzar Tailwind otorga 1 corazón de absorción por rango durante 8 s."
+      thunderclap:
+        description: "Una onda expansiva de trueno que duele y hace retroceder todo lo que te rodea."
+        tree:
+          thunderclap_tempo:
+            description: "Tiempo de reutilización de Trueno -1 s por rango."
+          tc_wide:
+            description: "Thunderclap alcanza 1 bloque más por rango."
+          tc_power:
+            description: "Thunderclap inflige 1,5 más de daño por rango."
+          tc_cap:
+            description: "Thunderclap lanza más fuerte y su tiempo de reutilización cae 3 s."
+          thunderclap_quickstep:
+            description: "Lanzar Thunderclap otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          thunderclap_ward:
+            description: "Lanzar Thunderclap otorga 1 corazón de absorción por rango durante 8 s."
+  warped_seer:
+    description:
+      - "Un vidente del bosque deformado, mitad enderman de corazón."
+    passive: "Los endermen mantienen la calma a tu alrededor y las perlas de ender nunca hacen daño. Su caña golpea fuerte y puede cegar."
+    weakness: "El agua y la lluvia te queman como a un enderman."
+    tree:
+      void_touch:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      warp_strike:
+        description: "+0,5 de daño de ataque por rango con tu objeto de linaje."
+      end_gaze:
+        description: "Los golpes tienen un 8% de probabilidad por rango de cegar al objetivo durante 2 segundos."
+      pearl_heart:
+        description: "Los golpes te curan el 6% del daño."
+      rift:
+        description: "+6% de daño por rango contra monstruos."
+      shard_feast:
+        description: "Las muertes curan 1 corazón por rango."
+      dimension_tear:
+        description: "+20% de daño en el Bosque Deformado."
+      fungal_robe:
+        description: "+1 armadura por rango."
+      shroomlight:
+        description: "+1 salud máxima por rango."
+      phase_skin:
+        description: "Recibe un 8 % menos de daño de proyectil por rango."
+      dry_cloak:
+        description: "Resistencia I mientras esté por debajo del 40% de salud."
+      stalk_root:
+        description: "+10 % de resistencia al retroceso por rango."
+      vision:
+        description: "+5% de XP de linaje por rango."
+      ender_body:
+        description: "+6 salud máxima."
+      warp_walk:
+        description: "+3% de velocidad de movimiento por rango."
+      slow_fall:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      nylium_step:
+        description: "+0,25 de altura de escalón por rango."
+      warped_home:
+        description: "Velocidad I en el Bosque Deformado."
+      quick_sight:
+        description: "Todos los tiempos de reutilización -4% por rango."
+      strider_luck:
+        description: "+1 suerte por rango."
+      omniscience:
+        description: "Todos los tiempos de reutilización -10 % y regeneración en el bosque deformado."
+      late_mastery:
+        description: "+5% de daño con tu objeto de linaje por rango."
+      unyielding:
+        description: "Recibe un 5% menos de daño de todas las fuentes."
+    abilities:
+      blink:
+        description: "Teletransportate hasta 16 cuadras hasta el lugar que mires."
+        tree:
+          blink_tempo:
+            description: "Tiempo de reutilización de parpadeo -1 s por rango."
+          bl_far:
+            description: "Blink alcanza 3 bloques más por rango."
+          bl_speed:
+            description: "Después de Blink, Velocidad I durante 3 segundos por rango."
+          bl_cap:
+            description: "Blink llega 6 bloques más lejos y su tiempo de reutilización cae 2 s."
+      stare:
+        description: "Mire fijamente a una multitud: se congela, se debilita y brilla."
+        tree:
+          stare_tempo:
+            description: "Tiempo de reutilización de la mirada -1 s por rango."
+          st_long:
+            description: "La mirada dura 1 s más por rango."
+          st_power:
+            description: "Después de Mirar fijamente, Fuerza I durante 3 segundos por rango."
+          st_cap:
+            description: "Stare llega 8 bloques más lejos y su tiempo de reutilización cae 3 segundos."
+          stare_quickstep:
+            description: "Lanzar Stare otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          stare_ward:
+            description: "Lanzar Stare otorga 1 corazón de absorción por rango durante 8 segundos."
+      swap:
+        description: "Intercambia lugares con la mafia o el jugador que mires."
+        tree:
+          swap_tempo:
+            description: "Intercambia tiempo de reutilización -1 s por rango."
+          sw_far:
+            description: "El intercambio alcanza 6 bloques más por rango."
+          sw_guard:
+            description: "Después del intercambio, Resistencia I por 3 segundos por rango."
+          sw_cap:
+            description: "Intercambia tiempo de reutilización -4 segundos y otorga 2 corazones de absorción."
+          swap_quickstep:
+            description: "Lanzar Swap otorga velocidad durante 4 s (un rango más alto aumenta el efecto)."
+          swap_ward:
+            description: "Lanzar Intercambio otorga 1 corazón de absorción por rango durante 8 segundos."
+  world:
+    description:
+      - "Un señor vampiro que aprendió a aprovechar los segundos por sí mismo."
+    passive: "Regeneración I de noche. Los golpes cuerpo a cuerpo te curan el 10% del daño."
+    weakness: "Debilidad I a la luz solar directa."
+    tree:
+      chronos:
+        description: "Tiempo de reutilización de Za Warudo -10 segundos por rango."
+      stand_rush:
+        description: "+4% de velocidad de ataque por rango."
+      muda:
+        description: "+5% de daño por rango."
+      counterpart:
+        description: "Puedes moverte durante 2 segundos dentro del tiempo detenido de otro mundo."
+      vampire_fang:
+        description: "Los golpes tienen un 6% de probabilidad por rango de aplicar debilidad durante 3 segundos."
+      blood_feast:
+        description: "Las muertes curan 1 corazón por rango."
+      wryyy:
+        description: "+20% de daño por la noche."
+      knife_barrage:
+        description: "Al mover la espada en el tiempo detenido, se lanza 1 cuchillo por rango."
+      sun_shade:
+        description: "Recibe un 10 % menos de daño de fuego por rango."
+      undying:
+        description: "+1 salud máxima por rango."
+      road_roller:
+        description: "El daño infligido en el tiempo detenido es un 25% más fuerte."
+      dio_skin:
+        description: "+1 armadura por rango."
+      diary:
+        description: "+5% de XP de linaje por rango."
+      heaven_body:
+        description: "+6 salud máxima y Resistencia I por la noche."
+      blood_drain:
+        description: "Los golpes cuerpo a cuerpo curan otro 5% del daño por rango."
+      far_reach:
+        description: "+0,5 alcance de entidad por rango."
+      vampire_step:
+        description: "+3% de velocidad de movimiento por rango durante la noche."
+      night_lord:
+        description: "Fuerza I por la noche."
+      levitate:
+        description: "Recibe un 15% menos de daño por caída por rango."
+      the_world_over:
+        description: "+1 suerte por rango."
+      time_master:
+        description: "Todos los tiempos de reutilización -10%."
+      unlock_knife_throw:
+        description: "Desbloquea la habilidad Lanzamiento de cuchillo."
+      unlock_road_roller:
+        description: "Desbloquea la habilidad Road Roller."
+    abilities:
+      knife_throw:
+        description: "Lanza una ráfaga rápida de cuchillos en la dirección hacia la que miras."
+        tree:
+          knife_throw_cooldown:
+            description: "Tiempo de reutilización de Lanzamiento de cuchillo -2 s por rango."
+          knife_throw_branch_a:
+            description: "Cuente +1 por rango."
+          knife_throw_branch_b:
+            description: "Velocidad +0,2 por rango."
+          knife_throw_branch_a_plus:
+            description: "Mejorar aún más el recuento en 1 por rango."
+          knife_throw_branch_b_plus:
+            description: "Mejora aún más la velocidad en 0,2 por rango."
+          knife_throw_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      road_roller:
+        description: "Salta y desploma con una devastadora onda de choque a tu alrededor."
+        tree:
+          road_roller_cooldown:
+            description: "Tiempo de reutilización de Road Roller -2 s por rango."
+          road_roller_branch_a:
+            description: "Radio +1 por rango."
+          road_roller_branch_b:
+            description: "Poder +0,2 por rango."
+          road_roller_branch_a_plus:
+            description: "Mejora aún más el radio en 1 por rango."
+          road_roller_branch_b_plus:
+            description: "Mejora aún más el poder en 0,2 por rango."
+          road_roller_mastery:
+            description: "Aumenta su parámetro principal y reduce el tiempo de reutilización en otros 3 segundos."
+      za_warudo:
+        description: "Detén el tiempo. Todo dentro de 20 bloques se congela durante 3 segundos, creciendo hasta 200 bloques y 9 en el nivel máximo. El daño que infliges aterriza cuando el tiempo vuelve a fluir."
+        tree:
+          za_warudo_tempo:
+            description: "Tiempo de reutilización de Za Warudo -5 segundos por rango."
+          zw_haste:
+            description: "Detener el tiempo otorga Velocidad II durante 4 segundos por rango."
+          zw_strength:
+            description: "Detener el tiempo otorga Fuerza I por 4 segundos por rango."
+          zw_cap:
+            description: "Tiempo de reutilización de Za Warudo -15 s y otorga 4 corazones de absorción."
+
+enchantments:
+  abyssal_sight:
+    name: "Vista abisal"
+    description:
+      - "Mobs clandestinos y hostiles dentro de 16"
+      - "Los bloques obtienen un marcador que puedes ver."
+      - "a través de paredes."
+  amber:
+    name: "ámbar"
+    description:
+      - "Los golpes pueden sellar el objetivo en ámbar,"
+      - "manteniéndolo en su lugar."
+      - "Probabilidad: 8% por nivel"
+      - "Duración: 1 s por nivel"
+  anchor:
+    name: "ancla"
+    description:
+      - "Mientras te escabulles no te pueden golpear"
+      - "regresa y obtienes Resistencia I."
+  backstab:
+    name: "puñalada por la espalda"
+    description:
+      - "Los golpes por detrás causan daño adicional."
+      - "Bonificación: 15% por nivel"
+  boomerang:
+    name: "bumerán"
+    description:
+      - "Haz clic derecho en el aire para lanzar un giro."
+      - "copia del hacha. Atraviesa las turbas"
+      - "a la ida y a la vuelta."
+      - "Daño: 7, tiempo de reutilización: 2 s"
+  echo_strike:
+    name: "Golpe de eco"
+    description:
+      - "Cada tercer golpe libera un eco sónico."
+      - "que repite parte del daño"
+      - "a todo a 3 cuadras."
+      - "Eco: 25% del golpe por nivel"
+  ember_trail:
+    name: "Sendero de ascuas"
+    description:
+      - "Correr deja un rastro de brasas"
+      - "que prende fuego a otras turbas."
+      - "Nunca te quema a ti ni al mundo."
+      - "Quemar: 2s por nivel"
+  excavation:
+    name: "Excavación"
+    description:
+      - "Extrae un área de 3x3 alrededor del bloque."
+      - "El nivel II también profundiza un bloque más."
+      - "Escabullirse para extraer un solo bloque."
+  featherstep:
+    name: "Paso de plumas"
+    description:
+      - "No pisotees las tierras de cultivo, escabulles"
+      - "Los sensores no te escuchan y caen."
+      - "el daño se reduce a la mitad."
+  frostbite:
+    name: "Congelación"
+    description:
+      - "Las flechas congelan lo que golpean, como"
+      - "nieve en polvo y reducir la velocidad."
+      - "Congelar: 2 s por nivel"
+      - "Lentitud: nivel"
+  grapple:
+    name: "agarrar"
+    description:
+      - "Enrolle mientras el anzuelo está pegado."
+      - "un bloque para impulsarte hacia él."
+      - "Enfriamiento: 1,5 s"
+  graviton:
+    name: "Gravitón"
+    description:
+      - "Los ataques aplastantes atraen a los mobs cercanos hacia"
+      - "el punto de impacto."
+      - "Radio: 3 + 1 por nivel"
+      - "Daño extra: 1 por nivel"
+  harvest:
+    name: "Cosecha"
+    description:
+      - "Haga clic derecho en un cultivo crecido para cosechar"
+      - "y replantar el área a su alrededor."
+      - "Área: 3x3, 5x5 en el nivel II"
+  hemorrhage:
+    name: "hemorragia"
+    description:
+      - "Los golpes pueden abrir una herida que sangra"
+      - "durante unos segundos."
+      - "Probabilidad: 20% + 10% por nivel"
+      - "Duración: 2s + 1s por nivel"
+  last_breath:
+    name: "último aliento"
+    description:
+      - "Un golpe que te mataría te deja"
+      - "en un solo corazón en cambio, con algunos"
+      - "absorción. Enfriamiento: 10 minutos."
+      - "Los tótems se utilizan primero."
+  magnetism:
+    name: "Magnetismo"
+    description:
+      - "Tira objetos caídos cercanos y"
+      - "experiencia hacia ti."
+      - "Radio: 3 + 2 por nivel"
+      - "Sigilosamente para pausarlo."
+  mirror:
+    name: "espejo"
+    description:
+      - "Los proyectiles que bloqueas se devuelven"
+      - "a quien los disparó."
+  momentum:
+    name: "Impulso"
+    description:
+      - "Los golpes aterrizaron dentro de los 2 segundos de cada uno."
+      - "otras acumulaciones, hasta 5."
+      - "Cada acumulación: +4% de daño por nivel"
+  phase_step:
+    name: "Paso de fase"
+    description:
+      - "Salta mientras te escabulles para parpadear hasta"
+      - "6 cuadras en la dirección hacia la que miras."
+      - "Enfriamiento: 5s"
+  recall:
+    name: "recordar"
+    description:
+      - "Haz clic derecho y quédate quieto durante 5"
+      - "Segundos para regresar al último lugar."
+      - "murió. Funciona una vez por muerte."
+  ricochet:
+    name: "rebote"
+    description:
+      - "Las flechas que golpean a una multitud rebotan hacia el"
+      - "el siguiente más cercano dentro de 8 cuadras."
+      - "Rebotes: 1 por nivel"
+  seeker:
+    name: "buscador"
+    description:
+      - "Las flechas se curvan hacia la multitud hostil."
+      - "más cercano a tu objetivo, hasta 30 bloques."
+  smelting_touch:
+    name: "Toque de fundición"
+    description:
+      - "Los bloques minados caen ya fundidos,"
+      - "como si pasaran por un horno."
+  soul_siphon:
+    name: "Sifón de alma"
+    description:
+      - "Las muertes dejan atrás un orbe de alma."
+      - "Entrar en él te cura."
+      - "Sólo el asesino puede soportarlo."
+      - "Curar: 1 corazón por nivel"
+  soulbound:
+    name: "ligado al alma"
+    description:
+      - "El objeto permanece contigo cuando mueres."
+      - "El encantamiento se agota cuando"
+      - "eso sucede."
+  stormbrand:
+    name: "Marca tormenta"
+    description:
+      - "Cada quinto golpe provoca la caída de un rayo"
+      - "que encadena hasta 3 mobs cercanos."
+      - "Daño en cadena: 2 por nivel"
+  tidecaller:
+    name: "Llamamarea"
+    description:
+      - "Un tridente lanzado que aterriza mientras"
+      - "Llueve, o en el agua, se abre un remolino."
+      - "eso atrae a las turbas durante 3 segundos."
+      - "Radio: 4 + 2 por nivel"
+  timber:
+    name: "madera"
+    description:
+      - "Al romper un tronco se cae todo el árbol."
+      - "Sólo funciona en árboles naturales con hojas."
+      - "Escabullirse para romper un solo tronco."
+  updraft:
+    name: "corriente ascendente"
+    description:
+      - "Mientras te deslizas, toca dos veces sigilosamente para"
+      - "una ráfaga de viento que te empuja hacia adelante."
+      - "Enfriamiento: 6s, 4s en el nivel II"
+  vein_seeker:
+    name: "Buscador de venas"
+    description:
+      - "Recuerda el último mineral que extrajiste."
+      - "Muévete sigilosamente y haz clic derecho para delinear ese mineral."
+      - "cerca, a través de paredes, durante 5 segundos."
+      - "Radio: 6 + 3 por nivel, tiempo de reutilización: 10 s"

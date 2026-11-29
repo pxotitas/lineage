@@ -1,11 +1,11 @@
 package lineage.px.menu;
 
 import arcana.px.api.Arcana;
-import arcana.px.menu.EnchantsMenu;
 import arcana.px.menu.Items;
 import arcana.px.menu.Menu;
 import arcana.px.util.Text;
 import lineage.px.Lineage;
+import lineage.px.locale.LocaleText;
 import lineage.px.bind.Binds;
 import lineage.px.data.Profile;
 import lineage.px.origin.Kits;
@@ -27,7 +27,7 @@ public final class ProfileMenu extends Menu {
     private final Player viewer;
 
     public ProfileMenu(Lineage lineage, OriginClass origin, Player viewer) {
-        super(5, Component.text(origin.name()));
+        super(5, Component.text(LocaleText.className(lineage, viewer, origin)));
         this.lineage = lineage;
         this.origin = origin;
         this.viewer = viewer;
@@ -37,37 +37,50 @@ public final class ProfileMenu extends Menu {
     protected void draw() {
         Profile profile = Profile.of(viewer);
         int level = profile.level();
-        String progress = level >= Profile.MAX_LEVEL ? "Max level"
-                : profile.xp() + " / " + Profile.xpToNext(level) + " XP";
+        String className = LocaleText.className(lineage, viewer, origin);
+        String progress = level >= Profile.MAX_LEVEL
+                ? LocaleText.text(lineage, viewer, "gui.profile.max_level", "Max level")
+                : LocaleText.text(lineage, viewer, "gui.profile.xp_progress", "{xp} / {next} XP",
+                        java.util.Map.of("xp", String.valueOf(profile.xp()), "next", String.valueOf(Profile.xpToNext(level))));
         set(4, Icons.head(viewer, Text.plain(viewer.getName(), NamedTextColor.YELLOW), List.of(
-                Text.gray(origin.name() + ", level " + level),
+                Text.gray(LocaleText.text(lineage, viewer, "gui.profile.level", "{class}, level {level}",
+                        java.util.Map.of("class", className, "level", String.valueOf(level)))),
                 Text.plain(bar(profile), NamedTextColor.GREEN),
                 Text.gray(progress))));
-        set(20, Icons.named(lineage.icon(origin), Text.plain(origin.name(), NamedTextColor.GOLD), ClassLore.of(origin)));
-        set(22, Items.glow(Items.of(Material.KNOWLEDGE_BOOK, Text.plain("Skill tree", NamedTextColor.AQUA),
-                List.of(Text.gray(origin.points(viewer) + " point(s) to spend"), Component.empty(),
-                        Text.plain("Click to open", NamedTextColor.YELLOW)))),
+        set(20, Icons.named(lineage.icon(origin), Text.plain(className, NamedTextColor.GOLD), ClassLore.of(lineage, viewer, origin)));
+        set(22, Items.glow(Items.of(Material.KNOWLEDGE_BOOK, Text.plain(LocaleText.text(lineage, viewer, "gui.profile.skill_tree", "Skill tree"), NamedTextColor.AQUA),
+                List.of(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.points", "{points} point(s) to spend",
+                                java.util.Map.of("points", String.valueOf(origin.points(viewer))))), Component.empty(),
+                        Text.plain(LocaleText.text(lineage, viewer, "gui.profile.click_open", "Click to open"), NamedTextColor.YELLOW)))),
                 event -> new SkillTreeMenu(lineage, origin, viewer).open(viewer));
-        set(24, Items.of(Material.COMPARATOR, Text.plain("Binds and settings", NamedTextColor.AQUA),
-                List.of(Text.gray("Choose which key casts each ability."), Component.empty(),
-                        Text.plain("Click to open", NamedTextColor.YELLOW))),
+        set(24, Items.of(Material.COMPARATOR, Text.plain(LocaleText.text(lineage, viewer, "gui.profile.binds", "Binds and settings"), NamedTextColor.AQUA),
+                List.of(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.binds_description", "Choose which key casts each ability.")), Component.empty(),
+                        Text.plain(LocaleText.text(lineage, viewer, "gui.profile.click_open", "Click to open"), NamedTextColor.YELLOW))),
                 event -> new BindMenu(lineage, origin, viewer).open(viewer));
+        set(40, Items.of(Material.COMPASS, Text.plain(LocaleText.text(lineage, viewer, "gui.profile.change_lineage", "Change lineage"), NamedTextColor.LIGHT_PURPLE),
+                List.of(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.change_lineage_description",
+                        "Switch lineages. Switching to or from Herobrine preserves progress and costs no Rebirth Star.")),
+                        Text.plain(LocaleText.text(lineage, viewer, "gui.profile.click_open", "Click to open"), NamedTextColor.YELLOW))),
+                event -> new ClassSelectMenu(lineage, viewer, true).open(viewer));
         var abilities = origin.abilities();
         for (int i = 0; i < abilities.size() && i < ABILITY_SLOTS.length; i++) {
             var ability = abilities.get(i);
             boolean locked = !origin.unlocked(viewer, ability);
-            List<Component> lore = new ArrayList<>(Icons.wrap(ability.description(), NamedTextColor.GRAY));
+            String abilityName = LocaleText.abilityName(lineage, viewer, origin, ability);
+            List<Component> lore = new ArrayList<>(Icons.wrap(LocaleText.abilityDescription(lineage, viewer, origin, ability), NamedTextColor.GRAY));
             lore.add(Component.empty());
-            lore.add(Text.gray("Cooldown: " + Math.round(origin.cooldownSeconds(viewer, ability) * 10) / 10.0 + "s"));
-            lore.add(Text.gray("Bind: " + Binds.of(viewer, ability).label()));
+            lore.add(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.cooldown", "Cooldown: {seconds}s",
+                    java.util.Map.of("seconds", String.valueOf(Math.round(origin.cooldownSeconds(viewer, ability) * 10) / 10.0)))));
+            lore.add(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.bind", "Bind: {bind}",
+                    java.util.Map.of("bind", Binds.of(viewer, ability).label()))));
             if (locked) {
-                lore.add(Text.plain("Unlocked in the skill tree", NamedTextColor.RED));
+                lore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.profile.locked", "Unlocked in the skill tree"), NamedTextColor.RED));
             }
             if (!ability.nodes().isEmpty()) {
-                lore.add(Text.plain("Click for its upgrades", NamedTextColor.YELLOW));
+                lore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.profile.upgrades", "Click for its upgrades"), NamedTextColor.YELLOW));
             }
             set(ABILITY_SLOTS[i], Items.of(locked ? Material.GRAY_DYE : Material.BLAZE_POWDER,
-                    Text.plain(ability.name(), locked ? NamedTextColor.DARK_GRAY : NamedTextColor.GOLD), lore),
+                    Text.plain(abilityName, locked ? NamedTextColor.DARK_GRAY : NamedTextColor.GOLD), lore),
                     event -> {
                         if (!ability.nodes().isEmpty()) {
                             new SkillTreeMenu(lineage, origin, viewer, ability).open(viewer);
@@ -77,28 +90,46 @@ public final class ProfileMenu extends Menu {
         List<String> affinities = origin.affinities();
         for (int i = 0; i < affinities.size() && i < AFFINITY_SLOTS.length; i++) {
             int slot = AFFINITY_SLOTS[i];
-            Arcana.find(affinities.get(i)).ifPresent(enchant -> set(slot, Items.of(Material.ENCHANTED_BOOK,
-                    Text.plain(enchant.name(), NamedTextColor.AQUA), merge(EnchantsMenu.lore(enchant),
-                            List.of(Component.empty(), Text.plain("+1 level for you from lineage level 15.", NamedTextColor.GOLD))))));
+            String affinityId = affinities.get(i);
+            Arcana.find(affinityId).ifPresent(enchant -> {
+                List<Component> enchantLore = LocaleText.enchantmentDescription(lineage, viewer, affinityId, enchant.description())
+                        .stream().map(Text::gray).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+                set(slot, Items.of(Material.ENCHANTED_BOOK,
+                        Text.plain(LocaleText.enchantmentName(lineage, viewer, affinityId, enchant.name()), NamedTextColor.AQUA),
+                        merge(enchantLore, List.of(Component.empty(), Text.plain(LocaleText.text(lineage, viewer, "gui.profile.affinity_level",
+                                "+1 level for you from lineage level 15."), NamedTextColor.GOLD)))));
+            });
         }
         String into = origin.def().evolvesInto();
         if (into != null) {
             boolean ready = origin.mastered(viewer);
-            String name = Classes.find(into).map(OriginClass::name).orElse(into);
+            OriginClass evolution = Classes.find(into).orElse(null);
+            String name = evolution == null ? into : LocaleText.className(lineage, viewer, evolution);
+            List<Component> evolutionLore = new ArrayList<>();
+            if (ready) {
+                evolutionLore.add(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.mastered", "You mastered every skill.")));
+                evolutionLore.add(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.evolution_level", "Start over at level 1 as {class},",
+                        java.util.Map.of("class", name))));
+                evolutionLore.add(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.keep_passives", "keeping your {class} passives.",
+                        java.util.Map.of("class", className))));
+                evolutionLore.add(Component.empty());
+                evolutionLore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.profile.evolve_click", "Click to evolve"), NamedTextColor.YELLOW));
+            } else {
+                evolutionLore.add(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.evolution_requirements",
+                        "Master every node of every tree to unlock it.")));
+            }
+            String evolutionTitle = LocaleText.text(lineage, viewer, ready ? "gui.profile.evolve" : "gui.profile.evolution",
+                    ready ? "Evolve into {class}" : "Evolution: {class}", java.util.Map.of("class", name));
             set(41, Items.glow(Items.of(ready ? Material.NETHER_STAR : Material.FIREWORK_STAR,
-                    Text.plain(ready ? "Evolve into " + name : "Evolution: " + name, NamedTextColor.LIGHT_PURPLE),
-                    ready ? List.of(Text.gray("You mastered every skill."), Text.gray("Start over at level 1 as " + name + ","),
-                            Text.gray("keeping your " + origin.name() + " passives."), Component.empty(),
-                            Text.plain("Click to evolve", NamedTextColor.YELLOW))
-                            : List.of(Text.gray("Master every node of every tree"), Text.gray("to unlock it.")))), event -> {
+                    Text.plain(evolutionTitle, NamedTextColor.LIGHT_PURPLE), evolutionLore)), event -> {
                 if (ready && lineage.evolve(viewer, origin)) {
                     viewer.closeInventory();
                 }
             });
         }
         if (origin.def().kitMaterial() != null && Kits.find(viewer, origin.id()).isEmpty()) {
-            set(43, Items.of(Material.CHEST, Text.plain("Get your lineage item back", NamedTextColor.YELLOW),
-                    List.of(Text.gray("You don't have it with you."))), event -> {
+            set(43, Items.of(Material.CHEST, Text.plain(LocaleText.text(lineage, viewer, "gui.profile.item_back", "Get your lineage item back"), NamedTextColor.YELLOW),
+                    List.of(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.item_missing", "You don't have it with you.")))), event -> {
                 if (Kits.find(viewer, origin.id()).isEmpty()) {
                     lineage.giveKit(viewer, origin);
                 }
