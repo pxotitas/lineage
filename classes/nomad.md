@@ -25,7 +25,7 @@ Recarga: 20s. Sostén Dune Bow y pulsa la tecla de cambiar de mano (F).
 
 ## Dune Bow
 
-Arco. Poder I a V a lo largo de tus niveles, Infinidad desde el nivel 10.
+Arco. Power I a V a lo largo de tus niveles, Infinity desde el nivel 10.
 
 ## Árbol de habilidades
 

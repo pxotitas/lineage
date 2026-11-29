@@ -1,4 +1,4 @@
-# Pale Watcher
+# Pale Guardian
 
 Un vigía del jardín pálido. Ves mejor cuando el mundo se oscurece.
 
@@ -25,7 +25,7 @@ Recarga: 12s. Sostén Pale Blade y pulsa la tecla de cambiar de mano (F).
 
 ## Pale Blade
 
-Espada de madera que pasa a piedra en el 5, hierro en el 12, diamante en el 20 y netherite en el 28. Filo I a V.
+Espada de madera que pasa a piedra en el 5, hierro en el 12, diamante en el 20 y netherite en el 28. Sharpness I a V.
 
 ## Árbol de habilidades
 

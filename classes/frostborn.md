@@ -25,7 +25,7 @@ Recarga: 15s. Sostén Glacier Axe y pulsa la tecla de cambiar de mano (F).
 
 ## Glacier Axe
 
-Hacha de hierro, de diamante desde el nivel 20. Filo I a V.
+Hacha de hierro, de diamante desde el nivel 20. Sharpness I a V.
 
 ## Árbol de habilidades
 

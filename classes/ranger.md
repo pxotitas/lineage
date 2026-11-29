@@ -25,7 +25,7 @@ Recarga: 12s. Sostén Ranger's Crossbow y pulsa la tecla de cambiar de mano (F).
 
 ## Ranger's Crossbow
 
-Ballesta. Carga rápida I a III, Ricochet I, II en el 10 y III en el 20. También empiezas con un lobo domesticado.
+Ballesta. Quick Charge I a III, Ricochet I, II en el 10 y III en el 20. También empiezas con un lobo domesticado.
 
 ## Árbol de habilidades
 

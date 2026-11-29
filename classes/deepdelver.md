@@ -25,7 +25,7 @@ Recarga: 18s. Sostén Delver's Pick y pulsa la tecla de cambiar de mano (F).
 
 ## Delver's Pick
 
-Pico de hierro, de diamante desde el nivel 20. Eficiencia I a V, Vein Seeker I, II en el 10 y III en el 20.
+Pico de hierro, de diamante desde el nivel 20. Efficiency I a V, Vein Seeker I, II en el 10 y III en el 20.
 
 ## Árbol de habilidades
 
@@ -37,7 +37,7 @@ Pico de hierro, de diamante desde el nivel 20. Eficiencia I a V, Vein Seeker I, 
 ### Forge
 
 - **Sturdy** (3 rangos): 20% de probabilidad por rango de que las herramientas no pierdan durabilidad.
-- **Tempered** (1 rango): Tu pico obtiene +1 de Eficiencia. Requiere Sturdy.
+- **Tempered** (1 rango): Tu pico obtiene +1 de Efficiency. Requiere Sturdy.
 
 ### Quake
 

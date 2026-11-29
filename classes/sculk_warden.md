@@ -25,7 +25,7 @@ Recarga: 20s. Sostén Echo Blade y pulsa la tecla de cambiar de mano (F).
 
 ## Echo Blade
 
-Espada de hierro, de diamante desde el nivel 20. Filo I a IV, Echo Strike I, II en el 10 y III en el 20.
+Espada de hierro, de diamante desde el nivel 20. Sharpness I a IV, Echo Strike I, II en el 10 y III en el 20.
 
 ## Árbol de habilidades
 

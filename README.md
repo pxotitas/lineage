@@ -17,3 +17,7 @@ Otros idiomas: [English](https://github.com/pxotitas/lineage/tree/docs) · [Port
 - [Comandos y permisos](comandos.md)
 
 El código está en la [rama `main`](https://github.com/pxotitas/lineage/tree/main).
+
+## Notas de desarrollo
+
+[Fase 3](phase-3.md)
