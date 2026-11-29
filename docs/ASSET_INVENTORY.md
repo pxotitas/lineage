@@ -236,3 +236,29 @@ No asset is copied into this repository during this research stage.
 ## Runtime cost rule
 
 RP Engine documents that animated models create one display entity per moving bone plus one static entity. The rough planning estimate is therefore `bone count + 1` entities per instance. This is not yet a measured Lineage server benchmark. High-bone models are reserved for single bosses or rare summons; pack companions and frequently spawned minions need much lighter rigs or merged/static geometry.
+
+
+## Lineage source-code audit: what currently needs a model
+
+I inspected the current Java behavior classes, not only the class descriptions. The code audit changes the asset priorities:
+
+- **Dinosaur:** `Scary Monsters` currently tracks a timed transformed state, changes the player's scale attribute and emits particles/sounds. It does not currently turn the player into a raptor model. A raptor disguise/model is a real missing visual, not a replacement for an existing model.
+- **The World, King Crimson, C-Moon, Made in Heaven and November Rain:** their current Java abilities are implemented through player state, particles, sounds, projectiles, velocity and timed effects. The inspected classes do not spawn a visible Stand entity. The Stand models therefore need a separate summon/attachment lifecycle and attack animation integration; simply replacing particles will not satisfy the intended physical appearance.
+- **Hamon and Spin:** these are techniques, not humanoid Stands. Their important assets are aura/impact VFX and a Steel Ball projectile. They should not get an unrelated full humanoid Stand model.
+- **Necromancer:** Raise Dead currently spawns vanilla skeletons, zombies or wither skeletons as thralls. Model attachment should be scoped to the thralls owned by that Necromancer, never a global replacement of vanilla undead.
+- **Pale Guardian:** the behavior explicitly uses the native Paper `Creaking` entity and its activation/AI. A custom Creaking appearance should be bound only to relevant Creakings, preserving the native brain and lifecycle.
+- **Beastmaster:** the class creates and modifies native horse entities; companion abilities also need to be checked for their spawned wolf/horse types. A custom mount appearance must be applied only to the class-owned mount.
+- **Iceologer:** the ice chunk is currently a `BlockDisplay`; the Vex companion should be checked separately before selecting a custom model.
+- **Arachno:** the web snare uses a `BlockDisplay` with cobweb block data. It does not need a giant spider model for that effect; a spider model is a class/companion or mob-visual enhancement, not a direct replacement for the web.
+- **Other non-Stand classes:** most abilities currently use particles, vanilla projectiles, block displays, status effects and sounds. They need curated effect/item models where the ability calls for a tangible object, not a full humanoid entity for every cast.
+
+### Priority order implied by the code
+
+1. Physical Stand companions for the existing JoJo Stand lineages and the six new JoJo classes.
+2. Dinosaur raptor transformation (player model/disguise), then attack/tail animations.
+3. Owned summoned entities: Necromancer thralls, Beastmaster companions/mounts, Iceologer Vex, and any other class-owned summons verified in source.
+4. Pale Guardian Creaking appearance, keeping the native Creaking behavior.
+5. Tangible ability objects and class kits: Steel Ball, knives, scythe, katana, revolver, dynamite, totems, rods, trident, bows/crossbows, potion/food items.
+6. VFX packs for gravity, time stop/erase, Hamon, Spin, rain, ice, fire, lightning, sculk, spores, roots, webs, sand and sonic attacks.
+
+The model integration must not globally replace vanilla entities or alter Lineage gameplay. Bindings should be scoped to the exact player/entity UUID and cleaned up when the ability ends, the entity dies/unloads, the player changes class, or either plugin disables.
