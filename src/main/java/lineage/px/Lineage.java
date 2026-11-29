@@ -5,6 +5,7 @@ import arcana.px.enchant.ArcanaEnchant;
 import arcana.px.util.Fx;
 import arcana.px.util.Text;
 import lineage.px.data.Profile;
+import lineage.px.data.ClassProgressStore;
 import lineage.px.menu.Icons;
 import lineage.px.origin.Attributes;
 import lineage.px.origin.Kits;
@@ -28,11 +29,13 @@ public final class Lineage {
     private final JavaPlugin plugin;
     private final Homelands homelands;
     private final Rebirth rebirth;
+    private final ClassProgressStore progress;
 
     public Lineage(JavaPlugin plugin) {
         this.plugin = plugin;
         this.homelands = new Homelands(plugin);
         this.rebirth = new Rebirth(plugin, this);
+        this.progress = new ClassProgressStore(plugin);
     }
 
     public JavaPlugin plugin() {
@@ -68,8 +71,17 @@ public final class Lineage {
 
     public void select(Player player, OriginClass origin) {
         Profile profile = Profile.of(player);
+        if (origin.id().equals(profile.classId())) {
+            origin.refresh(player);
+            return;
+        }
+        String previous = profile.classId();
+        if (previous != null && !previous.equals(origin.id())) {
+            progress.save(player, profile, previous);
+        }
         clearKits(player);
         profile.reset(origin.id());
+        progress.restore(player, profile, origin.id());
         Attributes.clear(player);
         player.sendActionBar(Text.info("Finding your homeland..."));
         homelands.find(origin).thenAccept(home -> {
@@ -113,6 +125,10 @@ public final class Lineage {
     }
 
     public void change(Player player, OriginClass origin) {
+        Profile profile = Profile.of(player);
+        if (profile.hasClass() && !origin.id().equals(profile.classId())) {
+            progress.save(player, profile, profile.classId());
+        }
         clear(player);
         select(player, origin);
     }
