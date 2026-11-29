@@ -25,7 +25,7 @@ Recarga: 8s. Sostén Katana y pulsa la tecla de cambiar de mano (F).
 
 ## Katana
 
-Espada de netherite. Filo III en el nivel 1, subiendo hasta Filo VIII en el nivel 30.
+Espada de netherite. Sharpness III en el nivel 1, subiendo hasta Sharpness VIII en el nivel 30.
 
 ## Árbol de habilidades
 

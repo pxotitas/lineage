@@ -25,7 +25,7 @@ Recarga: 16s. Sostén Bastion Axe y pulsa la tecla de cambiar de mano (F).
 
 ## Bastion Axe
 
-Hacha de oro, de netherite desde el nivel 20. Filo I a V, Aspecto ígneo I, II desde el nivel 15.
+Hacha de oro, de netherite desde el nivel 20. Sharpness I a V, Fire Aspect I, II desde el nivel 15.
 
 ## Árbol de habilidades
 
@@ -37,7 +37,7 @@ Hacha de oro, de netherite desde el nivel 20. Filo I a V, Aspecto ígneo I, II d
 ### Forge
 
 - **Hot Hands** (3 rangos): 15% de probabilidad por rango de que los bloques minados salgan fundidos.
-- **Masterwork** (1 rango): Tu hacha obtiene +1 de Filo. Requiere Hot Hands.
+- **Masterwork** (1 rango): Tu hacha obtiene +1 de Sharpness. Requiere Hot Hands.
 
 ### Bastion
 

@@ -12,9 +12,9 @@ Los dos menús muestran la relación: `/enchants` indica qué linajes tienen afi
 |---|---|
 | Hemorrhage | Samurai |
 | Echo Strike | Sculk Warden |
-| Amber | Bog Witch, Jungle Shaman, Pale Watcher |
+| Amber | Bog Witch, Jungle Shaman, Pale Guardian |
 | Soul Siphon | Infernal Smith, Sporeling |
-| Backstab | Samurai, Pale Watcher |
+| Backstab | Samurai, Pale Guardian |
 | Momentum | Samurai |
 | Boomerang | Gunslinger |
 | Stormbrand | Frostborn |
@@ -28,7 +28,7 @@ Los dos menús muestran la relación: `/enchants` indica qué linajes tienen afi
 | Harvest | Druid, Jungle Shaman |
 | Grapple | Mariner, Beastmaster |
 | Mirror | Mariner |
-| Abyssal Sight | Sculk Warden, Pale Watcher |
+| Abyssal Sight | Sculk Warden, Pale Guardian |
 | Last Breath | Sporeling |
 | Updraft | Beastmaster |
 | Magnetism | Druid, Bog Witch, Sporeling |

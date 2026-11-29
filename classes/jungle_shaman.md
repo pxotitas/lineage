@@ -25,7 +25,7 @@ Recarga: 25s. Sostén Blowpipe y pulsa la tecla de cambiar de mano (F).
 
 ## Blowpipe
 
-Ballesta cuyos dardos envenenan (Veneno I a III a lo largo de tus niveles). Carga rápida I a III, Multidisparo desde el nivel 15. También empiezas con un loro domesticado.
+Ballesta cuyos dardos envenenan (Veneno I a III a lo largo de tus niveles). Quick Charge I a III, Multishot desde el nivel 15. También empiezas con un loro domesticado.
 
 ## Árbol de habilidades
 
