@@ -60,4 +60,4 @@ src/main/java/lineage/px
 └── command/
 ```
 
-The documentation index is in [`docs/README.md`](docs/README.md). It covers [architecture](docs/ARCHITECTURE.md), [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [progression](docs/PROGRESSION.md), [JSON content](docs/JSON_REFERENCE.md), [localization](docs/LOCALIZATION.md) and [Herobrine](docs/HEROBRINE.md).
+The documentation index is in [`docs/README.md`](docs/README.md). It covers [architecture](docs/ARCHITECTURE.md), [lineage catalogue](docs/CLASSES.md), [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [progression](docs/PROGRESSION.md), [JSON content](docs/JSON_REFERENCE.md), [localization](docs/LOCALIZATION.md) and [Herobrine](docs/HEROBRINE.md).
