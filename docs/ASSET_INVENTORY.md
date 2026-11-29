@@ -126,3 +126,42 @@ No asset is copied into this repository during this research stage.
 3. Find a rights-cleared animated raptor/dinosaur and high-quality spider, skeleton/undead, sculk, ice and elemental creature models.
 4. Inspect the JoJo resource packs as references, while keeping redistribution approval separate from the project listing's software license.
 5. Build a per-asset manifest with exact source URL, creator, license, file path, format, texture dimensions, bone count, animations and intended Lineage use.
+
+
+## Individually inspected Blockbench Workshop candidates
+
+### Cellar Spider Giant — Arachno candidate (conditional)
+
+- Listing: https://blockbenchworkshop.com/pt-BR/model/yair/cellar-spider-giant
+- Creator: @yair.
+- File: Generic Blockbench `.bbmodel`, 1.5 MB.
+- Structure reported by listing: 143 elements, 48 bones, one 128×128 texture.
+- Animations: idle, walk, attack, hurt, death.
+- License: CC BY 4.0; attribution and change notes required. Creator marks it AI-assisted and declares it original; the platform says that declaration is not independently verified.
+- Visual inspection: preview shows a detailed dark spider with eight articulated legs and red eyes; fits Arachno's creature direction.
+- Runtime warning: 48 bones imply a potentially high display-entity cost (approximately 49 model entities if the RP Engine's one-entity-per-bone behavior applies). Test and consider reducing static bones before adopting.
+- Status: strong candidate, pending actual download/import and performance test.
+
+### Tyrannosaurus Rex Skeleton — Dinosaur reference/candidate (not the desired final)
+
+- Listing: https://blockbenchworkshop.com/pt-BR/model/octopuslab/tyrannosaurus-rex
+- Creator: @octopuslab.
+- File: animated entity `.bbmodel`, 193 KB; 40 elements, 35 bones, two 256×256 textures.
+- Animations: 11, including walk, run, attack, idle and death.
+- License: CC BY 4.0; attribution and change notes required. Listing says human-created and creator-declared original.
+- Visual inspection: preview is a skeletal T-Rex, not a living raptor. It may work as a skeletal dinosaur/undead variant, but does not meet the requested living Dinosaur transformation.
+- Runtime warning: 35 bones imply potentially ~36 display entities. Test before adopting.
+- Status: viable skeletal variant/reference only; not accepted as the main Dinosaur model.
+
+### Living Tyrannosaurus Rex — quality reference, not currently reusable
+
+- Listing: https://blockbenchworkshop.com/model/octopuslab/tyrannosaurus-rex-1
+- The living T-Rex has 40 elements, 35 bones and 9 animations, but the listing is marked **All Rights Reserved**. It is not available for use or redistribution without written permission.
+- A separate paid listing by @octopusstudio advertises a similar 11-animation T-Rex under the Workshop Standard License ($10 at time of inspection). That license allows use in one commercial project and distribution of runtime files needed by that project, but does not allow redistributing the editable source project. It is not selected or purchased.
+- Status: do not use unless the creator grants permission or the project owner obtains the required license. Prefer a freely redistributable living dinosaur model if one can be found.
+
+## What this means for the first selection pass
+
+- Arachno now has a credible animated candidate to test, but its 48-bone cost must be measured.
+- Dinosaur does **not** yet have a rights-cleared living raptor/T-Rex candidate. The free skeleton model is not a substitute for the transformation fantasy.
+- The FrenchKrab tree monster remains a structural candidate for Pale Guardian, but its preview and animation quality still need inspection.
