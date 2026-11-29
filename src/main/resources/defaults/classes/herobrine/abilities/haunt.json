@@ -1,0 +1,21 @@
+{
+  "id":"haunt",
+  "name":"Haunt",
+  "description":"Create false silhouettes and disorient nearby enemies.",
+  "cooldown":24,
+  "bind":"SHIFT_RMB",
+  "unlock":"unlock_haunt",
+  "params":{"decoys":2,"seconds":6,"radius":5,"blindness":2},
+  "tree":[
+    {"id":"haunt_duration","name":"Lingering Fear","description":"Decoys last +1 second per rank.","max":3,"cost":2,"pos":[0,1],"requires":[],"effects":[{"param":"haunt.seconds","per_rank":1}]},
+    {"id":"haunt_count","name":"Many Faces","description":"Create one additional decoy per rank.","max":3,"cost":2,"pos":[1,0],"requires":["haunt_duration"],"effects":[{"param":"haunt.decoys","per_rank":1}]},
+    {"id":"blind_duration","name":"Dreadful Glance","description":"Blindness lasts +1 second per rank.","max":2,"cost":2,"pos":[1,2],"requires":["haunt_duration"],"effects":[{"param":"haunt.blindness","per_rank":1}]},
+    {"id":"haunt_mastery","name":"The Many","description":"Create two more decoys and extend their duration.","max":1,"cost":3,"pos":[2,1],"requires":["haunt_count","blind_duration"],"level":35,"effects":[{"param":"haunt.decoys","per_rank":2},{"param":"haunt.seconds","per_rank":2}]}
+  ],
+  "script":[
+    {"do":"decoy","count":"$decoys","seconds":"$seconds"},
+    {"do":"potion","target":"area","radius":"$radius","effect":"blindness","seconds":"$blindness","amplifier":0},
+    {"do":"particles","target":"self","particle":"soul","count":60,"spread":1},
+    {"do":"sound","sound":"entity.enderman.stare","pitch":0.6}
+  ]
+}

@@ -30,7 +30,7 @@ public final class Classes {
             Map.entry("hamon", Hamon::new), Map.entry("spin", Spin::new),
             Map.entry("c_moon", CMoon::new), Map.entry("made_in_heaven", MadeInHeaven::new),
             Map.entry("magmaborn", Magmaborn::new), Map.entry("warped_seer", WarpedSeer::new),
-            Map.entry("apiarist", Apiarist::new));
+            Map.entry("apiarist", Apiarist::new), Map.entry("herobrine", Herobrine::new));
 
     private static final Map<String, OriginClass> LOADED = new LinkedHashMap<>();
     private static List<OriginClass> enabled = List.of();

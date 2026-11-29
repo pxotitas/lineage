@@ -1,0 +1,20 @@
+{
+  "id":"blink",
+  "name":"Blink",
+  "description":"Disappear and reappear where your gaze reaches.",
+  "cooldown":12,
+  "bind":"F",
+  "unlock":null,
+  "params":{"range":12},
+  "tree":[
+    {"id":"blink_range","name":"Far Reach","description":"Blink range +1 block per rank.","max":3,"cost":2,"pos":[0,1],"requires":[],"effects":[{"param":"blink.range","per_rank":1}]},
+    {"id":"blink_cooldown","name":"Faster Vanishing","description":"Blink cooldown -1 second per rank.","max":3,"cost":2,"pos":[1,0],"requires":["blink_range"],"effects":[{"param":"blink.cooldown","per_rank":-1}]},
+    {"id":"afterimage","name":"Afterimage","description":"Leave a brief visual afterimage when blinking.","max":1,"cost":2,"pos":[1,2],"requires":["blink_range"],"effects":[]},
+    {"id":"blink_mastery","name":"World Skip","description":"Blink range +3 and cooldown -2 seconds.","max":1,"cost":3,"pos":[2,1],"requires":["blink_cooldown","afterimage"],"level":30,"effects":[{"param":"blink.range","per_rank":3},{"param":"blink.cooldown","per_rank":-2}]}
+  ],
+  "script":[
+    {"do":"teleport","range":"$range"},
+    {"do":"particles","target":"self","particle":"portal","count":45,"spread":0.7},
+    {"do":"sound","sound":"entity.enderman.teleport","pitch":0.7}
+  ]
+}

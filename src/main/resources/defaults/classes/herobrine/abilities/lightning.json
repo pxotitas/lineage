@@ -1,0 +1,20 @@
+{
+  "id":"lightning",
+  "name":"Call the Storm",
+  "description":"Call down a supernatural lightning strike on nearby enemies.",
+  "cooldown":22,
+  "bind":"SHIFT_LMB",
+  "unlock":"unlock_lightning",
+  "params":{"damage":8,"radius":5},
+  "tree":[
+    {"id":"lightning_damage","name":"Charged Strike","description":"Lightning damage +2 per rank.","max":3,"cost":2,"pos":[0,1],"requires":[],"effects":[{"param":"lightning.damage","per_rank":2}]},
+    {"id":"lightning_radius","name":"Storm Reach","description":"Strike radius +1 block per rank.","max":3,"cost":2,"pos":[1,0],"requires":["lightning_damage"],"effects":[{"param":"lightning.radius","per_rank":1}]},
+    {"id":"lightning_chain","name":"Forked Storm","description":"Lightning damage +1 per rank.","max":2,"cost":2,"pos":[1,2],"requires":["lightning_damage"],"effects":[{"param":"lightning.damage","per_rank":1}]},
+    {"id":"storm_mastery","name":"Herobrine's Wrath","description":"Strike harder and farther; cooldown -3 seconds.","max":1,"cost":3,"pos":[2,1],"requires":["lightning_radius","lightning_chain"],"level":35,"effects":[{"param":"lightning.damage","per_rank":3},{"param":"lightning.radius","per_rank":2},{"param":"lightning.cooldown","per_rank":-3}]}
+  ],
+  "script":[
+    {"do":"lightning","target":"area","radius":"$radius","amount":"$damage"},
+    {"do":"particles","target":"area","radius":"$radius","particle":"electric_spark","count":35,"spread":1},
+    {"do":"sound","sound":"entity.lightning_bolt.thunder","volume":1.2,"pitch":0.8}
+  ]
+}
