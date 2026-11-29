@@ -165,3 +165,74 @@ No asset is copied into this repository during this research stage.
 - Arachno now has a credible animated candidate to test, but its 48-bone cost must be measured.
 - Dinosaur does **not** yet have a rights-cleared living raptor/T-Rex candidate. The free skeleton model is not a substitute for the transformation fantasy.
 - The FrenchKrab tree monster remains a structural candidate for Pale Guardian, but its preview and animation quality still need inspection.
+
+
+## Additional inspected candidates (Blockbench Workshop)
+
+### Better Creaking — Pale Guardian candidate
+
+- Listing: https://blockbenchworkshop.com/model/gloriouslokib/better-creaking
+- Creator: @gloriouslokib.
+- File: Generic Blockbench `.bbmodel`, 73 KB; 62 elements, 6 bones, 2 textures at 16×16.
+- Animations: none. It is rigged, so idle/walk/attack/death clips would need to be authored or borrowed from a compatible skeleton.
+- License: CC BY 4.0; attribution and change notes required. Listing says human-created; originality is creator-declared.
+- Visual inspection: a recognizable Creaking silhouette with a broad pale canopy and a narrow wooden body. More character than a vanilla blocky stand-in, but the canopy is visually dominant and should be tested at gameplay camera distance.
+- Runtime: 6 bones imply a much lighter model than the 48-bone spider.
+- Status: strong low-cost geometry candidate; animation work required.
+
+### Ironshod Charger — Beastmaster / Spin horse candidate
+
+- Listing: https://blockbenchworkshop.com/pt-BR/model/yair/ironshod-charger
+- Creator: @yair.
+- File: Generic Blockbench `.bbmodel`, 2.5 MB; 152 elements, 30 bones, one 128×128 texture.
+- Animations: gallop, walk, front kick, rear up, idle, jump, graze, hit, death and trot proud.
+- License: CC BY 4.0; attribution and change notes required. Creator marks it AI-assisted and declares it original; the platform does not independently verify that declaration.
+- Visual inspection: armored war horse with barding, braided mane, saddle and rider seat bone. Good for an elite mount, but may be too ornate for the default Beastmaster horse.
+- Runtime warning: 30 bones imply potentially ~31 display entities per mount.
+- Status: candidate for an elite mount/visual upgrade, not yet selected as the standard horse.
+
+### Bogstride Toad — Bog Witch / creature candidate
+
+- Listing: https://blockbenchworkshop.com/model/yair/bogstride-toad
+- Creator: @yair.
+- File: Generic Blockbench `.bbmodel`, 1.9 MB; 153 elements, 24 bones, one 128×128 texture.
+- Animations: hop, walk, tongue lash, rear up, idle, jump, catch fly, hit, death and croak.
+- License: CC BY 4.0; attribution and change notes required. Creator marks it AI-assisted and declares it original; the platform does not independently verify that declaration.
+- Visual concept: giant swamp toad with animated throat pouch and tongue. A plausible Toad Hex/familiar creature, but not automatically a fit for every Bog Witch ability.
+- Runtime warning: 24 bones imply potentially ~25 display entities.
+- Status: strong thematic candidate; inspect full preview and import before selecting.
+
+### Duskfang Dire Wolf — Beastmaster / Ranger candidate
+
+- Listing: https://blockbenchworkshop.com/model/yair/duskfang-dire-wolf
+- Creator: @yair.
+- File: Generic Blockbench `.bbmodel`, 2.5 MB; 165 elements, 29 bones, one 128×128 texture.
+- Animations: gallop, walk, bite lunge, rear up, idle, jump, sniff track, hit, death and howl.
+- License: CC BY 4.0; attribution and change notes required. Creator marks it AI-assisted and declares it original; the platform does not independently verify that declaration.
+- Visual concept: charcoal-and-silver dire wolf with thick mane, scarred muzzle and amber eyes. Suitable as an elite companion or upgraded wolf pack, not necessarily the default vanilla-adjacent wolf.
+- Runtime warning: 29 bones imply potentially ~30 display entities per wolf; avoid spawning a full pack of these without optimization.
+- Status: strong companion candidate; performance needs attention.
+
+### Skeleton Lord — Necromancer boss candidate, high cost
+
+- Listing: https://blockbenchworkshop.com/pt-BR/model/anim/skeleton-lord
+- Creator: @anim.
+- File: Generic Blockbench `.bbmodel`, 890 KB; 286 elements, 88 bones, 5 textures at 256×256.
+- Animations: 9, including idle, walk, run, spell and knockback.
+- License: CC BY 4.0; attribution and change notes required. AI use is undisclosed; creator declares it original, which the platform does not independently verify.
+- Visual inspection: highly detailed undead mage/king silhouette; visually strong for a Necromancer boss or named elite.
+- Runtime warning: 88 bones imply potentially ~89 display entities. Do not use for ordinary summoned thralls; consider a reduced-bone variant for the boss too.
+- Status: visually promising, but only for a single major boss after a performance test.
+
+### Dinosaur candidates: current best leads
+
+- **Razorclaw Raptor** by @yair: listed as free and animated in the Workshop Raptor category. Individual file details and animation/bone counts still need to be opened and verified. https://blockbenchworkshop.com/models/raptor
+- **Warplated Rex** by @yair: Generic Blockbench `.bbmodel`, 1.4 MB; 257 elements, 32 bones, 1 texture at 256×256; idle, walk, run, attack and roar. CC BY 4.0. Strong large dinosaur/boss candidate, but deliberately armored and AI-assisted. https://blockbenchworkshop.com/model/yair/warplated-rex
+- **Tricrest Horned Dino** by @yair: Generic Blockbench `.bbmodel`, 1.2 MB; 204 elements, 26 bones, 1 texture at 256×256; idle, walk, run, attack and roar. CC BY 4.0. Good dinosaur quality, but a horned quadruped rather than the raptor transformation described in Lineage. https://blockbenchworkshop.com/model/yair/tricrest-horned-dino
+- **Trex / Spinosaurus / Triceratops / Pteranodon** by @mucuk: free CC BY files with 8 animations each, but listed as Minecraft Bedrock format. They need a separate RP Engine compatibility test or conversion; do not assume they load just because the extension is `.bbmodel`.
+- **Tyrannosaurus Rex Skeleton** by @octopuslab remains a free CC BY skeletal option; the living T-Rex version is separately listed as All Rights Reserved.
+- Status: Dinosaur now has several genuine options, but the best raptor-shaped model still needs its individual file/format/animation metadata verified. Do not substitute an armored rex or horned quadruped without deciding that its silhouette fits the class.
+
+## Runtime cost rule
+
+RP Engine documents that animated models create one display entity per moving bone plus one static entity. The rough planning estimate is therefore `bone count + 1` entities per instance. This is not yet a measured Lineage server benchmark. High-bone models are reserved for single bosses or rare summons; pack companions and frequently spawned minions need much lighter rigs or merged/static geometry.
