@@ -119,7 +119,7 @@
         "crippling"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "damage": 0.2,
@@ -244,7 +244,7 @@
         "bushcraft"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "attribute": "max_health",
@@ -374,7 +374,7 @@
         "tree_drop"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "cooldown": -0.12
@@ -390,7 +390,7 @@
       "name": "Unlock: Bear Trap",
       "description": "Unlocks the Bear Trap ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         0
@@ -405,7 +405,7 @@
       "name": "Unlock: Hawk Eye",
       "description": "Unlocks the Hawk Eye ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         8

@@ -5,47 +5,91 @@
   "cooldown": 12,
   "bind": "F",
   "unlock": null,
-  "params": {"range": 24, "duration": 3, "damage": 2},
+  "params": {
+    "range": 24,
+    "duration": 3,
+    "damage": 2
+  },
   "tree": [
     {
       "id": "heavy_rain_tempo",
       "name": "Quick Heavy Rain",
       "description": "Heavy Rain cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "heavy_rain.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "heavy_rain.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "hr_drops",
       "name": "Heavy Drops",
       "description": "Each drop deals 0.5 more damage per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["heavy_rain_tempo"],
-      "effects": [{"param": "heavy_rain.damage", "per_rank": 0.5}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "heavy_rain_tempo"
+      ],
+      "effects": [
+        {
+          "param": "heavy_rain.damage",
+          "per_rank": 0.5
+        }
+      ]
     },
     {
       "id": "hr_long",
       "name": "Long Shower",
       "description": "Heavy Rain lasts 1s longer per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["heavy_rain_tempo"],
-      "effects": [{"param": "heavy_rain.duration", "per_rank": 1}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "heavy_rain_tempo"
+      ],
+      "effects": [
+        {
+          "param": "heavy_rain.duration",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "hr_cap",
       "name": "Torrent",
       "description": "Heavy Rain reaches 8 blocks further and its cooldown drops 3s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["hr_drops", "hr_long"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "hr_drops",
+        "hr_long"
+      ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
-        {"param": "heavy_rain.range", "per_rank": 8},
-        {"param": "heavy_rain.cooldown", "per_rank": -3}
+        {
+          "param": "heavy_rain.range",
+          "per_rank": 8
+        },
+        {
+          "param": "heavy_rain.cooldown",
+          "per_rank": -3
+        }
       ]
     }
   ]

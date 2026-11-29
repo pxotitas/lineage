@@ -5,45 +5,92 @@
   "cooldown": 12,
   "bind": "F",
   "unlock": null,
-  "params": {"power": 3, "sticks": 1, "fuse": 24},
+  "params": {
+    "power": 3,
+    "sticks": 1,
+    "fuse": 24
+  },
   "tree": [
     {
       "id": "dynamite_tempo",
       "name": "Quick Dynamite",
       "description": "Dynamite cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "dynamite.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "dynamite.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "dynamite_fuse",
       "name": "Short Fuse",
       "description": "Dynamite explodes 5 ticks sooner per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["dynamite_tempo"],
-      "effects": [{"param": "dynamite.fuse", "per_rank": -5}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "dynamite_tempo"
+      ],
+      "effects": [
+        {
+          "param": "dynamite.fuse",
+          "per_rank": -5
+        }
+      ]
     },
     {
       "id": "dynamite_power",
       "name": "Nitro",
       "description": "Dynamite blasts harder per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["dynamite_tempo"],
-      "effects": [{"param": "dynamite.power", "per_rank": 0.5}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "dynamite_tempo"
+      ],
+      "effects": [
+        {
+          "param": "dynamite.power",
+          "per_rank": 0.5
+        }
+      ]
     },
     {
       "id": "dynamite_cap",
       "name": "Powder Keg",
       "description": "Dynamite cooldown -3s and throws one more stick.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["dynamite_fuse", "dynamite_power"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "dynamite_fuse",
+        "dynamite_power"
+      ],
       "level": 30,
       "cost": 2,
-      "effects": [{"param": "dynamite.cooldown", "per_rank": -3}, {"param": "dynamite.sticks", "per_rank": 1}]
+      "effects": [
+        {
+          "param": "dynamite.cooldown",
+          "per_rank": -3
+        },
+        {
+          "param": "dynamite.sticks",
+          "per_rank": 1
+        }
+      ]
     }
   ]
 }

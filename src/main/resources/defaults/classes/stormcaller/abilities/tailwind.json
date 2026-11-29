@@ -73,7 +73,7 @@
         "tw_strength"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "tailwind.cooldown",

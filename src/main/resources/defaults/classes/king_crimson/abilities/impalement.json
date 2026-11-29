@@ -5,47 +5,93 @@
   "cooldown": 10,
   "bind": "F",
   "unlock": null,
-  "params": {"range": 4.5, "damage": 9, "bleed": 3},
+  "params": {
+    "range": 4.5,
+    "damage": 9,
+    "bleed": 3
+  },
   "tree": [
     {
       "id": "impalement_tempo",
       "name": "Quick Impalement",
       "description": "Impalement cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "impalement.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "impalement.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "imp_depth",
       "name": "Deep Wound",
       "description": "Impalement deals 2 more damage per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["impalement_tempo"],
-      "effects": [{"param": "impalement.damage", "per_rank": 2}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "impalement_tempo"
+      ],
+      "effects": [
+        {
+          "param": "impalement.damage",
+          "per_rank": 2
+        }
+      ]
     },
     {
       "id": "imp_bleed",
       "name": "Bleed Out",
       "description": "Bleeding lasts 1s longer per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["impalement_tempo"],
-      "effects": [{"param": "impalement.bleed", "per_rank": 1}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "impalement_tempo"
+      ],
+      "effects": [
+        {
+          "param": "impalement.bleed",
+          "per_rank": 1
+        }
+      ]
     },
     {
       "id": "imp_cap",
       "name": "Heart Grab",
       "description": "Impalement reaches 2 blocks further and heals you 2 hearts.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["imp_depth", "imp_bleed"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "imp_depth",
+        "imp_bleed"
+      ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
-        {"param": "impalement.range", "per_rank": 2},
-        {"on_cast": "heal", "ability": "impalement", "seconds": 4, "amount": 4}
+        {
+          "param": "impalement.range",
+          "per_rank": 2
+        },
+        {
+          "on_cast": "heal",
+          "ability": "impalement",
+          "seconds": 4,
+          "amount": 4
+        }
       ]
     }
   ]

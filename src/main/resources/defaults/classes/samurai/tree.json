@@ -126,7 +126,7 @@
         "crimson_cut"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "damage": 0.12,
@@ -255,7 +255,7 @@
         "meditation"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "potion": "resistance",
@@ -381,7 +381,7 @@
         "cherry_veil"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "potion": "speed",
@@ -398,7 +398,7 @@
       "name": "Unlock: Iai Counter",
       "description": "Unlocks the Iai Counter ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         0
@@ -413,7 +413,7 @@
       "name": "Unlock: Petal Storm",
       "description": "Unlocks the Petal Storm ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         8

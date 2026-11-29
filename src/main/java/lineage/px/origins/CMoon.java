@@ -78,7 +78,7 @@ public final class CMoon extends OriginClass {
 
             @Override
             public void run() {
-                if (left-- <= 0 || !player.isOnline() || player.isDead()) {
+                if (left-- <= 0 || !player.isOnline() || player.isDead() || !is(player)) {
                     cancel();
                     return;
                 }
@@ -159,9 +159,11 @@ public final class CMoon extends OriginClass {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        if (walking.containsKey(event.getPlayer().getUniqueId())) {
+        UUID id = event.getPlayer().getUniqueId();
+        if (walking.containsKey(id)) {
             stop(event.getPlayer());
         }
+        safeFall.remove(id);
     }
 
     @Override

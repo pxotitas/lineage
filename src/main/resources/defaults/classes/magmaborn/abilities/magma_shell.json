@@ -80,7 +80,7 @@
         "ms_hard"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "magma_shell.burn",

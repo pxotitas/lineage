@@ -12,29 +12,64 @@
       "name": "Quick Tremor",
       "description": "Tremor cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "tremor.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "tremor.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "tremor_guard",
       "name": "Braced",
       "description": "After Tremor, Resistance I for 4s per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["tremor_tempo"],
-      "effects": [{"on_cast": "resistance", "ability": "tremor", "seconds": 4, "amplifier": 0}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "tremor_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "resistance",
+          "ability": "tremor",
+          "seconds": 4,
+          "amplifier": 0
+        }
+      ]
     },
     {
       "id": "tremor_rush",
       "name": "Rush",
       "description": "After Tremor, Haste II and Speed I for 4s per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["tremor_tempo"],
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "tremor_tempo"
+      ],
       "effects": [
-        {"on_cast": "speed", "ability": "tremor", "seconds": 4, "amplifier": 0},
-        {"on_cast": "haste", "ability": "tremor", "seconds": 4, "amplifier": 1}
+        {
+          "on_cast": "speed",
+          "ability": "tremor",
+          "seconds": 4,
+          "amplifier": 0
+        },
+        {
+          "on_cast": "haste",
+          "ability": "tremor",
+          "seconds": 4,
+          "amplifier": 1
+        }
       ]
     },
     {
@@ -42,13 +77,27 @@
       "name": "Earthshaker",
       "description": "Tremor cooldown -4s and it gives 3 hearts of absorption.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["tremor_guard", "tremor_rush"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "tremor_guard",
+        "tremor_rush"
+      ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
-        {"param": "tremor.cooldown", "per_rank": -4},
-        {"on_cast": "absorption", "ability": "tremor", "seconds": 10, "amount": 6}
+        {
+          "param": "tremor.cooldown",
+          "per_rank": -4
+        },
+        {
+          "on_cast": "absorption",
+          "ability": "tremor",
+          "seconds": 10,
+          "amount": 6
+        }
       ]
     }
   ]

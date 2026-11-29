@@ -45,7 +45,7 @@ public final class MadeInHeaven extends OriginClass {
 
             @Override
             public void run() {
-                if (left-- <= 0 || !player.isOnline() || player.isDead()) {
+                if (left-- <= 0 || !player.isOnline() || player.isDead() || !is(player)) {
                     cancel();
                     return;
                 }
@@ -79,7 +79,7 @@ public final class MadeInHeaven extends OriginClass {
 
             @Override
             public void run() {
-                if (left-- <= 0 || !player.isOnline() || player.isDead()) {
+                if (left-- <= 0 || !player.isOnline() || player.isDead() || !is(player)) {
                     cancel();
                     return;
                 }
@@ -114,7 +114,7 @@ public final class MadeInHeaven extends OriginClass {
 
             @Override
             public void run() {
-                if (left-- <= 0 || !player.isOnline() || player.isDead()) {
+                if (left-- <= 0 || !player.isOnline() || player.isDead() || !is(player)) {
                     cancel();
                     return;
                 }

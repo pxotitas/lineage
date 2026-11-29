@@ -81,7 +81,7 @@
         "st_power"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "stare.range",

@@ -134,7 +134,7 @@
   "script": [
     {
       "do": "shield",
-      "amount": "$amount",
+      "amount": "$damage",
       "seconds": "$seconds"
     },
     {

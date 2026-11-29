@@ -12,7 +12,7 @@ Lineage turns a vanilla+ Paper server into a light RPG. Every player picks one o
 
 ## What's in it
 
-- **31 lineages**: Samurai, Nomad, Frostborn, Druid, Mariner, Bog Witch, Deepdelver, Sculk Warden, Infernal Smith, Ranger, Beastmaster, Jungle Shaman, Sporeling, Gunslinger, Pale Watcher, Dinosaur, The World, Necromancer, Arachno, Iceologer, King Crimson, November Rain, Hamon, Spin, C-Moon, Made in Heaven, Magmaborn, Warped Seer, Apiarist, Stormcaller and Bard.
+- **31 lineages**: Samurai, Nomad, Frostborn, Druid, Mariner, Bog Witch, Deepdelver, Sculk Warden, Infernal Smith, Ranger, Beastmaster, Jungle Shaman, Sporeling, Gunslinger (infinite crossbow ammunition), Pale Guardian (turns nearby Creakings against players you hit), Dinosaur, The World, Necromancer, Arachno, Iceologer, King Crimson, November Rain, Hamon, Spin, C-Moon, Made in Heaven, Magmaborn, Warped Seer, Apiarist, Stormcaller and Bard.
 - **Homelands.** Each lineage starts in its biome, found automatically in your world, and respawns there when you have no bed.
 - **An ability for every lineage**, cast by pressing the swap-hands key while holding your lineage item. Lock a mob in ice, dash through enemies, shriek like a warden, throw dynamite.
 - **Passives and weaknesses** that make each lineage play differently.

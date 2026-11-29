@@ -5,45 +5,92 @@
   "cooldown": 6,
   "bind": "F",
   "unlock": null,
-  "params": {"range": 16},
+  "params": {
+    "range": 16
+  },
   "tree": [
     {
       "id": "blink_tempo",
       "name": "Quick Blink",
       "description": "Blink cooldown -1s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "blink.cooldown", "per_rank": -1}]
+      "effects": [
+        {
+          "param": "blink.cooldown",
+          "per_rank": -1
+        }
+      ]
     },
     {
       "id": "bl_far",
       "name": "Far Sight",
       "description": "Blink reaches 3 blocks further per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["blink_tempo"],
-      "effects": [{"param": "blink.range", "per_rank": 3}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "blink_tempo"
+      ],
+      "effects": [
+        {
+          "param": "blink.range",
+          "per_rank": 3
+        }
+      ]
     },
     {
       "id": "bl_speed",
       "name": "Afterglow",
       "description": "After Blink, Speed I for 3s per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["blink_tempo"],
-      "effects": [{"on_cast": "speed", "ability": "blink", "seconds": 3, "amplifier": 0}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "blink_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "speed",
+          "ability": "blink",
+          "seconds": 3,
+          "amplifier": 0
+        }
+      ]
     },
     {
       "id": "bl_cap",
       "name": "Endless Warp",
       "description": "Blink reaches 6 blocks further and its cooldown drops 2s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["bl_far", "bl_speed"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "bl_far",
+        "bl_speed"
+      ],
       "level": 30,
-      "cost": 2,
-      "effects": [{"param": "blink.range", "per_rank": 6}, {"param": "blink.cooldown", "per_rank": -2}]
+      "cost": 1,
+      "effects": [
+        {
+          "param": "blink.range",
+          "per_rank": 6
+        },
+        {
+          "param": "blink.cooldown",
+          "per_rank": -2
+        }
+      ]
     }
   ],
   "script": [
@@ -55,8 +102,21 @@
       "spread": 0.4,
       "speed": 0.5
     },
-    {"do": "teleport", "range": "$range"},
-    {"do": "particles", "target": "self", "particle": "reverse_portal", "count": 30, "spread": 0.4},
-    {"do": "sound", "sound": "entity.enderman.teleport", "pitch": 1.2}
+    {
+      "do": "teleport",
+      "range": "$range"
+    },
+    {
+      "do": "particles",
+      "target": "self",
+      "particle": "reverse_portal",
+      "count": 30,
+      "spread": 0.4
+    },
+    {
+      "do": "sound",
+      "sound": "entity.enderman.teleport",
+      "pitch": 1.2
+    }
   ]
 }

@@ -80,7 +80,7 @@
         "zp_reach"
       ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
         {
           "param": "zoom_punch.cost",

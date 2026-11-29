@@ -12,40 +12,86 @@
       "name": "Quick Scary Monsters",
       "description": "Scary Monsters cooldown -3s per rank.",
       "max": 3,
-      "pos": [0, 4],
+      "pos": [
+        0,
+        4
+      ],
       "requires": [],
-      "effects": [{"param": "scary_monsters.cooldown", "per_rank": -3}]
+      "effects": [
+        {
+          "param": "scary_monsters.cooldown",
+          "per_rank": -3
+        }
+      ]
     },
     {
       "id": "monster_hide",
       "name": "Monster Hide",
       "description": "Transforming gives Resistance I for 6s per rank.",
       "max": 2,
-      "pos": [2, 3],
-      "requires": ["scary_monsters_tempo"],
-      "effects": [{"on_cast": "resistance", "ability": "scary_monsters", "seconds": 6, "amplifier": 0}]
+      "pos": [
+        2,
+        3
+      ],
+      "requires": [
+        "scary_monsters_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "resistance",
+          "ability": "scary_monsters",
+          "seconds": 6,
+          "amplifier": 0
+        }
+      ]
     },
     {
       "id": "monster_heal",
       "name": "Hunger",
       "description": "Transforming heals 2 hearts per rank.",
       "max": 2,
-      "pos": [2, 5],
-      "requires": ["scary_monsters_tempo"],
-      "effects": [{"on_cast": "heal", "ability": "scary_monsters", "seconds": 4, "per_rank": 4}]
+      "pos": [
+        2,
+        5
+      ],
+      "requires": [
+        "scary_monsters_tempo"
+      ],
+      "effects": [
+        {
+          "on_cast": "heal",
+          "ability": "scary_monsters",
+          "seconds": 4,
+          "per_rank": 4
+        }
+      ]
     },
     {
       "id": "monster_cap",
       "name": "King of Lizards",
       "description": "Scary Monsters cooldown -8s and gives Strength I for 10s.",
       "max": 1,
-      "pos": [4, 4],
-      "requires": ["monster_hide", "monster_heal"],
+      "pos": [
+        4,
+        4
+      ],
+      "requires": [
+        "monster_hide",
+        "monster_heal"
+      ],
       "level": 30,
-      "cost": 2,
+      "cost": 1,
       "effects": [
-        {"param": "scary_monsters.cooldown", "per_rank": -8},
-        {"on_cast": "strength", "ability": "scary_monsters", "seconds": 10, "amplifier": 0}
+        {
+          "param": "scary_monsters.cooldown",
+          "per_rank": -8
+        },
+        {
+          "on_cast": "strength",
+          "ability": "scary_monsters",
+          "seconds": 10,
+          "amplifier": 0
+        }
       ]
     }
   ]

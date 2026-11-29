@@ -120,7 +120,7 @@
         "deafen"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "damage": 0.2,
@@ -244,7 +244,7 @@
         "ancient_city"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "attribute": "max_health",
@@ -376,7 +376,7 @@
         "soft_steps"
       ],
       "level": 35,
-      "cost": 3,
+      "cost": 1,
       "effects": [
         {
           "potion": "strength",
@@ -393,7 +393,7 @@
       "name": "Unlock: Echolocate",
       "description": "Unlocks the Echolocate ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         0
@@ -408,7 +408,7 @@
       "name": "Unlock: Sculk Grasp",
       "description": "Unlocks the Sculk Grasp ability.",
       "max": 1,
-      "cost": 2,
+      "cost": 1,
       "pos": [
         0,
         8
