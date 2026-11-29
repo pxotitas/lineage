@@ -5,6 +5,8 @@ import arcana.px.enchant.ArcanaEnchant;
 import arcana.px.util.Fx;
 import arcana.px.util.Text;
 import lineage.px.data.Profile;
+import lineage.px.bind.Bind;
+import lineage.px.bind.ExternalBind;
 import lineage.px.data.ClassProgressStore;
 import lineage.px.menu.Icons;
 import lineage.px.origin.Attributes;
@@ -24,12 +26,16 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.bukkit.plugin.Plugin;
 
 public final class Lineage {
     private final JavaPlugin plugin;
     private final Homelands homelands;
     private final Rebirth rebirth;
     private final ClassProgressStore progress;
+    private final Map<String, ExternalBind> externalBinds = new LinkedHashMap<>();
 
     public Lineage(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -55,6 +61,32 @@ public final class Lineage {
             classOf(player).ifPresent(origin -> origin.refresh(player));
         }
         return Classes.all().size();
+    }
+
+    public void registerExternalBind(ExternalBind bind) {
+        externalBinds.put(bind.id(), bind);
+    }
+
+    public void unregisterExternalBinds(Plugin owner) {
+        externalBinds.values().removeIf(bind -> bind.owner().equals(owner));
+    }
+
+    public List<ExternalBind> externalBinds() {
+        return List.copyOf(externalBinds.values());
+    }
+
+    public boolean fireExternalBind(Player player, Bind pressed) {
+        boolean emptyHand = player.getInventory().getItemInMainHand().isEmpty();
+        for (ExternalBind bind : externalBinds.values()) {
+            Bind configured = Bind.parse(Profile.of(player).binds().get(bind.id()), bind.defaultBind());
+            boolean matches = configured == pressed || (emptyHand && configured == Bind.SHIFT_RMB
+                    && bind.emptyHandBind() == pressed && pressed != Bind.SHIFT_RMB);
+            if (matches) {
+                bind.cast(player);
+                return true;
+            }
+        }
+        return false;
     }
 
     public Rebirth rebirth() {

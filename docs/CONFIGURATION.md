@@ -49,7 +49,7 @@ icons:
 
 ## Rebirth Star
 
-`rebirth` configures the item name (MiniMessage), material, whether it can be crafted, and its shaped recipe. Rebirth allows a player to select a different primary lineage; the new lineage starts at level 1 with a fresh skill tree. This is distinct from the special free Herobrine switching flow, which preserves each class's progression.
+`rebirth` configures the item name (MiniMessage), material, whether it can be crafted, and its shaped recipe. If an older `config.yml` does not contain this section or its recipe shape/ingredients, Lineage restores the default recipe (four Ancient Debris around one Nether Star) and saves the completed section. Rebirth allows a player to select a different primary lineage; the new lineage starts at level 1 with a fresh skill tree. This is distinct from the special free Herobrine switching flow, which preserves each class's progression.
 
 ## GeoIP database privacy and licensing
 

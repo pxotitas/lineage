@@ -31,6 +31,11 @@ import java.util.List;
 public final class Rebirth implements Listener {
     private static final NamespacedKey ITEM = new NamespacedKey("lineage", "rebirth");
     private static final NamespacedKey RECIPE = new NamespacedKey("lineage", "rebirth_star");
+    private static final List<String> DEFAULT_SHAPE = List.of(" D ", "DSD", " D ");
+    private static final java.util.Map<String, String> DEFAULT_INGREDIENTS = java.util.Map.of(
+            "D", "ANCIENT_DEBRIS",
+            "S", "NETHER_STAR"
+    );
 
     private final JavaPlugin plugin;
     private final Lineage lineage;
@@ -43,8 +48,39 @@ public final class Rebirth implements Listener {
 
     public void load() {
         ConfigurationSection section = plugin.getConfig().getConfigurationSection("rebirth");
+        boolean configUpdated = false;
         if (section == null) {
             section = plugin.getConfig().createSection("rebirth");
+            section.set("name", "<gradient:#fcd34d:#f97316>Rebirth Star</gradient>");
+            section.set("material", "NETHER_STAR");
+            section.set("craftable", true);
+            configUpdated = true;
+        }
+        ConfigurationSection recipeSection = section.getConfigurationSection("recipe");
+        if (recipeSection == null) {
+            recipeSection = section.createSection("recipe");
+            configUpdated = true;
+        }
+        if (recipeSection.getStringList("shape").isEmpty()) {
+            recipeSection.set("shape", DEFAULT_SHAPE);
+            configUpdated = true;
+        }
+        ConfigurationSection ingredientsSection = recipeSection.getConfigurationSection("ingredients");
+        if (ingredientsSection == null) {
+            ingredientsSection = recipeSection.createSection("ingredients");
+            configUpdated = true;
+        }
+        for (String row : recipeSection.getStringList("shape")) {
+            for (char symbol : row.toCharArray()) {
+                String key = String.valueOf(symbol);
+                if (symbol != ' ' && !ingredientsSection.contains(key) && DEFAULT_INGREDIENTS.containsKey(key)) {
+                    ingredientsSection.set(key, DEFAULT_INGREDIENTS.get(key));
+                    configUpdated = true;
+                }
+            }
+        }
+        if (configUpdated) {
+            plugin.saveConfig();
         }
         Material material = Material.matchMaterial(section.getString("material", "NETHER_STAR"));
         if (material == null || !material.isItem()) {
@@ -68,19 +104,30 @@ public final class Rebirth implements Listener {
         }
         try {
             ShapedRecipe recipe = new ShapedRecipe(RECIPE, template);
-            recipe.shape(section.getStringList("recipe.shape").toArray(String[]::new));
-            ConfigurationSection ingredients = section.getConfigurationSection("recipe.ingredients");
-            if (ingredients == null) {
-                throw new IllegalArgumentException("rebirth.recipe.ingredients is missing");
+            List<String> shape = recipeSection.getStringList("shape");
+            recipe.shape(shape.toArray(String[]::new));
+            for (String row : shape) {
+                for (char symbol : row.toCharArray()) {
+                    if (symbol == ' ') continue;
+                    String key = String.valueOf(symbol);
+                    if (!ingredientsSection.contains(key)) {
+                        throw new IllegalArgumentException("missing ingredient for symbol '" + key + "'");
+                    }
+                }
             }
-            for (String key : ingredients.getKeys(false)) {
-                Material ingredient = Material.matchMaterial(ingredients.getString(key, ""));
-                if (key.length() != 1 || ingredient == null) {
+            for (String key : ingredientsSection.getKeys(false)) {
+                Material ingredient = Material.matchMaterial(ingredientsSection.getString(key, ""));
+                if (key.length() != 1 || ingredient == null || !ingredient.isItem()) {
                     throw new IllegalArgumentException("bad ingredient '" + key + "'");
                 }
                 recipe.setIngredient(key.charAt(0), ingredient);
             }
-            plugin.getServer().addRecipe(recipe);
+            if (!plugin.getServer().addRecipe(recipe)) {
+                plugin.getLogger().warning("The Rebirth Star recipe could not be registered (key already in use: " + RECIPE + ").");
+                return;
+            }
+            plugin.getServer().getOnlinePlayers().forEach(player -> player.discoverRecipe(RECIPE));
+            plugin.getLogger().info("Registered the Rebirth Star crafting recipe.");
         } catch (RuntimeException exception) {
             plugin.getLogger().warning("The Rebirth Star recipe is invalid (" + exception.getMessage() + "), it won't be craftable.");
         }

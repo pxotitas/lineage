@@ -71,20 +71,19 @@ public final class BindListener implements Listener {
 
     private boolean fire(Player player, Bind bind) {
         OriginClass origin = lineage.classOf(player).orElse(null);
-        if (origin == null) {
-            return false;
+        if (origin != null) {
+            AbilityDef chosen = find(player, origin, bind, false);
+            // Shift + right click in the air with both hands empty sends nothing to the server,
+            // so those abilities answer to their empty-hand bind (Shift + F by default) as well.
+            if (chosen == null && player.getInventory().getItemInMainHand().isEmpty()) {
+                chosen = find(player, origin, bind, true);
+            }
+            if (chosen != null) {
+                origin.trigger(player, chosen);
+                return true;
+            }
         }
-        AbilityDef chosen = find(player, origin, bind, false);
-        // Shift + right click in the air with both hands empty sends nothing to the server,
-        // so those abilities answer to their empty-hand bind (Shift + F by default) as well.
-        if (chosen == null && player.getInventory().getItemInMainHand().isEmpty()) {
-            chosen = find(player, origin, bind, true);
-        }
-        if (chosen == null) {
-            return false;
-        }
-        origin.trigger(player, chosen);
-        return true;
+        return lineage.fireExternalBind(player, bind);
     }
 
     private static AbilityDef find(Player player, OriginClass origin, Bind bind, boolean emptyHand) {
