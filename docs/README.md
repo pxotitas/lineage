@@ -9,9 +9,10 @@ This documentation describes the current `main` implementation. It is organized 
 3. [Player commands](COMMANDS.md)
 4. [Configuration](CONFIGURATION.md)
 5. [Progression and class switching](PROGRESSION.md)
-6. [Content JSON reference](JSON_REFERENCE.md)
-7. [Localization and first-join language selection](LOCALIZATION.md)
-8. [Secret Herobrine lineage](HEROBRINE.md)
+6. [Lineage catalogue](CLASSES.md) — all 32 primary lineages.
+7. [Content JSON reference](JSON_REFERENCE.md)
+8. [Localization and first-join language selection](LOCALIZATION.md)
+9. [Secret Herobrine lineage](HEROBRINE.md)
 
 ## Project boundaries
 
