@@ -5,6 +5,7 @@ import arcana.px.menu.Items;
 import arcana.px.menu.Menu;
 import arcana.px.util.Text;
 import lineage.px.Lineage;
+import lineage.px.LineagePlugin;
 import lineage.px.locale.LocaleText;
 import lineage.px.bind.Binds;
 import lineage.px.data.Profile;
@@ -57,11 +58,16 @@ public final class ProfileMenu extends Menu {
                 List.of(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.binds_description", "Choose which key casts each ability.")), Component.empty(),
                         Text.plain(LocaleText.text(lineage, viewer, "gui.profile.click_open", "Click to open"), NamedTextColor.YELLOW))),
                 event -> new BindMenu(lineage, origin, viewer).open(viewer));
-        set(40, Items.of(Material.COMPASS, Text.plain(LocaleText.text(lineage, viewer, "gui.profile.change_lineage", "Change lineage"), NamedTextColor.LIGHT_PURPLE),
-                List.of(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.change_lineage_description",
-                        "Switch lineages. Switching to or from Herobrine preserves progress and costs no Rebirth Star.")),
-                        Text.plain(LocaleText.text(lineage, viewer, "gui.profile.click_open", "Click to open"), NamedTextColor.YELLOW))),
-                event -> new ClassSelectMenu(lineage, viewer, true).open(viewer));
+
+        // Class switching is a post-Herobrine reward feature, not a standard profile action.
+        if (((LineagePlugin) lineage.plugin()).isHerobrineClassUnlocked(viewer)) {
+            set(40, Items.of(Material.COMPASS, Text.plain(LocaleText.text(lineage, viewer, "gui.profile.change_lineage", "Change lineage"), NamedTextColor.LIGHT_PURPLE),
+                    List.of(Text.gray(LocaleText.text(lineage, viewer, "gui.profile.change_lineage_description",
+                            "Switch lineages. Switching to or from Herobrine preserves progress and costs no Rebirth Star.")),
+                            Text.plain(LocaleText.text(lineage, viewer, "gui.profile.click_open", "Click to open"), NamedTextColor.YELLOW))),
+                    event -> new ClassSelectMenu(lineage, viewer, true).open(viewer));
+        }
+
         var abilities = origin.abilities();
         for (int i = 0; i < abilities.size() && i < ABILITY_SLOTS.length; i++) {
             var ability = abilities.get(i);

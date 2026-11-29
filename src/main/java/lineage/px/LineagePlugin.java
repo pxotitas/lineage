@@ -5,6 +5,7 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lineage.px.command.ClassCommand;
 import lineage.px.data.Profile;
 import lineage.px.bind.BindListener;
+import lineage.px.bind.ExternalBind;
 import lineage.px.bind.CooldownHud;
 import lineage.px.effect.EffectListener;
 import lineage.px.listener.AffinityListener;
@@ -69,6 +70,15 @@ public final class LineagePlugin extends JavaPlugin {
         lineage.homelands().precompute();
     }
 
+
+    public void registerExternalBind(ExternalBind bind) {
+        if (lineage == null) throw new IllegalStateException("Lineage is not enabled.");
+        lineage.registerExternalBind(bind);
+    }
+
+    public void unregisterExternalBinds(org.bukkit.plugin.Plugin owner) {
+        if (lineage != null) lineage.unregisterExternalBinds(owner);
+    }
 
     public LanguageService language() {
         return language;

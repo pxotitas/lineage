@@ -6,6 +6,7 @@ import arcana.px.util.Text;
 import lineage.px.Lineage;
 import lineage.px.locale.LocaleText;
 import lineage.px.bind.Bind;
+import lineage.px.bind.ExternalBind;
 import lineage.px.bind.Binds;
 import lineage.px.content.AbilityDef;
 import lineage.px.data.Profile;
@@ -22,6 +23,7 @@ import java.util.List;
 
 public final class BindMenu extends Menu {
     private static final int[] SLOTS = {10, 11, 12, 13, 14, 15, 16};
+    private static final int[] EXTERNAL_SLOTS = {17, 18, 19, 20, 21, 22, 23};
     private static final List<String> HUD_MODES = List.of("hud", "cast", "off");
     private final Lineage lineage;
     private final OriginClass origin;
@@ -62,6 +64,28 @@ public final class BindMenu extends Menu {
             set(SLOTS[i], Items.of(locked ? Material.GRAY_DYE : Material.BLAZE_POWDER,
                     Text.plain(LocaleText.abilityName(lineage, viewer, origin, ability), locked ? NamedTextColor.DARK_GRAY : NamedTextColor.GOLD), lore), event -> {
                 Binds.set(viewer, ability, event.getClick() == ClickType.RIGHT ? ability.bind() : bind.next());
+                viewer.playSound(viewer, Sound.UI_BUTTON_CLICK, 0.6f, 1.4f);
+                redraw();
+            });
+        }
+        List<ExternalBind> externalBinds = lineage.externalBinds();
+        for (int i = 0; i < externalBinds.size() && i < EXTERNAL_SLOTS.length; i++) {
+            ExternalBind external = externalBinds.get(i);
+            Bind bind = Bind.parse(profile.binds().get(external.id()), external.defaultBind());
+            List<Component> lore = new ArrayList<>(external.description(viewer));
+            lore.add(Component.empty());
+            lore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.bind.bind", "Bind: {bind}",
+                    java.util.Map.of("bind", bind.label())), NamedTextColor.YELLOW));
+            if (bind == Bind.SHIFT_RMB) {
+                lore.add(Text.gray(LocaleText.text(lineage, viewer, "gui.bind.empty_hand", "With both hands empty: {bind}",
+                        java.util.Map.of("bind", external.emptyHandBind().label()))));
+            }
+            lore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.bind.next", "Left click: next bind"), NamedTextColor.WHITE));
+            lore.add(Text.plain(LocaleText.text(lineage, viewer, "gui.bind.default", "Right click: default ({bind})",
+                    java.util.Map.of("bind", external.defaultBind().label())), NamedTextColor.WHITE));
+            set(EXTERNAL_SLOTS[i], Items.of(Material.BLAZE_POWDER, external.name(viewer), lore), event -> {
+                Bind selected = event.getClick() == ClickType.RIGHT ? external.defaultBind() : bind.next();
+                profile.bind(external.id(), selected == external.defaultBind() ? null : selected.name());
                 viewer.playSound(viewer, Sound.UI_BUTTON_CLICK, 0.6f, 1.4f);
                 redraw();
             });
