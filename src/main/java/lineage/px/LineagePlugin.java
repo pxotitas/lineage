@@ -10,10 +10,14 @@ import lineage.px.effect.EffectListener;
 import lineage.px.listener.AffinityListener;
 import lineage.px.listener.KitGuard;
 import lineage.px.listener.SessionListener;
+import lineage.px.locale.LanguageService;
 import lineage.px.origin.OriginClass;
 import lineage.px.origins.Classes;
 import lineage.px.world.PlacedOres;
 import org.bukkit.entity.Player;
+import org.bukkit.NamespacedKey;
+import org.bukkit.persistence.PersistentDataType;
+import java.util.Optional;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -21,12 +25,18 @@ import java.util.List;
 
 public final class LineagePlugin extends JavaPlugin {
     private static final int AFFINITY_LEVEL = 15;
+    private Lineage lineage;
+    private LanguageService language;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
-        Lineage lineage = new Lineage(this);
+        getConfig().options().copyDefaults(true);
+        saveConfig();
+        lineage = new Lineage(this);
+        language = new LanguageService(this);
         PluginManager plugins = getServer().getPluginManager();
+        plugins.registerEvents(language, this);
         int count = lineage.reload();
         getLogger().info("Loaded " + count + " lineages.");
         EffectListener effects = new EffectListener(lineage);
@@ -55,12 +65,43 @@ public final class LineagePlugin extends JavaPlugin {
         }, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, () -> getServer().getOnlinePlayers().forEach(hud::show), 10L, 10L);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
-                event -> new ClassCommand(lineage).register(event.registrar()));
+                event -> new ClassCommand(lineage, language).register(event.registrar()));
         lineage.homelands().precompute();
+    }
+
+
+    public LanguageService language() {
+        return language;
+    }
+
+    /** Called by Lineage Bosses after the Herobrine boss reward is awarded. */
+    public boolean unlockHerobrineClass(Player player) {
+        if (Classes.find("herobrine").isEmpty()) return false;
+        player.getPersistentDataContainer().set(
+                new NamespacedKey(this, "herobrine_unlocked"), PersistentDataType.BYTE, (byte) 1);
+        return true;
+    }
+
+    public boolean isHerobrineClassUnlocked(Player player) {
+        return player.getPersistentDataContainer().has(
+                new NamespacedKey(this, "herobrine_unlocked"), PersistentDataType.BYTE);
+    }
+
+    /** Switches primary class while preserving each class's own level, XP, ranks and binds. */
+    public boolean selectClass(Player player, String classId) {
+        if ("herobrine".equals(classId) && !isHerobrineClassUnlocked(player)) return false;
+        Optional<OriginClass> origin = Classes.find(classId);
+        if (origin.isEmpty()) return false;
+        String currentId = Profile.of(player).classId();
+        if (!"herobrine".equals(currentId) && !"herobrine".equals(classId)) return false;
+        if (classId.equals(currentId)) return true;
+        lineage.change(player, origin.get());
+        return true;
     }
 
     @Override
     public void onDisable() {
+        if (language != null) language.close();
         Classes.loaded().forEach(OriginClass::disable);
         Arcana.setLevelBonus((player, enchant) -> 0);
         Arcana.setAffinityProvider(enchant -> List.of());
