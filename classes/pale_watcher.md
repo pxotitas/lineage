@@ -1,4 +1,4 @@
-# Pale Watcher
+# Pale Guardian
 
 A watcher of the pale garden. You see best when the world is dark.
 
