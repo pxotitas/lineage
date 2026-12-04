@@ -127,6 +127,12 @@ def soft_and_wet():
     ])
 
 
+def soft_and_wet_go_beyond():
+    spec = soft_and_wet()
+    spec.name = "stand_soft_and_wet_go_beyond"
+    return spec
+
+
 def the_hand():
     blue, navy, steel = "#5c84b2", "#20314d", "#d2dbe6"
     head = plain(blue, stripes(navy, 3, "east west up"), eyes("#ffffff", 0.5, navy), mouth(navy, 0.8, 3))
@@ -204,4 +210,4 @@ def weather_report():
 
 
 ALL = [the_world, star_platinum, king_crimson, killer_queen, crazy_diamond, d4c, echoes, magicians_red, purple_haze,
-       soft_and_wet, the_hand, stone_free, gold_experience, gold_experience_requiem, c_moon, made_in_heaven, weather_report]
+       soft_and_wet, soft_and_wet_go_beyond, the_hand, stone_free, gold_experience, gold_experience_requiem, c_moon, made_in_heaven, weather_report]

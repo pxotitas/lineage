@@ -54,5 +54,6 @@ class SoftAndWetClass : LineageClass("soft_and_wet") {
 
     companion object {
         const val STAND = "stand_soft_and_wet"
+        const val STAND_BEYOND = "stand_soft_and_wet_go_beyond"
     }
 }

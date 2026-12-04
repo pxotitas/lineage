@@ -1,0 +1,12 @@
+# Opções da The Skindex (minecraftskins.com/skin/<id>/<slug>/), letra = coluna da folha de escolha
+king_crimson: A=20049903/king-crimson--alternate-universe B=24098584/king-crimson C=20535008/king-crimson--jjba- D=19247923/king-crimson--custom-model- E=21839040/king-crimson
+crazy_diamond: A=22864277/crazy-diamond B=19520576/crazy-diamondmiwi C=18549101/crazy-diamond D=14768507/crazy-diamond-bear E=23493938/crazy-diamond---jojo-4--diamond-is-unbreakable
+d4c: A=21233078/d4c B=21232959/d4c C=23921370/d4c D=20904227/d4c E=14720976/d4c-bear
+magicians_red: A=22201374/magicians-red--jojos-bizarre-adventure---stardust-crusaders- B=21701325/magicians-red--stardust-crusaders-jjba- C=19717527/magician-s-red D=23416003/magician-red E=14593584/magicians-red---stardust-crusaders
+purple_haze: A=24101919/purple-haze B=23605278/purple-haze C=20939383/purple-haze-feedback D=20378785/purple-haze E=16015730/purple-haze
+soft_and_wet: A=23553486/soft-and-wet--credits-to-funnyinternetman--dugald84- B=22555239/soft-and-wet C=20944400/soft-and-wet D=14951076/better-soft-and-wet E=18661488/kosuke-higashikata
+stone_free: A=22676107/stone-free B=21020954/stone-free C=18641396/stone-free D=17138797/stone-free E=14711689/stone-free---stone-ocean
+gold_experience: A=20310162/gold-experience B=16186761/gold-experience C=14836286/golden-experience-requiem D=14762618/gold-experience E=14594740/golden-experience
+c_moon: A=24298590/c-moon B=23903362/c-moon C=20304445/c-moon D=17698793/cmoon E=22891799/c-moon
+made_in_heaven: A=23977850/made-in-heaven B=23921402/made-in-heaven C=21755501/made-in-heaven D=21238357/made-in-heaven E=21147875/made-in-heaven
+weather_report: A=24101979/weather-report B=21977019/weather-report C=18636327/weather-report D=15527422/weather-report- E=13396877/weather-report--stand-
