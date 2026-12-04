@@ -1,7 +1,9 @@
 package lineage.px.classes
 
+import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.hamon.HamonClass
 import lineage.px.classes.magicians_red.MagiciansRedClass
+import lineage.px.classes.november_rain.NovemberRainClass
 import lineage.px.classes.training.TrainingClass
 import lineage.px.core.lineage.LineageClass
 
@@ -11,5 +13,7 @@ object Roster {
         TrainingClass(),
         HamonClass(),
         MagiciansRedClass(),
+        EchoesClass(),
+        NovemberRainClass(),
     )
 }

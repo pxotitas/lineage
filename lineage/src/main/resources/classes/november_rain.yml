@@ -1,0 +1,53 @@
+# November Rain (Jodio Joestar). Rain that only crushes what he chooses. Stronger in real rain, Weakness in the Nether.
+abilities:
+  heavy_drop: { cooldown: 3.0, range: 14, damage: 4.0, slow: 0.3, slow-duration: 1.0, heavy: 1.0 }
+  heavy_rain: { cooldown: 12.0, range: 12, radius: 3, duration: 4, damage: 1.5, slow: 0.5 }
+  side_rain: { cooldown: 10.0, range: 10, damage: 3.0, knockback: 1.6 }
+  umbrella: { cooldown: 14.0, radius: 4, duration: 5 }
+  november_storm: { cooldown: 100.0, radius: 10, duration: 6, damage: 2.0, slow: 0.4, flow: 0.3 }
+
+stats: [{ stat: max-health, add: 1 }]
+
+tree:
+  branches: [weight, rain, mechanism]
+  branch-icons: { weight: ANVIL, rain: WATER_BUCKET, mechanism: COMPARATOR }
+  nodes:
+    drop_damage: { branch: weight, tier: 1, column: 2, max: 3, icon: WATER_BUCKET, name: { en-US: "Heavier Drops", pt-BR: "Gotas Mais Pesadas", es-ES: "Gotas Más Pesadas" }, modifiers: [{ ability: heavy_drop, param: damage, add: 0.6 }] }
+    drop_slow: { branch: weight, tier: 1, column: 4, max: 2, icon: COBWEB, name: { en-US: "Soaked", pt-BR: "Encharcado", es-ES: "Empapado" }, modifiers: [{ ability: heavy_drop, param: slow, add: 0.1 }] }
+    drop_range: { branch: weight, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Cloud", pt-BR: "Nuvem Distante", es-ES: "Nube Lejana" }, modifiers: [{ ability: heavy_drop, param: range, add: 3 }] }
+    drop_cooldown: { branch: weight, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Steady Drizzle", pt-BR: "Garoa Constante", es-ES: "Llovizna Constante" }, modifiers: [{ ability: heavy_drop, param: cooldown, add: -0.4 }] }
+    rain_damage: { branch: weight, tier: 2, column: 3, max: 2, icon: IRON_INGOT, name: { en-US: "Crushing Shower", pt-BR: "Chuvarada Esmagadora", es-ES: "Chaparrón Aplastante" }, modifiers: [{ ability: heavy_rain, param: damage, add: 0.4 }] }
+    rain_slow: { branch: weight, tier: 2, column: 5, max: 2, icon: SOUL_SAND, name: { en-US: "Mud", pt-BR: "Lama", es-ES: "Barro" }, modifiers: [{ ability: heavy_rain, param: slow, add: 0.1 }] }
+    storm_damage: { branch: weight, tier: 2, column: 7, max: 2, icon: TRIDENT, name: { en-US: "Storm Weight", pt-BR: "Peso da Tempestade", es-ES: "Peso de la Tormenta" }, modifiers: [{ ability: november_storm, param: damage, add: 0.5 }] }
+    drop_damage_2: { branch: weight, tier: 3, column: 2, max: 2, requires: [drop_damage], icon: HEAVY_CORE, name: { en-US: "Every Drop a Bullet", pt-BR: "Cada Gota uma Bala", es-ES: "Cada Gota una Bala" }, modifiers: [{ ability: heavy_drop, param: damage, add: 0.6 }] }
+    drop_slow_time: { branch: weight, tier: 3, column: 4, max: 2, icon: SLIME_BALL, name: { en-US: "Clinging Water", pt-BR: "Água Grudenta", es-ES: "Agua Pegajosa" }, modifiers: [{ ability: heavy_drop, param: slow-duration, add: 0.5 }] }
+    storm_slow: { branch: weight, tier: 3, column: 6, max: 2, icon: ICE, name: { en-US: "Flooded Streets", pt-BR: "Ruas Alagadas", es-ES: "Calles Inundadas" }, modifiers: [{ ability: november_storm, param: slow, add: 0.1 }] }
+    armor: { branch: weight, tier: 4, column: 3, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Raincoat", pt-BR: "Capa de Chuva", es-ES: "Impermeable" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity: { branch: weight, tier: 4, column: 5, max: 2, icon: OBSIDIAN, name: { en-US: "Cold Nerves", pt-BR: "Nervos Frios", es-ES: "Nervios Fríos" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    crushing_drops: { branch: weight, tier: 5, column: 4, group: keystone, cost: 3, icon: ANVIL, name: { en-US: "Crushing Drops", pt-BR: "Gotas Esmagadoras", es-ES: "Gotas Aplastantes" } }
+    rain_radius: { branch: rain, tier: 1, column: 2, max: 3, icon: BLUE_ICE, name: { en-US: "Wide Cloud", pt-BR: "Nuvem Larga", es-ES: "Nube Ancha" }, modifiers: [{ ability: heavy_rain, param: radius, add: 0.5 }] }
+    rain_duration: { branch: rain, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Long Shower", pt-BR: "Chuva Longa", es-ES: "Lluvia Larga" }, modifiers: [{ ability: heavy_rain, param: duration, add: 1 }] }
+    rain_range: { branch: rain, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Distant Shower", pt-BR: "Chuva Distante", es-ES: "Lluvia Lejana" }, modifiers: [{ ability: heavy_rain, param: range, add: 3 }] }
+    rain_cooldown: { branch: rain, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Forecast", pt-BR: "Previsão do Tempo", es-ES: "Pronóstico" }, modifiers: [{ ability: heavy_rain, param: cooldown, add: -1.5 }] }
+    storm_radius: { branch: rain, tier: 2, column: 3, max: 2, icon: PRISMARINE, name: { en-US: "Wide Storm", pt-BR: "Tempestade Ampla", es-ES: "Tormenta Amplia" }, modifiers: [{ ability: november_storm, param: radius, add: 2 }] }
+    storm_duration: { branch: rain, tier: 2, column: 5, max: 2, icon: CONDUIT, name: { en-US: "Endless Storm", pt-BR: "Tempestade sem Fim", es-ES: "Tormenta sin Fin" }, modifiers: [{ ability: november_storm, param: duration, add: 1 }] }
+    storm_cooldown: { branch: rain, tier: 2, column: 7, max: 2, icon: LIGHTNING_ROD, name: { en-US: "Stormy Season", pt-BR: "Estação das Chuvas", es-ES: "Temporada de Lluvias" }, modifiers: [{ ability: november_storm, param: cooldown, add: -10 }] }
+    rain_damage_2: { branch: rain, tier: 3, column: 2, max: 2, requires: [rain_damage], icon: PRISMARINE_SHARD, name: { en-US: "Downpour", pt-BR: "Temporal", es-ES: "Aguacero" }, modifiers: [{ ability: heavy_rain, param: damage, add: 0.4 }] }
+    storm_flow: { branch: rain, tier: 3, column: 4, max: 2, icon: WATER_BUCKET, name: { en-US: "Flash Flood", pt-BR: "Enxurrada", es-ES: "Riada" }, modifiers: [{ ability: november_storm, param: flow, add: 0.1 }] }
+    health: { branch: rain, tier: 3, column: 6, max: 2, icon: APPLE, name: { en-US: "Rain Child", pt-BR: "Filho da Chuva", es-ES: "Hijo de la Lluvia" }, modifiers: [{ stat: max-health, add: 1 }] }
+    speed: { branch: rain, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Wet Streets", pt-BR: "Ruas Molhadas", es-ES: "Calles Mojadas" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: rain, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Rainy Days", pt-BR: "Dias de Chuva", es-ES: "Días de Lluvia" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    storm_follows: { branch: rain, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "November Rain", pt-BR: "November Rain", es-ES: "November Rain" } }
+    side_damage: { branch: mechanism, tier: 1, column: 2, max: 3, icon: FISHING_ROD, name: { en-US: "Sideways Torrent", pt-BR: "Torrente de Lado", es-ES: "Torrente de Lado" }, modifiers: [{ ability: side_rain, param: damage, add: 0.6 }] }
+    side_knockback: { branch: mechanism, tier: 1, column: 4, max: 2, icon: PISTON, name: { en-US: "Strong Current", pt-BR: "Correnteza Forte", es-ES: "Corriente Fuerte" }, modifiers: [{ ability: side_rain, param: knockback, add: 0.3 }] }
+    side_range: { branch: mechanism, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Long Torrent", pt-BR: "Torrente Longo", es-ES: "Torrente Largo" }, modifiers: [{ ability: side_rain, param: range, add: 2 }] }
+    side_cooldown: { branch: mechanism, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Tilted Cloud", pt-BR: "Nuvem Inclinada", es-ES: "Nube Inclinada" }, modifiers: [{ ability: side_rain, param: cooldown, add: -1.5 }] }
+    umbrella_radius: { branch: mechanism, tier: 2, column: 3, max: 2, icon: BLUE_CARPET, name: { en-US: "Big Umbrella", pt-BR: "Guarda-chuva Grande", es-ES: "Paraguas Grande" }, modifiers: [{ ability: umbrella, param: radius, add: 1 }] }
+    umbrella_duration: { branch: mechanism, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Long Umbrella", pt-BR: "Guarda-chuva Longo", es-ES: "Paraguas Largo" }, modifiers: [{ ability: umbrella, param: duration, add: 1.5 }] }
+    umbrella_cooldown: { branch: mechanism, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Always Prepared", pt-BR: "Sempre Prevenido", es-ES: "Siempre Preparado" }, modifiers: [{ ability: umbrella, param: cooldown, add: -2 }] }
+    explain: { branch: mechanism, tier: 3, column: 2, max: 2, icon: BOOK, name: { en-US: "Let Me Explain", pt-BR: "Deixa Eu Explicar", es-ES: "Déjame Explicar" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    knockback: { branch: mechanism, tier: 3, column: 4, max: 2, icon: ANVIL, name: { en-US: "Weighed Down", pt-BR: "Bem Pesado", es-ES: "Bien Pesado" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    attack_speed: { branch: mechanism, tier: 3, column: 6, max: 2, icon: GOLDEN_AXE, name: { en-US: "Gang Habits", pt-BR: "Hábitos de Gangue", es-ES: "Hábitos de Pandilla" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    armor_2: { branch: mechanism, tier: 4, column: 3, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Street Smart", pt-BR: "Malandragem", es-ES: "Astucia Callejera" }, modifiers: [{ stat: armor, add: 1 }] }
+    health_2: { branch: mechanism, tier: 4, column: 5, max: 2, icon: GOLDEN_APPLE, name: { en-US: "JOJOLands", pt-BR: "JOJOLands", es-ES: "JOJOLands" }, modifiers: [{ stat: max-health, add: 1 }] }
+    mechanism: { branch: mechanism, tier: 5, column: 4, group: keystone, cost: 3, icon: COMPARATOR, name: { en-US: "The Mechanism", pt-BR: "O Mecanismo", es-ES: "El Mecanismo" } }

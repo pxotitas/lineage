@@ -110,6 +110,62 @@ classes:
     tree:
       branches:
         basics: "Basics"
+  echoes:
+    name: "Echoes (Koichi)"
+    summary: "<gray>A Stand that grows: sounds, sound traps, then crushing weight."
+    abilities:
+      switch_act:
+        name: "Switch Act"
+      sound_stick:
+        name: "Sound Sticker"
+      echo:
+        name: "Echo"
+      whisper:
+        name: "Whisper"
+      boing:
+        name: "BOING"
+      sizzle:
+        name: "SIZZLE"
+      whoosh:
+        name: "WHOOSH"
+      shit_rush:
+        name: "S-H-I-T Rush"
+      three_freeze:
+        name: "3 FREEZE"
+      sink:
+        name: "Sink"
+      sonar:
+        name: "Sonar"
+      freeze_field:
+        name: "Act 3 FREEZE"
+    shout:
+      rush: "<green><bold>S-H-I-T! S-H-I-T!"
+      freeze: "<green><bold>3 FREEZE!"
+      freeze-field: "<green><bold>ACT 3 FREEZE!"
+      boing: "<green>BOING BOING!"
+      sizzle: "<gold>SIZZLE!"
+      whoosh: "<aqua>WHOOSH!"
+      kill: "<green>Reliable guy, isn't he?"
+    hud: "<green>Act <white><act>"
+    act: "<green>Echoes Act <white><act>"
+    one-act: "<red>You only have Act 1 so far."
+    sonar: "<green>Sonar: <white><count></white> heartbeats nearby."
+    tree:
+      branches:
+        act_one: "Act 1"
+        act_two: "Act 2"
+        act_three: "Act 3"
+      nodes:
+        act_2:
+          description: "Unlocks Echoes Act 2: sound words you write on the ground."
+        act_3:
+          description: "Unlocks Echoes Act 3: the S-H-I-T rush, 3 FREEZE and Sink."
+        loud_heart:
+          description: "Sound Sticker also silences the target."
+        reliable_koichi:
+          description: "Allies who step on your sound words are healed instead."
+        act_four:
+          description: "Switching Acts has no cooldown."
   hamon:
     name: "Hamon"
     summary: "<gray>Breathe sunlight. Bane of the undead and of vampires."
@@ -181,6 +237,35 @@ classes:
           description: "Glowing targets (like the ones the Life Detector found) take extra damage from you."
         special_count:
           description: "The Special throws one more ankh."
+  november_rain:
+    name: "November Rain (Jodio)"
+    summary: "<gray>Rain that crushes only what Jodio chooses. Allies stay dry."
+    abilities:
+      heavy_drop:
+        name: "Heavy Drop"
+      heavy_rain:
+        name: "Heavy Rain"
+      side_rain:
+        name: "Sideways Rain"
+      umbrella:
+        name: "Umbrella"
+      november_storm:
+        name: "November Storm"
+    shout:
+      storm: "<blue><bold>November Rain."
+      kill: "<blue>There's a mechanism to everything."
+    tree:
+      branches:
+        weight: "Weight"
+        rain: "Rain"
+        mechanism: "Mechanism"
+      nodes:
+        crushing_drops:
+          description: "Heavy Drop also makes the target heavy for a moment: no jumping, pulled to the ground."
+        storm_follows:
+          description: "November Storm follows you instead of staying where you cast it."
+        mechanism:
+          description: "Heavy Rain can be placed twice before its cooldown starts."
 params:
   cooldown: "cooldown (s)"
   damage: "damage"
@@ -200,6 +285,10 @@ params:
   silence: "silence (s)"
   count: "count"
   level: "level"
+  hits: "hits"
+  lifetime: "lifetime (s)"
+  ally-heal: "ally heal"
+  launch: "launch"
   breath: "breath"
   breath-regen: "breath regen"
   slayer: "undead damage"
@@ -216,3 +305,6 @@ params:
   cross-length: "cross length"
   cross-damage: "cross damage"
   homing: "homing"
+  slow-duration: "slow (s)"
+  heavy: "heavy (s)"
+  flow: "flood push"
