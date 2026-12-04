@@ -1,0 +1,54 @@
+# C-Moon (Enrico Pucci). Turns gravity inside out. Reaching level 40 and standing above y 200 on a new moon night unlocks Made in Heaven.
+abilities:
+  passive: { fall: 0.5, fist: 2.0, explosion: 1.3, unlock-level: 40, unlock-height: 200 }
+  gravity_inversion: { cooldown: 8.0, reach: 3.5, damage: 4.0, float: 1.2, lift: 0.55, slam: 1.4, inside-out: 3.0 }
+  gravity_field: { cooldown: 15.0, radius: 7, duration: 4, pull: 0.35, deflect: 1.0, damage: 0.0 }
+  wall_walk: { cooldown: 18.0, duration: 6, climb: 0.32 }
+  repulsion: { cooldown: 12.0, radius: 5, push: 1.6, damage: 3.0 }
+  center_of_gravity: { cooldown: 100.0, radius: 20, duration: 6, pull: 0.6, impact: 2.5, impact-cooldown: 1.0 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [inversion, gravity, moon]
+  branch-icons: { inversion: END_ROD, gravity: HEAVY_CORE, moon: ENDER_EYE }
+  nodes:
+    inv_damage: { branch: inversion, tier: 1, column: 2, max: 3, icon: END_ROD, name: { en-US: "Heavy Punch", pt-BR: "Soco Pesado", es-ES: "Golpe Pesado" }, modifiers: [{ ability: gravity_inversion, param: damage, add: 0.8 }] }
+    inv_float: { branch: inversion, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Long Fall", pt-BR: "Queda Longa", es-ES: "Caída Larga" }, modifiers: [{ ability: gravity_inversion, param: float, add: 0.3 }] }
+    inv_reach: { branch: inversion, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Reach", pt-BR: "Alcance Longo", es-ES: "Alcance Largo" }, modifiers: [{ ability: gravity_inversion, param: reach, add: 0.5 }] }
+    inv_cooldown: { branch: inversion, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Quick Inversion", pt-BR: "Inversão Rápida", es-ES: "Inversión Rápida" }, modifiers: [{ ability: gravity_inversion, param: cooldown, add: -1 }] }
+    inv_slam: { branch: inversion, tier: 2, column: 3, max: 2, icon: ANVIL, name: { en-US: "Hard Landing", pt-BR: "Aterrissagem Dura", es-ES: "Aterrizaje Duro" }, modifiers: [{ ability: gravity_inversion, param: slam, add: 0.3 }] }
+    inv_inside: { branch: inversion, tier: 2, column: 5, max: 2, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Inside Out", pt-BR: "Do Avesso", es-ES: "Del Revés" }, modifiers: [{ ability: gravity_inversion, param: inside-out, add: 1.0 }] }
+    fist: { branch: inversion, tier: 2, column: 7, max: 2, icon: IRON_INGOT, name: { en-US: "Empty Hand", pt-BR: "Mão Vazia", es-ES: "Mano Vacía" }, modifiers: [{ ability: passive, param: fist, add: 0.5 }] }
+    inv_damage_2: { branch: inversion, tier: 3, column: 2, max: 2, requires: [inv_damage], icon: NETHERITE_SCRAP, name: { en-US: "Pucci's Resolve", pt-BR: "Determinação do Pucci", es-ES: "Determinación de Pucci" }, modifiers: [{ ability: gravity_inversion, param: damage, add: 0.8 }] }
+    inv_lift: { branch: inversion, tier: 3, column: 4, max: 2, icon: PHANTOM_MEMBRANE, name: { en-US: "Skyward", pt-BR: "Rumo ao Céu", es-ES: "Hacia el Cielo" }, modifiers: [{ ability: gravity_inversion, param: lift, add: 0.1 }] }
+    fist_2: { branch: inversion, tier: 3, column: 6, max: 2, requires: [fist], icon: GOLD_INGOT, name: { en-US: "Heavy Hand", pt-BR: "Mão Pesada", es-ES: "Mano Pesada" }, modifiers: [{ ability: passive, param: fist, add: 0.5 }] }
+    priest_robe: { branch: inversion, tier: 4, column: 3, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Priest's Robe", pt-BR: "Batina", es-ES: "Sotana" }, modifiers: [{ stat: armor, add: 1 }] }
+    faith: { branch: inversion, tier: 4, column: 5, max: 2, icon: TOTEM_OF_UNDYING, name: { en-US: "Faith", pt-BR: "Fé", es-ES: "Fe" }, modifiers: [{ stat: max-health, add: 1 }] }
+    upside_down: { branch: inversion, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Upside Down", pt-BR: "De Cabeça Pra Baixo", es-ES: "De Cabeza" }, modifiers: [{ ability: gravity_inversion, param: cooldown, add: 2 }] }
+    field_radius: { branch: gravity, tier: 1, column: 2, max: 3, icon: HEAVY_CORE, name: { en-US: "Wide Field", pt-BR: "Campo Amplo", es-ES: "Campo Amplio" }, modifiers: [{ ability: gravity_field, param: radius, add: 1 }] }
+    field_pull: { branch: gravity, tier: 1, column: 4, max: 2, icon: LEAD, name: { en-US: "Strong Pull", pt-BR: "Puxão Forte", es-ES: "Tirón Fuerte" }, modifiers: [{ ability: gravity_field, param: pull, add: 0.08 }] }
+    field_duration: { branch: gravity, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Longer Field", pt-BR: "Campo Mais Longo", es-ES: "Campo Más Largo" }, modifiers: [{ ability: gravity_field, param: duration, add: 1 }] }
+    field_cooldown: { branch: gravity, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Quick Field", pt-BR: "Campo Rápido", es-ES: "Campo Rápido" }, modifiers: [{ ability: gravity_field, param: cooldown, add: -1.5 }] }
+    rep_push: { branch: gravity, tier: 2, column: 3, max: 2, icon: PISTON, name: { en-US: "Repel", pt-BR: "Repelir", es-ES: "Repeler" }, modifiers: [{ ability: repulsion, param: push, add: 0.3 }] }
+    rep_damage: { branch: gravity, tier: 2, column: 5, max: 2, icon: TNT, name: { en-US: "Shockwave", pt-BR: "Onda de Choque", es-ES: "Onda Expansiva" }, modifiers: [{ ability: repulsion, param: damage, add: 1.0 }] }
+    rep_cooldown: { branch: gravity, tier: 2, column: 7, max: 2, icon: STICKY_PISTON, name: { en-US: "Quick Repulsion", pt-BR: "Repulsão Rápida", es-ES: "Repulsión Rápida" }, modifiers: [{ ability: repulsion, param: cooldown, add: -1.5 }] }
+    field_radius_2: { branch: gravity, tier: 3, column: 2, max: 2, requires: [field_radius], icon: LODESTONE, name: { en-US: "Gravity Well", pt-BR: "Poço Gravitacional", es-ES: "Pozo Gravitatorio" }, modifiers: [{ ability: gravity_field, param: radius, add: 1 }] }
+    cog_duration: { branch: gravity, tier: 3, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Pull", pt-BR: "Atração Mais Longa", es-ES: "Atracción Más Larga" }, modifiers: [{ ability: center_of_gravity, param: duration, add: 1 }] }
+    cog_impact: { branch: gravity, tier: 3, column: 6, max: 2, icon: IRON_BLOCK, name: { en-US: "Heavier Fall", pt-BR: "Queda Mais Pesada", es-ES: "Caída Más Pesada" }, modifiers: [{ ability: center_of_gravity, param: impact, add: 0.5 }] }
+    cog_cooldown: { branch: gravity, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Orbit", pt-BR: "Órbita", es-ES: "Órbita" }, modifiers: [{ ability: center_of_gravity, param: cooldown, add: -10 }] }
+    anchor: { branch: gravity, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Anchor Point", pt-BR: "Ponto de Âncora", es-ES: "Punto de Anclaje" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    event_horizon: { branch: gravity, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Event Horizon", pt-BR: "Horizonte de Eventos", es-ES: "Horizonte de Sucesos" }, modifiers: [{ ability: gravity_field, param: damage, add: 1.0 }] }
+    walk_duration: { branch: moon, tier: 1, column: 2, max: 3, icon: ENDER_EYE, name: { en-US: "Long Walk", pt-BR: "Caminhada Longa", es-ES: "Caminata Larga" }, modifiers: [{ ability: wall_walk, param: duration, add: 1 }] }
+    walk_climb: { branch: moon, tier: 1, column: 4, max: 2, icon: LADDER, name: { en-US: "Moonwalk", pt-BR: "Moonwalk", es-ES: "Moonwalk" }, modifiers: [{ ability: wall_walk, param: climb, add: 0.05 }] }
+    walk_cooldown: { branch: moon, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Quick Walk", pt-BR: "Caminhada Rápida", es-ES: "Caminata Rápida" }, modifiers: [{ ability: wall_walk, param: cooldown, add: -2 }] }
+    feather_fall: { branch: moon, tier: 2, column: 1, max: 2, icon: FEATHER, name: { en-US: "Feather Fall", pt-BR: "Queda Leve", es-ES: "Caída Ligera" }, modifiers: [{ ability: passive, param: fall, add: -0.1 }] }
+    low_gravity: { branch: moon, tier: 2, column: 3, max: 2, icon: SUGAR, name: { en-US: "Low Gravity", pt-BR: "Gravidade Baixa", es-ES: "Gravedad Baja" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    dense: { branch: moon, tier: 2, column: 5, max: 2, icon: APPLE, name: { en-US: "Dense", pt-BR: "Denso", es-ES: "Denso" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tide_lock: { branch: moon, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Tidal Lock", pt-BR: "Rotação Sincronizada", es-ES: "Rotación Sincrónica" }, modifiers: [{ stat: cooldown-reduction, add: 0.03 }] }
+    walk_duration_2: { branch: moon, tier: 3, column: 2, max: 2, requires: [walk_duration], icon: END_STONE, name: { en-US: "Upside Down World", pt-BR: "Mundo Invertido", es-ES: "Mundo Invertido" }, modifiers: [{ ability: wall_walk, param: duration, add: 1 }] }
+    feather_fall_2: { branch: moon, tier: 3, column: 4, max: 2, requires: [feather_fall], icon: PHANTOM_MEMBRANE, name: { en-US: "Weightless", pt-BR: "Sem Peso", es-ES: "Sin Peso" }, modifiers: [{ ability: passive, param: fall, add: -0.15 }] }
+    blast_guard: { branch: moon, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Blast Guard", pt-BR: "Proteção Contra Explosões", es-ES: "Protección Contra Explosiones" }, modifiers: [{ ability: passive, param: explosion, add: -0.1 }] }
+    stubborn: { branch: moon, tier: 4, column: 3, max: 2, icon: CRYING_OBSIDIAN, name: { en-US: "Stubborn", pt-BR: "Teimoso", es-ES: "Terco" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    green_baby: { branch: moon, tier: 4, column: 5, max: 2, icon: LIME_DYE, name: { en-US: "Green Baby", pt-BR: "Green Baby", es-ES: "Green Baby" }, modifiers: [{ stat: cooldown-reduction, add: 0.03 }] }
+    new_moon: { branch: moon, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "New Moon", pt-BR: "Lua Nova", es-ES: "Luna Nueva" }, modifiers: [{ ability: wall_walk, param: duration, add: 2 }] }

@@ -128,6 +128,36 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  c_moon:
+    name: "C-Moon (Pucci)"
+    summary: "<gray>Pone la gravedad del revés. Domínalo en una noche de luna nueva y evoluciona."
+    abilities:
+      gravity_inversion:
+        name: "Inversión"
+      gravity_field:
+        name: "Campo Gravitatorio"
+      wall_walk:
+        name: "Caminar por las Paredes"
+      repulsion:
+        name: "Repulsión"
+      center_of_gravity:
+        name: "Centro de Gravedad"
+    shout:
+      center: "<green><bold>La gravedad ahora es mía."
+      kill: "<green>Puesto del revés."
+    heaven: "<aqua><bold>Luna nueva... C-Moon está listo para convertirse en Made in Heaven."
+    tree:
+      branches:
+        inversion: "Inversión"
+        gravity: "Gravedad"
+        moon: "Luna"
+      nodes:
+        upside_down:
+          description: "Inversión lanza al objetivo hacia arriba dos veces antes de caer, pero tarda más en recargarse."
+        event_horizon:
+          description: "Campo Gravitatorio daña todo lo que haya dentro y devuelve los proyectiles a quien los disparó."
+        new_moon:
+          description: "Caminar por las Paredes dura más y no recibes daño de caída mientras está activo."
   crazy_diamond:
     name: "Crazy Diamond"
     summary: "<gray>Arregla todo menos al propio Josuke: bloques, equipo, amigos, enemigos en roca."
@@ -876,6 +906,19 @@ params:
   silence: "silencio (s)"
   count: "cantidad"
   level: "nivel"
+  fall: "daño de caída recibido"
+  fist: "daño a mano vacía"
+  explosion: "daño de explosión recibido"
+  unlock-level: "nivel de evolución"
+  unlock-height: "altura de evolución"
+  float: "tiempo flotando (s)"
+  lift: "impulso"
+  slam: "caída forzada"
+  inside-out: "daño del revés"
+  deflect: "desvío"
+  climb: "velocidad de escalada"
+  impact: "daño del impacto"
+  impact-cooldown: "intervalo del impacto (s)"
   fury-threshold: "umbral de furia"
   fury-cooldown: "recarga de la furia (s)"
   fury-duration: "duración de la furia (s)"
@@ -963,7 +1006,6 @@ params:
   bubbles: "burbujas"
   lifetime-ticks: "vida de la burbuja (ticks)"
   slide: "deslizamiento"
-  lift: "elevación"
   nails: "uñas"
   regrow: "regenerar uña (s)"
   mounted-bonus: "daño montado"

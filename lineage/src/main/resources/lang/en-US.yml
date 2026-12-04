@@ -128,6 +128,36 @@ classes:
     tree:
       branches:
         basics: "Basics"
+  c_moon:
+    name: "C-Moon (Pucci)"
+    summary: "<gray>Turns gravity inside out. Master it under a new moon and it evolves."
+    abilities:
+      gravity_inversion:
+        name: "Gravity Inversion"
+      gravity_field:
+        name: "Gravity Field"
+      wall_walk:
+        name: "Wall Walk"
+      repulsion:
+        name: "Repulsion"
+      center_of_gravity:
+        name: "Center of Gravity"
+    shout:
+      center: "<green><bold>Gravity is mine now."
+      kill: "<green>Turned inside out."
+    heaven: "<aqua><bold>A new moon... C-Moon is ready to become Made in Heaven."
+    tree:
+      branches:
+        inversion: "Inversion"
+        gravity: "Gravity"
+        moon: "Moon"
+      nodes:
+        upside_down:
+          description: "Gravity Inversion throws the target up twice before it lands, but recharges slower."
+        event_horizon:
+          description: "Gravity Field hurts everything caught inside and throws projectiles back at their shooter."
+        new_moon:
+          description: "Wall Walk lasts longer and you take no fall damage while it is active."
   crazy_diamond:
     name: "Crazy Diamond"
     summary: "<gray>Fixes everything except Josuke himself: blocks, gear, friends, enemies into rocks."
@@ -876,6 +906,19 @@ params:
   silence: "silence (s)"
   count: "count"
   level: "level"
+  fall: "fall damage taken"
+  fist: "empty hand damage"
+  explosion: "explosion damage taken"
+  unlock-level: "evolution level"
+  unlock-height: "evolution height"
+  float: "float time (s)"
+  lift: "lift"
+  slam: "slam"
+  inside-out: "inside out damage"
+  deflect: "deflect"
+  climb: "climb speed"
+  impact: "impact damage"
+  impact-cooldown: "impact interval (s)"
   fury-threshold: "rage threshold"
   fury-cooldown: "rage cooldown (s)"
   fury-duration: "rage duration (s)"
@@ -963,7 +1006,6 @@ params:
   bubbles: "bubbles"
   lifetime-ticks: "bubble lifetime (ticks)"
   slide: "slide"
-  lift: "lift"
   nails: "nails"
   regrow: "nail regrow (s)"
   mounted-bonus: "damage while riding"

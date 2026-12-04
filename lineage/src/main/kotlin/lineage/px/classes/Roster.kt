@@ -1,5 +1,6 @@
 package lineage.px.classes
 
+import lineage.px.classes.c_moon.CMoonClass
 import lineage.px.classes.crazy_diamond.CrazyDiamondClass
 import lineage.px.classes.d4c.D4cClass
 import lineage.px.classes.diego_brando_au.DiegoAuClass
@@ -38,6 +39,7 @@ object Roster {
         CrazyDiamondClass(),
         D4cClass(),
         StoneMaskClass(),
+        CMoonClass(),
         HamonClass(),
         MagiciansRedClass(),
         EchoesClass(),
