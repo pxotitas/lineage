@@ -158,6 +158,36 @@ classes:
           description: "O Campo Gravitacional machuca tudo que estiver dentro e devolve projéteis pra quem atirou."
         new_moon:
           description: "Andar nas Paredes dura mais e você não toma dano de queda enquanto ele estiver ativo."
+  catch_the_rainbow:
+    name: "Catch the Rainbow (Blackmore)"
+    summary: "<gray>Congela a chuva no ar. Forte na chuva, só uma garoa fraca fora dela."
+    abilities:
+      cutting_drops:
+        name: "Gotas Cortantes"
+      binding_drops:
+        name: "Gotas que Prendem"
+      rain_stairs:
+        name: "Escada de Chuva"
+      droplet_body:
+        name: "Corpo em Gotas"
+      still_storm:
+        name: "Tempestade Parada"
+    shout:
+      storm: "<aqua><bold>Catch the Rainbow."
+      kill: "<aqua>Até a chuva para por você."
+      dry: "<gray>A chuva parou..."
+    tree:
+      branches:
+        drops: "Gotas"
+        rain: "Chuva"
+        storm: "Tempestade Parada"
+      nodes:
+        rain_blades:
+          description: "As Gotas Cortantes batem bem mais forte e fazem sangrar por mais tempo."
+        rain_walker:
+          description: "Fora da chuva sua garoa fica mais forte e recarrega mais rápido."
+        frozen_world:
+          description: "A Tempestade Parada cobre uma área bem maior e corta mais fundo."
   crazy_diamond:
     name: "Crazy Diamond"
     summary: "<gray>Conserta tudo menos o próprio Josuke: blocos, equipamento, amigos, inimigos em pedra."
@@ -949,6 +979,35 @@ classes:
           description: "Cada recarga sai aleatoriamente pela metade ou inteira."
         resolve:
           description: "De tempos em tempos, um golpe fatal te deixa com meio coração em vez de matar."
+  weather_report:
+    name: "Weather Report (Wes)"
+    summary: "<gray>Dobra o clima. Mais forte na chuva ou na neve, mais fraco no Nether e no End."
+    abilities:
+      lightning:
+        name: "Raio"
+      gust:
+        name: "Rajada"
+      pure_oxygen:
+        name: "Oxigênio Puro"
+      cloud_suit:
+        name: "Nuvem"
+      heavy_weather:
+        name: "Heavy Weather"
+    shout:
+      heavy: "<aqua><bold>Heavy Weather."
+      kill: "<aqua>É só o clima."
+    tree:
+      branches:
+        storm: "Tempestade"
+        air: "Ar"
+        heavy: "Heavy Weather"
+      nodes:
+        frog_rain:
+          description: "A Rajada também derruba uma chuva de sapos venenosos em quem acerta."
+        memory:
+          description: "O Oxigênio Puro machuca bem mais e dura mais."
+        heavy_total:
+          description: "O Heavy Weather cobre uma área enorme e dura mais."
   world:
     name: "The World (DIO)"
     summary: "<gray>Um vampiro que para o tempo. Forte à noite, predador de jogadores."
@@ -1020,6 +1079,13 @@ params:
   climb: "velocidade de escalada"
   impact: "dano do impacto"
   impact-cooldown: "intervalo do impacto (s)"
+  dry-damage: "força fora da chuva"
+  dry-cooldown: "recarga fora da chuva"
+  bleed: "sangramento por tique"
+  bleed-hits: "tiques de sangramento"
+  height: "altura do degrau"
+  steps: "degraus"
+  immune: "imune (s)"
   fury-threshold: "limite da fúria"
   fury-cooldown: "recarga da fúria (s)"
   fury-duration: "duração da fúria (s)"
@@ -1083,13 +1149,10 @@ params:
   doppio-damage: "dano do Doppio"
   dodge-heal: "cura por esquiva"
   erase-bonus: "dano depois do apagão"
-  bleed: "dano do sangramento"
-  bleed-hits: "acertos do sangramento"
   self-cost: "custo de sangue próprio"
   bonus-window: "janela do bônus (s)"
   slow-duration: "lentidão (s)"
   dashes: "dashes"
-  steps: "passos"
   absorption: "absorção"
   sky: "velocidade do céu"
   cooldowns: "recargas acelerado"
@@ -1135,5 +1198,12 @@ params:
   armor-pierce: "armadura ignorada"
   unstable: "lentidão da instabilidade (s)"
   resolve-cooldown: "recarga da determinação (s)"
+  weather-weakness: "força no Nether/End"
+  storm-damage: "dano na tempestade"
+  chain: "alvos em cadeia"
+  frogs: "sapos"
+  nausea: "náusea (s)"
+  slow-fall: "queda lenta"
+  snail: "caracol (s)"
   night-regen-level: "nível de regeneração noturna"
   time-resist: "mover no tempo parado (s)"
