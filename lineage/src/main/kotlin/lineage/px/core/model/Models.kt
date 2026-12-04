@@ -1,6 +1,7 @@
 package lineage.px.core.model
 
 import kr.toxicity.model.api.BetterModel
+import kr.toxicity.model.api.animation.AnimationIterator
 import kr.toxicity.model.api.animation.AnimationModifier
 import kr.toxicity.model.api.bukkit.platform.BukkitAdapter
 import kr.toxicity.model.api.tracker.DummyTracker
@@ -13,7 +14,7 @@ object Models {
         fun move(to: Location) = tracker.location(BukkitAdapter.adapt(to))
 
         fun animate(name: String, loop: Boolean = false): Boolean =
-            tracker.animate(name, AnimationModifier.builder().loop(loop).build())
+            tracker.animate(name, AnimationModifier.builder().type(if (loop) AnimationIterator.Type.LOOP else AnimationIterator.Type.PLAY_ONCE).build())
 
         fun stop(name: String) {
             tracker.stopAnimation(name)

@@ -7,7 +7,7 @@ allprojects {
     version = "2.0.0"
 
     repositories {
-        mavenCentral()
         maven("https://repo.papermc.io/repository/maven-public/")
+        mavenCentral()
     }
 }

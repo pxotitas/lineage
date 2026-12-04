@@ -22,7 +22,7 @@ NODES = {
         N("beam_cooldown", "CLOCK", "Quick Flame", "Chama Rápida", "Llama Rápida", A("flame_beam", "cooldown", -0.5)),
         N("beam_pierce", "ARROW", "Through the Crowd", "Atravessa a Multidão", "A Través de la Multitud", A("flame_beam", "pierce", 1)),
         N("rain_weakness", "WATER_BUCKET", "Fire in the Rain", "Fogo na Chuva", "Fuego bajo la Lluvia", A("passive", "rain-weakness", -0.1)),
-        N("bind_root", "CHAIN", "Tight Ropes", "Cordas Apertadas", "Cuerdas Apretadas", A("red_bind", "root", 0.4)),
+        N("bind_root", "IRON_CHAIN", "Tight Ropes", "Cordas Apertadas", "Cuerdas Apretadas", A("red_bind", "root", 0.4)),
         N("beam_damage_2", "MAGMA_BLOCK", "Desert Heat", "Calor do Deserto", "Calor del Desierto", A("flame_beam", "damage", 0.6), requires=["beam_damage"]),
         N("bind_damage", "LAVA_BUCKET", "Burning Ropes", "Cordas em Brasa", "Cuerdas Ardientes", A("red_bind", "damage", 1)),
         N("bind_cooldown", "COMPASS", "Red Bind", "Red Bind", "Red Bind", A("red_bind", "cooldown", -2)),
