@@ -23,7 +23,15 @@ Esta branch refaz tudo a partir do que ficou registrado. **Regra nova: commit + 
 | F4 | Cadáver Santo e Duelos | ✅ compila |
 | F5 | Ferramentas de modelo (bbmodel.py, humanoid.py, import_svm.py) e stands | ✅ 18 skins dos Stands aplicadas e prévias conferidas |
 | F6 | Weather Report, Catch the Rainbow, C-Moon → Made in Heaven, Giorno → Giorno Requiem | ✅ 6 classes, Flecha do Stand (receita no config.yml), 13 testes passando |
-| F7 | Lineage Bosses | — |
+| F7 | Lineage Bosses: Kars, DIO, Kira, Diavolo, Pucci, Funny Valentine | ✅ compila, spawn natural por bioma/horário, `/lboss spawn` pra teste |
+
+## Próximos bosses
+Personagens que já têm modelo ou equipamento pronto, pra um próximo lote:
+- **Ringo Roadagain** (Mandom): volta 6 segundos no tempo; duelo de pistola na planície.
+- **Diego Brando** (Scary Monsters / The World AU): vira dinossauro e invoca raptores; usa `stand_the_world`.
+- **Pannacotta Fugo** (Purple Haze): nuvem de vírus; usa `stand_purple_haze`.
+- **Weather Report** (Wes) como chefe: usa `stand_weather_report`.
+- Outros com Stand já modelado: Avdol (Magician's Red), Anasui/Jolyne (Stone Free), Okuyasu (The Hand).
 
 ## Sistemas
 - **Status:** STUN, ROOT, GRAB, TIME_STOP, SLOW (magnitude), SILENCE, ANTI_HEAL, HEAVY (sem pular, puxado pro chão), SNAIL (sem pular, sem atacar). Retornos decrescentes pra jogadores, tenacidade reduz.
