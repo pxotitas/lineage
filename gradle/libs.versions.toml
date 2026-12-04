@@ -1,0 +1,7 @@
+[versions]
+paper = "26.3.build.263-stable"
+bettermodel = "3.8.0"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+bettermodel = { module = "io.github.toxicity188:bettermodel-bukkit-api", version.ref = "bettermodel" }

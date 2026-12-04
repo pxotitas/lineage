@@ -1,0 +1,16 @@
+name: Lineage
+version: '${version}'
+main: lineage.px.LineagePlugin
+loader: lineage.px.LineagePluginLoader
+api-version: '26.3'
+author: pxotitas
+description: JoJo-inspired lineages with Stands, skill trees, abilities and the Saint's Corpse.
+dependencies:
+  server:
+    BetterModel:
+      load: BEFORE
+      required: false
+      join-classpath: true
+permissions:
+  lineage.admin:
+    default: op
