@@ -31,6 +31,9 @@ interface LineageApi {
 
     fun clearStatus(target: LivingEntity, status: String? = null)
 
+    // Stunned, rooted, grabbed or caught in a time stop: bosses skip their turn.
+    fun isControlled(entity: Entity): Boolean
+
     fun telegraphCircle(center: Location, radius: Double, ticks: Int, color: Color, onDone: () -> Unit)
 
     fun telegraphLine(from: Location, direction: Vector, length: Double, ticks: Int, color: Color, onDone: () -> Unit)

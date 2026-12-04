@@ -1,0 +1,10 @@
+package lineage.px.bosses
+
+import lineage.px.bosses.core.BossDef
+import lineage.px.bosses.dio.DioBoss
+import lineage.px.bosses.kars.KarsBoss
+import lineage.px.bosses.kira.KiraBoss
+
+object BossRoster {
+    fun create(): List<BossDef> = listOf(KarsBoss(), DioBoss(), KiraBoss())
+}
