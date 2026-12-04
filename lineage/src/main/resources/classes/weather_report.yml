@@ -1,0 +1,54 @@
+# Weather Report (Wes Bluemarine). Controls the weather around him. Stronger in rain or snow, 30% weaker in the Nether and the End.
+abilities:
+  passive: { weather-weakness: 0.7, storm-damage: 1.15 }
+  lightning: { cooldown: 6.0, range: 18, damage: 5.0, chain: 0, chain-range: 5 }
+  gust: { cooldown: 8.0, range: 7, degrees: 70, push: 1.6, lift: 0.4, damage: 2.0, frogs: 0 }
+  pure_oxygen: { cooldown: 14.0, range: 10, radius: 4, duration: 5, damage: 1.0, nausea: 4 }
+  cloud_suit: { cooldown: 16.0, duration: 6, absorption: 1, slow-fall: 1 }
+  heavy_weather: { cooldown: 120.0, radius: 14, duration: 8, slow: 0.5, snail: 2.0, damage: 0.5 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [storm, air, heavy]
+  branch-icons: { storm: LIGHTNING_ROD, air: FEATHER, heavy: PRISMARINE_CRYSTALS }
+  nodes:
+    lightning_damage: { branch: storm, tier: 1, column: 2, max: 3, icon: LIGHTNING_ROD, name: { en-US: "Thunderbolt", pt-BR: "Relâmpago", es-ES: "Relámpago" }, modifiers: [{ ability: lightning, param: damage, add: 0.8 }] }
+    lightning_range: { branch: storm, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Storm", pt-BR: "Tempestade Distante", es-ES: "Tormenta Lejana" }, modifiers: [{ ability: lightning, param: range, add: 4 }] }
+    lightning_cooldown: { branch: storm, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Static", pt-BR: "Estática", es-ES: "Estática" }, modifiers: [{ ability: lightning, param: cooldown, add: -0.8 }] }
+    gust_push: { branch: storm, tier: 2, column: 1, max: 2, icon: PISTON, name: { en-US: "Gale", pt-BR: "Vendaval", es-ES: "Vendaval" }, modifiers: [{ ability: gust, param: push, add: 0.3 }] }
+    gust_damage: { branch: storm, tier: 2, column: 3, max: 2, icon: WIND_CHARGE, name: { en-US: "Cutting Wind", pt-BR: "Vento Cortante", es-ES: "Viento Cortante" }, modifiers: [{ ability: gust, param: damage, add: 1.0 }] }
+    gust_range: { branch: storm, tier: 2, column: 5, max: 2, icon: FEATHER, name: { en-US: "Long Gust", pt-BR: "Rajada Longa", es-ES: "Ráfaga Larga" }, modifiers: [{ ability: gust, param: range, add: 2 }] }
+    gust_cooldown: { branch: storm, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Second Wind", pt-BR: "Segundo Fôlego", es-ES: "Segundo Aliento" }, modifiers: [{ ability: gust, param: cooldown, add: -1 }] }
+    lightning_chain: { branch: storm, tier: 3, column: 2, max: 2, requires: [lightning_damage], icon: COPPER_INGOT, name: { en-US: "Forked Lightning", pt-BR: "Raio Bifurcado", es-ES: "Rayo Bifurcado" }, modifiers: [{ ability: lightning, param: chain, add: 1 }] }
+    gust_lift: { branch: storm, tier: 3, column: 4, max: 2, icon: PHANTOM_MEMBRANE, name: { en-US: "Updraft", pt-BR: "Corrente Ascendente", es-ES: "Corriente Ascendente" }, modifiers: [{ ability: gust, param: lift, add: 0.2 }] }
+    storm_damage: { branch: storm, tier: 3, column: 6, max: 2, icon: TRIDENT, name: { en-US: "Eye of the Storm", pt-BR: "Olho da Tempestade", es-ES: "Ojo de la Tormenta" }, modifiers: [{ ability: passive, param: storm-damage, add: 0.05 }] }
+    lightning_chain_range: { branch: storm, tier: 4, column: 3, max: 2, icon: IRON_CHAIN, name: { en-US: "Conductor", pt-BR: "Condutor", es-ES: "Conductor" }, modifiers: [{ ability: lightning, param: chain-range, add: 2 }] }
+    grounded: { branch: storm, tier: 4, column: 5, max: 2, icon: IRON_BOOTS, name: { en-US: "Grounded", pt-BR: "Aterrado", es-ES: "Aterrizado" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    frog_rain: { branch: storm, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Frog Rain", pt-BR: "Chuva de Sapos", es-ES: "Lluvia de Ranas" }, modifiers: [{ ability: gust, param: frogs, add: 4 }] }
+    oxygen_damage: { branch: air, tier: 1, column: 2, max: 3, icon: GLASS_BOTTLE, name: { en-US: "Toxic Air", pt-BR: "Ar Tóxico", es-ES: "Aire Tóxico" }, modifiers: [{ ability: pure_oxygen, param: damage, add: 0.3 }] }
+    oxygen_radius: { branch: air, tier: 1, column: 4, max: 2, icon: GLASS, name: { en-US: "Thin Air", pt-BR: "Ar Rarefeito", es-ES: "Aire Enrarecido" }, modifiers: [{ ability: pure_oxygen, param: radius, add: 1 }] }
+    oxygen_duration: { branch: air, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Lingering Air", pt-BR: "Ar Persistente", es-ES: "Aire Persistente" }, modifiers: [{ ability: pure_oxygen, param: duration, add: 1 }] }
+    oxygen_cooldown: { branch: air, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Deep Breath", pt-BR: "Respiração Funda", es-ES: "Respiración Profunda" }, modifiers: [{ ability: pure_oxygen, param: cooldown, add: -1.5 }] }
+    cloud_duration: { branch: air, tier: 2, column: 3, max: 2, icon: WHITE_WOOL, name: { en-US: "Thick Cloud", pt-BR: "Nuvem Grossa", es-ES: "Nube Espesa" }, modifiers: [{ ability: cloud_suit, param: duration, add: 1.5 }] }
+    cloud_absorption: { branch: air, tier: 2, column: 5, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Cloud Armor", pt-BR: "Armadura de Nuvem", es-ES: "Armadura de Nube" }, modifiers: [{ ability: cloud_suit, param: absorption, add: 1 }] }
+    cloud_cooldown: { branch: air, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Light Sky", pt-BR: "Céu Leve", es-ES: "Cielo Ligero" }, modifiers: [{ ability: cloud_suit, param: cooldown, add: -2 }] }
+    oxygen_damage_2: { branch: air, tier: 3, column: 2, max: 2, requires: [oxygen_damage], icon: DRAGON_BREATH, name: { en-US: "Oxygen Poisoning", pt-BR: "Envenenamento por Oxigênio", es-ES: "Envenenamiento por Oxígeno" }, modifiers: [{ ability: pure_oxygen, param: damage, add: 0.3 }] }
+    oxygen_nausea: { branch: air, tier: 3, column: 4, max: 2, icon: PUFFERFISH, name: { en-US: "Dizziness", pt-BR: "Tontura", es-ES: "Mareo" }, modifiers: [{ ability: pure_oxygen, param: nausea, add: 2 }] }
+    oxygen_range: { branch: air, tier: 3, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Air", pt-BR: "Ar Distante", es-ES: "Aire Lejano" }, modifiers: [{ ability: pure_oxygen, param: range, add: 3 }] }
+    breeze: { branch: air, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Breeze", pt-BR: "Brisa", es-ES: "Brisa" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    clear_head: { branch: air, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Clear Head", pt-BR: "Mente Clara", es-ES: "Mente Clara" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    memory: { branch: air, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Memory Regained", pt-BR: "Memória Recuperada", es-ES: "Memoria Recuperada" }, modifiers: [{ ability: pure_oxygen, param: damage, add: 1.0 }, { ability: pure_oxygen, param: duration, add: 2 }] }
+    heavy_duration: { branch: heavy, tier: 1, column: 2, max: 3, icon: PRISMARINE_CRYSTALS, name: { en-US: "Longer Weather", pt-BR: "Clima Mais Longo", es-ES: "Clima Más Largo" }, modifiers: [{ ability: heavy_weather, param: duration, add: 1 }] }
+    heavy_radius: { branch: heavy, tier: 1, column: 4, max: 2, icon: ENDER_EYE, name: { en-US: "Wider Sky", pt-BR: "Céu Maior", es-ES: "Cielo Mayor" }, modifiers: [{ ability: heavy_weather, param: radius, add: 2 }] }
+    heavy_slow: { branch: heavy, tier: 1, column: 6, max: 2, icon: COBWEB, name: { en-US: "Heavy Air", pt-BR: "Ar Pesado", es-ES: "Aire Pesado" }, modifiers: [{ ability: heavy_weather, param: slow, add: 0.1 }] }
+    heavy_snail: { branch: heavy, tier: 2, column: 1, max: 2, icon: SLIME_BALL, name: { en-US: "Snail Shell", pt-BR: "Casco de Caracol", es-ES: "Concha de Caracol" }, modifiers: [{ ability: heavy_weather, param: snail, add: 0.5 }] }
+    heavy_cooldown: { branch: heavy, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Forecast", pt-BR: "Previsão", es-ES: "Pronóstico" }, modifiers: [{ ability: heavy_weather, param: cooldown, add: -10 }] }
+    heavy_damage: { branch: heavy, tier: 2, column: 5, max: 2, icon: PRISMARINE_SHARD, name: { en-US: "Rainbow Burn", pt-BR: "Arco-íris que Queima", es-ES: "Arcoíris que Quema" }, modifiers: [{ ability: heavy_weather, param: damage, add: 0.2 }] }
+    cold_skin: { branch: heavy, tier: 2, column: 7, max: 2, icon: SNOWBALL, name: { en-US: "Cold Skin", pt-BR: "Pele Fria", es-ES: "Piel Fría" }, modifiers: [{ stat: armor, add: 1 }] }
+    heavy_duration_2: { branch: heavy, tier: 3, column: 2, max: 2, requires: [heavy_duration], icon: HEART_OF_THE_SEA, name: { en-US: "Endless Weather", pt-BR: "Clima Sem Fim", es-ES: "Clima Sin Fin" }, modifiers: [{ ability: heavy_weather, param: duration, add: 1 }] }
+    mountain_born: { branch: heavy, tier: 3, column: 4, max: 2, icon: PACKED_ICE, name: { en-US: "Mountain Born", pt-BR: "Nascido nas Montanhas", es-ES: "Nacido en las Montañas" }, modifiers: [{ stat: max-health, add: 1 }] }
+    stubborn: { branch: heavy, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Calm Mind", pt-BR: "Mente Calma", es-ES: "Mente Calma" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    storm_damage_2: { branch: heavy, tier: 4, column: 3, max: 2, icon: TRIDENT, name: { en-US: "Storm Born", pt-BR: "Filho da Tempestade", es-ES: "Hijo de la Tormenta" }, modifiers: [{ ability: passive, param: storm-damage, add: 0.05 }] }
+    snow_coat: { branch: heavy, tier: 4, column: 5, max: 2, icon: POWDER_SNOW_BUCKET, name: { en-US: "Snow Coat", pt-BR: "Casaco de Neve", es-ES: "Abrigo de Nieve" }, modifiers: [{ stat: max-health, add: 1 }] }
+    heavy_total: { branch: heavy, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Total Heavy Weather", pt-BR: "Heavy Weather Total", es-ES: "Heavy Weather Total" }, modifiers: [{ ability: heavy_weather, param: radius, add: 8 }, { ability: heavy_weather, param: duration, add: 3 }] }
