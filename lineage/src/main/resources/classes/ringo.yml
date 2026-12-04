@@ -1,0 +1,54 @@
+# Ringo Roadagain. A six-shooter that reloads itself (reload seconds per bullet) and Mandom, six seconds back in time.
+abilities:
+  passive: { bullets: 6, reload: 1.5, ambush-bonus: 0.5, duel-break: 30 }
+  quick_draw: { cooldown: 1.5, damage: 3.5, range: 30 }
+  precise_shot: { cooldown: 8.0, damage: 9.0, range: 40, windup-ticks: 10 }
+  ambush: { cooldown: 14.0, duration: 6 }
+  duel: { cooldown: 30.0, range: 20, duration: 15, bonus: 0.25, penalty: 0.25 }
+  mandom: { cooldown: 90.0, radius: 20 }
+
+stats: [{ stat: movement-speed, add: 3 }]
+
+tree:
+  branches: [revolver, mandom, real_men]
+  branch-icons: { revolver: CROSSBOW, mandom: CLOCK, real_men: IRON_SWORD }
+  nodes:
+    draw_damage: { branch: revolver, tier: 1, column: 2, max: 3, icon: IRON_NUGGET, name: { en-US: "Heavy Caliber", pt-BR: "Calibre Pesado", es-ES: "Calibre Pesado" }, modifiers: [{ ability: quick_draw, param: damage, add: 0.5 }] }
+    draw_cooldown: { branch: revolver, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Fast Hands", pt-BR: "Mãos Rápidas", es-ES: "Manos Rápidas" }, modifiers: [{ ability: quick_draw, param: cooldown, add: -0.2 }] }
+    reload: { branch: revolver, tier: 1, column: 6, max: 2, icon: GUNPOWDER, name: { en-US: "Quick Reload", pt-BR: "Recarga Rápida", es-ES: "Recarga Rápida" }, modifiers: [{ ability: passive, param: reload, add: -0.2 }] }
+    draw_range: { branch: revolver, tier: 2, column: 1, max: 2, icon: SPYGLASS, name: { en-US: "Long Barrel", pt-BR: "Cano Longo", es-ES: "Cañón Largo" }, modifiers: [{ ability: quick_draw, param: range, add: 8 }] }
+    precise_damage: { branch: revolver, tier: 2, column: 3, max: 2, icon: TARGET, name: { en-US: "Headshot", pt-BR: "Tiro na Cabeça", es-ES: "Tiro a la Cabeza" }, modifiers: [{ ability: precise_shot, param: damage, add: 1.5 }] }
+    precise_windup: { branch: revolver, tier: 2, column: 5, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Steady Aim", pt-BR: "Mira Firme", es-ES: "Puntería Firme" }, modifiers: [{ ability: precise_shot, param: windup-ticks, add: -2 }] }
+    precise_cooldown: { branch: revolver, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Patient Shooter", pt-BR: "Atirador Paciente", es-ES: "Tirador Paciente" }, modifiers: [{ ability: precise_shot, param: cooldown, add: -1 }] }
+    draw_damage_2: { branch: revolver, tier: 3, column: 2, max: 2, requires: [draw_damage], icon: GOLD_NUGGET, name: { en-US: "Gunslinger", pt-BR: "Pistoleiro", es-ES: "Pistolero" }, modifiers: [{ ability: quick_draw, param: damage, add: 0.5 }] }
+    precise_damage_2: { branch: revolver, tier: 3, column: 4, max: 2, requires: [precise_damage], icon: BOW, name: { en-US: "Perfect Shot", pt-BR: "Tiro Perfeito", es-ES: "Disparo Perfecto" }, modifiers: [{ ability: precise_shot, param: damage, add: 1.5 }] }
+    reload_2: { branch: revolver, tier: 3, column: 6, max: 2, requires: [reload], icon: FIREWORK_STAR, name: { en-US: "Spinning Cylinder", pt-BR: "Tambor Girando", es-ES: "Tambor Girando" }, modifiers: [{ ability: passive, param: reload, add: -0.2 }] }
+    attack_speed: { branch: revolver, tier: 4, column: 3, max: 2, icon: GOLDEN_AXE, name: { en-US: "Fast Fingers", pt-BR: "Dedos Rápidos", es-ES: "Dedos Rápidos" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    precise_range: { branch: revolver, tier: 4, column: 5, max: 2, icon: ENDER_EYE, name: { en-US: "Sharpshooter", pt-BR: "Atirador de Elite", es-ES: "Tirador de Élite" }, modifiers: [{ ability: precise_shot, param: range, add: 10 }] }
+    seventh_bullet: { branch: revolver, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHERITE_SCRAP, name: { en-US: "The Seventh Bullet", pt-BR: "A Sétima Bala", es-ES: "La Séptima Bala" } }
+    mandom_cooldown: { branch: mandom, tier: 1, column: 2, max: 3, icon: CLOCK, name: { en-US: "Six Seconds", pt-BR: "Seis Segundos", es-ES: "Seis Segundos" }, modifiers: [{ ability: mandom, param: cooldown, add: -6 }] }
+    mandom_radius: { branch: mandom, tier: 1, column: 4, max: 2, icon: COMPASS, name: { en-US: "Wide Rewind", pt-BR: "Retrocesso Amplo", es-ES: "Retroceso Amplio" }, modifiers: [{ ability: mandom, param: radius, add: 4 }] }
+    health: { branch: mandom, tier: 1, column: 6, max: 2, icon: APPLE, name: { en-US: "Hard to Kill", pt-BR: "Difícil de Matar", es-ES: "Difícil de Matar" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: mandom, tier: 2, column: 1, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Doctor's Coat", pt-BR: "Jaleco de Médico", es-ES: "Bata de Médico" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity: { branch: mandom, tier: 2, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Cold Blood", pt-BR: "Sangue Frio", es-ES: "Sangre Fría" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    speed: { branch: mandom, tier: 2, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Light Steps", pt-BR: "Passos Leves", es-ES: "Pasos Ligeros" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: mandom, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Time on My Side", pt-BR: "O Tempo do Meu Lado", es-ES: "El Tiempo de Mi Lado" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    mandom_cooldown_2: { branch: mandom, tier: 3, column: 2, max: 2, requires: [mandom_cooldown], icon: RECOVERY_COMPASS, name: { en-US: "Twist the Watch", pt-BR: "Girar o Relógio", es-ES: "Girar el Reloj" }, modifiers: [{ ability: mandom, param: cooldown, add: -8 }] }
+    health_2: { branch: mandom, tier: 3, column: 4, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Again and Again", pt-BR: "De Novo e de Novo", es-ES: "Una y Otra Vez" }, modifiers: [{ stat: max-health, add: 1 }] }
+    knockback: { branch: mandom, tier: 3, column: 6, max: 2, icon: ANVIL, name: { en-US: "Planted", pt-BR: "Plantado", es-ES: "Plantado" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    mandom_radius_2: { branch: mandom, tier: 4, column: 3, max: 2, requires: [mandom_radius], icon: ENDER_PEARL, name: { en-US: "Everyone Goes Back", pt-BR: "Todos Voltam", es-ES: "Todos Vuelven" }, modifiers: [{ ability: mandom, param: radius, add: 4 }] }
+    armor_2: { branch: mandom, tier: 4, column: 5, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Cabin in the Woods", pt-BR: "Cabana na Floresta", es-ES: "Cabaña en el Bosque" }, modifiers: [{ stat: armor, add: 1 }] }
+    together: { branch: mandom, tier: 5, column: 4, group: keystone, cost: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Bring Them Back", pt-BR: "Trazer Junto", es-ES: "Traerlos de Vuelta" } }
+    duel_bonus: { branch: real_men, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Real Man", pt-BR: "Homem de Verdade", es-ES: "Hombre de Verdad" }, modifiers: [{ ability: duel, param: bonus, add: 0.05 }] }
+    duel_duration: { branch: real_men, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Long Duel", pt-BR: "Duelo Longo", es-ES: "Duelo Largo" }, modifiers: [{ ability: duel, param: duration, add: 3 }] }
+    duel_cooldown: { branch: real_men, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Challenger", pt-BR: "Desafiante", es-ES: "Retador" }, modifiers: [{ ability: duel, param: cooldown, add: -4 }] }
+    ambush_duration: { branch: real_men, tier: 2, column: 1, max: 2, icon: FERN, name: { en-US: "Patient Hunter", pt-BR: "Caçador Paciente", es-ES: "Cazador Paciente" }, modifiers: [{ ability: ambush, param: duration, add: 1.5 }] }
+    ambush_bonus: { branch: real_men, tier: 2, column: 3, max: 2, icon: SPIDER_EYE, name: { en-US: "Shot from the Shadows", pt-BR: "Tiro das Sombras", es-ES: "Disparo desde las Sombras" }, modifiers: [{ ability: passive, param: ambush-bonus, add: 0.15 }] }
+    ambush_cooldown: { branch: real_men, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Disappear Again", pt-BR: "Sumir de Novo", es-ES: "Desaparecer Otra Vez" }, modifiers: [{ ability: ambush, param: cooldown, add: -2 }] }
+    duel_break: { branch: real_men, tier: 2, column: 7, max: 2, icon: LEAD, name: { en-US: "No Running", pt-BR: "Sem Fugir", es-ES: "Sin Huir" }, modifiers: [{ ability: passive, param: duel-break, add: 10 }] }
+    duel_bonus_2: { branch: real_men, tier: 3, column: 2, max: 2, requires: [duel_bonus], icon: DIAMOND_SWORD, name: { en-US: "Justice", pt-BR: "Justiça", es-ES: "Justicia" }, modifiers: [{ ability: duel, param: bonus, add: 0.05 }] }
+    duel_penalty: { branch: real_men, tier: 3, column: 4, max: 2, icon: SHIELD, name: { en-US: "Only You", pt-BR: "Só Você", es-ES: "Solo Tú" }, modifiers: [{ ability: duel, param: penalty, add: -0.05 }] }
+    duel_range: { branch: real_men, tier: 3, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Call Out", pt-BR: "Chamar pra Briga", es-ES: "Desafiar" }, modifiers: [{ ability: duel, param: range, add: 6 }] }
+    attack_damage: { branch: real_men, tier: 4, column: 3, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Resolve", pt-BR: "Determinação", es-ES: "Determinación" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    speed_2: { branch: real_men, tier: 4, column: 5, max: 2, icon: RABBIT_FOOT, name: { en-US: "Footwork", pt-BR: "Jogo de Pés", es-ES: "Juego de Pies" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    true_men_world: { branch: real_men, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "World of Real Men", pt-BR: "Mundo dos Homens de Verdade", es-ES: "Mundo de Hombres de Verdad" } }

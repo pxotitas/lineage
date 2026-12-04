@@ -1,0 +1,54 @@
+# Purple Haze (Pannacotta Fugo). The virus hits everyone, Fugo and allies included. Clouds last sun-factor as long in sunlight; dark-bonus boosts the virus in the dark.
+abilities:
+  passive: { virus-damage: 0.6, max-charges: 5, dark-bonus: 0.3, sun-factor: 0.35, hunt: 0.5 }
+  fork: { cooldown: 3.0, reach: 3.5, damage: 3.0, charges: 1 }
+  capsule: { cooldown: 10.0, speed: 1.0, radius: 3, duration: 5 }
+  contagion: { cooldown: 14.0, range: 14, spread: 4, charges: 1 }
+  clean_hands: { cooldown: 18.0, duration: 5, level: 0 }
+  viral_outbreak: { cooldown: 110.0, capsules: 6, spread: 5, radius: 3.5, duration: 8 }
+
+stats: [{ stat: max-health, add: 1 }, { stat: attack-damage, add: 0.5 }]
+
+tree:
+  branches: [virus, capsules, control]
+  branch-icons: { virus: PURPLE_DYE, capsules: LIME_DYE, control: BUCKET }
+  nodes:
+    virus_damage: { branch: virus, tier: 1, column: 2, max: 3, icon: PURPLE_DYE, name: { en-US: "Deadlier Strain", pt-BR: "Cepa Mais Letal", es-ES: "Cepa Más Letal" }, modifiers: [{ ability: passive, param: virus-damage, add: 0.1 }] }
+    max_charges: { branch: virus, tier: 1, column: 4, max: 2, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Viral Load", pt-BR: "Carga Viral", es-ES: "Carga Viral" }, modifiers: [{ ability: passive, param: max-charges, add: 1 }] }
+    dark_bonus: { branch: virus, tier: 1, column: 6, max: 2, icon: SCULK, name: { en-US: "Thrives in the Dark", pt-BR: "Prospera no Escuro", es-ES: "Prospera en la Oscuridad" }, modifiers: [{ ability: passive, param: dark-bonus, add: 0.15 }] }
+    fork_damage: { branch: virus, tier: 2, column: 1, max: 2, icon: IRON_SWORD, name: { en-US: "Sharp Fork", pt-BR: "Garfo Afiado", es-ES: "Tenedor Afilado" }, modifiers: [{ ability: fork, param: damage, add: 0.6 }] }
+    fork_charges: { branch: virus, tier: 2, column: 3, cost: 2, icon: SPIDER_EYE, name: { en-US: "Dirty Fork", pt-BR: "Garfo Sujo", es-ES: "Tenedor Sucio" }, modifiers: [{ ability: fork, param: charges, add: 1 }] }
+    fork_cooldown: { branch: virus, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Stab", pt-BR: "Facada Rápida", es-ES: "Puñalada Rápida" }, modifiers: [{ ability: fork, param: cooldown, add: -0.4 }] }
+    contagion_spread: { branch: virus, tier: 2, column: 7, max: 2, icon: SLIME_BALL, name: { en-US: "Wide Contagion", pt-BR: "Contágio Amplo", es-ES: "Contagio Amplio" }, modifiers: [{ ability: contagion, param: spread, add: 1.5 }] }
+    virus_damage_2: { branch: virus, tier: 3, column: 2, max: 2, requires: [virus_damage], icon: WITHER_ROSE, name: { en-US: "Flesh-Eating", pt-BR: "Come-carne", es-ES: "Come-carne" }, modifiers: [{ ability: passive, param: virus-damage, add: 0.1 }] }
+    contagion_charges: { branch: virus, tier: 3, column: 4, cost: 2, icon: POISONOUS_POTATO, name: { en-US: "Double Dose", pt-BR: "Dose Dupla", es-ES: "Dosis Doble" }, modifiers: [{ ability: contagion, param: charges, add: 1 }] }
+    contagion_cooldown: { branch: virus, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Pandemic", pt-BR: "Pandemia", es-ES: "Pandemia" }, modifiers: [{ ability: contagion, param: cooldown, add: -2 }] }
+    fury: { branch: virus, tier: 4, column: 3, cost: 2, icon: REDSTONE, name: { en-US: "Fury", pt-BR: "Fúria", es-ES: "Furia" } }
+    attack_damage: { branch: virus, tier: 4, column: 5, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Short Temper", pt-BR: "Pavio Curto", es-ES: "Mal Genio" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    no_cure: { branch: virus, tier: 5, column: 4, group: keystone, cost: 3, icon: WITHER_SKELETON_SKULL, name: { en-US: "No Cure", pt-BR: "Sem Cura", es-ES: "Sin Cura" } }
+    capsule_radius: { branch: capsules, tier: 1, column: 2, max: 3, icon: LIME_DYE, name: { en-US: "Wider Cloud", pt-BR: "Nuvem Maior", es-ES: "Nube Mayor" }, modifiers: [{ ability: capsule, param: radius, add: 0.5 }] }
+    capsule_duration: { branch: capsules, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Thick Cloud", pt-BR: "Nuvem Densa", es-ES: "Nube Densa" }, modifiers: [{ ability: capsule, param: duration, add: 1 }] }
+    capsule_speed: { branch: capsules, tier: 1, column: 6, max: 2, icon: ARROW, name: { en-US: "Strong Throw", pt-BR: "Arremesso Forte", es-ES: "Lanzamiento Fuerte" }, modifiers: [{ ability: capsule, param: speed, percent: 20 }] }
+    capsule_cooldown: { branch: capsules, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Spare Capsules", pt-BR: "Cápsulas Extras", es-ES: "Cápsulas de Repuesto" }, modifiers: [{ ability: capsule, param: cooldown, add: -1.5 }] }
+    outbreak_capsules: { branch: capsules, tier: 2, column: 3, cost: 2, icon: SLIME_BLOCK, name: { en-US: "More Capsules", pt-BR: "Mais Cápsulas", es-ES: "Más Cápsulas" }, modifiers: [{ ability: viral_outbreak, param: capsules, add: 2 }] }
+    outbreak_radius: { branch: capsules, tier: 2, column: 5, max: 2, icon: HONEY_BLOCK, name: { en-US: "Massive Outbreak", pt-BR: "Surto Enorme", es-ES: "Brote Enorme" }, modifiers: [{ ability: viral_outbreak, param: radius, add: 0.5 }] }
+    outbreak_duration: { branch: capsules, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Lingering Plague", pt-BR: "Praga Persistente", es-ES: "Plaga Persistente" }, modifiers: [{ ability: viral_outbreak, param: duration, add: 1.5 }] }
+    sun_factor: { branch: capsules, tier: 3, column: 2, max: 2, icon: SUNFLOWER, name: { en-US: "Hardened Virus", pt-BR: "Vírus Resistente", es-ES: "Virus Resistente" }, modifiers: [{ ability: passive, param: sun-factor, add: 0.1 }] }
+    outbreak_cooldown: { branch: capsules, tier: 3, column: 4, max: 2, icon: CRYING_OBSIDIAN, name: { en-US: "Uncontrollable", pt-BR: "Incontrolável", es-ES: "Incontrolable" }, modifiers: [{ ability: viral_outbreak, param: cooldown, add: -12 }] }
+    outbreak_spread: { branch: capsules, tier: 3, column: 6, max: 2, icon: TNT, name: { en-US: "Wide Spread", pt-BR: "Espalhado", es-ES: "Esparcido" }, modifiers: [{ ability: viral_outbreak, param: spread, add: 1 }] }
+    capsule_radius_2: { branch: capsules, tier: 4, column: 3, max: 2, requires: [capsule_radius], icon: EMERALD, name: { en-US: "Toxic Fog", pt-BR: "Neblina Tóxica", es-ES: "Niebla Tóxica" }, modifiers: [{ ability: capsule, param: radius, add: 0.5 }] }
+    cooldowns: { branch: capsules, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Practice", pt-BR: "Prática", es-ES: "Práctica" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    feedback: { branch: capsules, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "Feedback", pt-BR: "Feedback", es-ES: "Feedback" } }
+    clean_duration: { branch: control, tier: 1, column: 2, max: 3, icon: BUCKET, name: { en-US: "Thorough Wash", pt-BR: "Lavagem Completa", es-ES: "Lavado Completo" }, modifiers: [{ ability: clean_hands, param: duration, add: 1.5 }] }
+    clean_cooldown: { branch: control, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Wash Often", pt-BR: "Lavar Sempre", es-ES: "Lavar Seguido" }, modifiers: [{ ability: clean_hands, param: cooldown, add: -2.5 }] }
+    clean_level: { branch: control, tier: 1, column: 6, cost: 2, icon: SHIELD, name: { en-US: "Clean Conscience", pt-BR: "Consciência Limpa", es-ES: "Conciencia Limpia" }, modifiers: [{ ability: clean_hands, param: level, add: 1 }] }
+    health: { branch: control, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Survivor", pt-BR: "Sobrevivente", es-ES: "Superviviente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: control, tier: 2, column: 3, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Gang Suit", pt-BR: "Terno da Gangue", es-ES: "Traje de la Banda" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity: { branch: control, tier: 2, column: 5, max: 2, icon: OBSIDIAN, name: { en-US: "Calm Down, Fugo", pt-BR: "Calma, Fugo", es-ES: "Calma, Fugo" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    speed: { branch: control, tier: 2, column: 7, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Keep Your Distance", pt-BR: "Mantenha Distância", es-ES: "Mantén la Distancia" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    knockback: { branch: control, tier: 3, column: 2, max: 2, icon: ANVIL, name: { en-US: "Steady", pt-BR: "Firme", es-ES: "Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    attack_speed: { branch: control, tier: 3, column: 4, max: 2, icon: GOLDEN_AXE, name: { en-US: "Fast Fork", pt-BR: "Garfo Rápido", es-ES: "Tenedor Rápido" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    health_2: { branch: control, tier: 3, column: 6, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Immune System", pt-BR: "Sistema Imunológico", es-ES: "Sistema Inmune" }, modifiers: [{ stat: max-health, add: 1 }] }
+    hunt: { branch: control, tier: 4, column: 3, max: 2, icon: CROSSBOW, name: { en-US: "Predator", pt-BR: "Predador", es-ES: "Depredador" }, modifiers: [{ ability: passive, param: hunt, add: 0.25 }] }
+    contagion_range: { branch: control, tier: 4, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Far Reach", pt-BR: "Longo Alcance", es-ES: "Largo Alcance" }, modifiers: [{ ability: contagion, param: range, add: 4 }] }
+    genius: { branch: control, tier: 5, column: 4, group: keystone, cost: 3, icon: ENCHANTED_BOOK, name: { en-US: "IQ 152", pt-BR: "QI 152", es-ES: "CI 152" }, modifiers: [{ stat: cooldown-reduction, add: 5 }, { ability: clean_hands, param: duration, add: 2 }] }
