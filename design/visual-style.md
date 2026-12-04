@@ -18,3 +18,11 @@ Nunca copiar texturas ou modelos da Mojang pro repositório. Usar um item vanill
 - Importados do SVM JoJo (MIT): Stone Free, C-Moon, Made in Heaven, Weather Report e os dos lotes anteriores.
 - Gerados com `humanoid.py`: Echoes, Magician's Red, Purple Haze, Soft & Wet, The Hand, Gold Experience e Gold Experience Requiem, Crazy Diamond, D4C.
 - Animações em comum: `idle`, `summon`, `punch`, `barrage`, `time_stop`.
+
+## Ferramentas (`tools/models`)
+- `bbmodel.py`: escreve o .bbmodel (formato free) com ossos, cubos, atlas pintado embutido e animações.
+- `paint.py`: pintura estilo vanilla (luz por face, contorno, ruído) e decalques (`eyes`, `grid`, `stamp` com HEART/STAR/SKULL…).
+- `humanoid.py`: corpo de Stand (humanoide ou centauro) e as animações em comum.
+- `stands.py` / `props.py`: um modelo por função. `build.py` regenera tudo em `resources/models`.
+- `import_svm.py`: importa um .bbmodel do SVM, renomeia ossos/animações pro nosso padrão e completa as animações que faltam. Os nomes importados vão pra `imported.txt` e o `build.py` deixa de sobrescrever.
+- `preview.py`: folha PNG com frente e lado de cada modelo, pra conferir sem abrir o Blockbench.
