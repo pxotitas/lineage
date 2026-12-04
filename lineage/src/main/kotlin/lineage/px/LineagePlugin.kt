@@ -31,6 +31,8 @@ import lineage.px.core.menu.MenuKit
 import lineage.px.core.menu.MenuListener
 import lineage.px.core.model.ModelInstaller
 import lineage.px.core.model.StandFollower
+import lineage.px.core.mount.GoldenRotation
+import lineage.px.core.mount.MountService
 import lineage.px.core.progression.DamageLedger
 import lineage.px.core.progression.FarmGuard
 import lineage.px.core.progression.HuntLedger
@@ -85,7 +87,8 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         val cooldowns = Cooldowns()
         val timeStop = TimeStopEngine(this, status)
         val shots = Shots(this).also { it.frozenAt = timeStop::frozenAt }
-        services = Services(this, damage, status, timeStop, kit, stands, shots, Bleed(this, damage), messages, cooldowns)
+        val mounts = MountService(this, messages)
+        services = Services(this, damage, status, timeStop, kit, stands, shots, Bleed(this, damage), messages, cooldowns, mounts, GoldenRotation(mounts))
 
         val tree = TreeService(data, StatApplier(this)) { treeRules }
         status.tenacity = { tree.stat(it, StatKind.TENACITY) }
@@ -120,7 +123,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         }
 
         val listeners = mutableListOf<Listener>(
-            data, stands, MenuListener(), TimeStopListener(timeStop), TreeListener(this, tree), StatusListener(status),
+            data, stands, mounts, MenuListener(), TimeStopListener(timeStop), TreeListener(this, tree), StatusListener(status),
             InputListener(BindDispatcher(data, caster, combat)), ClassHookListener(this, classService),
             CombatLogListener(combatTag), FarmGuard(), XpListener(progression) { xpRules },
             HuntListener(classService, tree, progression, DamageLedger(), HuntLedger()) { settings.huntXp },
@@ -137,6 +140,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         if (::services.isInitialized) {
             server.onlinePlayers.forEach { player -> classService.current(player)?.onQuit(player) }
             services.stands.dismissAll()
+            services.mounts.dismissAll()
             services.shots.clear()
             services.timeStop.clear()
             services.vfx.rigs.clear()

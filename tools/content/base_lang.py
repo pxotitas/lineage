@@ -31,6 +31,8 @@ T = {
  "tree.tier-locked": ("<red>Spend 3 points per tier below first.", "<red>Gaste 3 pontos por tier abaixo antes.", "<red>Gasta 3 puntos por nivel inferior antes."),
  "tree.group-taken": ("<red>You already chose a keystone.", "<red>Você já escolheu uma keystone.", "<red>Ya elegiste una piedra angular."),
  "tree.unknown": ("<red>Unknown node.", "<red>Nó desconhecido.", "<red>Nodo desconocido."),
+ "mount.died": ("<red>Your horse fell. It needs time to come back.", "<red>Seu cavalo caiu. Ele precisa de um tempo pra voltar.", "<red>Tu caballo cayó. Necesita tiempo para volver."),
+ "mount.locked": ("<red>Your horse comes back in <seconds>s.", "<red>Seu cavalo volta em <seconds>s.", "<red>Tu caballo vuelve en <seconds>s."),
  "combat.hud": ("<red>⚔ <white><seconds>s", "<red>⚔ <white><seconds>s", "<red>⚔ <white><seconds>s"),
  "progression.level-up": ("<gold>Level <white><level></white>! <gray>+1 tree point.", "<gold>Nível <white><level></white>! <gray>+1 ponto de árvore.", "<gold>¡Nivel <white><level></white>! <gray>+1 punto de árbol."),
  "menu.back": ("<gray>Back", "<gray>Voltar", "<gray>Volver"),

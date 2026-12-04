@@ -37,6 +37,9 @@ tree:
   tier-locked: "<red>Gasta 3 puntos por nivel inferior antes."
   group-taken: "<red>Ya elegiste una piedra angular."
   unknown: "<red>Nodo desconocido."
+mount:
+  died: "<red>Tu caballo cayó. Necesita tiempo para volver."
+  locked: "<red>Tu caballo vuelve en <seconds>s."
 combat:
   hud: "<red>⚔ <white><seconds>s"
 progression:
@@ -166,6 +169,40 @@ classes:
           description: "Los aliados que pisan tus palabras sonoras se curan en su lugar."
         act_four:
           description: "Cambiar de Acto no tiene recarga."
+  gyro:
+    name: "Gyro Zeppeli"
+    summary: "<gray>Bolas de acero con el Spin. Cabalga para llenar la Rotación Dorada."
+    abilities:
+      steel_ball:
+        name: "Steel Ball"
+      spin_heal:
+        name: "Curación de Spin"
+      spin_shield:
+        name: "Escudo de Spin"
+      valkyrie:
+        name: "Valkyrie"
+      ball_breaker:
+        name: "Ball Breaker"
+    shout:
+      golden: "<gold><bold>¡Rotación Dorada!"
+      ball-breaker: "<gold><bold>¡BALL BREAKER!"
+      kill: "<green>¡Nyo-ho-ho!"
+    hud: "<gold>⟳ <white><rotation>%"
+    horse: "<green>Valkyrie"
+    need-rotation: "<red>La Rotación Dorada no está llena."
+    need-horse: "<red>Tienes que estar sobre Valkyrie."
+    tree:
+      branches:
+        steel_ball: "Steel Ball"
+        medicine: "Medicina Zeppeli"
+        valkyrie: "Valkyrie"
+      nodes:
+        perfect_rotation:
+          description: "Ball Breaker ya no necesita el caballo."
+        zeppeli_medicine:
+          description: "La Curación de Spin cura mucho más y se recarga antes."
+        steel_ball_run:
+          description: "Valkyrie corre mucho más y llena la Rotación Dorada más rápido."
   hamon:
     name: "Hamon"
     summary: "<gray>Respira luz solar. El terror de los no muertos y los vampiros."
@@ -453,6 +490,49 @@ classes:
           description: "Robar Vista lanza una burbuja más."
         sound_bubbles:
           description: "Robar Sonido lanza una burbuja más."
+  spin:
+    name: "Tusk (Johnny)"
+    summary: "<gray>Uñas giratorias, cuatro Actos y la Rotación Infinita a caballo."
+    abilities:
+      nail_shot:
+        name: "Disparo de Uña"
+      golden_hole:
+        name: "Agujero Dorado"
+      wormhole:
+        name: "Agujero de Gusano"
+      slow_dancer:
+        name: "Slow Dancer"
+      infinite_rotation:
+        name: "Rotación Infinita"
+    shout:
+      golden: "<gold><bold>¡Uña dorada!"
+      act4: "<gold><bold>¡Tusk Acto 4!"
+      kill: "<aqua>Voy a volver a caminar."
+    hud: "<light_purple>Acto <act></light_purple> <dark_gray>·</dark_gray> <white><ammo>/<max></white> <gray>uñas <dark_gray>·</dark_gray> <gold>⟳ <rotation>%"
+    horse: "<aqua>Slow Dancer"
+    no-nails: "<red>Sin uñas."
+    need-act: "<red>Tusk aún no ha llegado a ese Acto."
+    need-rotation: "<red>La Rotación Dorada no está llena."
+    need-horse: "<red>Tienes que estar sobre Slow Dancer."
+    no-room: "<red>No hay espacio delante."
+    tree:
+      branches:
+        tusk: "Tusk"
+        nails: "Uñas"
+        slow_dancer: "Slow Dancer"
+      nodes:
+        act_2:
+          description: "Desbloquea el Agujero Dorado."
+        act_3:
+          description: "Desbloquea el Agujero de Gusano."
+        act_4:
+          description: "Desbloquea la Rotación Infinita."
+        golden_nails:
+          description: "Las uñas doradas golpean mucho más y la Rotación Infinita dura más."
+        walk_again:
+          description: "Ya no te arrastras fuera del caballo."
+        slow_dancer_bond:
+          description: "Slow Dancer es más rápido y resistente, y golpeas más fuerte montado."
   star_platinum:
     name: "Star Platinum (Jotaro)"
     summary: "<gray>Preciso, fuerte y rápido. Detiene el tiempo poco y se mueve en el tiempo detenido de otros."
@@ -611,6 +691,15 @@ params:
   lifetime: "duración en el suelo (s)"
   ally-heal: "curación a aliados"
   launch: "lanzamiento"
+  rotation-per-block: "rotación por bloque"
+  golden-multiplier: "multiplicador dorado"
+  spin: "giro (s)"
+  golden-stun: "aturdimiento dorado (s)"
+  heal: "curación"
+  jump: "salto"
+  health: "vida"
+  respawn: "regreso (s)"
+  aging: "envejecimiento (s)"
   breath: "aliento"
   breath-regen: "recuperación de aliento"
   slayer: "daño a no muertos"
@@ -661,6 +750,10 @@ params:
   lifetime-ticks: "vida de la burbuja (ticks)"
   slide: "deslizamiento"
   lift: "elevación"
+  nails: "uñas"
+  regrow: "regenerar uña (s)"
+  mounted-bonus: "daño montado"
+  crawl: "lentitud fuera del caballo"
   resistance: "nivel de resistencia"
   adrenaline: "umbral de adrenalina"
   adrenaline-level: "fuerza de la adrenalina"
