@@ -1,0 +1,5 @@
+# Points needed in a branch's lower tiers to open the next tier (per tier).
+tier-gate: 3
+points-per-level: 1
+starting-points: 1
+reset-cost-levels: 0

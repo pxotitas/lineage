@@ -1,0 +1,22 @@
+combat:
+  pvp-damage-multiplier: 0.8
+  tag-seconds: 15
+status:
+  max-tenacity: 0.6
+  diminishing-returns:
+    window-seconds: 15
+    steps: [1.0, 0.6, 0.3, 0.0]
+vfx:
+  particle-budget-per-tick: 4000
+progression:
+  max-level: 50
+  hunt-xp: 250
+xp:
+  per-health: 1.0
+  hostile-bonus: 1.5
+  boss-bonus: 4.0
+  overrides:
+    warden: 400
+    elder_guardian: 250
+locale:
+  default: en-US

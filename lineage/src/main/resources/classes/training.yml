@@ -1,0 +1,14 @@
+# Training: the starting lineage.
+abilities:
+  jab: { cooldown: 2.0, reach: 3.5, damage: 3.0, knockback: 0.3 }
+  roll: { cooldown: 6.0, strength: 1.0 }
+
+stats: []
+
+tree:
+  branches: [basics]
+  branch-icons: { basics: WOODEN_SWORD }
+  nodes:
+    jab_damage: { branch: basics, tier: 1, column: 2, max: 3, icon: WOODEN_SWORD, name: { en-US: "Harder Jab", pt-BR: "Jab Mais Forte", es-ES: "Jab Más Fuerte" }, modifiers: [{ ability: jab, param: damage, add: 0.5 }] }
+    roll_cooldown: { branch: basics, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Quick Roll", pt-BR: "Rolamento Rápido", es-ES: "Voltereta Rápida" }, modifiers: [{ ability: roll, param: cooldown, add: -1 }] }
+    health: { branch: basics, tier: 1, column: 6, max: 2, icon: APPLE, name: { en-US: "Healthy", pt-BR: "Saudável", es-ES: "Saludable" }, modifiers: [{ stat: max-health, add: 1 }] }
