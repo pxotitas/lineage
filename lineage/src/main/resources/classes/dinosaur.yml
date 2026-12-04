@@ -1,0 +1,54 @@
+# Scary Monsters (Diego Brando). Claws infect; whatever dies infected rises as a raptor (max-raptors at once). A predator. Raptors never give XP.
+abilities:
+  passive: { hunt: 1.0, primal-damage: 0.25, max-raptors: 4 }
+  claw: { cooldown: 3.0, reach: 3.5, damage: 4.5, infection: 10, bleed: 0.5, bleed-hits: 3 }
+  pounce: { cooldown: 9.0, strength: 1.3, damage: 5.0, pin: 1.0, infection: 10 }
+  raptor_pack: { cooldown: 30.0, count: 2, lifetime: 20, raptor-damage: 3.0 }
+  dino_sense: { cooldown: 20.0, radius: 24, duration: 6 }
+  primal_form: { cooldown: 80.0, duration: 15, scale: 0.25, speed: 0.25, jump: 0.3 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: movement-speed, add: 3 }]
+
+tree:
+  branches: [claws, pack, primal]
+  branch-icons: { claws: BONE, pack: LEAD, primal: TURTLE_EGG }
+  nodes:
+    claw_damage: { branch: claws, tier: 1, column: 2, max: 3, icon: BONE, name: { en-US: "Sharper Claws", pt-BR: "Garras Mais Afiadas", es-ES: "Garras Más Afiladas" }, modifiers: [{ ability: claw, param: damage, add: 0.6 }] }
+    claw_bleed: { branch: claws, tier: 1, column: 4, max: 2, icon: REDSTONE, name: { en-US: "Deep Cuts", pt-BR: "Cortes Fundos", es-ES: "Cortes Profundos" }, modifiers: [{ ability: claw, param: bleed, add: 0.2 }] }
+    claw_cooldown: { branch: claws, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Frenzy", pt-BR: "Frenesi", es-ES: "Frenesí" }, modifiers: [{ ability: claw, param: cooldown, add: -0.4 }] }
+    infection: { branch: claws, tier: 2, column: 1, max: 2, icon: MOSS_BLOCK, name: { en-US: "Lasting Infection", pt-BR: "Infecção Duradoura", es-ES: "Infección Duradera" }, modifiers: [{ ability: claw, param: infection, add: 4 }, { ability: pounce, param: infection, add: 4 }] }
+    pounce_damage: { branch: claws, tier: 2, column: 3, max: 2, icon: RABBIT_FOOT, name: { en-US: "Heavy Landing", pt-BR: "Pouso Pesado", es-ES: "Aterrizaje Pesado" }, modifiers: [{ ability: pounce, param: damage, add: 1 }] }
+    pounce_strength: { branch: claws, tier: 2, column: 5, max: 2, icon: FEATHER, name: { en-US: "Long Leap", pt-BR: "Salto Longo", es-ES: "Salto Largo" }, modifiers: [{ ability: pounce, param: strength, add: 0.2 }] }
+    pounce_cooldown: { branch: claws, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Ambusher", pt-BR: "Emboscador", es-ES: "Emboscador" }, modifiers: [{ ability: pounce, param: cooldown, add: -1.5 }] }
+    claw_damage_2: { branch: claws, tier: 3, column: 2, max: 2, requires: [claw_damage], icon: SKELETON_SKULL, name: { en-US: "Raptor Claws", pt-BR: "Garras de Raptor", es-ES: "Garras de Raptor" }, modifiers: [{ ability: claw, param: damage, add: 0.6 }] }
+    pin: { branch: claws, tier: 3, column: 4, max: 2, icon: COBWEB, name: { en-US: "Pinned Down", pt-BR: "Preso no Chão", es-ES: "Clavado" }, modifiers: [{ ability: pounce, param: pin, add: 0.4 }] }
+    bleed_hits: { branch: claws, tier: 3, column: 6, max: 2, icon: NETHER_WART, name: { en-US: "Open Wounds", pt-BR: "Feridas Abertas", es-ES: "Heridas Abiertas" }, modifiers: [{ ability: claw, param: bleed-hits, add: 1 }] }
+    attack_damage: { branch: claws, tier: 4, column: 3, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Jaws", pt-BR: "Mandíbulas", es-ES: "Mandíbulas" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    attack_speed: { branch: claws, tier: 4, column: 5, max: 2, icon: GOLDEN_AXE, name: { en-US: "Fast Bites", pt-BR: "Mordidas Rápidas", es-ES: "Mordidas Rápidas" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    rending: { branch: claws, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Rending Claws", pt-BR: "Garras Dilacerantes", es-ES: "Garras Desgarradoras" }, modifiers: [{ ability: claw, param: damage, add: 2 }, { ability: claw, param: bleed, add: 0.5 }] }
+    pack_count: { branch: pack, tier: 1, column: 2, cost: 2, icon: LEAD, name: { en-US: "Bigger Pack", pt-BR: "Bando Maior", es-ES: "Manada Mayor" }, modifiers: [{ ability: raptor_pack, param: count, add: 1 }] }
+    pack_lifetime: { branch: pack, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Loyal Pack", pt-BR: "Bando Leal", es-ES: "Manada Leal" }, modifiers: [{ ability: raptor_pack, param: lifetime, add: 5 }] }
+    pack_damage: { branch: pack, tier: 1, column: 6, max: 2, icon: BONE_BLOCK, name: { en-US: "Fierce Raptors", pt-BR: "Raptors Ferozes", es-ES: "Raptores Feroces" }, modifiers: [{ ability: raptor_pack, param: raptor-damage, add: 0.5 }] }
+    pack_cooldown: { branch: pack, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Call Again", pt-BR: "Chamar de Novo", es-ES: "Llamar Otra Vez" }, modifiers: [{ ability: raptor_pack, param: cooldown, add: -4 }] }
+    max_raptors: { branch: pack, tier: 2, column: 3, max: 2, icon: TURTLE_EGG, name: { en-US: "Infected Horde", pt-BR: "Horda Infectada", es-ES: "Horda Infectada" }, modifiers: [{ ability: passive, param: max-raptors, add: 1 }] }
+    sense_radius: { branch: pack, tier: 2, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Keen Eyes", pt-BR: "Olhos Atentos", es-ES: "Ojos Atentos" }, modifiers: [{ ability: dino_sense, param: radius, add: 6 }] }
+    sense_duration: { branch: pack, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Patient Hunter", pt-BR: "Caçador Paciente", es-ES: "Cazador Paciente" }, modifiers: [{ ability: dino_sense, param: duration, add: 2 }] }
+    pack_damage_2: { branch: pack, tier: 3, column: 2, max: 2, requires: [pack_damage], icon: WITHER_SKELETON_SKULL, name: { en-US: "Alpha Pack", pt-BR: "Bando Alfa", es-ES: "Manada Alfa" }, modifiers: [{ ability: raptor_pack, param: raptor-damage, add: 0.5 }] }
+    sense_cooldown: { branch: pack, tier: 3, column: 4, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Always Watching", pt-BR: "Sempre Vigiando", es-ES: "Siempre Vigilando" }, modifiers: [{ ability: dino_sense, param: cooldown, add: -4 }] }
+    hunt: { branch: pack, tier: 3, column: 6, max: 2, icon: CROSSBOW, name: { en-US: "Predator", pt-BR: "Predador", es-ES: "Depredador" }, modifiers: [{ ability: passive, param: hunt, add: 0.25 }] }
+    speed: { branch: pack, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Raptor Legs", pt-BR: "Pernas de Raptor", es-ES: "Patas de Raptor" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: pack, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Cold Blood", pt-BR: "Sangue Frio", es-ES: "Sangre Fría" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    extinction: { branch: pack, tier: 5, column: 4, group: keystone, cost: 3, icon: DRAGON_HEAD, name: { en-US: "Extinction Event", pt-BR: "Evento de Extinção", es-ES: "Evento de Extinción" }, modifiers: [{ ability: raptor_pack, param: count, add: 2 }, { ability: passive, param: max-raptors, add: 3 }] }
+    primal_duration: { branch: primal, tier: 1, column: 2, max: 3, icon: CLOCK, name: { en-US: "Longer Hunt", pt-BR: "Caçada Mais Longa", es-ES: "Caza Más Larga" }, modifiers: [{ ability: primal_form, param: duration, add: 2 }] }
+    primal_damage: { branch: primal, tier: 1, column: 4, max: 2, icon: IRON_SWORD, name: { en-US: "Primal Strength", pt-BR: "Força Primitiva", es-ES: "Fuerza Primitiva" }, modifiers: [{ ability: passive, param: primal-damage, add: 0.05 }] }
+    primal_speed: { branch: primal, tier: 1, column: 6, max: 2, icon: SUGAR, name: { en-US: "Primal Speed", pt-BR: "Velocidade Primitiva", es-ES: "Velocidad Primitiva" }, modifiers: [{ ability: primal_form, param: speed, add: 0.05 }] }
+    primal_cooldown: { branch: primal, tier: 2, column: 1, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Shed Skin", pt-BR: "Trocar de Pele", es-ES: "Mudar de Piel" }, modifiers: [{ ability: primal_form, param: cooldown, add: -8 }] }
+    primal_scale: { branch: primal, tier: 2, column: 3, max: 2, icon: TURTLE_SCUTE, name: { en-US: "Bigger Beast", pt-BR: "Fera Maior", es-ES: "Bestia Mayor" }, modifiers: [{ ability: primal_form, param: scale, add: 0.1 }] }
+    primal_jump: { branch: primal, tier: 2, column: 5, max: 2, icon: RABBIT_FOOT, name: { en-US: "Big Legs", pt-BR: "Pernas Fortes", es-ES: "Patas Fuertes" }, modifiers: [{ ability: primal_form, param: jump, add: 0.1 }] }
+    health: { branch: primal, tier: 2, column: 7, max: 2, icon: APPLE, name: { en-US: "Thick Hide", pt-BR: "Couro Grosso", es-ES: "Piel Gruesa" }, modifiers: [{ stat: max-health, add: 1 }] }
+    primal_damage_2: { branch: primal, tier: 3, column: 2, max: 2, requires: [primal_damage], icon: DIAMOND_SWORD, name: { en-US: "Apex", pt-BR: "Topo da Cadeia", es-ES: "Cima de la Cadena" }, modifiers: [{ ability: passive, param: primal-damage, add: 0.05 }] }
+    armor: { branch: primal, tier: 3, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Scales", pt-BR: "Escamas", es-ES: "Escamas" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity: { branch: primal, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Wild", pt-BR: "Selvagem", es-ES: "Salvaje" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    health_2: { branch: primal, tier: 4, column: 3, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Survival of the Fittest", pt-BR: "Sobrevivência do Mais Forte", es-ES: "Supervivencia del Más Fuerte" }, modifiers: [{ stat: max-health, add: 1 }] }
+    knockback: { branch: primal, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Heavy Body", pt-BR: "Corpo Pesado", es-ES: "Cuerpo Pesado" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    tyrant: { branch: primal, tier: 5, column: 4, group: keystone, cost: 3, icon: DRAGON_EGG, name: { en-US: "Tyrant", pt-BR: "Tirano", es-ES: "Tirano" }, modifiers: [{ ability: primal_form, param: duration, add: 5 }, { ability: passive, param: primal-damage, add: 0.2 }, { ability: primal_form, param: scale, add: 0.2 }] }

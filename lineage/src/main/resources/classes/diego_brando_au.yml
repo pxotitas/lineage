@@ -1,0 +1,54 @@
+# Diego Brando (another world) with The World. A predator jockey: stronger mounted (mounted-bonus) and inside his own stopped time (stopped-bonus).
+abilities:
+  passive: { hunt: 1.0, mounted-bonus: 0.1, stopped-bonus: 0.15, time-resist: 1.0 }
+  the_world_rush: { cooldown: 7.0, duration: 1.4, interval-ticks: 3, range: 3.2, damage: 1.3, finisher-knockback: 1.2 }
+  knives: { cooldown: 6.0, count: 4, spread: 25, speed: 1.6, damage: 2.5 }
+  jockey_kick: { cooldown: 5.0, reach: 3.5, damage: 5.0, knockback: 1.2 }
+  silver_bullet: { cooldown: 5.0, speed: 0.34, jump: 0.85, health: 28, respawn: 60 }
+  the_world_au: { cooldown: 95.0, duration: 3, radius: 16 }
+
+stats: [{ stat: max-health, add: 1 }, { stat: movement-speed, add: 3 }]
+
+tree:
+  branches: [the_world, jockey, predator]
+  branch-icons: { the_world: CLOCK, jockey: SADDLE, predator: CROSSBOW }
+  nodes:
+    rush_damage: { branch: the_world, tier: 1, column: 2, max: 3, icon: IRON_INGOT, name: { en-US: "MUDA MUDA", pt-BR: "MUDA MUDA", es-ES: "MUDA MUDA" }, modifiers: [{ ability: the_world_rush, param: damage, add: 0.15 }] }
+    rush_duration: { branch: the_world, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Rush", pt-BR: "Rajada Mais Longa", es-ES: "Ráfaga Más Larga" }, modifiers: [{ ability: the_world_rush, param: duration, add: 0.3 }] }
+    rush_cooldown: { branch: the_world, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Useless", pt-BR: "Inútil", es-ES: "Inútil" }, modifiers: [{ ability: the_world_rush, param: cooldown, add: -0.8 }] }
+    stop_duration: { branch: the_world, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "One More Second", pt-BR: "Mais Um Segundo", es-ES: "Un Segundo Más" }, modifiers: [{ ability: the_world_au, param: duration, add: 0.5 }] }
+    stop_radius: { branch: the_world, tier: 2, column: 3, max: 2, icon: ENDER_EYE, name: { en-US: "Wider World", pt-BR: "Mundo Maior", es-ES: "Mundo Más Grande" }, modifiers: [{ ability: the_world_au, param: radius, add: 3 }] }
+    stop_cooldown: { branch: the_world, tier: 2, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Another World", pt-BR: "Outro Mundo", es-ES: "Otro Mundo" }, modifiers: [{ ability: the_world_au, param: cooldown, add: -8 }] }
+    stopped_bonus: { branch: the_world, tier: 2, column: 7, max: 2, icon: DIAMOND_SWORD, name: { en-US: "Stopped Prey", pt-BR: "Presa Parada", es-ES: "Presa Detenida" }, modifiers: [{ ability: passive, param: stopped-bonus, add: 0.05 }] }
+    rush_damage_2: { branch: the_world, tier: 3, column: 2, max: 2, requires: [rush_damage], icon: GOLD_BLOCK, name: { en-US: "The World's Fists", pt-BR: "Punhos do The World", es-ES: "Puños de The World" }, modifiers: [{ ability: the_world_rush, param: damage, add: 0.15 }] }
+    knife_damage: { branch: the_world, tier: 3, column: 4, max: 2, icon: IRON_SWORD, name: { en-US: "Sharpened", pt-BR: "Afiadas", es-ES: "Afilados" }, modifiers: [{ ability: knives, param: damage, add: 0.4 }] }
+    knife_count: { branch: the_world, tier: 3, column: 6, cost: 2, icon: SHEARS, name: { en-US: "More Knives", pt-BR: "Mais Facas", es-ES: "Más Cuchillos" }, modifiers: [{ ability: knives, param: count, add: 1 }] }
+    time_resist: { branch: the_world, tier: 4, column: 3, max: 2, icon: ENDER_PEARL, name: { en-US: "Same Power", pt-BR: "Mesmo Poder", es-ES: "Mismo Poder" }, modifiers: [{ ability: passive, param: time-resist, add: 0.5 }] }
+    knife_cooldown: { branch: the_world, tier: 4, column: 5, max: 2, icon: COMPASS, name: { en-US: "Quick Throw", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: knives, param: cooldown, add: -0.8 }] }
+    the_world_over_heaven: { branch: the_world, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "My World", pt-BR: "Meu Mundo", es-ES: "Mi Mundo" }, modifiers: [{ ability: the_world_au, param: duration, add: 1.5 }, { ability: passive, param: stopped-bonus, add: 0.15 }] }
+    horse_speed: { branch: jockey, tier: 1, column: 2, max: 3, icon: SADDLE, name: { en-US: "Champion Horse", pt-BR: "Cavalo Campeão", es-ES: "Caballo Campeón" }, modifiers: [{ ability: silver_bullet, param: speed, add: 0.02 }] }
+    horse_jump: { branch: jockey, tier: 1, column: 4, max: 2, icon: RABBIT_FOOT, name: { en-US: "Clean Jump", pt-BR: "Salto Limpo", es-ES: "Salto Limpio" }, modifiers: [{ ability: silver_bullet, param: jump, add: 0.1 }] }
+    horse_health: { branch: jockey, tier: 1, column: 6, max: 2, icon: HAY_BLOCK, name: { en-US: "Sturdy Horse", pt-BR: "Cavalo Forte", es-ES: "Caballo Fuerte" }, modifiers: [{ ability: silver_bullet, param: health, add: 6 }] }
+    horse_respawn: { branch: jockey, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Loyal Horse", pt-BR: "Cavalo Leal", es-ES: "Caballo Leal" }, modifiers: [{ ability: silver_bullet, param: respawn, add: -15 }] }
+    mounted_bonus: { branch: jockey, tier: 2, column: 3, max: 2, icon: IRON_SWORD, name: { en-US: "Mounted Strike", pt-BR: "Golpe Montado", es-ES: "Golpe Montado" }, modifiers: [{ ability: passive, param: mounted-bonus, add: 0.05 }] }
+    kick_damage: { branch: jockey, tier: 2, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Heavy Kick", pt-BR: "Chute Pesado", es-ES: "Patada Pesada" }, modifiers: [{ ability: jockey_kick, param: damage, add: 1 }] }
+    kick_knockback: { branch: jockey, tier: 2, column: 7, max: 2, icon: PISTON, name: { en-US: "Sent Flying", pt-BR: "Mandado Longe", es-ES: "Mandado Lejos" }, modifiers: [{ ability: jockey_kick, param: knockback, add: 0.3 }] }
+    horse_speed_2: { branch: jockey, tier: 3, column: 2, max: 2, requires: [horse_speed], icon: IRON_HORSE_ARMOR, name: { en-US: "Silver Bullet", pt-BR: "Silver Bullet", es-ES: "Silver Bullet" }, modifiers: [{ ability: silver_bullet, param: speed, add: 0.02 }] }
+    kick_cooldown: { branch: jockey, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Quick Feet", pt-BR: "Pés Rápidos", es-ES: "Pies Rápidos" }, modifiers: [{ ability: jockey_kick, param: cooldown, add: -1 }] }
+    speed: { branch: jockey, tier: 3, column: 6, max: 2, icon: FEATHER, name: { en-US: "Light Rider", pt-BR: "Cavaleiro Leve", es-ES: "Jinete Ligero" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    knockback: { branch: jockey, tier: 4, column: 3, max: 2, icon: ANVIL, name: { en-US: "Steady Seat", pt-BR: "Sela Firme", es-ES: "Silla Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    armor: { branch: jockey, tier: 4, column: 5, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Racing Silks", pt-BR: "Roupa de Corrida", es-ES: "Ropa de Carreras" }, modifiers: [{ stat: armor, add: 1 }] }
+    winner: { branch: jockey, tier: 5, column: 4, group: keystone, cost: 3, icon: GOLDEN_HORSE_ARMOR, name: { en-US: "Winner of the Race", pt-BR: "Vencedor da Corrida", es-ES: "Ganador de la Carrera" }, modifiers: [{ ability: silver_bullet, param: speed, add: 0.05 }, { ability: passive, param: mounted-bonus, add: 0.15 }] }
+    hunt: { branch: predator, tier: 1, column: 2, max: 3, icon: CROSSBOW, name: { en-US: "Hunter", pt-BR: "Caçador", es-ES: "Cazador" }, modifiers: [{ ability: passive, param: hunt, add: 0.2 }] }
+    attack_damage: { branch: predator, tier: 1, column: 4, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Ruthless", pt-BR: "Implacável", es-ES: "Despiadado" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    attack_speed: { branch: predator, tier: 1, column: 6, max: 2, icon: GOLDEN_AXE, name: { en-US: "Quick Hands", pt-BR: "Mãos Rápidas", es-ES: "Manos Rápidas" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    health: { branch: predator, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Survivor", pt-BR: "Sobrevivente", es-ES: "Superviviente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tenacity: { branch: predator, tier: 2, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Ambition", pt-BR: "Ambição", es-ES: "Ambición" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    cooldowns: { branch: predator, tier: 2, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Calculated", pt-BR: "Calculista", es-ES: "Calculador" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    armor_2: { branch: predator, tier: 2, column: 7, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Another World's Armour", pt-BR: "Armadura de Outro Mundo", es-ES: "Armadura de Otro Mundo" }, modifiers: [{ stat: armor, add: 1 }] }
+    health_2: { branch: predator, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Hungry", pt-BR: "Faminto", es-ES: "Hambriento" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tenacity_2: { branch: predator, tier: 3, column: 4, max: 2, requires: [tenacity], icon: CRYING_OBSIDIAN, name: { en-US: "Pride", pt-BR: "Orgulho", es-ES: "Orgullo" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    attack_damage_2: { branch: predator, tier: 3, column: 6, max: 2, requires: [attack_damage], icon: IRON_SWORD, name: { en-US: "Killer Instinct", pt-BR: "Instinto Assassino", es-ES: "Instinto Asesino" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    speed_2: { branch: predator, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Chase", pt-BR: "Perseguição", es-ES: "Persecución" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    knockback_2: { branch: predator, tier: 4, column: 5, max: 2, icon: IRON_BLOCK, name: { en-US: "Unmoved", pt-BR: "Imóvel", es-ES: "Inmóvil" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    apex: { branch: predator, tier: 5, column: 4, group: keystone, cost: 3, icon: WITHER_SKELETON_SKULL, name: { en-US: "Apex Predator", pt-BR: "Predador Alfa", es-ES: "Depredador Alfa" }, modifiers: [{ ability: passive, param: hunt, add: 1 }, { stat: attack-damage, add: 1 }] }
