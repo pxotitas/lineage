@@ -6,6 +6,9 @@ import lineage.px.classes.magicians_red.MagiciansRedClass
 import lineage.px.classes.november_rain.NovemberRainClass
 import lineage.px.classes.purple_haze.PurpleHazeClass
 import lineage.px.classes.ringo.RingoClass
+import lineage.px.classes.soft_and_wet.SoftAndWetClass
+import lineage.px.classes.stone_free.StoneFreeClass
+import lineage.px.classes.the_hand.TheHandClass
 import lineage.px.classes.training.TrainingClass
 import lineage.px.core.lineage.LineageClass
 
@@ -19,5 +22,8 @@ object Roster {
         NovemberRainClass(),
         PurpleHazeClass(),
         RingoClass(),
+        SoftAndWetClass(),
+        StoneFreeClass(),
+        TheHandClass(),
     )
 }

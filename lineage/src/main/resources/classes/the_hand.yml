@@ -1,0 +1,54 @@
+# The Hand (Okuyasu Nijimura). Erasing needs an empty hand or a weapon. Block erasing is off on purpose (no mining or grief tool).
+abilities:
+  passive: { armor-pierce: 0.3, unstable: 1.0, resolve-cooldown: 120 }
+  erase: { cooldown: 5.0, range: 3.5, damage: 6.0 }
+  erase_pull: { cooldown: 10.0, range: 12, windup-ticks: 6, damage: 2.0 }
+  space_skip: { cooldown: 8.0, range: 8 }
+  erase_projectiles: { cooldown: 14.0, duration: 1.0, radius: 4 }
+  za_hando: { cooldown: 90.0, range: 15, windup-ticks: 16, damage: 14.0 }
+
+stats: [{ stat: max-health, add: 3 }]
+
+tree:
+  branches: [right_hand, space, okuyasu]
+  branch-icons: { right_hand: BLUE_DYE, space: ENDER_PEARL, okuyasu: APPLE }
+  nodes:
+    erase_damage: { branch: right_hand, tier: 1, column: 2, max: 3, icon: BLUE_DYE, name: { en-US: "Deeper Swipe", pt-BR: "Raspada Funda", es-ES: "Barrido Profundo" }, modifiers: [{ ability: erase, param: damage, add: 0.8 }] }
+    armor_pierce: { branch: right_hand, tier: 1, column: 4, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Erased Armour", pt-BR: "Armadura Apagada", es-ES: "Armadura Borrada" }, modifiers: [{ ability: passive, param: armor-pierce, add: 0.05 }] }
+    erase_range: { branch: right_hand, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Arm", pt-BR: "Braço Longo", es-ES: "Brazo Largo" }, modifiers: [{ ability: erase, param: range, add: 0.5 }] }
+    erase_cooldown: { branch: right_hand, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Swipe Again", pt-BR: "Raspar de Novo", es-ES: "Barrer Otra Vez" }, modifiers: [{ ability: erase, param: cooldown, add: -0.6 }] }
+    unstable: { branch: right_hand, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Spatial Instability", pt-BR: "Instabilidade Espacial", es-ES: "Inestabilidad Espacial" }, modifiers: [{ ability: passive, param: unstable, add: 0.5 }] }
+    attack_damage: { branch: right_hand, tier: 2, column: 5, max: 2, icon: IRON_SWORD, name: { en-US: "Delinquent Fists", pt-BR: "Punhos de Delinquente", es-ES: "Puños de Delincuente" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    za_damage: { branch: right_hand, tier: 2, column: 7, max: 2, icon: SCULK_CATALYST, name: { en-US: "ZA HANDO", pt-BR: "ZA HANDO", es-ES: "ZA HANDO" }, modifiers: [{ ability: za_hando, param: damage, add: 2 }] }
+    erase_damage_2: { branch: right_hand, tier: 3, column: 2, max: 2, requires: [erase_damage], icon: LAPIS_BLOCK, name: { en-US: "Nothing Left", pt-BR: "Não Sobra Nada", es-ES: "No Queda Nada" }, modifiers: [{ ability: erase, param: damage, add: 0.8 }] }
+    armor_pierce_2: { branch: right_hand, tier: 3, column: 4, max: 2, requires: [armor_pierce], icon: NETHERITE_INGOT, name: { en-US: "Through Everything", pt-BR: "Através de Tudo", es-ES: "A Través de Todo" }, modifiers: [{ ability: passive, param: armor-pierce, add: 0.05 }] }
+    za_cooldown: { branch: right_hand, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Again, ZA HANDO", pt-BR: "De Novo, ZA HANDO", es-ES: "Otra Vez, ZA HANDO" }, modifiers: [{ ability: za_hando, param: cooldown, add: -10 }] }
+    attack_speed: { branch: right_hand, tier: 4, column: 3, max: 2, icon: GOLDEN_AXE, name: { en-US: "Swing Wildly", pt-BR: "Golpes Selvagens", es-ES: "Golpes Salvajes" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    za_windup: { branch: right_hand, tier: 4, column: 5, max: 2, icon: CLOCK, name: { en-US: "Fast Hand", pt-BR: "Mão Rápida", es-ES: "Mano Rápida" }, modifiers: [{ ability: za_hando, param: windup-ticks, add: -3 }] }
+    gaoon: { branch: right_hand, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "GAOON", pt-BR: "GAOON", es-ES: "GAOON" } }
+    pull_range: { branch: space, tier: 1, column: 2, max: 3, icon: ENDER_PEARL, name: { en-US: "Long Gap", pt-BR: "Vão Longo", es-ES: "Hueco Largo" }, modifiers: [{ ability: erase_pull, param: range, add: 2 }] }
+    pull_cooldown: { branch: space, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Come Here", pt-BR: "Vem Cá", es-ES: "Ven Aquí" }, modifiers: [{ ability: erase_pull, param: cooldown, add: -1.5 }] }
+    skip_range: { branch: space, tier: 1, column: 6, max: 2, icon: CHORUS_FRUIT, name: { en-US: "Long Skip", pt-BR: "Pulo Longo", es-ES: "Salto Largo" }, modifiers: [{ ability: space_skip, param: range, add: 2 }] }
+    skip_cooldown: { branch: space, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Skip Again", pt-BR: "Pular de Novo", es-ES: "Saltar Otra Vez" }, modifiers: [{ ability: space_skip, param: cooldown, add: -1.5 }] }
+    pull_windup: { branch: space, tier: 2, column: 3, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Snap", pt-BR: "Estalo", es-ES: "Chasquido" }, modifiers: [{ ability: erase_pull, param: windup-ticks, add: -2 }] }
+    pull_damage: { branch: space, tier: 2, column: 5, max: 2, icon: IRON_INGOT, name: { en-US: "Rough Landing", pt-BR: "Chegada Bruta", es-ES: "Llegada Bruta" }, modifiers: [{ ability: erase_pull, param: damage, add: 1 }] }
+    za_range: { branch: space, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Endless Line", pt-BR: "Linha sem Fim", es-ES: "Línea sin Fin" }, modifiers: [{ ability: za_hando, param: range, add: 3 }] }
+    projectiles_duration: { branch: space, tier: 3, column: 2, max: 2, icon: SHIELD, name: { en-US: "Long Guard", pt-BR: "Guarda Longa", es-ES: "Guardia Larga" }, modifiers: [{ ability: erase_projectiles, param: duration, add: 0.5 }] }
+    projectiles_radius: { branch: space, tier: 3, column: 4, max: 2, icon: BLUE_STAINED_GLASS, name: { en-US: "Wide Guard", pt-BR: "Guarda Larga", es-ES: "Guardia Ancha" }, modifiers: [{ ability: erase_projectiles, param: radius, add: 1 }] }
+    projectiles_cooldown: { branch: space, tier: 3, column: 6, max: 2, icon: CLOCK, name: { en-US: "Ready Hand", pt-BR: "Mão Pronta", es-ES: "Mano Lista" }, modifiers: [{ ability: erase_projectiles, param: cooldown, add: -2 }] }
+    speed: { branch: space, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Shortcut", pt-BR: "Atalho", es-ES: "Atajo" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: space, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Gap Closer", pt-BR: "Encurta Distância", es-ES: "Acorta Distancias" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    not_smart: { branch: space, tier: 5, column: 4, group: keystone, cost: 3, icon: PAPER, name: { en-US: "I'm Not Smart", pt-BR: "Não Sou Esperto", es-ES: "No Soy Listo" } }
+    health: { branch: okuyasu, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Big Guy", pt-BR: "Grandão", es-ES: "Grandote" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: okuyasu, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "School Uniform", pt-BR: "Uniforme da Escola", es-ES: "Uniforme Escolar" }, modifiers: [{ stat: armor, add: 1 }] }
+    knockback: { branch: okuyasu, tier: 1, column: 6, max: 2, icon: ANVIL, name: { en-US: "Immovable", pt-BR: "Imóvel", es-ES: "Inamovible" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    tenacity: { branch: okuyasu, tier: 2, column: 1, max: 2, icon: OBSIDIAN, name: { en-US: "Thick Skull", pt-BR: "Cabeça Dura", es-ES: "Cabeza Dura" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    resolve_cooldown: { branch: okuyasu, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Get Back Up", pt-BR: "Levantar de Novo", es-ES: "Levantarse Otra Vez" }, modifiers: [{ ability: passive, param: resolve-cooldown, add: -20 }] }
+    health_2: { branch: okuyasu, tier: 2, column: 5, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Loyal Friend", pt-BR: "Amigo Leal", es-ES: "Amigo Leal" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: okuyasu, tier: 2, column: 7, max: 2, requires: [armor], icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Brawler", pt-BR: "Brigão", es-ES: "Peleador" }, modifiers: [{ stat: armor, add: 1 }] }
+    heavy_hands: { branch: okuyasu, tier: 3, column: 2, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Heavy Hands", pt-BR: "Mãos Pesadas", es-ES: "Manos Pesadas" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    running_late: { branch: okuyasu, tier: 3, column: 4, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Running Late", pt-BR: "Atrasado", es-ES: "Llegando Tarde" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    dont_overthink: { branch: okuyasu, tier: 3, column: 6, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Don't Overthink", pt-BR: "Não Pense Demais", es-ES: "No Lo Pienses" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    knockback_2: { branch: okuyasu, tier: 4, column: 3, max: 2, requires: [knockback], icon: IRON_BLOCK, name: { en-US: "Wall of a Man", pt-BR: "Muro de Homem", es-ES: "Muro de Hombre" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    tenacity_2: { branch: okuyasu, tier: 4, column: 5, max: 2, requires: [tenacity], icon: CRYING_OBSIDIAN, name: { en-US: "Brother's Will", pt-BR: "Vontade do Irmão", es-ES: "Voluntad del Hermano" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    resolve: { branch: okuyasu, tier: 5, column: 4, group: keystone, cost: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Okuyasu's Resolve", pt-BR: "Determinação do Okuyasu", es-ES: "Determinación de Okuyasu" } }

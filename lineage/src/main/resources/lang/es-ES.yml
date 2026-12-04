@@ -340,6 +340,105 @@ classes:
           description: "Mandom también lleva de vuelta a tus aliados, con su vida."
         true_men_world:
           description: "Durante un Duelo, Mandom tiene la mitad de recarga."
+  soft_and_wet:
+    name: "Soft & Wet (Gappy)"
+    summary: "<gray>Burbujas lentas que roban fricción, vista o sonido. Go Beyond no se ve venir."
+    abilities:
+      steal_friction:
+        name: "Robar Fricción"
+      steal_sight:
+        name: "Robar Vista"
+      steal_sound:
+        name: "Robar Sonido"
+      bubble_float:
+        name: "Burbuja Flotante"
+      go_beyond:
+        name: "Go Beyond"
+    shout:
+      beyond: "<aqua><bold>Soft & Wet: Go Beyond."
+      kill: "<aqua>Robado."
+    tree:
+      branches:
+        plunder: "Robo"
+        bubbles: "Burbujas"
+        go_beyond: "Go Beyond"
+      nodes:
+        plunder:
+          description: "Cada robo te cura un poco."
+        double_steal:
+          description: "Cada burbuja también roba lo siguiente: fricción, luego vista, luego sonido."
+        doesnt_exist:
+          description: "Go Beyond atraviesa paredes."
+        friction_bubbles:
+          description: "Robar Fricción lanza una burbuja más."
+        sight_bubbles:
+          description: "Robar Vista lanza una burbuja más."
+        sound_bubbles:
+          description: "Robar Sonido lanza una burbuja más."
+  stone_free:
+    name: "Stone Free (Jolyne)"
+    summary: "<gray>Deshazte en hilo: trampas, tirones, redes y la cinta de Möbius."
+    abilities:
+      ora_rush:
+        name: "ORA ORA"
+      string_trap:
+        name: "Trampa de Hilo"
+      string_pull:
+        name: "Tirón"
+      string_net:
+        name: "Red"
+      mobius:
+        name: "Cinta de Möbius"
+    shout:
+      ora: "<blue><bold>¡ORA ORA ORA ORA!"
+      mobius: "<blue><bold>¡Cinta de Möbius!"
+      kill: "<blue>Stone Free. Libre como la piedra."
+    tree:
+      branches:
+        string: "Hilo"
+        ora: "ORA"
+        mobius: "Möbius"
+      nodes:
+        web:
+          description: "La Trampa de Hilo tiende tres hilos en abanico."
+        yare_yare_dawa:
+          description: "La Adrenalina empieza a la mitad de la vida."
+        unravel:
+          description: "La Cinta de Möbius también te libera de raíces, lentitud y agarres."
+        adrenaline_level:
+          description: "La Adrenalina da Fuerza II."
+  the_hand:
+    name: "The Hand (Okuyasu)"
+    summary: "<gray>Una mano derecha que borra el espacio: atrae enemigos, salta adelante, ZA HANDO."
+    abilities:
+      erase:
+        name: "Borrar"
+      erase_pull:
+        name: "Atraer"
+      space_skip:
+        name: "Saltar Espacio"
+      erase_projectiles:
+        name: "Borrar Proyectiles"
+      za_hando:
+        name: "ZA HANDO"
+    shout:
+      za-hando: "<blue><bold>¡ZA HANDO!"
+      resolve: "<blue><bold>¡Todavía no he terminado!"
+      kill: "<blue>Borrado. Desaparecido. No me preguntes a dónde."
+    hand-busy: "<red>The Hand necesita la mano derecha libre o con un arma."
+    no-room: "<red>No hay espacio delante para saltar."
+    tree:
+      branches:
+        right_hand: "Mano Derecha"
+        space: "Espacio"
+        okuyasu: "Okuyasu"
+      nodes:
+        gaoon:
+          description: "Atraer arrastra a todos en la línea, no solo al primero."
+        not_smart:
+          description: "Cada recarga sale al azar a la mitad o completa."
+        resolve:
+          description: "De vez en cuando, un golpe letal te deja con medio corazón en vez de matarte."
 params:
   cooldown: "recarga (s)"
   damage: "daño"
@@ -397,3 +496,18 @@ params:
   windup-ticks: "tiempo de puntería (ticks)"
   bonus: "bonus del duelo"
   penalty: "penalización del duelo"
+  water-speed: "velocidad bajo el agua"
+  plunder-heal: "curación por robo"
+  bubbles: "burbujas"
+  lifetime-ticks: "vida de la burbuja (ticks)"
+  slide: "deslizamiento"
+  lift: "elevación"
+  adrenaline: "umbral de adrenalina"
+  adrenaline-level: "fuerza de la adrenalina"
+  length: "longitud"
+  pull: "tirón"
+  grapple: "gancho"
+  reduction: "reducción de daño"
+  armor-pierce: "armadura ignorada"
+  unstable: "lentitud de inestabilidad (s)"
+  resolve-cooldown: "recarga de la determinación (s)"

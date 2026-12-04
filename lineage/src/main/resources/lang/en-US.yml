@@ -340,6 +340,105 @@ classes:
           description: "Mandom also takes your allies back, health included."
         true_men_world:
           description: "During a Duel, Mandom has half its cooldown."
+  soft_and_wet:
+    name: "Soft & Wet (Gappy)"
+    summary: "<gray>Slow bubbles that steal friction, sight or sound. Go Beyond can't be seen coming."
+    abilities:
+      steal_friction:
+        name: "Steal Friction"
+      steal_sight:
+        name: "Steal Sight"
+      steal_sound:
+        name: "Steal Sound"
+      bubble_float:
+        name: "Bubble Float"
+      go_beyond:
+        name: "Go Beyond"
+    shout:
+      beyond: "<aqua><bold>Soft & Wet: Go Beyond."
+      kill: "<aqua>Plundered."
+    tree:
+      branches:
+        plunder: "Plunder"
+        bubbles: "Bubbles"
+        go_beyond: "Go Beyond"
+      nodes:
+        plunder:
+          description: "Every theft heals you a little."
+        double_steal:
+          description: "Each bubble also steals the next thing: friction, then sight, then sound."
+        doesnt_exist:
+          description: "Go Beyond goes through walls."
+        friction_bubbles:
+          description: "Steal Friction fires one more bubble."
+        sight_bubbles:
+          description: "Steal Sight fires one more bubble."
+        sound_bubbles:
+          description: "Steal Sound fires one more bubble."
+  stone_free:
+    name: "Stone Free (Jolyne)"
+    summary: "<gray>Unravel into string: traps, pulls, nets and the Möbius strip."
+    abilities:
+      ora_rush:
+        name: "ORA ORA"
+      string_trap:
+        name: "String Trap"
+      string_pull:
+        name: "String Pull"
+      string_net:
+        name: "String Net"
+      mobius:
+        name: "Möbius Strip"
+    shout:
+      ora: "<blue><bold>ORA ORA ORA ORA!"
+      mobius: "<blue><bold>Möbius strip!"
+      kill: "<blue>Stone Free. Free as stone."
+    tree:
+      branches:
+        string: "String"
+        ora: "ORA"
+        mobius: "Möbius"
+      nodes:
+        web:
+          description: "String Trap lays three strings in a fan."
+        yare_yare_dawa:
+          description: "Adrenaline kicks in at half health."
+        unravel:
+          description: "Möbius Strip also frees you from roots, slows and grabs."
+        adrenaline_level:
+          description: "Adrenaline gives Strength II."
+  the_hand:
+    name: "The Hand (Okuyasu)"
+    summary: "<gray>A right hand that erases space: pull enemies in, skip ahead, ZA HANDO."
+    abilities:
+      erase:
+        name: "Erase"
+      erase_pull:
+        name: "Erase Pull"
+      space_skip:
+        name: "Space Skip"
+      erase_projectiles:
+        name: "Erase Projectiles"
+      za_hando:
+        name: "ZA HANDO"
+    shout:
+      za-hando: "<blue><bold>ZA HANDO!"
+      resolve: "<blue><bold>I'm not done yet!"
+      kill: "<blue>Erased. Gone. Don't ask me where."
+    hand-busy: "<red>The Hand needs your right hand free or holding a weapon."
+    no-room: "<red>No room ahead to skip into."
+    tree:
+      branches:
+        right_hand: "Right Hand"
+        space: "Space"
+        okuyasu: "Okuyasu"
+      nodes:
+        gaoon:
+          description: "Erase Pull drags everyone on the line, not just the first."
+        not_smart:
+          description: "Every cooldown is randomly either halved or full."
+        resolve:
+          description: "Once in a while, a lethal hit leaves you on half a heart instead."
 params:
   cooldown: "cooldown (s)"
   damage: "damage"
@@ -397,3 +496,18 @@ params:
   windup-ticks: "aim time (ticks)"
   bonus: "duel bonus"
   penalty: "duel penalty"
+  water-speed: "speed under water"
+  plunder-heal: "heal per theft"
+  bubbles: "bubbles"
+  lifetime-ticks: "bubble lifetime (ticks)"
+  slide: "slide"
+  lift: "lift"
+  adrenaline: "adrenaline threshold"
+  adrenaline-level: "adrenaline strength"
+  length: "length"
+  pull: "pull"
+  grapple: "grapple"
+  reduction: "damage reduction"
+  armor-pierce: "armour ignored"
+  unstable: "instability slow (s)"
+  resolve-cooldown: "resolve cooldown (s)"

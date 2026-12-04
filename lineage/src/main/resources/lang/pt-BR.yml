@@ -340,6 +340,105 @@ classes:
           description: "O Mandom também leva seus aliados de volta, com a vida junto."
         true_men_world:
           description: "Durante um Duelo, o Mandom tem metade da recarga."
+  soft_and_wet:
+    name: "Soft & Wet (Gappy)"
+    summary: "<gray>Bolhas lentas que roubam atrito, visão ou som. O Go Beyond não dá pra ver chegando."
+    abilities:
+      steal_friction:
+        name: "Roubar Atrito"
+      steal_sight:
+        name: "Roubar Visão"
+      steal_sound:
+        name: "Roubar Som"
+      bubble_float:
+        name: "Bolha Flutuante"
+      go_beyond:
+        name: "Go Beyond"
+    shout:
+      beyond: "<aqua><bold>Soft & Wet: Go Beyond."
+      kill: "<aqua>Roubado."
+    tree:
+      branches:
+        plunder: "Roubo"
+        bubbles: "Bolhas"
+        go_beyond: "Go Beyond"
+      nodes:
+        plunder:
+          description: "Cada roubo te cura um pouco."
+        double_steal:
+          description: "Cada bolha também rouba a próxima coisa: atrito, depois visão, depois som."
+        doesnt_exist:
+          description: "O Go Beyond atravessa paredes."
+        friction_bubbles:
+          description: "O Roubar Atrito solta uma bolha a mais."
+        sight_bubbles:
+          description: "O Roubar Visão solta uma bolha a mais."
+        sound_bubbles:
+          description: "O Roubar Som solta uma bolha a mais."
+  stone_free:
+    name: "Stone Free (Jolyne)"
+    summary: "<gray>Se desfaça em fio: armadilhas, puxões, redes e a fita de Möbius."
+    abilities:
+      ora_rush:
+        name: "ORA ORA"
+      string_trap:
+        name: "Armadilha de Fio"
+      string_pull:
+        name: "Puxão"
+      string_net:
+        name: "Rede"
+      mobius:
+        name: "Fita de Möbius"
+    shout:
+      ora: "<blue><bold>ORA ORA ORA ORA!"
+      mobius: "<blue><bold>Fita de Möbius!"
+      kill: "<blue>Stone Free. Livre como pedra."
+    tree:
+      branches:
+        string: "Fio"
+        ora: "ORA"
+        mobius: "Möbius"
+      nodes:
+        web:
+          description: "A Armadilha de Fio estica três fios em leque."
+        yare_yare_dawa:
+          description: "A Adrenalina começa com metade da vida."
+        unravel:
+          description: "A Fita de Möbius também te solta de raízes, lentidão e agarrões."
+        adrenaline_level:
+          description: "A Adrenalina dá Força II."
+  the_hand:
+    name: "The Hand (Okuyasu)"
+    summary: "<gray>Uma mão direita que apaga o espaço: puxa inimigos, pula pra frente, ZA HANDO."
+    abilities:
+      erase:
+        name: "Apagar"
+      erase_pull:
+        name: "Puxar"
+      space_skip:
+        name: "Pular Espaço"
+      erase_projectiles:
+        name: "Apagar Projéteis"
+      za_hando:
+        name: "ZA HANDO"
+    shout:
+      za-hando: "<blue><bold>ZA HANDO!"
+      resolve: "<blue><bold>Ainda não acabei!"
+      kill: "<blue>Apagado. Sumiu. Não me pergunta pra onde."
+    hand-busy: "<red>O The Hand precisa da mão direita livre ou com uma arma."
+    no-room: "<red>Sem espaço na frente pra pular."
+    tree:
+      branches:
+        right_hand: "Mão Direita"
+        space: "Espaço"
+        okuyasu: "Okuyasu"
+      nodes:
+        gaoon:
+          description: "O Puxar arrasta todo mundo na linha, não só o primeiro."
+        not_smart:
+          description: "Cada recarga sai aleatoriamente pela metade ou inteira."
+        resolve:
+          description: "De tempos em tempos, um golpe fatal te deixa com meio coração em vez de matar."
 params:
   cooldown: "recarga (s)"
   damage: "dano"
@@ -397,3 +496,18 @@ params:
   windup-ticks: "tempo de mira (ticks)"
   bonus: "bônus do duelo"
   penalty: "penalidade do duelo"
+  water-speed: "velocidade debaixo d'água"
+  plunder-heal: "cura por roubo"
+  bubbles: "bolhas"
+  lifetime-ticks: "vida da bolha (ticks)"
+  slide: "deslize"
+  lift: "subida"
+  adrenaline: "limite da adrenalina"
+  adrenaline-level: "força da adrenalina"
+  length: "comprimento"
+  pull: "puxão"
+  grapple: "gancho"
+  reduction: "redução de dano"
+  armor-pierce: "armadura ignorada"
+  unstable: "lentidão da instabilidade (s)"
+  resolve-cooldown: "recarga da determinação (s)"

@@ -1,0 +1,54 @@
+# Soft & Wet (Josuke Higashikata, Gappy). Slow bubbles that steal friction, sight or sound; water-speed multiplies their speed under water.
+abilities:
+  passive: { water-speed: 2.0, plunder-heal: 1.5 }
+  steal_friction: { cooldown: 6.0, speed: 0.35, bubbles: 1, lifetime-ticks: 60, duration: 2, slide: 0.45 }
+  steal_sight: { cooldown: 12.0, speed: 0.35, bubbles: 1, lifetime-ticks: 60, duration: 2 }
+  steal_sound: { cooldown: 14.0, speed: 0.35, bubbles: 1, lifetime-ticks: 60, duration: 2 }
+  bubble_float: { cooldown: 12.0, duration: 3, lift: 1 }
+  go_beyond: { cooldown: 90.0, range: 30, damage: 14.0 }
+
+stats: [{ stat: max-health, add: 1 }, { stat: movement-speed, add: 2 }]
+
+tree:
+  branches: [plunder, bubbles, go_beyond]
+  branch-icons: { plunder: HEART_OF_THE_SEA, bubbles: PRISMARINE_CRYSTALS, go_beyond: NAUTILUS_SHELL }
+  nodes:
+    friction_duration: { branch: plunder, tier: 1, column: 2, max: 3, icon: ICE, name: { en-US: "Slippery", pt-BR: "Escorregadio", es-ES: "Resbaladizo" }, modifiers: [{ ability: steal_friction, param: duration, add: 0.4 }] }
+    sight_duration: { branch: plunder, tier: 1, column: 4, max: 2, icon: INK_SAC, name: { en-US: "Total Darkness", pt-BR: "Escuridão Total", es-ES: "Oscuridad Total" }, modifiers: [{ ability: steal_sight, param: duration, add: 0.5 }] }
+    sound_duration: { branch: plunder, tier: 1, column: 6, max: 2, icon: SCULK_SENSOR, name: { en-US: "Deafening Silence", pt-BR: "Silêncio Ensurdecedor", es-ES: "Silencio Ensordecedor" }, modifiers: [{ ability: steal_sound, param: duration, add: 0.5 }] }
+    slide: { branch: plunder, tier: 2, column: 1, max: 2, icon: PACKED_ICE, name: { en-US: "No Grip", pt-BR: "Sem Atrito", es-ES: "Sin Agarre" }, modifiers: [{ ability: steal_friction, param: slide, add: 0.1 }] }
+    friction_cooldown: { branch: plunder, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Quick Theft", pt-BR: "Roubo Rápido", es-ES: "Robo Rápido" }, modifiers: [{ ability: steal_friction, param: cooldown, add: -0.8 }] }
+    sight_cooldown: { branch: plunder, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Lights Out", pt-BR: "Luzes Apagadas", es-ES: "Luces Fuera" }, modifiers: [{ ability: steal_sight, param: cooldown, add: -1.5 }] }
+    sound_cooldown: { branch: plunder, tier: 2, column: 7, max: 2, icon: NOTE_BLOCK, name: { en-US: "Hush", pt-BR: "Psiu", es-ES: "Shh" }, modifiers: [{ ability: steal_sound, param: cooldown, add: -1.5 }] }
+    friction_duration_2: { branch: plunder, tier: 3, column: 2, max: 2, requires: [friction_duration], icon: BLUE_ICE, name: { en-US: "Ice Rink", pt-BR: "Pista de Gelo", es-ES: "Pista de Hielo" }, modifiers: [{ ability: steal_friction, param: duration, add: 0.4 }] }
+    plunder_heal: { branch: plunder, tier: 3, column: 4, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Spoils", pt-BR: "Despojos", es-ES: "Botín" }, modifiers: [{ ability: passive, param: plunder-heal, add: 0.5 }] }
+    sight_duration_2: { branch: plunder, tier: 3, column: 6, max: 2, requires: [sight_duration], icon: BLACK_DYE, name: { en-US: "Pitch Black", pt-BR: "Breu", es-ES: "Negro Absoluto" }, modifiers: [{ ability: steal_sight, param: duration, add: 0.5 }] }
+    tenacity: { branch: plunder, tier: 4, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Gappy's Grit", pt-BR: "Garra do Gappy", es-ES: "Garra de Gappy" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    plunder: { branch: plunder, tier: 4, column: 5, cost: 2, icon: GOLD_INGOT, name: { en-US: "Thief's Reward", pt-BR: "Recompensa do Ladrão", es-ES: "Recompensa del Ladrón" } }
+    double_steal: { branch: plunder, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Double Steal", pt-BR: "Roubo Duplo", es-ES: "Robo Doble" } }
+    bubble_speed: { branch: bubbles, tier: 1, column: 2, max: 3, icon: PRISMARINE_CRYSTALS, name: { en-US: "Faster Bubbles", pt-BR: "Bolhas Mais Rápidas", es-ES: "Burbujas Más Rápidas" }, modifiers: [{ ability: steal_friction, param: speed, add: 0.05 }, { ability: steal_sight, param: speed, add: 0.05 }, { ability: steal_sound, param: speed, add: 0.05 }] }
+    bubble_lifetime: { branch: bubbles, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Sturdy Bubbles", pt-BR: "Bolhas Resistentes", es-ES: "Burbujas Resistentes" }, modifiers: [{ ability: steal_friction, param: lifetime-ticks, add: 20 }, { ability: steal_sight, param: lifetime-ticks, add: 20 }, { ability: steal_sound, param: lifetime-ticks, add: 20 }] }
+    water_speed: { branch: bubbles, tier: 1, column: 6, max: 2, icon: WATER_BUCKET, name: { en-US: "In My Element", pt-BR: "No Meu Elemento", es-ES: "En Mi Elemento" }, modifiers: [{ ability: passive, param: water-speed, add: 0.5 }] }
+    friction_bubbles: { branch: bubbles, tier: 2, column: 1, cost: 2, icon: SLIME_BALL, name: { en-US: "Friction Swarm", pt-BR: "Enxame de Atrito", es-ES: "Enjambre de Fricción" }, modifiers: [{ ability: steal_friction, param: bubbles, add: 1 }] }
+    sight_bubbles: { branch: bubbles, tier: 2, column: 3, cost: 2, icon: INK_SAC, name: { en-US: "Blinding Swarm", pt-BR: "Enxame Cegante", es-ES: "Enjambre Cegador" }, modifiers: [{ ability: steal_sight, param: bubbles, add: 1 }] }
+    sound_bubbles: { branch: bubbles, tier: 2, column: 5, cost: 2, icon: AMETHYST_SHARD, name: { en-US: "Silent Swarm", pt-BR: "Enxame Silencioso", es-ES: "Enjambre Silencioso" }, modifiers: [{ ability: steal_sound, param: bubbles, add: 1 }] }
+    float_duration: { branch: bubbles, tier: 2, column: 7, max: 2, icon: FEATHER, name: { en-US: "Long Float", pt-BR: "Flutuar Mais", es-ES: "Flotar Más" }, modifiers: [{ ability: bubble_float, param: duration, add: 1 }] }
+    bubble_speed_2: { branch: bubbles, tier: 3, column: 2, max: 2, requires: [bubble_speed], icon: PRISMARINE_SHARD, name: { en-US: "Bubble Jet", pt-BR: "Jato de Bolhas", es-ES: "Chorro de Burbujas" }, modifiers: [{ ability: steal_friction, param: speed, add: 0.05 }, { ability: steal_sight, param: speed, add: 0.05 }, { ability: steal_sound, param: speed, add: 0.05 }] }
+    float_cooldown: { branch: bubbles, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Up and Away", pt-BR: "Pra Cima", es-ES: "Arriba y Lejos" }, modifiers: [{ ability: bubble_float, param: cooldown, add: -2 }] }
+    float_lift: { branch: bubbles, tier: 3, column: 6, max: 2, icon: PHANTOM_MEMBRANE, name: { en-US: "Higher", pt-BR: "Mais Alto", es-ES: "Más Alto" }, modifiers: [{ ability: bubble_float, param: lift, add: 1 }] }
+    speed: { branch: bubbles, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Sailor Steps", pt-BR: "Passos de Marinheiro", es-ES: "Pasos de Marinero" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    health: { branch: bubbles, tier: 4, column: 5, max: 2, icon: APPLE, name: { en-US: "Wall Eyes Survivor", pt-BR: "Sobrevivente dos Olhos da Parede", es-ES: "Superviviente de los Ojos del Muro" }, modifiers: [{ stat: max-health, add: 1 }] }
+    bubble_barrier: { branch: bubbles, tier: 5, column: 4, group: keystone, cost: 3, icon: TURTLE_HELMET, name: { en-US: "Bubble Barrier", pt-BR: "Barreira de Bolhas", es-ES: "Barrera de Burbujas" }, modifiers: [{ stat: armor, add: 2 }, { stat: knockback-resistance, add: 0.1 }] }
+    beyond_damage: { branch: go_beyond, tier: 1, column: 2, max: 3, icon: NAUTILUS_SHELL, name: { en-US: "Spinning Line", pt-BR: "Linha Girando", es-ES: "Línea Giratoria" }, modifiers: [{ ability: go_beyond, param: damage, add: 1.5 }] }
+    beyond_range: { branch: go_beyond, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Beyond", pt-BR: "Muito Além", es-ES: "Mucho Más Allá" }, modifiers: [{ ability: go_beyond, param: range, add: 6 }] }
+    beyond_cooldown: { branch: go_beyond, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Again Beyond", pt-BR: "Além de Novo", es-ES: "Más Allá Otra Vez" }, modifiers: [{ ability: go_beyond, param: cooldown, add: -8 }] }
+    attack_damage: { branch: go_beyond, tier: 2, column: 1, max: 2, icon: IRON_SWORD, name: { en-US: "Rotating Fists", pt-BR: "Punhos Giratórios", es-ES: "Puños Giratorios" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    attack_speed: { branch: go_beyond, tier: 2, column: 3, max: 2, icon: GOLDEN_AXE, name: { en-US: "Swift Hands", pt-BR: "Mãos Ligeiras", es-ES: "Manos Ligeras" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    cooldowns: { branch: go_beyond, tier: 2, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Focus", pt-BR: "Foco", es-ES: "Enfoque" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    knockback: { branch: go_beyond, tier: 2, column: 7, max: 2, icon: ANVIL, name: { en-US: "Grounded", pt-BR: "Firme no Chão", es-ES: "Firme en el Suelo" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    beyond_damage_2: { branch: go_beyond, tier: 3, column: 2, max: 2, requires: [beyond_damage], icon: HEART_OF_THE_SEA, name: { en-US: "The Rotation", pt-BR: "A Rotação", es-ES: "La Rotación" }, modifiers: [{ ability: go_beyond, param: damage, add: 1.5 }] }
+    beyond_cooldown_2: { branch: go_beyond, tier: 3, column: 4, max: 2, requires: [beyond_cooldown], icon: RECOVERY_COMPASS, name: { en-US: "Beyond Again", pt-BR: "Além Outra Vez", es-ES: "Más Allá de Nuevo" }, modifiers: [{ ability: go_beyond, param: cooldown, add: -8 }] }
+    health_2: { branch: go_beyond, tier: 3, column: 6, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Two Memories", pt-BR: "Duas Memórias", es-ES: "Dos Memorias" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: go_beyond, tier: 4, column: 3, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Morioh Jacket", pt-BR: "Jaqueta de Morioh", es-ES: "Chaqueta de Morioh" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity_2: { branch: go_beyond, tier: 4, column: 5, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Hard Head", pt-BR: "Cabeça Dura", es-ES: "Cabeza Dura" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    doesnt_exist: { branch: go_beyond, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_PEARL, name: { en-US: "It Doesn't Exist", pt-BR: "Não Existe", es-ES: "No Existe" } }
