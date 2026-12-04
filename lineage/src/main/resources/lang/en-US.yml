@@ -375,6 +375,38 @@ classes:
           description: "Steal Sight fires one more bubble."
         sound_bubbles:
           description: "Steal Sound fires one more bubble."
+  star_platinum:
+    name: "Star Platinum (Jotaro)"
+    summary: "<gray>Precise, strong and fast. A short time stop, and it moves in anyone else's."
+    abilities:
+      ora_rush:
+        name: "ORA ORA"
+      star_finger:
+        name: "Star Finger"
+      bearing_shot:
+        name: "Bearing Shot"
+      precise_catch:
+        name: "Precise Catch"
+      star_platinum_the_world:
+        name: "Star Platinum: The World"
+    shout:
+      ora: "<dark_purple><bold>ORA ORA ORA ORA!"
+      the-world: "<dark_purple><bold>Star Platinum: The World!"
+      kill: "<dark_purple>Yare yare daze."
+    tree:
+      branches:
+        ora: "ORA"
+        precision: "Precision"
+        jotaro: "Jotaro"
+      nodes:
+        ora_ora_ora:
+          description: "The ORA rush lasts a full second longer and hits harder, but takes longer to recharge."
+        yare_yare_daze:
+          description: "Your time stop lasts a second longer and you move longer in others'."
+        good_grief:
+          description: "A much tougher body: more health and armour."
+        catch_resistance:
+          description: "Precise Catch gives Resistance II."
   stone_free:
     name: "Stone Free (Jolyne)"
     summary: "<gray>Unravel into string: traps, pulls, nets and the Möbius strip."
@@ -439,6 +471,45 @@ classes:
           description: "Every cooldown is randomly either halved or full."
         resolve:
           description: "Once in a while, a lethal hit leaves you on half a heart instead."
+  world:
+    name: "The World (DIO)"
+    summary: "<gray>A vampire who stops time. Strong at night, a predator of players."
+    abilities:
+      muda_rush:
+        name: "MUDA MUDA"
+      knives:
+        name: "Knives"
+      road_roller:
+        name: "Road Roller"
+      vampire_drain:
+        name: "Vampire Drain"
+      za_warudo:
+        name: "ZA WARUDO"
+    shout:
+      muda: "<gold><bold>MUDA MUDA MUDA MUDA!"
+      za-warudo: "<gold><bold>ZA WARUDO! <yellow>Toki wo tomare!"
+      road-roller: "<gold><bold>ROAD ROLLER DA!"
+      kill: "<gold>You thought you could win? But it was me, DIO!"
+    road-roller-needs-stop: "<red>The Road Roller only drops in stopped time."
+    road-roller-used: "<red>Only one Road Roller per stop."
+    tree:
+      branches:
+        the_world: "The World"
+        knives: "Knives"
+        vampire: "Vampire"
+      nodes:
+        nine_seconds:
+          description: "ZA WARUDO lasts much longer and covers more ground."
+        road_roller_da:
+          description: "The Road Roller can drop outside stopped time too."
+        sun_mask:
+          description: "Sunlight no longer weakens you."
+        night_regen:
+          description: "Night regeneration is one level stronger."
+        knife_count:
+          description: "Knives throws one more knife."
+        knife_count_2:
+          description: "Knives throws two more knives."
 params:
   cooldown: "cooldown (s)"
   damage: "damage"
@@ -502,6 +573,7 @@ params:
   lifetime-ticks: "bubble lifetime (ticks)"
   slide: "slide"
   lift: "lift"
+  resistance: "resistance level"
   adrenaline: "adrenaline threshold"
   adrenaline-level: "adrenaline strength"
   length: "length"
@@ -511,3 +583,6 @@ params:
   armor-pierce: "armour ignored"
   unstable: "instability slow (s)"
   resolve-cooldown: "resolve cooldown (s)"
+  night-regen-level: "night regen level"
+  time-resist: "move in stopped time (s)"
+  lifesteal: "lifesteal"

@@ -1,0 +1,54 @@
+# The World (DIO). A predator vampire who stops time. Regenerates at night, Weakness in direct sunlight. time-resist is how long he moves in someone else's stopped time.
+abilities:
+  passive: { hunt: 1.0, night-regen-level: 0, time-resist: 1.5 }
+  muda_rush: { cooldown: 7.0, duration: 1.5, interval-ticks: 3, range: 3.2, damage: 1.4, finisher-knockback: 1.2 }
+  knives: { cooldown: 6.0, count: 5, spread: 30, speed: 1.6, damage: 2.5 }
+  road_roller: { cooldown: 25.0, range: 12, radius: 3, damage: 12.0, stun: 1.0, windup-ticks: 12 }
+  vampire_drain: { cooldown: 14.0, reach: 3, hits: 4, damage: 1.5, lifesteal: 1.0 }
+  za_warudo: { cooldown: 90.0, duration: 4, radius: 20 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: attack-damage, add: 0.5 }]
+
+tree:
+  branches: [the_world, knives, vampire]
+  branch-icons: { the_world: CLOCK, knives: IRON_SWORD, vampire: REDSTONE }
+  nodes:
+    muda_damage: { branch: the_world, tier: 1, column: 2, max: 3, icon: IRON_INGOT, name: { en-US: "MUDA MUDA", pt-BR: "MUDA MUDA", es-ES: "MUDA MUDA" }, modifiers: [{ ability: muda_rush, param: damage, add: 0.15 }] }
+    muda_duration: { branch: the_world, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Rush", pt-BR: "Rajada Mais Longa", es-ES: "Ráfaga Más Larga" }, modifiers: [{ ability: muda_rush, param: duration, add: 0.3 }] }
+    muda_range: { branch: the_world, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Arms", pt-BR: "Braços Longos", es-ES: "Brazos Largos" }, modifiers: [{ ability: muda_rush, param: range, add: 0.4 }] }
+    stop_duration: { branch: the_world, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "One More Second", pt-BR: "Mais Um Segundo", es-ES: "Un Segundo Más" }, modifiers: [{ ability: za_warudo, param: duration, add: 0.5 }] }
+    stop_radius: { branch: the_world, tier: 2, column: 3, max: 2, icon: ENDER_EYE, name: { en-US: "Wider World", pt-BR: "Mundo Maior", es-ES: "Mundo Más Grande" }, modifiers: [{ ability: za_warudo, param: radius, add: 4 }] }
+    stop_cooldown: { branch: the_world, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Toki wo Tomare", pt-BR: "Toki wo Tomare", es-ES: "Toki wo Tomare" }, modifiers: [{ ability: za_warudo, param: cooldown, add: -8 }] }
+    muda_cooldown: { branch: the_world, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Useless!", pt-BR: "Inútil!", es-ES: "¡Inútil!" }, modifiers: [{ ability: muda_rush, param: cooldown, add: -0.8 }] }
+    muda_damage_2: { branch: the_world, tier: 3, column: 2, max: 2, requires: [muda_damage], icon: GOLD_BLOCK, name: { en-US: "WRYYY", pt-BR: "WRYYY", es-ES: "WRYYY" }, modifiers: [{ ability: muda_rush, param: damage, add: 0.15 }] }
+    roller_damage: { branch: the_world, tier: 3, column: 4, max: 2, icon: IRON_BLOCK, name: { en-US: "Heavier Roller", pt-BR: "Rolo Mais Pesado", es-ES: "Apisonadora Más Pesada" }, modifiers: [{ ability: road_roller, param: damage, add: 2 }] }
+    roller_radius: { branch: the_world, tier: 3, column: 6, max: 2, icon: ANVIL, name: { en-US: "Wide Roller", pt-BR: "Rolo Largo", es-ES: "Apisonadora Ancha" }, modifiers: [{ ability: road_roller, param: radius, add: 0.5 }] }
+    time_resist: { branch: the_world, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Ruler of Time", pt-BR: "Senhor do Tempo", es-ES: "Señor del Tiempo" }, modifiers: [{ ability: passive, param: time-resist, add: 0.5 }] }
+    muda_knockback: { branch: the_world, tier: 4, column: 5, max: 2, icon: PISTON, name: { en-US: "Final Blow", pt-BR: "Golpe Final", es-ES: "Golpe Final" }, modifiers: [{ ability: muda_rush, param: finisher-knockback, add: 0.3 }] }
+    nine_seconds: { branch: the_world, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Nine Seconds", pt-BR: "Nove Segundos", es-ES: "Nueve Segundos" }, modifiers: [{ ability: za_warudo, param: duration, add: 2 }, { ability: za_warudo, param: radius, add: 5 }] }
+    knife_damage: { branch: knives, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Sharpened", pt-BR: "Afiadas", es-ES: "Afilados" }, modifiers: [{ ability: knives, param: damage, add: 0.4 }] }
+    knife_count: { branch: knives, tier: 1, column: 4, cost: 2, icon: SHEARS, name: { en-US: "More Knives", pt-BR: "Mais Facas", es-ES: "Más Cuchillos" }, modifiers: [{ ability: knives, param: count, add: 1 }] }
+    knife_speed: { branch: knives, tier: 1, column: 6, max: 2, icon: ARROW, name: { en-US: "Faster Throw", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: knives, param: speed, percent: 15 }] }
+    knife_cooldown: { branch: knives, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Endless Supply", pt-BR: "Estoque sem Fim", es-ES: "Reserva sin Fin" }, modifiers: [{ ability: knives, param: cooldown, add: -0.8 }] }
+    knife_spread: { branch: knives, tier: 2, column: 3, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Wide Fan", pt-BR: "Leque Largo", es-ES: "Abanico Ancho" }, modifiers: [{ ability: knives, param: spread, add: 10 }] }
+    knife_damage_2: { branch: knives, tier: 2, column: 5, max: 2, requires: [knife_damage], icon: DIAMOND_SWORD, name: { en-US: "Silver Knives", pt-BR: "Facas de Prata", es-ES: "Cuchillos de Plata" }, modifiers: [{ ability: knives, param: damage, add: 0.4 }] }
+    roller_cooldown: { branch: knives, tier: 2, column: 7, max: 2, icon: MINECART, name: { en-US: "Another Roller", pt-BR: "Outro Rolo", es-ES: "Otra Apisonadora" }, modifiers: [{ ability: road_roller, param: cooldown, add: -4 }] }
+    knife_count_2: { branch: knives, tier: 3, column: 2, cost: 2, requires: [knife_count], icon: IRON_NUGGET, name: { en-US: "Knife Wall", pt-BR: "Muro de Facas", es-ES: "Muro de Cuchillos" }, modifiers: [{ ability: knives, param: count, add: 2 }] }
+    roller_stun: { branch: knives, tier: 3, column: 4, max: 2, icon: COBWEB, name: { en-US: "Flattened", pt-BR: "Achatado", es-ES: "Aplastado" }, modifiers: [{ ability: road_roller, param: stun, add: 0.5 }] }
+    attack_speed: { branch: knives, tier: 3, column: 6, max: 2, icon: GOLDEN_AXE, name: { en-US: "Quick Hands", pt-BR: "Mãos Rápidas", es-ES: "Manos Rápidas" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    attack_damage: { branch: knives, tier: 4, column: 3, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Overwhelming", pt-BR: "Esmagador", es-ES: "Abrumador" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    cooldowns: { branch: knives, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Patience of a Century", pt-BR: "Paciência de um Século", es-ES: "Paciencia de un Siglo" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    road_roller_da: { branch: knives, tier: 5, column: 4, group: keystone, cost: 3, icon: MINECART, name: { en-US: "ROAD ROLLER DA!", pt-BR: "ROAD ROLLER DA!", es-ES: "¡ROAD ROLLER DA!" } }
+    drain_damage: { branch: vampire, tier: 1, column: 2, max: 3, icon: REDSTONE, name: { en-US: "Thirst", pt-BR: "Sede", es-ES: "Sed" }, modifiers: [{ ability: vampire_drain, param: damage, add: 0.3 }] }
+    drain_hits: { branch: vampire, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Long Drink", pt-BR: "Gole Longo", es-ES: "Trago Largo" }, modifiers: [{ ability: vampire_drain, param: hits, add: 1 }] }
+    drain_cooldown: { branch: vampire, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Hungry", pt-BR: "Faminto", es-ES: "Hambriento" }, modifiers: [{ ability: vampire_drain, param: cooldown, add: -2 }] }
+    night_regen: { branch: vampire, tier: 2, column: 1, cost: 2, icon: BLACK_DYE, name: { en-US: "Night Lord", pt-BR: "Senhor da Noite", es-ES: "Señor de la Noche" }, modifiers: [{ ability: passive, param: night-regen-level, add: 1 }] }
+    health: { branch: vampire, tier: 2, column: 3, max: 2, icon: APPLE, name: { en-US: "Immortal Body", pt-BR: "Corpo Imortal", es-ES: "Cuerpo Inmortal" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: vampire, tier: 2, column: 5, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Stone Skin", pt-BR: "Pele de Pedra", es-ES: "Piel de Piedra" }, modifiers: [{ stat: armor, add: 1 }] }
+    hunt: { branch: vampire, tier: 2, column: 7, max: 2, icon: CROSSBOW, name: { en-US: "Predator", pt-BR: "Predador", es-ES: "Depredador" }, modifiers: [{ ability: passive, param: hunt, add: 0.25 }] }
+    lifesteal: { branch: vampire, tier: 3, column: 2, max: 2, icon: GHAST_TEAR, name: { en-US: "Life Thief", pt-BR: "Ladrão de Vida", es-ES: "Ladrón de Vida" }, modifiers: [{ ability: vampire_drain, param: lifesteal, add: 0.25 }] }
+    health_2: { branch: vampire, tier: 3, column: 4, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Joestar Body", pt-BR: "Corpo de Joestar", es-ES: "Cuerpo de Joestar" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tenacity: { branch: vampire, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Arrogance", pt-BR: "Arrogância", es-ES: "Arrogancia" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    knockback: { branch: vampire, tier: 4, column: 3, max: 2, icon: ANVIL, name: { en-US: "Unshaken", pt-BR: "Inabalável", es-ES: "Inquebrantable" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    speed: { branch: vampire, tier: 4, column: 5, max: 2, icon: FEATHER, name: { en-US: "Vampire Speed", pt-BR: "Velocidade Vampírica", es-ES: "Velocidad Vampírica" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    sun_mask: { branch: vampire, tier: 5, column: 4, group: keystone, cost: 3, icon: CARVED_PUMPKIN, name: { en-US: "Above the Sun", pt-BR: "Acima do Sol", es-ES: "Por Encima del Sol" } }

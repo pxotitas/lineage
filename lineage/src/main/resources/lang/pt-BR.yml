@@ -375,6 +375,38 @@ classes:
           description: "O Roubar Visão solta uma bolha a mais."
         sound_bubbles:
           description: "O Roubar Som solta uma bolha a mais."
+  star_platinum:
+    name: "Star Platinum (Jotaro)"
+    summary: "<gray>Preciso, forte e rápido. Para o tempo por pouco e se move no tempo parado dos outros."
+    abilities:
+      ora_rush:
+        name: "ORA ORA"
+      star_finger:
+        name: "Star Finger"
+      bearing_shot:
+        name: "Tiro de Rolamento"
+      precise_catch:
+        name: "Pegada Precisa"
+      star_platinum_the_world:
+        name: "Star Platinum: The World"
+    shout:
+      ora: "<dark_purple><bold>ORA ORA ORA ORA!"
+      the-world: "<dark_purple><bold>Star Platinum: The World!"
+      kill: "<dark_purple>Yare yare daze."
+    tree:
+      branches:
+        ora: "ORA"
+        precision: "Precisão"
+        jotaro: "Jotaro"
+      nodes:
+        ora_ora_ora:
+          description: "A rajada ORA dura um segundo a mais e bate mais forte, mas demora mais pra recarregar."
+        yare_yare_daze:
+          description: "Seu tempo parado dura um segundo a mais e você se move por mais tempo no dos outros."
+        good_grief:
+          description: "Um corpo bem mais resistente: mais vida e armadura."
+        catch_resistance:
+          description: "A Pegada Precisa dá Resistência II."
   stone_free:
     name: "Stone Free (Jolyne)"
     summary: "<gray>Se desfaça em fio: armadilhas, puxões, redes e a fita de Möbius."
@@ -439,6 +471,45 @@ classes:
           description: "Cada recarga sai aleatoriamente pela metade ou inteira."
         resolve:
           description: "De tempos em tempos, um golpe fatal te deixa com meio coração em vez de matar."
+  world:
+    name: "The World (DIO)"
+    summary: "<gray>Um vampiro que para o tempo. Forte à noite, predador de jogadores."
+    abilities:
+      muda_rush:
+        name: "MUDA MUDA"
+      knives:
+        name: "Facas"
+      road_roller:
+        name: "Rolo Compressor"
+      vampire_drain:
+        name: "Dreno Vampírico"
+      za_warudo:
+        name: "ZA WARUDO"
+    shout:
+      muda: "<gold><bold>MUDA MUDA MUDA MUDA!"
+      za-warudo: "<gold><bold>ZA WARUDO! <yellow>Toki wo tomare!"
+      road-roller: "<gold><bold>ROAD ROLLER DA!"
+      kill: "<gold>Achou que ia ganhar? Mas era eu, o DIO!"
+    road-roller-needs-stop: "<red>O Rolo Compressor só cai no tempo parado."
+    road-roller-used: "<red>Só um Rolo Compressor por parada."
+    tree:
+      branches:
+        the_world: "The World"
+        knives: "Facas"
+        vampire: "Vampiro"
+      nodes:
+        nine_seconds:
+          description: "O ZA WARUDO dura bem mais e cobre mais área."
+        road_roller_da:
+          description: "O Rolo Compressor também pode cair fora do tempo parado."
+        sun_mask:
+          description: "A luz do sol não te enfraquece mais."
+        night_regen:
+          description: "A regeneração noturna fica um nível mais forte."
+        knife_count:
+          description: "As Facas lançam uma faca a mais."
+        knife_count_2:
+          description: "As Facas lançam duas facas a mais."
 params:
   cooldown: "recarga (s)"
   damage: "dano"
@@ -502,6 +573,7 @@ params:
   lifetime-ticks: "vida da bolha (ticks)"
   slide: "deslize"
   lift: "subida"
+  resistance: "nível de resistência"
   adrenaline: "limite da adrenalina"
   adrenaline-level: "força da adrenalina"
   length: "comprimento"
@@ -511,3 +583,6 @@ params:
   armor-pierce: "armadura ignorada"
   unstable: "lentidão da instabilidade (s)"
   resolve-cooldown: "recarga da determinação (s)"
+  night-regen-level: "nível de regeneração noturna"
+  time-resist: "mover no tempo parado (s)"
+  lifesteal: "roubo de vida"

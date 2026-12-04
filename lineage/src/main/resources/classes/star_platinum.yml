@@ -1,0 +1,54 @@
+# Star Platinum (Jotaro Kujo). Precise and strong. Short time stop of its own; time-resist is how long Jotaro moves in someone else's.
+abilities:
+  passive: { time-resist: 1.0 }
+  ora_rush: { cooldown: 7.0, duration: 1.5, interval-ticks: 3, range: 3.2, damage: 1.5, finisher-knockback: 1.3 }
+  star_finger: { cooldown: 6.0, range: 6, damage: 5.0, knockback: 0.6, pierce: 2 }
+  bearing_shot: { cooldown: 8.0, speed: 3.0, damage: 6.0, stun: 0.4 }
+  precise_catch: { cooldown: 14.0, duration: 1.5, radius: 4, resistance: 0 }
+  star_platinum_the_world: { cooldown: 100.0, duration: 2, radius: 16 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: attack-damage, add: 1 }]
+
+tree:
+  branches: [ora, precision, jotaro]
+  branch-icons: { ora: IRON_INGOT, precision: SPYGLASS, jotaro: BLACK_WOOL }
+  nodes:
+    ora_damage: { branch: ora, tier: 1, column: 2, max: 3, icon: IRON_INGOT, name: { en-US: "ORA ORA", pt-BR: "ORA ORA", es-ES: "ORA ORA" }, modifiers: [{ ability: ora_rush, param: damage, add: 0.15 }] }
+    ora_duration: { branch: ora, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Rush", pt-BR: "Rajada Mais Longa", es-ES: "Ráfaga Más Larga" }, modifiers: [{ ability: ora_rush, param: duration, add: 0.3 }] }
+    ora_range: { branch: ora, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Reach", pt-BR: "Alcance Longo", es-ES: "Alcance Largo" }, modifiers: [{ ability: ora_rush, param: range, add: 0.4 }] }
+    ora_cooldown: { branch: ora, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Relentless", pt-BR: "Implacável", es-ES: "Implacable" }, modifiers: [{ ability: ora_rush, param: cooldown, add: -0.8 }] }
+    ora_knockback: { branch: ora, tier: 2, column: 3, max: 2, icon: PISTON, name: { en-US: "Final ORA", pt-BR: "ORA Final", es-ES: "ORA Final" }, modifiers: [{ ability: ora_rush, param: finisher-knockback, add: 0.3 }] }
+    attack_damage: { branch: ora, tier: 2, column: 5, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Stand Strength", pt-BR: "Força do Stand", es-ES: "Fuerza del Stand" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    attack_speed: { branch: ora, tier: 2, column: 7, max: 2, icon: GOLDEN_AXE, name: { en-US: "Fast Fists", pt-BR: "Punhos Rápidos", es-ES: "Puños Rápidos" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    ora_damage_2: { branch: ora, tier: 3, column: 2, max: 2, requires: [ora_damage], icon: DIAMOND, name: { en-US: "Star Fists", pt-BR: "Punhos de Estrela", es-ES: "Puños de Estrella" }, modifiers: [{ ability: ora_rush, param: damage, add: 0.15 }] }
+    finger_damage: { branch: ora, tier: 3, column: 4, max: 2, icon: PRISMARINE_SHARD, name: { en-US: "Star Finger", pt-BR: "Star Finger", es-ES: "Star Finger" }, modifiers: [{ ability: star_finger, param: damage, add: 1 }] }
+    finger_range: { branch: ora, tier: 3, column: 6, max: 2, icon: END_ROD, name: { en-US: "Longer Finger", pt-BR: "Dedo Mais Longo", es-ES: "Dedo Más Largo" }, modifiers: [{ ability: star_finger, param: range, add: 1.5 }] }
+    finger_pierce: { branch: ora, tier: 4, column: 3, max: 2, icon: ARROW, name: { en-US: "Through and Through", pt-BR: "De Lado a Lado", es-ES: "De Lado a Lado" }, modifiers: [{ ability: star_finger, param: pierce, add: 1 }] }
+    finger_cooldown: { branch: ora, tier: 4, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Finger", pt-BR: "Dedo Rápido", es-ES: "Dedo Rápido" }, modifiers: [{ ability: star_finger, param: cooldown, add: -1 }] }
+    ora_ora_ora: { branch: ora, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "ORAORAORA", pt-BR: "ORAORAORA", es-ES: "ORAORAORA" }, modifiers: [{ ability: ora_rush, param: duration, add: 1 }, { ability: ora_rush, param: damage, add: 0.3 }, { ability: ora_rush, param: cooldown, add: 2 }] }
+    bearing_damage: { branch: precision, tier: 1, column: 2, max: 3, icon: IRON_NUGGET, name: { en-US: "Heavy Bearing", pt-BR: "Rolamento Pesado", es-ES: "Rodamiento Pesado" }, modifiers: [{ ability: bearing_shot, param: damage, add: 1 }] }
+    bearing_speed: { branch: precision, tier: 1, column: 4, max: 2, icon: ARROW, name: { en-US: "Faster Flick", pt-BR: "Peteleco Rápido", es-ES: "Capirotazo Rápido" }, modifiers: [{ ability: bearing_shot, param: speed, percent: 15 }] }
+    bearing_stun: { branch: precision, tier: 1, column: 6, max: 2, icon: COBWEB, name: { en-US: "Staggering", pt-BR: "Atordoante", es-ES: "Aturdidor" }, modifiers: [{ ability: bearing_shot, param: stun, add: 0.2 }] }
+    bearing_cooldown: { branch: precision, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Pocket Full", pt-BR: "Bolso Cheio", es-ES: "Bolsillo Lleno" }, modifiers: [{ ability: bearing_shot, param: cooldown, add: -1.5 }] }
+    catch_duration: { branch: precision, tier: 2, column: 3, max: 2, icon: SHIELD, name: { en-US: "Long Guard", pt-BR: "Guarda Longa", es-ES: "Guardia Larga" }, modifiers: [{ ability: precise_catch, param: duration, add: 0.5 }] }
+    catch_radius: { branch: precision, tier: 2, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Sharp Eyes", pt-BR: "Olhos Afiados", es-ES: "Ojos Agudos" }, modifiers: [{ ability: precise_catch, param: radius, add: 1 }] }
+    catch_cooldown: { branch: precision, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Always Watching", pt-BR: "Sempre Atento", es-ES: "Siempre Atento" }, modifiers: [{ ability: precise_catch, param: cooldown, add: -2 }] }
+    catch_resistance: { branch: precision, tier: 3, column: 2, cost: 2, icon: IRON_CHESTPLATE, name: { en-US: "Unbreakable Guard", pt-BR: "Guarda Inquebrável", es-ES: "Guardia Irrompible" }, modifiers: [{ ability: precise_catch, param: resistance, add: 1 }] }
+    stop_duration: { branch: precision, tier: 3, column: 4, max: 2, icon: CLOCK, name: { en-US: "Half a Second More", pt-BR: "Meio Segundo a Mais", es-ES: "Medio Segundo Más" }, modifiers: [{ ability: star_platinum_the_world, param: duration, add: 0.5 }] }
+    stop_cooldown: { branch: precision, tier: 3, column: 6, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Star Platinum: The World", pt-BR: "Star Platinum: The World", es-ES: "Star Platinum: The World" }, modifiers: [{ ability: star_platinum_the_world, param: cooldown, add: -10 }] }
+    time_resist: { branch: precision, tier: 4, column: 3, max: 2, icon: ENDER_EYE, name: { en-US: "Same Type of Stand", pt-BR: "Mesmo Tipo de Stand", es-ES: "Mismo Tipo de Stand" }, modifiers: [{ ability: passive, param: time-resist, add: 0.5 }] }
+    stop_radius: { branch: precision, tier: 4, column: 5, max: 2, icon: ENDER_PEARL, name: { en-US: "Wider Stop", pt-BR: "Parada Maior", es-ES: "Detención Mayor" }, modifiers: [{ ability: star_platinum_the_world, param: radius, add: 4 }] }
+    yare_yare_daze: { branch: precision, tier: 5, column: 4, group: keystone, cost: 3, icon: BLACK_WOOL, name: { en-US: "Yare Yare Daze", pt-BR: "Yare Yare Daze", es-ES: "Yare Yare Daze" }, modifiers: [{ ability: star_platinum_the_world, param: duration, add: 1 }, { ability: passive, param: time-resist, add: 1 }] }
+    health: { branch: jotaro, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Delinquent", pt-BR: "Delinquente", es-ES: "Delincuente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: jotaro, tier: 1, column: 4, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Long Coat", pt-BR: "Sobretudo", es-ES: "Abrigo Largo" }, modifiers: [{ stat: armor, add: 1 }] }
+    knockback: { branch: jotaro, tier: 1, column: 6, max: 2, icon: ANVIL, name: { en-US: "Immovable", pt-BR: "Imóvel", es-ES: "Inamovible" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    tenacity: { branch: jotaro, tier: 2, column: 1, max: 2, icon: OBSIDIAN, name: { en-US: "Cold Stare", pt-BR: "Olhar Frio", es-ES: "Mirada Fría" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    speed: { branch: jotaro, tier: 2, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Long Strides", pt-BR: "Passadas Longas", es-ES: "Zancadas Largas" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: jotaro, tier: 2, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Marine Biologist", pt-BR: "Biólogo Marinho", es-ES: "Biólogo Marino" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    armor_2: { branch: jotaro, tier: 2, column: 7, max: 2, requires: [armor], icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Chain Collar", pt-BR: "Corrente na Gola", es-ES: "Cadena en el Cuello" }, modifiers: [{ stat: armor, add: 1 }] }
+    health_2: { branch: jotaro, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Joestar Blood", pt-BR: "Sangue Joestar", es-ES: "Sangre Joestar" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tenacity_2: { branch: jotaro, tier: 3, column: 4, max: 2, requires: [tenacity], icon: CRYING_OBSIDIAN, name: { en-US: "Unshakable", pt-BR: "Inabalável", es-ES: "Inquebrantable" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    attack_damage_2: { branch: jotaro, tier: 3, column: 6, max: 2, icon: IRON_SWORD, name: { en-US: "Heavy Hands", pt-BR: "Mãos Pesadas", es-ES: "Manos Pesadas" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    knockback_2: { branch: jotaro, tier: 4, column: 3, max: 2, requires: [knockback], icon: IRON_BLOCK, name: { en-US: "Wall", pt-BR: "Muralha", es-ES: "Muralla" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    speed_2: { branch: jotaro, tier: 4, column: 5, max: 2, requires: [speed], icon: FEATHER, name: { en-US: "Swift", pt-BR: "Ligeiro", es-ES: "Ligero" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    good_grief: { branch: jotaro, tier: 5, column: 4, group: keystone, cost: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Good Grief", pt-BR: "Que Saco", es-ES: "Qué Fastidio" }, modifiers: [{ stat: max-health, add: 3 }, { stat: armor, add: 2 }] }
