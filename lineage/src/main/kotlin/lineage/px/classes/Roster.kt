@@ -1,5 +1,7 @@
 package lineage.px.classes
 
+import lineage.px.classes.diego_brando_au.DiegoAuClass
+import lineage.px.classes.dinosaur.DinosaurClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gyro.GyroClass
 import lineage.px.classes.hamon.HamonClass
@@ -28,6 +30,8 @@ object Roster {
         KillerQueenClass(),
         GyroClass(),
         SpinClass(),
+        DiegoAuClass(),
+        DinosaurClass(),
         HamonClass(),
         MagiciansRedClass(),
         EchoesClass(),

@@ -113,6 +113,71 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  diego_brando_au:
+    name: "Diego Brando (Outro Mundo)"
+    summary: "<gray>Um jóquei com o The World: para o tempo, joga facas e caça jogadores."
+    abilities:
+      the_world_rush:
+        name: "MUDA MUDA"
+      knives:
+        name: "Facas"
+      jockey_kick:
+        name: "Chute de Jóquei"
+      silver_bullet:
+        name: "Silver Bullet"
+      the_world_au:
+        name: "THE WORLD"
+    shout:
+      muda: "<gold><bold>MUDA MUDA MUDA!"
+      the-world: "<gold><bold>THE WORLD!"
+      kill: "<gold>Quem ganha essa corrida sou eu."
+    horse: "<gold>Silver Bullet"
+    tree:
+      branches:
+        the_world: "The World"
+        jockey: "Jóquei"
+        predator: "Predador"
+      nodes:
+        knife_count:
+          description: "As Facas lançam uma faca a mais."
+        the_world_over_heaven:
+          description: "Seu tempo parado dura mais e você bate ainda mais forte nele."
+        winner:
+          description: "O Silver Bullet corre bem mais e você bate bem mais forte montado."
+        apex:
+          description: "Muito mais XP caçando jogadores e socos mais fortes."
+  dinosaur:
+    name: "Scary Monsters (Diego)"
+    summary: "<gray>Garras que infectam, um bando de raptors e uma forma primitiva. Um predador."
+    abilities:
+      claw:
+        name: "Garra"
+      pounce:
+        name: "Bote"
+      raptor_pack:
+        name: "Bando de Raptors"
+      dino_sense:
+        name: "Sentido de Dinossauro"
+      primal_form:
+        name: "Forma Primitiva"
+    shout:
+      pack: "<green>O bando responde."
+      primal: "<dark_green><bold>Scary Monsters!"
+      kill: "<dark_green>Sobrevivência do mais forte."
+    tree:
+      branches:
+        claws: "Garras"
+        pack: "Bando"
+        primal: "Primitivo"
+      nodes:
+        pack_count:
+          description: "O Bando de Raptors chama um raptor a mais."
+        rending:
+          description: "A Garra bate bem mais forte e sangra mais."
+        extinction:
+          description: "O Bando de Raptors chama dois raptors a mais e a infecção levanta mais de uma vez."
+        tyrant:
+          description: "A Forma Primitiva dura bem mais, bate mais forte e te deixa maior."
   echoes:
     name: "Echoes (Koichi)"
     summary: "<gray>Um Stand que cresce: sons, armadilhas sonoras e depois peso esmagador."
@@ -687,8 +752,16 @@ params:
   silence: "silêncio (s)"
   count: "quantidade"
   level: "nível"
+  stopped-bonus: "dano no tempo parado"
+  primal-damage: "dano primitivo"
+  max-raptors: "raptors máximos"
+  infection: "infecção (s)"
+  pin: "preso (s)"
+  lifetime: "duração (s)"
+  raptor-damage: "dano do raptor"
+  scale: "tamanho"
+  jump: "pulo"
   hits: "acertos"
-  lifetime: "duração no chão (s)"
   ally-heal: "cura em aliados"
   launch: "lançamento"
   rotation-per-block: "rotação por bloco"
@@ -696,7 +769,6 @@ params:
   spin: "giro (s)"
   golden-stun: "atordoamento dourado (s)"
   heal: "cura"
-  jump: "pulo"
   health: "vida"
   respawn: "volta (s)"
   aging: "envelhecimento (s)"

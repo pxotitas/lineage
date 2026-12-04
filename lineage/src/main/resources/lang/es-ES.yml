@@ -113,6 +113,71 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  diego_brando_au:
+    name: "Diego Brando (Otro Mundo)"
+    summary: "<gray>Un jinete con The World: detiene el tiempo, lanza cuchillos y caza jugadores."
+    abilities:
+      the_world_rush:
+        name: "MUDA MUDA"
+      knives:
+        name: "Cuchillos"
+      jockey_kick:
+        name: "Patada de Jinete"
+      silver_bullet:
+        name: "Silver Bullet"
+      the_world_au:
+        name: "THE WORLD"
+    shout:
+      muda: "<gold><bold>¡MUDA MUDA MUDA!"
+      the-world: "<gold><bold>¡THE WORLD!"
+      kill: "<gold>El que gana esta carrera soy yo."
+    horse: "<gold>Silver Bullet"
+    tree:
+      branches:
+        the_world: "The World"
+        jockey: "Jinete"
+        predator: "Depredador"
+      nodes:
+        knife_count:
+          description: "Cuchillos lanza un cuchillo más."
+        the_world_over_heaven:
+          description: "Tu tiempo detenido dura más y golpeas aún más fuerte dentro."
+        winner:
+          description: "Silver Bullet corre mucho más y golpeas mucho más fuerte montado."
+        apex:
+          description: "Mucha más XP cazando jugadores y golpes más fuertes."
+  dinosaur:
+    name: "Scary Monsters (Diego)"
+    summary: "<gray>Garras que infectan, una manada de raptores y una forma primitiva. Un depredador."
+    abilities:
+      claw:
+        name: "Garra"
+      pounce:
+        name: "Salto"
+      raptor_pack:
+        name: "Manada de Raptores"
+      dino_sense:
+        name: "Sentido de Dinosaurio"
+      primal_form:
+        name: "Forma Primitiva"
+    shout:
+      pack: "<green>La manada responde."
+      primal: "<dark_green><bold>¡Scary Monsters!"
+      kill: "<dark_green>La supervivencia del más fuerte."
+    tree:
+      branches:
+        claws: "Garras"
+        pack: "Manada"
+        primal: "Primitivo"
+      nodes:
+        pack_count:
+          description: "La Manada de Raptores llama a un raptor más."
+        rending:
+          description: "La Garra golpea mucho más fuerte y hace sangrar más."
+        extinction:
+          description: "La Manada de Raptores llama a dos raptores más y la infección levanta más a la vez."
+        tyrant:
+          description: "La Forma Primitiva dura mucho más, golpea más fuerte y te hace más grande."
   echoes:
     name: "Echoes (Koichi)"
     summary: "<gray>Un Stand que crece: sonidos, trampas sonoras y luego peso aplastante."
@@ -687,8 +752,16 @@ params:
   silence: "silencio (s)"
   count: "cantidad"
   level: "nivel"
+  stopped-bonus: "daño en el tiempo detenido"
+  primal-damage: "daño primitivo"
+  max-raptors: "raptores máximos"
+  infection: "infección (s)"
+  pin: "clavado (s)"
+  lifetime: "duración (s)"
+  raptor-damage: "daño del raptor"
+  scale: "tamaño"
+  jump: "salto"
   hits: "golpes"
-  lifetime: "duración en el suelo (s)"
   ally-heal: "curación a aliados"
   launch: "lanzamiento"
   rotation-per-block: "rotación por bloque"
@@ -696,7 +769,6 @@ params:
   spin: "giro (s)"
   golden-stun: "aturdimiento dorado (s)"
   heal: "curación"
-  jump: "salto"
   health: "vida"
   respawn: "regreso (s)"
   aging: "envejecimiento (s)"

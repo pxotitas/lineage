@@ -113,6 +113,71 @@ classes:
     tree:
       branches:
         basics: "Basics"
+  diego_brando_au:
+    name: "Diego Brando (Another World)"
+    summary: "<gray>A jockey with The World: stops time, throws knives, hunts players."
+    abilities:
+      the_world_rush:
+        name: "MUDA MUDA"
+      knives:
+        name: "Knives"
+      jockey_kick:
+        name: "Jockey Kick"
+      silver_bullet:
+        name: "Silver Bullet"
+      the_world_au:
+        name: "THE WORLD"
+    shout:
+      muda: "<gold><bold>MUDA MUDA MUDA!"
+      the-world: "<gold><bold>THE WORLD!"
+      kill: "<gold>I'm the one who wins this race."
+    horse: "<gold>Silver Bullet"
+    tree:
+      branches:
+        the_world: "The World"
+        jockey: "Jockey"
+        predator: "Predator"
+      nodes:
+        knife_count:
+          description: "Knives throws one more knife."
+        the_world_over_heaven:
+          description: "Your stopped time lasts longer and you hit even harder inside it."
+        winner:
+          description: "Silver Bullet runs much faster and you hit much harder while riding."
+        apex:
+          description: "Much more XP from hunting players, and harder punches."
+  dinosaur:
+    name: "Scary Monsters (Diego)"
+    summary: "<gray>Claws that infect, a raptor pack, and a primal form. A predator."
+    abilities:
+      claw:
+        name: "Claw"
+      pounce:
+        name: "Pounce"
+      raptor_pack:
+        name: "Raptor Pack"
+      dino_sense:
+        name: "Dino Sense"
+      primal_form:
+        name: "Primal Form"
+    shout:
+      pack: "<green>The pack answers."
+      primal: "<dark_green><bold>Scary Monsters!"
+      kill: "<dark_green>Survival of the fittest."
+    tree:
+      branches:
+        claws: "Claws"
+        pack: "Pack"
+        primal: "Primal"
+      nodes:
+        pack_count:
+          description: "Raptor Pack calls one more raptor."
+        rending:
+          description: "Claw hits much harder and bleeds more."
+        extinction:
+          description: "Raptor Pack calls two more raptors and the infection can raise more at once."
+        tyrant:
+          description: "Primal Form lasts much longer, hits harder and makes you bigger."
   echoes:
     name: "Echoes (Koichi)"
     summary: "<gray>A Stand that grows: sounds, sound traps, then crushing weight."
@@ -687,8 +752,16 @@ params:
   silence: "silence (s)"
   count: "count"
   level: "level"
-  hits: "hits"
+  stopped-bonus: "damage in stopped time"
+  primal-damage: "primal damage"
+  max-raptors: "max raptors"
+  infection: "infection (s)"
+  pin: "pin (s)"
   lifetime: "lifetime (s)"
+  raptor-damage: "raptor damage"
+  scale: "size"
+  jump: "jump"
+  hits: "hits"
   ally-heal: "ally heal"
   launch: "launch"
   rotation-per-block: "rotation per block"
@@ -696,7 +769,6 @@ params:
   spin: "spin (s)"
   golden-stun: "golden stun (s)"
   heal: "heal"
-  jump: "jump"
   health: "health"
   respawn: "respawn (s)"
   aging: "aging (s)"
