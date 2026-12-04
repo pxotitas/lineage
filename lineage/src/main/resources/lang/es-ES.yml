@@ -110,6 +110,62 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  echoes:
+    name: "Echoes (Koichi)"
+    summary: "<gray>Un Stand que crece: sonidos, trampas sonoras y luego peso aplastante."
+    abilities:
+      switch_act:
+        name: "Cambiar Acto"
+      sound_stick:
+        name: "Sonido Pegajoso"
+      echo:
+        name: "Eco"
+      whisper:
+        name: "Susurro"
+      boing:
+        name: "BOING"
+      sizzle:
+        name: "SIZZLE"
+      whoosh:
+        name: "WHOOSH"
+      shit_rush:
+        name: "Ráfaga S-H-I-T"
+      three_freeze:
+        name: "3 FREEZE"
+      sink:
+        name: "Hundir"
+      sonar:
+        name: "Sonar"
+      freeze_field:
+        name: "ACT 3 FREEZE"
+    shout:
+      rush: "<green><bold>¡S-H-I-T! ¡S-H-I-T!"
+      freeze: "<green><bold>¡3 FREEZE!"
+      freeze-field: "<green><bold>¡ACT 3 FREEZE!"
+      boing: "<green>¡BOING BOING!"
+      sizzle: "<gold>¡SIZZLE!"
+      whoosh: "<aqua>¡WHOOSH!"
+      kill: "<green>Un tipo confiable, ¿no?"
+    hud: "<green>Acto <white><act>"
+    act: "<green>Echoes Acto <white><act>"
+    one-act: "<red>Por ahora solo tienes el Acto 1."
+    sonar: "<green>Sonar: <white><count></white> latidos cerca."
+    tree:
+      branches:
+        act_one: "Acto 1"
+        act_two: "Acto 2"
+        act_three: "Acto 3"
+      nodes:
+        act_2:
+          description: "Desbloquea Echoes Acto 2: palabras sonoras que escribes en el suelo."
+        act_3:
+          description: "Desbloquea Echoes Acto 3: la ráfaga S-H-I-T, 3 FREEZE y Hundir."
+        loud_heart:
+          description: "El Sonido Pegajoso también silencia al objetivo."
+        reliable_koichi:
+          description: "Los aliados que pisan tus palabras sonoras se curan en su lugar."
+        act_four:
+          description: "Cambiar de Acto no tiene recarga."
   hamon:
     name: "Hamon"
     summary: "<gray>Respira luz solar. El terror de los no muertos y los vampiros."
@@ -181,6 +237,35 @@ classes:
           description: "Los objetivos brillantes (como los que halló el Detector de Vida) reciben daño extra de ti."
         special_count:
           description: "El Special lanza un ankh más."
+  november_rain:
+    name: "November Rain (Jodio)"
+    summary: "<gray>Lluvia que solo aplasta lo que Jodio elige. Los aliados siguen secos."
+    abilities:
+      heavy_drop:
+        name: "Gota Pesada"
+      heavy_rain:
+        name: "Lluvia Pesada"
+      side_rain:
+        name: "Lluvia Lateral"
+      umbrella:
+        name: "Paraguas"
+      november_storm:
+        name: "Tormenta de Noviembre"
+    shout:
+      storm: "<blue><bold>November Rain."
+      kill: "<blue>Todo tiene un mecanismo."
+    tree:
+      branches:
+        weight: "Peso"
+        rain: "Lluvia"
+        mechanism: "Mecanismo"
+      nodes:
+        crushing_drops:
+          description: "La Gota Pesada también vuelve pesado al objetivo un instante: sin saltar, arrastrado al suelo."
+        storm_follows:
+          description: "La Tormenta de Noviembre te sigue en vez de quedarse donde la usaste."
+        mechanism:
+          description: "La Lluvia Pesada se puede colocar dos veces antes de que empiece la recarga."
 params:
   cooldown: "recarga (s)"
   damage: "daño"
@@ -200,6 +285,10 @@ params:
   silence: "silencio (s)"
   count: "cantidad"
   level: "nivel"
+  hits: "golpes"
+  lifetime: "duración en el suelo (s)"
+  ally-heal: "curación a aliados"
+  launch: "lanzamiento"
   breath: "aliento"
   breath-regen: "recuperación de aliento"
   slayer: "daño a no muertos"
@@ -216,3 +305,6 @@ params:
   cross-length: "largo de la cruz"
   cross-damage: "daño de la cruz"
   homing: "persecución"
+  slow-duration: "lentitud (s)"
+  heavy: "peso (s)"
+  flow: "empuje de la riada"

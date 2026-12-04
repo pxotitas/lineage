@@ -1,0 +1,60 @@
+# Echoes (Koichi Hirose). act_2 and act_3 unlock the next Acts; the FORM bind switches between unlocked Acts.
+abilities:
+  switch_act: { cooldown: 4.0 }
+  sound_stick: { cooldown: 7.0, range: 10, hits: 4, damage: 1.0, slow: 0.2, silence: 1.5 }
+  echo: { cooldown: 6.0, range: 6, damage: 3.0, knockback: 1.0 }
+  whisper: { cooldown: 14.0, range: 12, duration: 3, silence: 1.5 }
+  boing: { cooldown: 8.0, range: 10, radius: 1.5, lifetime: 20, ally-heal: 4.0, damage: 2.0, launch: 1.2 }
+  sizzle: { cooldown: 8.0, range: 10, radius: 1.5, lifetime: 20, ally-heal: 4.0, damage: 3.0, burn: 4 }
+  whoosh: { cooldown: 8.0, range: 10, radius: 1.5, lifetime: 20, ally-heal: 4.0, damage: 1.0, knockback: 2.0 }
+  shit_rush: { cooldown: 7.0, duration: 1.5, interval-ticks: 3, range: 3.0, damage: 1.2, finisher-knockback: 0.8 }
+  three_freeze: { cooldown: 12.0, reach: 4, damage: 3.0, duration: 2.5, slow: 0.6 }
+  sink: { cooldown: 10.0, reach: 4, damage: 4.0, root: 1.5 }
+  sonar: { cooldown: 18.0, radius: 16, duration: 5 }
+  freeze_field: { cooldown: 75.0, radius: 7, duration: 3, damage: 4.0, slow: 0.6 }
+
+stats: [{ stat: max-health, add: 1 }, { stat: movement-speed, add: 2 }]
+
+tree:
+  branches: [act_one, act_two, act_three]
+  branch-icons: { act_one: NOTE_BLOCK, act_two: BELL, act_three: ANVIL }
+  nodes:
+    stick_damage: { branch: act_one, tier: 1, column: 2, max: 3, icon: NOTE_BLOCK, name: { en-US: "Louder Sound", pt-BR: "Som Mais Alto", es-ES: "Sonido Más Fuerte" }, modifiers: [{ ability: sound_stick, param: damage, add: 0.3 }] }
+    stick_hits: { branch: act_one, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Lingering Echo", pt-BR: "Eco que Fica", es-ES: "Eco Persistente" }, modifiers: [{ ability: sound_stick, param: hits, add: 1 }] }
+    stick_range: { branch: act_one, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Sound", pt-BR: "Som Distante", es-ES: "Sonido Lejano" }, modifiers: [{ ability: sound_stick, param: range, add: 3 }] }
+    echo_damage: { branch: act_one, tier: 2, column: 1, max: 2, icon: BELL, name: { en-US: "Shockwave", pt-BR: "Onda de Choque", es-ES: "Onda de Choque" }, modifiers: [{ ability: echo, param: damage, add: 0.8 }] }
+    echo_knockback: { branch: act_one, tier: 2, column: 3, max: 2, icon: PISTON, name: { en-US: "Booming Echo", pt-BR: "Eco Estrondoso", es-ES: "Eco Retumbante" }, modifiers: [{ ability: echo, param: knockback, add: 0.3 }] }
+    whisper_duration: { branch: act_one, tier: 2, column: 5, max: 2, icon: SCULK_SENSOR, name: { en-US: "Nagging Voice", pt-BR: "Voz Insistente", es-ES: "Voz Insistente" }, modifiers: [{ ability: whisper, param: duration, add: 1 }] }
+    whisper_cooldown: { branch: act_one, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Whisper Again", pt-BR: "Sussurrar de Novo", es-ES: "Susurrar Otra Vez" }, modifiers: [{ ability: whisper, param: cooldown, add: -2 }] }
+    act_2: { branch: act_one, tier: 3, column: 2, cost: 2, icon: TURTLE_EGG, name: { en-US: "Act 2", pt-BR: "Ato 2", es-ES: "Acto 2" }, modifiers: [{ stat: max-health, add: 1 }] }
+    stick_cooldown: { branch: act_one, tier: 3, column: 4, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Quick Sticker", pt-BR: "Colante Rápido", es-ES: "Pegatina Rápida" }, modifiers: [{ ability: sound_stick, param: cooldown, add: -1 }] }
+    echo_range: { branch: act_one, tier: 3, column: 6, max: 2, icon: GOAT_HORN, name: { en-US: "Wide Echo", pt-BR: "Eco Amplo", es-ES: "Eco Amplio" }, modifiers: [{ ability: echo, param: range, add: 1.5 }] }
+    sonar_radius: { branch: act_one, tier: 4, column: 3, max: 2, icon: ECHO_SHARD, name: { en-US: "Better Ears", pt-BR: "Ouvidos Melhores", es-ES: "Mejores Oídos" }, modifiers: [{ ability: sonar, param: radius, add: 6 }] }
+    sonar_cooldown: { branch: act_one, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Constant Listening", pt-BR: "Escuta Constante", es-ES: "Escucha Constante" }, modifiers: [{ ability: sonar, param: cooldown, add: -4 }] }
+    loud_heart: { branch: act_one, tier: 5, column: 4, group: keystone, cost: 3, icon: JUKEBOX, name: { en-US: "Loud Heart", pt-BR: "Coração Barulhento", es-ES: "Corazón Ruidoso" } }
+    trap_damage: { branch: act_two, tier: 1, column: 2, max: 3, icon: BELL, name: { en-US: "Painful Words", pt-BR: "Palavras Dolorosas", es-ES: "Palabras Dolorosas" }, modifiers: [{ ability: boing, param: damage, add: 0.6 }, { ability: sizzle, param: damage, add: 0.6 }, { ability: whoosh, param: damage, add: 0.6 }] }
+    trap_radius: { branch: act_two, tier: 1, column: 4, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Big Letters", pt-BR: "Letras Grandes", es-ES: "Letras Grandes" }, modifiers: [{ ability: boing, param: radius, add: 0.4 }, { ability: sizzle, param: radius, add: 0.4 }, { ability: whoosh, param: radius, add: 0.4 }] }
+    trap_lifetime: { branch: act_two, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Lasting Ink", pt-BR: "Tinta que Dura", es-ES: "Tinta Duradera" }, modifiers: [{ ability: boing, param: lifetime, add: 8 }, { ability: sizzle, param: lifetime, add: 8 }, { ability: whoosh, param: lifetime, add: 8 }] }
+    boing_launch: { branch: act_two, tier: 2, column: 1, max: 2, icon: SLIME_BLOCK, name: { en-US: "BOING BOING", pt-BR: "BOING BOING", es-ES: "BOING BOING" }, modifiers: [{ ability: boing, param: launch, add: 0.3 }] }
+    sizzle_burn: { branch: act_two, tier: 2, column: 3, max: 2, icon: FIRE_CHARGE, name: { en-US: "SIZZLE", pt-BR: "SIZZLE", es-ES: "SIZZLE" }, modifiers: [{ ability: sizzle, param: burn, add: 2 }] }
+    whoosh_knockback: { branch: act_two, tier: 2, column: 5, max: 2, icon: FEATHER, name: { en-US: "WHOOSH", pt-BR: "WHOOSH", es-ES: "WHOOSH" }, modifiers: [{ ability: whoosh, param: knockback, add: 0.5 }] }
+    trap_range: { branch: act_two, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Long Tail", pt-BR: "Cauda Longa", es-ES: "Cola Larga" }, modifiers: [{ ability: boing, param: range, add: 3 }, { ability: sizzle, param: range, add: 3 }, { ability: whoosh, param: range, add: 3 }] }
+    trap_cooldown: { branch: act_two, tier: 3, column: 2, max: 2, icon: COMPASS, name: { en-US: "Fast Writer", pt-BR: "Escreve Rápido", es-ES: "Escribe Rápido" }, modifiers: [{ ability: boing, param: cooldown, add: -1 }, { ability: sizzle, param: cooldown, add: -1 }, { ability: whoosh, param: cooldown, add: -1 }] }
+    act_3: { branch: act_two, tier: 3, column: 4, cost: 2, requires: [act_2], icon: ARMADILLO_SCUTE, name: { en-US: "Act 3", pt-BR: "Ato 3", es-ES: "Acto 3" }, modifiers: [{ stat: max-health, add: 1 }] }
+    ally_heal: { branch: act_two, tier: 3, column: 6, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Kind Words", pt-BR: "Palavras Gentis", es-ES: "Palabras Amables" }, modifiers: [{ ability: boing, param: ally-heal, add: 2 }, { ability: sizzle, param: ally-heal, add: 2 }, { ability: whoosh, param: ally-heal, add: 2 }] }
+    speed: { branch: act_two, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Small and Quick", pt-BR: "Pequeno e Rápido", es-ES: "Pequeño y Rápido" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    health: { branch: act_two, tier: 4, column: 5, max: 2, icon: APPLE, name: { en-US: "Growing Up", pt-BR: "Crescendo", es-ES: "Creciendo" }, modifiers: [{ stat: max-health, add: 1 }] }
+    reliable_koichi: { branch: act_two, tier: 5, column: 4, group: keystone, cost: 3, icon: GOLDEN_APPLE, name: { en-US: "Reliable Koichi", pt-BR: "Koichi Confiável", es-ES: "Koichi Confiable" } }
+    rush_damage: { branch: act_three, tier: 1, column: 2, max: 3, icon: IRON_INGOT, name: { en-US: "S-H-I-T", pt-BR: "S-H-I-T", es-ES: "S-H-I-T" }, modifiers: [{ ability: shit_rush, param: damage, add: 0.15 }] }
+    rush_duration: { branch: act_three, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Rush", pt-BR: "Rajada Mais Longa", es-ES: "Ráfaga Más Larga" }, modifiers: [{ ability: shit_rush, param: duration, add: 0.3 }] }
+    freeze_duration: { branch: act_three, tier: 1, column: 6, max: 2, icon: ANVIL, name: { en-US: "Heavier", pt-BR: "Mais Pesado", es-ES: "Más Pesado" }, modifiers: [{ ability: three_freeze, param: duration, add: 0.5 }] }
+    freeze_cooldown: { branch: act_three, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "3 FREEZE", pt-BR: "3 FREEZE", es-ES: "3 FREEZE" }, modifiers: [{ ability: three_freeze, param: cooldown, add: -1.5 }] }
+    freeze_slow: { branch: act_three, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Crawling", pt-BR: "Rastejando", es-ES: "Arrastrándose" }, modifiers: [{ ability: three_freeze, param: slow, add: 0.1 }] }
+    sink_damage: { branch: act_three, tier: 2, column: 5, max: 2, icon: STONE, name: { en-US: "Sink", pt-BR: "Afundar", es-ES: "Hundir" }, modifiers: [{ ability: sink, param: damage, add: 1 }] }
+    sink_root: { branch: act_three, tier: 2, column: 7, max: 2, icon: CHAIN, name: { en-US: "Pinned", pt-BR: "Preso no Chão", es-ES: "Clavado" }, modifiers: [{ ability: sink, param: root, add: 0.4 }] }
+    rush_damage_2: { branch: act_three, tier: 3, column: 2, max: 2, requires: [rush_damage], icon: IRON_BLOCK, name: { en-US: "Act 3 Fists", pt-BR: "Punhos do Ato 3", es-ES: "Puños del Acto 3" }, modifiers: [{ ability: shit_rush, param: damage, add: 0.15 }] }
+    field_radius: { branch: act_three, tier: 3, column: 4, max: 2, icon: HEAVY_CORE, name: { en-US: "Wide Freeze", pt-BR: "Freeze Amplo", es-ES: "Freeze Amplio" }, modifiers: [{ ability: freeze_field, param: radius, add: 1.5 }] }
+    field_duration: { branch: act_three, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Long Freeze", pt-BR: "Freeze Longo", es-ES: "Freeze Largo" }, modifiers: [{ ability: freeze_field, param: duration, add: 0.5 }] }
+    field_cooldown: { branch: act_three, tier: 4, column: 3, max: 2, icon: CRYING_OBSIDIAN, name: { en-US: "Freeze Again", pt-BR: "Freeze de Novo", es-ES: "Freeze Otra Vez" }, modifiers: [{ ability: freeze_field, param: cooldown, add: -10 }] }
+    tenacity: { branch: act_three, tier: 4, column: 5, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Golden Spirit", pt-BR: "Espírito Dourado", es-ES: "Espíritu Dorado" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    act_four: { branch: act_three, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Act 4", pt-BR: "Ato 4", es-ES: "Acto 4" } }
