@@ -20,7 +20,7 @@ Esta branch refaz tudo a partir do que ficou registrado. **Regra nova: commit + 
 | F1 | Núcleo: habilidades, binds, status, dano, VFX/rigs, projéteis, stands, árvore/params/stats, dados, progressão, HUD, menus, idiomas, testes | compila, testes ok |
 | F2 | Hamon, Magician's Red, Echoes, November Rain, Purple Haze, Ringo, Soft & Wet, Stone Free, The Hand | compila, testes ok |
 | F3 | The World, Diego AU, Star Platinum, King Crimson (Epitaph na testa do Doppio), Killer Queen, Gyro, Johnny, Scary Monsters, Crazy Diamond, D4C, Stone Mask (máscara na cabeça) | compila, testes ok (faltam os modelos) |
-| F4 | Cadáver Santo e Duelos | — |
+| F4 | Cadáver Santo e Duelos | ✅ compila |
 | F5 | Ferramentas de modelo (bbmodel.py, humanoid.py, import_svm.py) e stands | — |
 | F6 | Weather Report, Catch the Rainbow, C-Moon → Made in Heaven, Giorno → Giorno Requiem | — |
 | F7 | Lineage Bosses | — |

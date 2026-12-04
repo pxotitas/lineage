@@ -40,6 +40,21 @@ tree:
 mount:
   died: "<red>Seu cavalo caiu. Ele precisa de um tempo pra voltar."
   locked: "<red>Seu cavalo volta em <seconds>s."
+corpse:
+  parts:
+    left_arm: "<gold>Braço Esquerdo do Santo"
+    eyes: "<gold>Olhos do Santo"
+    heart: "<gold>Coração do Santo"
+    spine: "<gold>Coluna do Santo"
+    ribcage: "<gold>Costelas do Santo"
+    right_arm: "<gold>Braço Direito do Santo"
+    legs: "<gold>Pernas do Santo"
+    ears: "<gold>Orelhas do Santo"
+    head: "<gold>Cabeça do Santo"
+  lore: "<gray>Uma parte do Cadáver Santo. Só existe uma."
+  chosen: "<gold>O Cadáver Santo te escolheu."
+  full: "<gold><bold>O Cadáver Santo está completo."
+  love-train: "<gold><bold>D4C: o Love Train é seu."
 combat:
   hud: "<red>⚔ <white><seconds>s"
 progression:

@@ -18,6 +18,12 @@ import lineage.px.core.command.DebugCommand
 import lineage.px.core.command.LineageCommand
 import lineage.px.core.config.ResourceYaml
 import lineage.px.core.config.Settings
+import lineage.px.core.corpse.CorpseConfig
+import lineage.px.core.corpse.CorpseItems
+import lineage.px.core.corpse.CorpseListener
+import lineage.px.core.corpse.CorpsePart
+import lineage.px.core.corpse.CorpseRegistry
+import lineage.px.core.corpse.CorpseService
 import lineage.px.core.data.PlayerDataStore
 import lineage.px.core.hud.AbilityHud
 import lineage.px.core.lineage.ClassContext
@@ -57,7 +63,9 @@ import lineage.px.core.vfx.Rigs
 import lineage.px.core.vfx.Telegraph
 import lineage.px.core.vfx.Vfx
 import lineage.px.core.vfx.VfxKit
+import net.kyori.adventure.text.Component
 import org.bukkit.entity.Player
+import java.io.File
 import org.bukkit.event.Listener
 import org.bukkit.plugin.ServicePriority
 import org.bukkit.plugin.java.JavaPlugin
@@ -71,6 +79,8 @@ class LineagePlugin : JavaPlugin(), LineageApi {
     private lateinit var progression: Progression
     private lateinit var services: Services
     private lateinit var registry: ClassRegistry
+    private lateinit var corpseConfig: CorpseConfig
+    private lateinit var corpse: CorpseService
 
     override fun onEnable() {
         saveDefaultConfig()
@@ -103,21 +113,33 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         }
         registry.bind(ClassContext(services, tree, params, data))
         classService = ClassService(data, registry, tree, cooldowns)
+        val combatTag = CombatTag({ settings }, messages)
+        corpse = CorpseService(this, { corpseConfig }, CorpseItems(messages), CorpseRegistry(File(dataFolder, "corpse-state.yml")),
+            data, classService, tree, mounts, combatTag, messages)
+        tree.bonus = corpse::stat
+        services.rotation.boost = corpse::rotationBoost
         damage.multiplier = { source, target ->
-            Duels.multiplier(source, target) * (classService.current(source)?.damageMultiplier(source, target) ?: 1.0)
+            Duels.multiplier(source, target) * corpse.damageMultiplier(source) * (classService.current(source)?.damageMultiplier(source, target) ?: 1.0)
         }
 
         timeStop.resistance = { player -> classService.current(player)?.let { (it.passive(player, "time-resist", 0.0) * 20).toInt() } ?: 0 }
 
-        progression = Progression(data, classService, { settings }, messages)
+        progression = Progression(data, classService, { settings }, messages).also { it.multiplier = corpse::xpMultiplier }
         val combat = CombatMode(data, messages)
         val caster = AbilityCaster(data, registry, params, services, tree, cooldowns, messages, listOf(status))
-        val combatTag = CombatTag({ settings }, messages)
         AbilityHud(this, classService, cooldowns, messages, listOf(combatTag))
         StatusEnforcer(this, status)
 
         val menus = MenuKit(messages, data, registry, classService, tree, combat, progression::needed)
         val debug = DebugCommand(data, registry, classService, tree, progression, cooldowns)
+        debug.extra["corpse"] = { player, args ->
+            when (val arg = args.firstOrNull()) {
+                "reset" -> corpse.registry.reset()
+                "all" -> CorpsePart.entries.forEach { corpse.award(player, it) }
+                null -> corpse.award(player)
+                else -> CorpsePart.byKey(arg)?.let { corpse.award(player, it) } ?: player.sendMessage(Component.text("parts: ${CorpsePart.entries.joinToString { it.key }}"))
+            }
+        }
         lifecycleManager.registerEventHandler(LifecycleEvents.COMMANDS) { event ->
             event.registrar().register("lineage", "Lineage menu and commands", listOf("lin"), LineageCommand(menus, debug))
         }
@@ -127,6 +149,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
             InputListener(BindDispatcher(data, caster, combat)), ClassHookListener(this, classService),
             CombatLogListener(combatTag), FarmGuard(), XpListener(progression) { xpRules },
             HuntListener(classService, tree, progression, DamageLedger(), HuntLedger()) { settings.huntXp },
+            CorpseListener(corpse) { corpseConfig },
         )
         registry.all.forEach { listeners += it.listeners() }
         listeners.forEach { server.pluginManager.registerEvents(it, this) }
@@ -152,6 +175,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         settings = Settings.from(config)
         treeRules = TreeRules.from(ResourceYaml.load(this, "tree.yml"))
         xpRules = XpRules.from(config.getConfigurationSection("xp"))
+        corpseConfig = CorpseConfig.from(ResourceYaml.load(this, "corpse.yml"))
     }
 
     override fun lineageOf(player: Player): String? = data[player].lineageId
@@ -166,7 +190,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         data[player].unlocks += id
     }
 
-    override fun awardCorpsePart(player: Player): Boolean = false
+    override fun awardCorpsePart(player: Player): Boolean = corpse.award(player)
 
     companion object {
         val BUNDLED_MODELS = listOf(

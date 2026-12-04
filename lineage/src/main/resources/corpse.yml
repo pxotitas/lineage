@@ -1,0 +1,16 @@
+# The Saint's Corpse. Nine unique parts per server (one-per-server). Bonuses only count for the lineages in `classes`;
+# anyone can carry a part. With keepInventory on, a dying player still drops one part (drop-on-death).
+one-per-server: true
+drop-on-death: true
+classes: [spin, gyro, dinosaur, diego_brando_au, d4c, ringo, catch_the_rainbow]
+sources:
+  archaeology: 0.02
+  chests:
+    chance: 0.01
+    tables: [desert_pyramid, village_desert_house, abandoned_mineshaft, ruined_portal]
+bonuses:
+  per-part: { max-health: 1, xp: 0.03, cooldown-reduction: 1 }
+  spine: { tenacity: 0.1 }
+  heart: { regen-level: 0 }
+  legs: { mount-speed: 0.1 }
+  full: { damage: 0.15, xp: 0.2, rotation: 0.3 }
