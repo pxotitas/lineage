@@ -29,7 +29,7 @@ class GoldExperienceRequiemClass : LineageClass("gold_experience_requiem") {
 
     private val life = LifeCreatures { context.services }
     private val loop = ZeroLoop { context.services }
-    private val arrow = StandArrow { context }
+    val arrow = StandArrow { context }
     private val guards = HashMap<UUID, Guard>()
     private val overload = LifeOverload(STAND)
 
