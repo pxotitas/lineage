@@ -6,6 +6,7 @@ import lineage.px.classes.d4c.D4cClass
 import lineage.px.classes.diego_brando_au.DiegoAuClass
 import lineage.px.classes.dinosaur.DinosaurClass
 import lineage.px.classes.echoes.EchoesClass
+import lineage.px.classes.gold_experience.GoldExperienceClass
 import lineage.px.classes.gyro.GyroClass
 import lineage.px.classes.hamon.HamonClass
 import lineage.px.classes.killer_queen.KillerQueenClass
@@ -42,6 +43,7 @@ object Roster {
         StoneMaskClass(),
         CMoonClass(),
         MadeInHeavenClass(),
+        GoldExperienceClass(),
         HamonClass(),
         MagiciansRedClass(),
         EchoesClass(),

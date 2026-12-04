@@ -354,6 +354,37 @@ classes:
           description: "Los aliados que pisan tus palabras sonoras se curan en su lugar."
         act_four:
           description: "Cambiar de Acto no tiene recarga."
+  gold_experience:
+    name: "Gold Experience (Giorno)"
+    summary: "<gray>Da vida a cualquier cosa. Golpea lo que crea y el daño vuelve a ti."
+    abilities:
+      muda_muda:
+        name: "MUDA MUDA"
+      life_giving:
+        name: "Dar Vida"
+      life_overload:
+        name: "Sobrecarga de Vida"
+      body_parts:
+        name: "Partes del Cuerpo"
+      golden_wind:
+        name: "Viento Dorado"
+    shout:
+      muda: "<gold><bold>¡MUDA MUDA MUDA!"
+      wind: "<gold><bold>Yo, Giorno Giovanna, tengo un sueño."
+      kill: "<gold>Arrivederci."
+    no-spot: "<red>No hay nada ahí a lo que dar vida."
+    tree:
+      branches:
+        muda: "MUDA"
+        life: "Vida"
+        wind: "Viento Dorado"
+      nodes:
+        overdrive:
+          description: "Cada golpe de MUDA MUDA también sobrecarga los sentidos del objetivo, pero tarda más en recargarse."
+        ladybug:
+          description: "El daño que devuelven tus criaturas también te cura la mitad."
+        dream:
+          description: "Viento Dorado retiene a los enemigos más tiempo y te cura a ti y a tus aliados dentro."
   gyro:
     name: "Gyro Zeppeli"
     summary: "<gray>Bolas de acero con el Spin. Cabalga para llenar la Rotación Dorada."
@@ -980,6 +1011,11 @@ params:
   hits: "golpes"
   ally-heal: "curación a aliados"
   launch: "lanzamiento"
+  kill-heal: "curación al matar"
+  projectile: "daño de proyectil recibido"
+  reflect: "daño reflejado"
+  lifesteal: "robo de vida reflejado"
+  delayed: "daño retrasado"
   rotation-per-block: "rotación por bloque"
   golden-multiplier: "multiplicador dorado"
   spin: "giro (s)"
@@ -1051,7 +1087,6 @@ params:
   length: "longitud"
   grapple: "gancho"
   reduction: "reducción de daño"
-  lifesteal: "robo de vida"
   armor-pierce: "armadura ignorada"
   unstable: "lentitud de inestabilidad (s)"
   resolve-cooldown: "recarga de la determinación (s)"

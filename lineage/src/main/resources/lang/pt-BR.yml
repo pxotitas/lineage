@@ -354,6 +354,37 @@ classes:
           description: "Aliados que pisam nas suas palavras sonoras são curados no lugar."
         act_four:
           description: "Trocar de Ato não tem recarga."
+  gold_experience:
+    name: "Gold Experience (Giorno)"
+    summary: "<gray>Dá vida a qualquer coisa. Bata no que ele cria e o dano volta pra você."
+    abilities:
+      muda_muda:
+        name: "MUDA MUDA"
+      life_giving:
+        name: "Dar Vida"
+      life_overload:
+        name: "Sobrecarga de Vida"
+      body_parts:
+        name: "Partes do Corpo"
+      golden_wind:
+        name: "Vento Dourado"
+    shout:
+      muda: "<gold><bold>MUDA MUDA MUDA!"
+      wind: "<gold><bold>Eu, Giorno Giovanna, tenho um sonho."
+      kill: "<gold>Arrivederci."
+    no-spot: "<red>Não tem nada ali pra dar vida."
+    tree:
+      branches:
+        muda: "MUDA"
+        life: "Vida"
+        wind: "Vento Dourado"
+      nodes:
+        overdrive:
+          description: "Cada soco do MUDA MUDA também sobrecarrega os sentidos do alvo, mas demora mais pra recarregar."
+        ladybug:
+          description: "O dano que suas criaturas devolvem também te cura pela metade."
+        dream:
+          description: "O Vento Dourado prende os inimigos por mais tempo e cura você e seus aliados dentro dele."
   gyro:
     name: "Gyro Zeppeli"
     summary: "<gray>Bolas de aço com o Spin. Cavalgue pra encher a Rotação Dourada."
@@ -980,6 +1011,11 @@ params:
   hits: "acertos"
   ally-heal: "cura em aliados"
   launch: "lançamento"
+  kill-heal: "cura ao matar"
+  projectile: "dano de projétil recebido"
+  reflect: "dano refletido"
+  lifesteal: "roubo de vida refletido"
+  delayed: "dano atrasado"
   rotation-per-block: "rotação por bloco"
   golden-multiplier: "multiplicador dourado"
   spin: "giro (s)"
@@ -1051,7 +1087,6 @@ params:
   length: "comprimento"
   grapple: "gancho"
   reduction: "redução de dano"
-  lifesteal: "roubo de vida"
   armor-pierce: "armadura ignorada"
   unstable: "lentidão da instabilidade (s)"
   resolve-cooldown: "recarga da determinação (s)"
