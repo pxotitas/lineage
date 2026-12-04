@@ -46,8 +46,8 @@ class Bone:
 
 
 class Model:
-    def __init__(self, name):
-        self.name = name
+    def __init__(self, name, texture=None):
+        self.name, self.texture = name, texture
         self.roots, self.animations = [], []
 
     def bone(self, name, pivot, parent=None, rotation=(0, 0, 0)):
@@ -69,6 +69,8 @@ class Model:
         self.animations.append((name, length, tracks, loop))
 
     def _atlas(self):
+        if self.texture is not None:
+            return self.texture, self.texture.width
         rects = []
         for bone in self.bones():
             for cube in bone.cubes:

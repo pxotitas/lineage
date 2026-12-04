@@ -31,7 +31,7 @@ def build(spec: Spec) -> Model:
     head.cube("skull", *box(0, 24 * s, 0, 8 * s, 8 * s, 8 * s), spec.head)
 
     arms = {}
-    for side, sign in (("right", -1), ("left", 1)):
+    for side, sign in (("right", 1), ("left", -1)):
         x = sign * (body_w / 2 + arm_w / 2)
         arm = model.bone(f"arm_{side}", [x, shoulder, 0], body)
         arm.cube("upper", *box(x, hip + 4 * s, 0, arm_w, 8 * s, arm_w), spec.arms)
@@ -49,7 +49,7 @@ def build(spec: Spec) -> Model:
             leg.cube("leg", *box(lx * s, 0, lz * s, 3 * s, hip - 7 * s, 3 * s), spec.legs)
         horse.cube("tail", [-1 * s, hip - 8 * s, 16 * s], [1 * s, hip, 18 * s], spec.hands)
     else:
-        for side, sign in (("right", -1), ("left", 1)):
+        for side, sign in (("right", 1), ("left", -1)):
             x = sign * 2 * s
             leg = model.bone(f"leg_{side}", [x, hip, 0], body)
             leg.cube("thigh", *box(x, 4 * s, 0, 4 * s, 8 * s, 4 * s), spec.legs)
