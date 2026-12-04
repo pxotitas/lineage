@@ -1,0 +1,54 @@
+# Gold Experience (Giorno Giovanna). Gives life. Reaching level 40 lets a Stand Arrow (crafted, see config.yml) awaken Gold Experience Requiem.
+abilities:
+  passive: { kill-heal: 2.0, projectile: 1.15, unlock-level: 40 }
+  muda_muda: { cooldown: 7.0, duration: 1.5, interval-ticks: 3, range: 3.2, damage: 1.3, finisher-knockback: 1.0 }
+  life_giving: { cooldown: 10.0, range: 12, lifetime: 12, count: 1, reflect: 1.0, lifesteal: 0.0 }
+  life_overload: { cooldown: 12.0, reach: 3.5, damage: 2.0, slow: 0.5, duration: 3, delayed: 5.0 }
+  body_parts: { cooldown: 16.0, reach: 6, heal: 6.0 }
+  golden_wind: { cooldown: 90.0, range: 16, radius: 5, root: 3.0, damage: 1.5, heal: 0.0 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [muda, life, wind]
+  branch-icons: { muda: GOLD_INGOT, life: TURTLE_EGG, wind: OAK_SAPLING }
+  nodes:
+    muda_damage: { branch: muda, tier: 1, column: 2, max: 3, icon: GOLD_INGOT, name: { en-US: "MUDA MUDA", pt-BR: "MUDA MUDA", es-ES: "MUDA MUDA" }, modifiers: [{ ability: muda_muda, param: damage, add: 0.15 }] }
+    muda_duration: { branch: muda, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Rush", pt-BR: "Rajada Mais Longa", es-ES: "Ráfaga Más Larga" }, modifiers: [{ ability: muda_muda, param: duration, add: 0.3 }] }
+    muda_range: { branch: muda, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Arms", pt-BR: "Braços Longos", es-ES: "Brazos Largos" }, modifiers: [{ ability: muda_muda, param: range, add: 0.4 }] }
+    muda_cooldown: { branch: muda, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Useless!", pt-BR: "Inútil!", es-ES: "¡Inútil!" }, modifiers: [{ ability: muda_muda, param: cooldown, add: -0.8 }] }
+    overload_damage: { branch: muda, tier: 2, column: 3, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Delayed Pain", pt-BR: "Dor Atrasada", es-ES: "Dolor Retrasado" }, modifiers: [{ ability: life_overload, param: delayed, add: 1.0 }] }
+    overload_slow: { branch: muda, tier: 2, column: 5, max: 2, icon: COBWEB, name: { en-US: "Slow Senses", pt-BR: "Sentidos Lentos", es-ES: "Sentidos Lentos" }, modifiers: [{ ability: life_overload, param: slow, add: 0.08 }] }
+    overload_cooldown: { branch: muda, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Overflowing Life", pt-BR: "Vida Transbordando", es-ES: "Vida Desbordante" }, modifiers: [{ ability: life_overload, param: cooldown, add: -1.5 }] }
+    muda_damage_2: { branch: muda, tier: 3, column: 2, max: 2, requires: [muda_damage], icon: GOLD_BLOCK, name: { en-US: "Golden Fists", pt-BR: "Punhos de Ouro", es-ES: "Puños de Oro" }, modifiers: [{ ability: muda_muda, param: damage, add: 0.15 }] }
+    overload_duration: { branch: muda, tier: 3, column: 4, max: 2, icon: SPIDER_EYE, name: { en-US: "Endless Moment", pt-BR: "Momento Sem Fim", es-ES: "Momento Sin Fin" }, modifiers: [{ ability: life_overload, param: duration, add: 0.5 }] }
+    muda_knockback: { branch: muda, tier: 3, column: 6, max: 2, icon: PISTON, name: { en-US: "Final Blow", pt-BR: "Golpe Final", es-ES: "Golpe Final" }, modifiers: [{ ability: muda_muda, param: finisher-knockback, add: 0.3 }] }
+    suit: { branch: muda, tier: 4, column: 3, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Gang-Star Suit", pt-BR: "Terno de Gang-Star", es-ES: "Traje de Gang-Star" }, modifiers: [{ stat: armor, add: 1 }] }
+    resolve: { branch: muda, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Resolve", pt-BR: "Determinação", es-ES: "Determinación" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    overdrive: { branch: muda, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Life Overdrive", pt-BR: "Vida em Excesso", es-ES: "Vida en Exceso" }, modifiers: [{ ability: muda_muda, param: cooldown, add: 1.5 }] }
+    life_lifetime: { branch: life, tier: 1, column: 2, max: 3, icon: TURTLE_EGG, name: { en-US: "Long Life", pt-BR: "Vida Longa", es-ES: "Vida Larga" }, modifiers: [{ ability: life_giving, param: lifetime, add: 3 }] }
+    life_reflect: { branch: life, tier: 1, column: 4, max: 2, icon: CACTUS, name: { en-US: "Sharp Reflex", pt-BR: "Reflexo Afiado", es-ES: "Reflejo Afilado" }, modifiers: [{ ability: life_giving, param: reflect, add: 0.2 }] }
+    life_range: { branch: life, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Reach", pt-BR: "Longo Alcance", es-ES: "Largo Alcance" }, modifiers: [{ ability: life_giving, param: range, add: 3 }] }
+    life_cooldown: { branch: life, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Quick Life", pt-BR: "Vida Rápida", es-ES: "Vida Rápida" }, modifiers: [{ ability: life_giving, param: cooldown, add: -1.5 }] }
+    parts_heal: { branch: life, tier: 2, column: 3, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Spare Parts", pt-BR: "Peças de Reposição", es-ES: "Piezas de Repuesto" }, modifiers: [{ ability: body_parts, param: heal, add: 1.5 }] }
+    parts_reach: { branch: life, tier: 2, column: 5, max: 2, icon: STICK, name: { en-US: "Reaching Hand", pt-BR: "Mão Estendida", es-ES: "Mano Extendida" }, modifiers: [{ ability: body_parts, param: reach, add: 2 }] }
+    parts_cooldown: { branch: life, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Field Surgeon", pt-BR: "Cirurgião de Campo", es-ES: "Cirujano de Campo" }, modifiers: [{ ability: body_parts, param: cooldown, add: -2 }] }
+    life_reflect_2: { branch: life, tier: 3, column: 2, max: 2, requires: [life_reflect], icon: SWEET_BERRIES, name: { en-US: "Thorns of Life", pt-BR: "Espinhos da Vida", es-ES: "Espinas de la Vida" }, modifiers: [{ ability: life_giving, param: reflect, add: 0.2 }] }
+    life_count: { branch: life, tier: 3, column: 4, cost: 2, icon: FROGSPAWN, name: { en-US: "Two Lives", pt-BR: "Duas Vidas", es-ES: "Dos Vidas" }, modifiers: [{ ability: life_giving, param: count, add: 1 }] }
+    parts_heal_2: { branch: life, tier: 3, column: 6, max: 2, requires: [parts_heal], icon: GOLDEN_APPLE, name: { en-US: "New Organs", pt-BR: "Órgãos Novos", es-ES: "Órganos Nuevos" }, modifiers: [{ ability: body_parts, param: heal, add: 1.5 }] }
+    kill_heal: { branch: life, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Life Flows Back", pt-BR: "A Vida Volta", es-ES: "La Vida Vuelve" }, modifiers: [{ ability: passive, param: kill-heal, add: 1.0 }] }
+    vitality: { branch: life, tier: 4, column: 5, max: 2, icon: TOTEM_OF_UNDYING, name: { en-US: "Vitality", pt-BR: "Vitalidade", es-ES: "Vitalidad" }, modifiers: [{ stat: max-health, add: 1 }] }
+    ladybug: { branch: life, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Ladybug Brooch", pt-BR: "Broche de Joaninha", es-ES: "Broche de Mariquita" }, modifiers: [{ ability: life_giving, param: lifesteal, add: 0.5 }] }
+    wind_radius: { branch: wind, tier: 1, column: 2, max: 3, icon: OAK_SAPLING, name: { en-US: "Wide Growth", pt-BR: "Crescimento Amplo", es-ES: "Crecimiento Amplio" }, modifiers: [{ ability: golden_wind, param: radius, add: 1 }] }
+    wind_root: { branch: wind, tier: 1, column: 4, max: 2, icon: VINE, name: { en-US: "Deep Roots", pt-BR: "Raízes Fundas", es-ES: "Raíces Profundas" }, modifiers: [{ ability: golden_wind, param: root, add: 0.5 }] }
+    wind_damage: { branch: wind, tier: 1, column: 6, max: 2, icon: SWEET_BERRIES, name: { en-US: "Thorny Vines", pt-BR: "Vinhas com Espinhos", es-ES: "Enredaderas con Espinas" }, modifiers: [{ ability: golden_wind, param: damage, add: 0.5 }] }
+    wind_cooldown: { branch: wind, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Golden Wind", pt-BR: "Vento Dourado", es-ES: "Viento Dorado" }, modifiers: [{ ability: golden_wind, param: cooldown, add: -8 }] }
+    wind_range: { branch: wind, tier: 2, column: 3, max: 2, icon: SPYGLASS, name: { en-US: "Carried by the Wind", pt-BR: "Levado pelo Vento", es-ES: "Llevado por el Viento" }, modifiers: [{ ability: golden_wind, param: range, add: 4 }] }
+    projectile_guard: { branch: wind, tier: 2, column: 5, max: 2, icon: SHIELD, name: { en-US: "Bulletproof Skin", pt-BR: "Pele à Prova de Bala", es-ES: "Piel Antibalas" }, modifiers: [{ ability: passive, param: projectile, add: -0.05 }] }
+    naples: { branch: wind, tier: 2, column: 7, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Naples Streets", pt-BR: "Ruas de Nápoles", es-ES: "Calles de Nápoles" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    wind_radius_2: { branch: wind, tier: 3, column: 2, max: 2, requires: [wind_radius], icon: AZALEA, name: { en-US: "Garden", pt-BR: "Jardim", es-ES: "Jardín" }, modifiers: [{ ability: golden_wind, param: radius, add: 1 }] }
+    projectile_guard_2: { branch: wind, tier: 3, column: 4, max: 2, requires: [projectile_guard], icon: TURTLE_HELMET, name: { en-US: "Hardened Life", pt-BR: "Vida Endurecida", es-ES: "Vida Endurecida" }, modifiers: [{ ability: passive, param: projectile, add: -0.05 }] }
+    passione: { branch: wind, tier: 3, column: 6, max: 2, icon: GOLD_NUGGET, name: { en-US: "Passione", pt-BR: "Passione", es-ES: "Passione" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    stubborn: { branch: wind, tier: 4, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Stubborn", pt-BR: "Teimoso", es-ES: "Terco" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    heart: { branch: wind, tier: 4, column: 5, max: 2, icon: GOLDEN_CARROT, name: { en-US: "Golden Heart", pt-BR: "Coração de Ouro", es-ES: "Corazón de Oro" }, modifiers: [{ stat: max-health, add: 1 }] }
+    dream: { branch: wind, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "I Have a Dream", pt-BR: "Eu Tenho um Sonho", es-ES: "Tengo un Sueño" }, modifiers: [{ ability: golden_wind, param: heal, add: 4.0 }, { ability: golden_wind, param: root, add: 1.0 }] }

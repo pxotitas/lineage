@@ -354,6 +354,37 @@ classes:
           description: "Allies who step on your sound words are healed instead."
         act_four:
           description: "Switching Acts has no cooldown."
+  gold_experience:
+    name: "Gold Experience (Giorno)"
+    summary: "<gray>Gives life to anything. Hit what it creates and the damage comes back to you."
+    abilities:
+      muda_muda:
+        name: "MUDA MUDA"
+      life_giving:
+        name: "Life Giving"
+      life_overload:
+        name: "Life Overload"
+      body_parts:
+        name: "Body Parts"
+      golden_wind:
+        name: "Golden Wind"
+    shout:
+      muda: "<gold><bold>MUDA MUDA MUDA!"
+      wind: "<gold><bold>I, Giorno Giovanna, have a dream."
+      kill: "<gold>Arrivederci."
+    no-spot: "<red>There's nothing there to give life to."
+    tree:
+      branches:
+        muda: "MUDA"
+        life: "Life"
+        wind: "Golden Wind"
+      nodes:
+        overdrive:
+          description: "Every MUDA MUDA hit also overloads the target's senses, but it recharges slower."
+        ladybug:
+          description: "Damage your creatures reflect also heals you for half of it."
+        dream:
+          description: "Golden Wind holds enemies longer and heals you and your allies inside."
   gyro:
     name: "Gyro Zeppeli"
     summary: "<gray>Steel balls with the Spin. Ride to fill the Golden Rotation."
@@ -980,6 +1011,11 @@ params:
   hits: "hits"
   ally-heal: "ally heal"
   launch: "launch"
+  kill-heal: "heal on kill"
+  projectile: "projectile damage taken"
+  reflect: "reflected damage"
+  lifesteal: "reflect lifesteal"
+  delayed: "delayed damage"
   rotation-per-block: "rotation per block"
   golden-multiplier: "golden multiplier"
   spin: "spin (s)"
@@ -1051,7 +1087,6 @@ params:
   length: "length"
   grapple: "grapple"
   reduction: "damage reduction"
-  lifesteal: "lifesteal"
   armor-pierce: "armour ignored"
   unstable: "instability slow (s)"
   resolve-cooldown: "resolve cooldown (s)"
