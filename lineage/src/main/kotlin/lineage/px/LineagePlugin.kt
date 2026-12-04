@@ -1,0 +1,170 @@
+package lineage.px
+
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
+import lineage.px.api.LineageApi
+import lineage.px.classes.Roster
+import lineage.px.core.Services
+import lineage.px.core.ability.AbilityCaster
+import lineage.px.core.ability.Cooldowns
+import lineage.px.core.binds.BindDispatcher
+import lineage.px.core.binds.CombatMode
+import lineage.px.core.binds.InputListener
+import lineage.px.core.combat.AbilityDamage
+import lineage.px.core.combat.Bleed
+import lineage.px.core.combat.Duels
+import lineage.px.core.combatlog.CombatLogListener
+import lineage.px.core.combatlog.CombatTag
+import lineage.px.core.command.DebugCommand
+import lineage.px.core.command.LineageCommand
+import lineage.px.core.config.ResourceYaml
+import lineage.px.core.config.Settings
+import lineage.px.core.data.PlayerDataStore
+import lineage.px.core.hud.AbilityHud
+import lineage.px.core.lineage.ClassContext
+import lineage.px.core.lineage.ClassHookListener
+import lineage.px.core.lineage.ClassParams
+import lineage.px.core.lineage.ClassRegistry
+import lineage.px.core.lineage.ClassService
+import lineage.px.core.lineage.ParamStore
+import lineage.px.core.locale.Messages
+import lineage.px.core.menu.MenuKit
+import lineage.px.core.menu.MenuListener
+import lineage.px.core.model.ModelInstaller
+import lineage.px.core.model.StandFollower
+import lineage.px.core.progression.DamageLedger
+import lineage.px.core.progression.FarmGuard
+import lineage.px.core.progression.HuntLedger
+import lineage.px.core.progression.HuntListener
+import lineage.px.core.progression.Progression
+import lineage.px.core.progression.XpListener
+import lineage.px.core.progression.XpRules
+import lineage.px.core.projectile.Shots
+import lineage.px.core.status.StatusEnforcer
+import lineage.px.core.status.StatusListener
+import lineage.px.core.status.StatusManager
+import lineage.px.core.tree.StatApplier
+import lineage.px.core.tree.StatKind
+import lineage.px.core.tree.TreeDef
+import lineage.px.core.tree.TreeListener
+import lineage.px.core.tree.TreeRules
+import lineage.px.core.tree.TreeService
+import lineage.px.core.vfx.DisplayFx
+import lineage.px.core.vfx.Rigs
+import lineage.px.core.vfx.Telegraph
+import lineage.px.core.vfx.Vfx
+import lineage.px.core.vfx.VfxKit
+import org.bukkit.entity.Player
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import org.bukkit.plugin.java.JavaPlugin
+
+class LineagePlugin : JavaPlugin(), LineageApi {
+    private lateinit var settings: Settings
+    private lateinit var treeRules: TreeRules
+    private lateinit var xpRules: XpRules
+    private lateinit var data: PlayerDataStore
+    private lateinit var classService: ClassService
+    private lateinit var progression: Progression
+    private lateinit var services: Services
+    private lateinit var registry: ClassRegistry
+
+    override fun onEnable() {
+        saveDefaultConfig()
+        reloadSettings()
+        ModelInstaller(this).install(BUNDLED_MODELS)
+
+        data = PlayerDataStore(this)
+        val messages = Messages(this) { data[it].locale }.also { it.load() }
+        val status = StatusManager { settings }
+        val damage = AbilityDamage { settings }
+        val vfx = Vfx(this) { settings.vfxBudgetPerTick }
+        val kit = VfxKit(vfx, Telegraph(vfx), DisplayFx(this), Rigs(this))
+        val stands = StandFollower(this)
+        val cooldowns = Cooldowns()
+        services = Services(this, damage, status, kit, stands, Shots(this), Bleed(this, damage), messages, cooldowns)
+
+        val tree = TreeService(data, StatApplier(this)) { treeRules }
+        status.tenacity = { tree.stat(it, StatKind.TENACITY) }
+        val params = ParamStore()
+        registry = ClassRegistry(Roster.create())
+        registry.all.forEach { lineage ->
+            val yaml = ResourceYaml.load(this, "classes/${lineage.id}.yml", copy = false)
+            val problems = mutableListOf<String>()
+            tree.register(lineage.id, TreeDef.parse(yaml, problems))
+            params[lineage.id] = ClassParams.from(yaml.getConfigurationSection("abilities"))
+            problems.forEach { logger.warning("classes/${lineage.id}.yml: $it") }
+        }
+        registry.bind(ClassContext(services, tree, params, data))
+        classService = ClassService(data, registry, tree, cooldowns)
+        damage.multiplier = { source, target ->
+            Duels.multiplier(source, target) * (classService.current(source)?.damageMultiplier(source, target) ?: 1.0)
+        }
+
+        progression = Progression(data, classService, { settings }, messages)
+        val combat = CombatMode(data, messages)
+        val caster = AbilityCaster(data, registry, params, services, tree, cooldowns, messages, listOf(status))
+        val combatTag = CombatTag({ settings }, messages)
+        AbilityHud(this, classService, cooldowns, messages, listOf(combatTag))
+        StatusEnforcer(this, status)
+
+        val menus = MenuKit(messages, data, registry, classService, tree, combat, progression::needed)
+        val debug = DebugCommand(data, registry, classService, tree, progression, cooldowns)
+        lifecycleManager.registerEventHandler(LifecycleEvents.COMMANDS) { event ->
+            event.registrar().register("lineage", "Lineage menu and commands", listOf("lin"), LineageCommand(menus, debug))
+        }
+
+        val listeners = mutableListOf<Listener>(
+            data, stands, MenuListener(), TreeListener(this, tree), StatusListener(status),
+            InputListener(BindDispatcher(data, caster, combat)), ClassHookListener(this, classService),
+            CombatLogListener(combatTag), FarmGuard(), XpListener(progression) { xpRules },
+            HuntListener(classService, tree, progression, DamageLedger(), HuntLedger()) { settings.huntXp },
+        )
+        registry.all.forEach { listeners += it.listeners() }
+        listeners.forEach { server.pluginManager.registerEvents(it, this) }
+
+        server.servicesManager.register(LineageApi::class.java, this, this, ServicePriority.Normal)
+        server.onlinePlayers.forEach { tree.refresh(it) }
+    }
+
+    override fun onDisable() {
+        if (::data.isInitialized) data.saveAll(server.onlinePlayers)
+        if (::services.isInitialized) {
+            server.onlinePlayers.forEach { player -> classService.current(player)?.onQuit(player) }
+            services.stands.dismissAll()
+            services.shots.clear()
+            services.vfx.rigs.clear()
+        }
+    }
+
+    private fun reloadSettings() {
+        reloadConfig()
+        settings = Settings.from(config)
+        treeRules = TreeRules.from(ResourceYaml.load(this, "tree.yml"))
+        xpRules = XpRules.from(config.getConfigurationSection("xp"))
+    }
+
+    override fun lineageOf(player: Player): String? = data[player].lineageId
+
+    override fun level(player: Player): Int = data[player].level
+
+    override fun giveXp(player: Player, amount: Int) = progression.give(player, amount)
+
+    override fun hasUnlock(player: Player, id: String): Boolean = id in data[player].unlocks
+
+    override fun unlock(player: Player, id: String) {
+        data[player].unlocks += id
+    }
+
+    override fun awardCorpsePart(player: Player): Boolean = false
+
+    companion object {
+        val BUNDLED_MODELS = listOf(
+            "stand_echoes",
+            "stand_magicians_red",
+            "stand_purple_haze",
+            "stand_soft_and_wet",
+            "stand_the_hand",
+            "stand_stone_free",
+        )
+    }
+}

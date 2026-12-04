@@ -1,0 +1,131 @@
+cast:
+  cooldown: "<red><ability> <gray>in <white><seconds>s"
+  no-target: "<red>No target."
+status:
+  blocked:
+    stun: "<red>You're stunned."
+    grab: "<red>You're held."
+    time_stop: "<red>Time is stopped."
+    silence: "<red>You're silenced."
+binds:
+  combat-on: "<green>Combat mode on: keys 1-6 cast abilities."
+  combat-off: "<gray>Combat mode off."
+  action:
+    primary_1: "<yellow>Ability 1 <gray>(<ability>)"
+    primary_2: "<yellow>Ability 2 <gray>(<ability>)"
+    primary_3: "<yellow>Ability 3 <gray>(<ability>)"
+    utility: "<aqua>Utility <gray>(<ability>)"
+    ultimate: "<gold>Ultimate <gray>(<ability>)"
+    form: "<light_purple>Form <gray>(<ability>)"
+    combat_mode: "<white>Combat mode"
+  trigger:
+    swap_hands: "F"
+    sneak_swap_hands: "Shift + F"
+    drop: "Q (combat mode)"
+    sneak_drop: "Shift + Q (combat mode)"
+    hotbar_1: "Key 1 (combat mode)"
+    hotbar_2: "Key 2 (combat mode)"
+    hotbar_3: "Key 3 (combat mode)"
+    hotbar_4: "Key 4 (combat mode)"
+    hotbar_5: "Key 5 (combat mode)"
+    hotbar_6: "Key 6 (combat mode)"
+    none: "None"
+tree:
+  maxed: "<gray>Already maxed."
+  no-points: "<red>Not enough points."
+  requires: "<red>Needs the node before it."
+  tier-locked: "<red>Spend 3 points per tier below first."
+  group-taken: "<red>You already chose a keystone."
+  unknown: "<red>Unknown node."
+combat:
+  hud: "<red>⚔ <white><seconds>s"
+progression:
+  level-up: "<gold>Level <white><level></white>! <gray>+1 tree point."
+menu:
+  back: "<gray>Back"
+  main:
+    title: "Lineage"
+    no-class: "<gray>No lineage yet."
+    level: "<gray>Level <white><level>"
+    xp: "<gray>XP <white><xp>/<needed>"
+    points: "<gray>Tree points <white><points>"
+    class: "<gold><class>"
+    choose: "<yellow>Choose a lineage"
+    tree: "<green>Skill tree"
+    binds: "<aqua>Binds"
+    language: "<white>Language"
+  classes:
+    title: "Lineages"
+    name: "<gold><class>"
+    saved: "<gray>Saved progress: level <white><level>"
+    current: "<green>Current lineage"
+    locked: "<red>Locked"
+    pick: "<yellow>Click to choose"
+  language:
+    title: "Language"
+    auto: "<white>Automatic (game language)"
+    name: "<white>English"
+  binds:
+    title: "Binds"
+    trigger: "<gray>Key: <white><trigger>"
+    help: "<dark_gray>Left/right click to change, shift click to reset"
+  tree:
+    title: "<class> · Tree"
+    points: "<green>Points left: <white><points>"
+    node: "<yellow><name>"
+    keystone: "<gold>★ <name>"
+    rank: "<gray>Rank <white><rank>/<max></white> · cost <white><cost>"
+    param: "<green><value> <gray><param> <dark_gray>(<ability>)"
+    stat: "<green><value> <gray><stat>"
+    passive: "passive"
+    owned: "<green>Maxed"
+    buy: "<yellow>Click to buy"
+command:
+  selected: "<green>You are now <gold><class></gold>."
+  unknown-class: "<red>Unknown lineage <class>."
+  locked: "<red><class> is locked."
+  no-class: "<red>Choose a lineage first."
+  language: "<green>Language updated."
+  reset: "<green>Skill tree reset."
+  usage: "<gray>/lineage [select|tree|binds|lang|reset]"
+stats:
+  max-health: "max health"
+  movement-speed: "% speed"
+  attack-speed: "attack speed"
+  attack-damage: "attack damage"
+  armor: "armour"
+  knockback-resistance: "knockback resistance"
+  tenacity: "tenacity"
+  hunt: "hunt XP"
+  cooldown-reduction: "% cooldown reduction"
+classes:
+  training:
+    name: "Training"
+    summary: "<gray>A jab and a roll. Learn the binds here."
+    abilities:
+      jab:
+        name: "Jab"
+      roll:
+        name: "Roll"
+    tree:
+      branches:
+        basics: "Basics"
+params:
+  cooldown: "cooldown (s)"
+  damage: "damage"
+  range: "range"
+  reach: "reach"
+  duration: "duration (s)"
+  knockback: "knockback"
+  radius: "radius"
+  speed: "speed"
+  interval-ticks: "hit interval (ticks)"
+  finisher-knockback: "final push"
+  strength: "strength"
+  burn: "burn (s)"
+  stun: "stun (s)"
+  root: "root (s)"
+  slow: "slow"
+  silence: "silence (s)"
+  count: "count"
+  level: "level"

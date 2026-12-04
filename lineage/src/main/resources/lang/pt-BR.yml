@@ -1,0 +1,131 @@
+cast:
+  cooldown: "<red><ability> <gray>em <white><seconds>s"
+  no-target: "<red>Sem alvo."
+status:
+  blocked:
+    stun: "<red>Você está atordoado."
+    grab: "<red>Você está preso."
+    time_stop: "<red>O tempo está parado."
+    silence: "<red>Você está silenciado."
+binds:
+  combat-on: "<green>Modo de combate ligado: teclas 1-6 usam habilidades."
+  combat-off: "<gray>Modo de combate desligado."
+  action:
+    primary_1: "<yellow>Habilidade 1 <gray>(<ability>)"
+    primary_2: "<yellow>Habilidade 2 <gray>(<ability>)"
+    primary_3: "<yellow>Habilidade 3 <gray>(<ability>)"
+    utility: "<aqua>Utilitária <gray>(<ability>)"
+    ultimate: "<gold>Ultimate <gray>(<ability>)"
+    form: "<light_purple>Forma <gray>(<ability>)"
+    combat_mode: "<white>Modo de combate"
+  trigger:
+    swap_hands: "F"
+    sneak_swap_hands: "Shift + F"
+    drop: "Q (modo de combate)"
+    sneak_drop: "Shift + Q (modo de combate)"
+    hotbar_1: "Tecla 1 (modo de combate)"
+    hotbar_2: "Tecla 2 (modo de combate)"
+    hotbar_3: "Tecla 3 (modo de combate)"
+    hotbar_4: "Tecla 4 (modo de combate)"
+    hotbar_5: "Tecla 5 (modo de combate)"
+    hotbar_6: "Tecla 6 (modo de combate)"
+    none: "Nenhum"
+tree:
+  maxed: "<gray>Já está no máximo."
+  no-points: "<red>Pontos insuficientes."
+  requires: "<red>Precisa do nó anterior."
+  tier-locked: "<red>Gaste 3 pontos por tier abaixo antes."
+  group-taken: "<red>Você já escolheu uma keystone."
+  unknown: "<red>Nó desconhecido."
+combat:
+  hud: "<red>⚔ <white><seconds>s"
+progression:
+  level-up: "<gold>Nível <white><level></white>! <gray>+1 ponto de árvore."
+menu:
+  back: "<gray>Voltar"
+  main:
+    title: "Lineage"
+    no-class: "<gray>Nenhuma linhagem ainda."
+    level: "<gray>Nível <white><level>"
+    xp: "<gray>XP <white><xp>/<needed>"
+    points: "<gray>Pontos de árvore <white><points>"
+    class: "<gold><class>"
+    choose: "<yellow>Escolher linhagem"
+    tree: "<green>Árvore de habilidades"
+    binds: "<aqua>Atalhos"
+    language: "<white>Idioma"
+  classes:
+    title: "Linhagens"
+    name: "<gold><class>"
+    saved: "<gray>Progresso salvo: nível <white><level>"
+    current: "<green>Linhagem atual"
+    locked: "<red>Bloqueada"
+    pick: "<yellow>Clique pra escolher"
+  language:
+    title: "Idioma"
+    auto: "<white>Automático (idioma do jogo)"
+    name: "<white>Português (Brasil)"
+  binds:
+    title: "Atalhos"
+    trigger: "<gray>Tecla: <white><trigger>"
+    help: "<dark_gray>Clique esquerdo/direito muda, shift volta ao padrão"
+  tree:
+    title: "<class> · Árvore"
+    points: "<green>Pontos livres: <white><points>"
+    node: "<yellow><name>"
+    keystone: "<gold>★ <name>"
+    rank: "<gray>Nível <white><rank>/<max></white> · custo <white><cost>"
+    param: "<green><value> <gray><param> <dark_gray>(<ability>)"
+    stat: "<green><value> <gray><stat>"
+    passive: "passiva"
+    owned: "<green>Completo"
+    buy: "<yellow>Clique pra comprar"
+command:
+  selected: "<green>Agora você é <gold><class></gold>."
+  unknown-class: "<red>Linhagem desconhecida: <class>."
+  locked: "<red><class> está bloqueada."
+  no-class: "<red>Escolha uma linhagem antes."
+  language: "<green>Idioma atualizado."
+  reset: "<green>Árvore resetada."
+  usage: "<gray>/lineage [select|tree|binds|lang|reset]"
+stats:
+  max-health: "vida máxima"
+  movement-speed: "% velocidade"
+  attack-speed: "velocidade de ataque"
+  attack-damage: "dano de ataque"
+  armor: "armadura"
+  knockback-resistance: "resistência a repulsão"
+  tenacity: "tenacidade"
+  hunt: "XP de caça"
+  cooldown-reduction: "% redução de recarga"
+classes:
+  training:
+    name: "Treino"
+    summary: "<gray>Um jab e um rolamento. Aprenda os atalhos aqui."
+    abilities:
+      jab:
+        name: "Jab"
+      roll:
+        name: "Rolamento"
+    tree:
+      branches:
+        basics: "Básico"
+params:
+  cooldown: "recarga (s)"
+  damage: "dano"
+  range: "alcance"
+  reach: "alcance"
+  duration: "duração (s)"
+  knockback: "repulsão"
+  radius: "raio"
+  speed: "velocidade"
+  interval-ticks: "intervalo dos golpes (ticks)"
+  finisher-knockback: "empurrão final"
+  strength: "força"
+  burn: "queimadura (s)"
+  stun: "atordoamento (s)"
+  root: "enraizar (s)"
+  slow: "lentidão"
+  silence: "silêncio (s)"
+  count: "quantidade"
+  level: "nível"
