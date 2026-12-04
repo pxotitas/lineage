@@ -128,6 +128,36 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  c_moon:
+    name: "C-Moon (Pucci)"
+    summary: "<gray>Vira a gravidade do avesso. Domine-o numa noite de lua nova e ele evolui."
+    abilities:
+      gravity_inversion:
+        name: "Inversão"
+      gravity_field:
+        name: "Campo Gravitacional"
+      wall_walk:
+        name: "Andar nas Paredes"
+      repulsion:
+        name: "Repulsão"
+      center_of_gravity:
+        name: "Centro de Gravidade"
+    shout:
+      center: "<green><bold>A gravidade agora é minha."
+      kill: "<green>Virado do avesso."
+    heaven: "<aqua><bold>Lua nova... o C-Moon está pronto pra virar Made in Heaven."
+    tree:
+      branches:
+        inversion: "Inversão"
+        gravity: "Gravidade"
+        moon: "Lua"
+      nodes:
+        upside_down:
+          description: "A Inversão joga o alvo pro alto duas vezes antes de ele cair, mas demora mais pra recarregar."
+        event_horizon:
+          description: "O Campo Gravitacional machuca tudo que estiver dentro e devolve projéteis pra quem atirou."
+        new_moon:
+          description: "Andar nas Paredes dura mais e você não toma dano de queda enquanto ele estiver ativo."
   crazy_diamond:
     name: "Crazy Diamond"
     summary: "<gray>Conserta tudo menos o próprio Josuke: blocos, equipamento, amigos, inimigos em pedra."
@@ -876,6 +906,19 @@ params:
   silence: "silêncio (s)"
   count: "quantidade"
   level: "nível"
+  fall: "dano de queda recebido"
+  fist: "dano da mão vazia"
+  explosion: "dano de explosão recebido"
+  unlock-level: "nível da evolução"
+  unlock-height: "altura da evolução"
+  float: "tempo flutuando (s)"
+  lift: "impulso"
+  slam: "queda forçada"
+  inside-out: "dano do avesso"
+  deflect: "desvio"
+  climb: "velocidade de escalada"
+  impact: "dano do impacto"
+  impact-cooldown: "intervalo do impacto (s)"
   fury-threshold: "limite da fúria"
   fury-cooldown: "recarga da fúria (s)"
   fury-duration: "duração da fúria (s)"
@@ -963,7 +1006,6 @@ params:
   bubbles: "bolhas"
   lifetime-ticks: "vida da bolha (ticks)"
   slide: "deslize"
-  lift: "subida"
   nails: "unhas"
   regrow: "recrescer unha (s)"
   mounted-bonus: "dano montado"
