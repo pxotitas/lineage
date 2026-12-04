@@ -1,0 +1,54 @@
+# Killer Queen (Yoshikage Kira). Touch something to make it the First Bomb, then detonate. Explosions never break blocks and never hurt Kira.
+abilities:
+  passive: { hunt: 1.0, blast-bonus: 0.0 }
+  first_bomb: { cooldown: 3.0, reach: 4 }
+  detonate: { cooldown: 6.0, radius: 3.5, damage: 9.0, max-distance: 60 }
+  sheer_heart_attack: { cooldown: 18.0, range: 20, speed: 0.5, lifetime: 8, homing: 0.2, radius: 3, damage: 7.0 }
+  coin_bomb: { cooldown: 10.0, speed: 1.2, radius: 2.5, damage: 5.0 }
+  bites_the_dust: { cooldown: 100.0, duration: 10, radius: 3, damage: 8.0 }
+
+stats: [{ stat: max-health, add: 1 }]
+
+tree:
+  branches: [bombs, sheer_heart, quiet_life]
+  branch-icons: { bombs: TNT, sheer_heart: TNT_MINECART, quiet_life: CLOCK }
+  nodes:
+    detonate_damage: { branch: bombs, tier: 1, column: 2, max: 3, icon: TNT, name: { en-US: "Bigger Boom", pt-BR: "Explosão Maior", es-ES: "Explosión Mayor" }, modifiers: [{ ability: detonate, param: damage, add: 1.2 }] }
+    detonate_radius: { branch: bombs, tier: 1, column: 4, max: 2, icon: FIRE_CHARGE, name: { en-US: "Wide Blast", pt-BR: "Explosão Larga", es-ES: "Explosión Amplia" }, modifiers: [{ ability: detonate, param: radius, add: 0.5 }] }
+    touch_reach: { branch: bombs, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Touch", pt-BR: "Toque Longo", es-ES: "Toque Largo" }, modifiers: [{ ability: first_bomb, param: reach, add: 1 }] }
+    detonate_cooldown: { branch: bombs, tier: 2, column: 1, max: 2, icon: LEVER, name: { en-US: "Quick Click", pt-BR: "Clique Rápido", es-ES: "Clic Rápido" }, modifiers: [{ ability: detonate, param: cooldown, add: -1 }] }
+    blast_bonus: { branch: bombs, tier: 2, column: 3, max: 2, icon: GUNPOWDER, name: { en-US: "Primed", pt-BR: "Engatilhado", es-ES: "Cebado" }, modifiers: [{ ability: passive, param: blast-bonus, add: 0.1 }] }
+    coin_damage: { branch: bombs, tier: 2, column: 5, max: 2, icon: GOLD_NUGGET, name: { en-US: "Heavy Coin", pt-BR: "Moeda Pesada", es-ES: "Moneda Pesada" }, modifiers: [{ ability: coin_bomb, param: damage, add: 1 }] }
+    coin_cooldown: { branch: bombs, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Loose Change", pt-BR: "Trocados", es-ES: "Calderilla" }, modifiers: [{ ability: coin_bomb, param: cooldown, add: -1.5 }] }
+    detonate_damage_2: { branch: bombs, tier: 3, column: 2, max: 2, requires: [detonate_damage], icon: TNT_MINECART, name: { en-US: "First Bomb", pt-BR: "Primeira Bomba", es-ES: "Primera Bomba" }, modifiers: [{ ability: detonate, param: damage, add: 1.2 }] }
+    coin_radius: { branch: bombs, tier: 3, column: 4, max: 2, icon: GOLD_INGOT, name: { en-US: "Coin Blast", pt-BR: "Explosão da Moeda", es-ES: "Explosión de Moneda" }, modifiers: [{ ability: coin_bomb, param: radius, add: 0.5 }] }
+    max_distance: { branch: bombs, tier: 3, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Remote", pt-BR: "Remoto", es-ES: "Remoto" }, modifiers: [{ ability: detonate, param: max-distance, add: 20 }] }
+    attack_damage: { branch: bombs, tier: 4, column: 3, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Killer Hands", pt-BR: "Mãos Assassinas", es-ES: "Manos Asesinas" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    cooldowns: { branch: bombs, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Methodical", pt-BR: "Metódico", es-ES: "Metódico" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    deadly_queen: { branch: bombs, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Deadly Queen", pt-BR: "Deadly Queen", es-ES: "Deadly Queen" }, modifiers: [{ ability: passive, param: blast-bonus, add: 0.3 }] }
+    sheer_damage: { branch: sheer_heart, tier: 1, column: 2, max: 3, icon: TNT_MINECART, name: { en-US: "Look Over Here", pt-BR: "Olha Aqui", es-ES: "Mira Aquí" }, modifiers: [{ ability: sheer_heart_attack, param: damage, add: 1 }] }
+    sheer_speed: { branch: sheer_heart, tier: 1, column: 4, max: 2, icon: MINECART, name: { en-US: "Faster Tank", pt-BR: "Tanque Mais Rápido", es-ES: "Tanque Más Rápido" }, modifiers: [{ ability: sheer_heart_attack, param: speed, percent: 20 }] }
+    sheer_homing: { branch: sheer_heart, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Heat Seeker", pt-BR: "Caçador de Calor", es-ES: "Buscador de Calor" }, modifiers: [{ ability: sheer_heart_attack, param: homing, add: 0.08 }] }
+    sheer_cooldown: { branch: sheer_heart, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Rebuilt", pt-BR: "Reconstruído", es-ES: "Reconstruido" }, modifiers: [{ ability: sheer_heart_attack, param: cooldown, add: -2 }] }
+    sheer_lifetime: { branch: sheer_heart, tier: 2, column: 3, max: 2, icon: REDSTONE_TORCH, name: { en-US: "Relentless", pt-BR: "Implacável", es-ES: "Implacable" }, modifiers: [{ ability: sheer_heart_attack, param: lifetime, add: 3 }] }
+    sheer_radius: { branch: sheer_heart, tier: 2, column: 5, max: 2, icon: FIRE_CHARGE, name: { en-US: "Bigger Tank", pt-BR: "Tanque Maior", es-ES: "Tanque Más Grande" }, modifiers: [{ ability: sheer_heart_attack, param: radius, add: 0.5 }] }
+    sheer_range: { branch: sheer_heart, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Long Hunt", pt-BR: "Caça Longa", es-ES: "Caza Larga" }, modifiers: [{ ability: sheer_heart_attack, param: range, add: 6 }] }
+    sheer_damage_2: { branch: sheer_heart, tier: 3, column: 2, max: 2, requires: [sheer_damage], icon: MAGMA_BLOCK, name: { en-US: "Unstoppable", pt-BR: "Imparável", es-ES: "Imparable" }, modifiers: [{ ability: sheer_heart_attack, param: damage, add: 1 }] }
+    health: { branch: sheer_heart, tier: 3, column: 4, max: 2, icon: APPLE, name: { en-US: "Careful Man", pt-BR: "Homem Cuidadoso", es-ES: "Hombre Cuidadoso" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: sheer_heart, tier: 3, column: 6, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Fine Suit", pt-BR: "Terno Fino", es-ES: "Traje Fino" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity: { branch: sheer_heart, tier: 4, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Calm Pulse", pt-BR: "Pulso Calmo", es-ES: "Pulso Tranquilo" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    speed: { branch: sheer_heart, tier: 4, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Office Walk", pt-BR: "Andar de Escritório", es-ES: "Paso de Oficina" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    quiet_life: { branch: sheer_heart, tier: 5, column: 4, group: keystone, cost: 3, icon: OXEYE_DAISY, name: { en-US: "A Quiet Life", pt-BR: "Uma Vida Tranquila", es-ES: "Una Vida Tranquila" } }
+    bites_duration: { branch: quiet_life, tier: 1, column: 2, max: 3, icon: CLOCK, name: { en-US: "Longer Loop", pt-BR: "Ciclo Mais Longo", es-ES: "Ciclo Más Largo" }, modifiers: [{ ability: bites_the_dust, param: duration, add: 2 }] }
+    bites_damage: { branch: quiet_life, tier: 1, column: 4, max: 2, icon: TNT, name: { en-US: "Bites the Dust", pt-BR: "Bites the Dust", es-ES: "Bites the Dust" }, modifiers: [{ ability: bites_the_dust, param: damage, add: 1.5 }] }
+    bites_cooldown: { branch: quiet_life, tier: 1, column: 6, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Again and Again", pt-BR: "De Novo e de Novo", es-ES: "Una y Otra Vez" }, modifiers: [{ ability: bites_the_dust, param: cooldown, add: -10 }] }
+    bites_radius: { branch: quiet_life, tier: 2, column: 1, max: 2, icon: FIRE_CHARGE, name: { en-US: "Wide Loop", pt-BR: "Ciclo Largo", es-ES: "Ciclo Amplio" }, modifiers: [{ ability: bites_the_dust, param: radius, add: 0.5 }] }
+    hunt: { branch: quiet_life, tier: 2, column: 3, max: 2, icon: CROSSBOW, name: { en-US: "Hand Collector", pt-BR: "Colecionador de Mãos", es-ES: "Coleccionista de Manos" }, modifiers: [{ ability: passive, param: hunt, add: 0.25 }] }
+    health_2: { branch: quiet_life, tier: 2, column: 5, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Sleep Eight Hours", pt-BR: "Dormir Oito Horas", es-ES: "Dormir Ocho Horas" }, modifiers: [{ stat: max-health, add: 1 }] }
+    knockback: { branch: quiet_life, tier: 2, column: 7, max: 2, icon: ANVIL, name: { en-US: "Composed", pt-BR: "Composto", es-ES: "Compuesto" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    bites_damage_2: { branch: quiet_life, tier: 3, column: 2, max: 2, requires: [bites_damage], icon: TNT_MINECART, name: { en-US: "No One Escapes", pt-BR: "Ninguém Escapa", es-ES: "Nadie Escapa" }, modifiers: [{ ability: bites_the_dust, param: damage, add: 1.5 }] }
+    attack_speed: { branch: quiet_life, tier: 3, column: 4, max: 2, icon: GOLDEN_AXE, name: { en-US: "Steady Hands", pt-BR: "Mãos Firmes", es-ES: "Manos Firmes" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    armor_2: { branch: quiet_life, tier: 3, column: 6, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Plaid Tie", pt-BR: "Gravata Xadrez", es-ES: "Corbata a Cuadros" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity_2: { branch: quiet_life, tier: 4, column: 3, max: 2, requires: [tenacity], icon: CRYING_OBSIDIAN, name: { en-US: "Unbothered", pt-BR: "Imperturbável", es-ES: "Imperturbable" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    speed_2: { branch: quiet_life, tier: 4, column: 5, max: 2, icon: FEATHER, name: { en-US: "Slip Away", pt-BR: "Escapulir", es-ES: "Escabullirse" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    another_one: { branch: quiet_life, tier: 5, column: 4, group: keystone, cost: 3, icon: BELL, name: { en-US: "Another One Bites the Dust", pt-BR: "Another One Bites the Dust", es-ES: "Another One Bites the Dust" } }

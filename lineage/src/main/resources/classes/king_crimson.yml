@@ -1,0 +1,57 @@
+# King Crimson (Diavolo). FORM swaps to Doppio (faster, weaker, Epitaph shows on his forehead). Time Erase makes him untouchable and boosts his next hits.
+abilities:
+  passive: { doppio-speed: 0.15, doppio-damage: 0.8, dodge-heal: 2.0, erase-bonus: 0.5, hunt: 0.75 }
+  chop: { cooldown: 4.0, reach: 3.5, damage: 6.0, knockback: 0.4, slow: 0.3, slow-duration: 1.5 }
+  epitaph: { cooldown: 12.0, duration: 2.0 }
+  donut_punch: { cooldown: 12.0, reach: 3.0, damage: 9.0, bleed: 1.0, bleed-hits: 4 }
+  blood_blind: { cooldown: 14.0, range: 8, duration: 2.5, self-cost: 1.0 }
+  time_erase: { cooldown: 80.0, duration: 4, bonus-window: 2.0 }
+  toggle_doppio: { cooldown: 3.0 }
+  quick_slash: { cooldown: 2.5, reach: 3.0, damage: 3.5 }
+  arm_of_king_crimson: { cooldown: 9.0, reach: 3.5, damage: 6.0, knockback: 0.6 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: attack-damage, add: 0.5 }]
+
+tree:
+  branches: [king, epitaph, doppio]
+  branch-icons: { king: RED_DYE, epitaph: PINK_DYE, doppio: SPYGLASS }
+  nodes:
+    chop_damage: { branch: king, tier: 1, column: 2, max: 3, icon: RED_DYE, name: { en-US: "Crimson Chop", pt-BR: "Golpe Carmesim", es-ES: "Golpe Carmesí" }, modifiers: [{ ability: chop, param: damage, add: 0.8 }] }
+    chop_slow: { branch: king, tier: 1, column: 4, max: 2, icon: COBWEB, name: { en-US: "Reeling", pt-BR: "Cambaleando", es-ES: "Tambaleando" }, modifiers: [{ ability: chop, param: slow, add: 0.1 }] }
+    chop_cooldown: { branch: king, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Swift Judgement", pt-BR: "Julgamento Rápido", es-ES: "Juicio Rápido" }, modifiers: [{ ability: chop, param: cooldown, add: -0.6 }] }
+    donut_damage: { branch: king, tier: 2, column: 1, max: 2, icon: IRON_SWORD, name: { en-US: "Straight Through", pt-BR: "De Lado a Lado", es-ES: "De Lado a Lado" }, modifiers: [{ ability: donut_punch, param: damage, add: 1.2 }] }
+    donut_bleed: { branch: king, tier: 2, column: 3, max: 2, icon: REDSTONE, name: { en-US: "Open Wound", pt-BR: "Ferida Aberta", es-ES: "Herida Abierta" }, modifiers: [{ ability: donut_punch, param: bleed, add: 0.4 }] }
+    donut_cooldown: { branch: king, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Again", pt-BR: "De Novo", es-ES: "Otra Vez" }, modifiers: [{ ability: donut_punch, param: cooldown, add: -1.5 }] }
+    attack_damage: { branch: king, tier: 2, column: 7, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "The Boss", pt-BR: "O Chefe", es-ES: "El Jefe" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    chop_damage_2: { branch: king, tier: 3, column: 2, max: 2, requires: [chop_damage], icon: REDSTONE_BLOCK, name: { en-US: "Executioner", pt-BR: "Carrasco", es-ES: "Verdugo" }, modifiers: [{ ability: chop, param: damage, add: 0.8 }] }
+    erase_duration: { branch: king, tier: 3, column: 4, max: 2, icon: CLOCK, name: { en-US: "Erased Seconds", pt-BR: "Segundos Apagados", es-ES: "Segundos Borrados" }, modifiers: [{ ability: time_erase, param: duration, add: 0.5 }] }
+    erase_bonus: { branch: king, tier: 3, column: 6, max: 2, icon: DIAMOND_SWORD, name: { en-US: "After the Erasure", pt-BR: "Depois do Apagão", es-ES: "Tras el Borrado" }, modifiers: [{ ability: passive, param: erase-bonus, add: 0.15 }] }
+    erase_cooldown: { branch: king, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "King of Time", pt-BR: "Rei do Tempo", es-ES: "Rey del Tiempo" }, modifiers: [{ ability: time_erase, param: cooldown, add: -8 }] }
+    predator: { branch: king, tier: 4, column: 5, cost: 2, icon: CROSSBOW, name: { en-US: "Predator", pt-BR: "Predador", es-ES: "Depredador" } }
+    kings_dominion: { branch: king, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "The King's Dominion", pt-BR: "O Domínio do Rei", es-ES: "El Dominio del Rey" }, modifiers: [{ ability: time_erase, param: duration, add: 2 }, { ability: time_erase, param: bonus-window, add: 1 }] }
+    epitaph_duration: { branch: epitaph, tier: 1, column: 2, max: 3, icon: PINK_DYE, name: { en-US: "See Further", pt-BR: "Ver Mais Longe", es-ES: "Ver Más Lejos" }, modifiers: [{ ability: epitaph, param: duration, add: 0.4 }] }
+    epitaph_cooldown: { branch: epitaph, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Constant Vision", pt-BR: "Visão Constante", es-ES: "Visión Constante" }, modifiers: [{ ability: epitaph, param: cooldown, add: -1.5 }] }
+    dodge_heal: { branch: epitaph, tier: 1, column: 6, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Untouched", pt-BR: "Intocado", es-ES: "Intacto" }, modifiers: [{ ability: passive, param: dodge-heal, add: 1 }] }
+    blood_duration: { branch: epitaph, tier: 2, column: 1, max: 2, icon: INK_SAC, name: { en-US: "Blood in the Eyes", pt-BR: "Sangue nos Olhos", es-ES: "Sangre en los Ojos" }, modifiers: [{ ability: blood_blind, param: duration, add: 0.8 }] }
+    blood_cooldown: { branch: epitaph, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Bleed Freely", pt-BR: "Sangrar à Vontade", es-ES: "Sangrar Libremente" }, modifiers: [{ ability: blood_blind, param: cooldown, add: -2 }] }
+    blood_range: { branch: epitaph, tier: 2, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Long Flick", pt-BR: "Respingo Longo", es-ES: "Salpicadura Larga" }, modifiers: [{ ability: blood_blind, param: range, add: 3 }] }
+    blood_cost: { branch: epitaph, tier: 2, column: 7, max: 2, icon: APPLE, name: { en-US: "Cheap Blood", pt-BR: "Sangue Barato", es-ES: "Sangre Barata" }, modifiers: [{ ability: blood_blind, param: self-cost, add: -0.5 }] }
+    epitaph_duration_2: { branch: epitaph, tier: 3, column: 2, max: 2, requires: [epitaph_duration], icon: AMETHYST_CLUSTER, name: { en-US: "The Future Is Set", pt-BR: "O Futuro Está Decidido", es-ES: "El Futuro Está Decidido" }, modifiers: [{ ability: epitaph, param: duration, add: 0.4 }] }
+    health: { branch: epitaph, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Hidden Boss", pt-BR: "Chefe Escondido", es-ES: "Jefe Oculto" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tenacity: { branch: epitaph, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Paranoia", pt-BR: "Paranoia", es-ES: "Paranoia" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    armor: { branch: epitaph, tier: 4, column: 3, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Passione", pt-BR: "Passione", es-ES: "Passione" }, modifiers: [{ stat: armor, add: 1 }] }
+    knockback: { branch: epitaph, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Unshaken", pt-BR: "Inabalável", es-ES: "Inquebrantable" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    epitaph_vision: { branch: epitaph, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "Epitaph's Vision", pt-BR: "Visão do Epitaph", es-ES: "Visión de Epitaph" }, modifiers: [{ ability: epitaph, param: duration, add: 1 }, { ability: passive, param: dodge-heal, add: 3 }] }
+    doppio_speed: { branch: doppio, tier: 1, column: 2, max: 3, icon: FEATHER, name: { en-US: "Running Errands", pt-BR: "Fazendo Recados", es-ES: "Haciendo Recados" }, modifiers: [{ ability: passive, param: doppio-speed, add: 0.03 }] }
+    doppio_damage: { branch: doppio, tier: 1, column: 4, max: 2, icon: IRON_SWORD, name: { en-US: "Not So Harmless", pt-BR: "Nem Tão Inofensivo", es-ES: "No Tan Inofensivo" }, modifiers: [{ ability: passive, param: doppio-damage, add: 0.05 }] }
+    slash_damage: { branch: doppio, tier: 1, column: 6, max: 2, icon: SHEARS, name: { en-US: "Sharp Edge", pt-BR: "Lâmina Afiada", es-ES: "Filo Afilado" }, modifiers: [{ ability: quick_slash, param: damage, add: 0.6 }] }
+    slash_cooldown: { branch: doppio, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Quick Hands", pt-BR: "Mãos Rápidas", es-ES: "Manos Rápidas" }, modifiers: [{ ability: quick_slash, param: cooldown, add: -0.4 }] }
+    arm_damage: { branch: doppio, tier: 2, column: 3, max: 2, icon: RED_DYE, name: { en-US: "Borrowed Arm", pt-BR: "Braço Emprestado", es-ES: "Brazo Prestado" }, modifiers: [{ ability: arm_of_king_crimson, param: damage, add: 1 }] }
+    arm_cooldown: { branch: doppio, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Boss on the Line", pt-BR: "Chefe na Linha", es-ES: "El Jefe al Teléfono" }, modifiers: [{ ability: arm_of_king_crimson, param: cooldown, add: -1.5 }] }
+    toggle_cooldown: { branch: doppio, tier: 2, column: 7, max: 2, icon: LEVER, name: { en-US: "Quick Swap", pt-BR: "Troca Rápida", es-ES: "Cambio Rápido" }, modifiers: [{ ability: toggle_doppio, param: cooldown, add: -1 }] }
+    doppio_damage_2: { branch: doppio, tier: 3, column: 2, max: 2, requires: [doppio_damage], icon: DIAMOND_SWORD, name: { en-US: "Boss's Strength", pt-BR: "Força do Chefe", es-ES: "Fuerza del Jefe" }, modifiers: [{ ability: passive, param: doppio-damage, add: 0.05 }] }
+    speed: { branch: doppio, tier: 3, column: 4, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Always Running", pt-BR: "Sempre Correndo", es-ES: "Siempre Corriendo" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    attack_speed: { branch: doppio, tier: 3, column: 6, max: 2, icon: GOLDEN_AXE, name: { en-US: "Nervous Hands", pt-BR: "Mãos Nervosas", es-ES: "Manos Nerviosas" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    cooldowns: { branch: doppio, tier: 4, column: 3, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Frog Phone", pt-BR: "Telefone de Sapo", es-ES: "Teléfono Rana" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    health_2: { branch: doppio, tier: 4, column: 5, max: 2, icon: APPLE, name: { en-US: "Two Souls", pt-BR: "Duas Almas", es-ES: "Dos Almas" }, modifiers: [{ stat: max-health, add: 1 }] }
+    doppio_call: { branch: doppio, tier: 5, column: 4, group: keystone, cost: 3, icon: BELL, name: { en-US: "Doppio, My Dear Doppio", pt-BR: "Doppio, Meu Querido Doppio", es-ES: "Doppio, Mi Querido Doppio" }, modifiers: [{ ability: passive, param: doppio-damage, add: 0.2 }, { ability: passive, param: doppio-speed, add: 0.1 }] }

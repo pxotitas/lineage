@@ -203,6 +203,84 @@ classes:
           description: "Cada pocos segundos, el siguiente golpe que recibes hace la mitad de daño."
         run_speed:
           description: "NIGERUNDAYO da un nivel más de Velocidad."
+  killer_queen:
+    name: "Killer Queen (Kira)"
+    summary: "<gray>Convierte cualquier cosa en bomba. Un depredador que solo quiere una vida tranquila."
+    abilities:
+      first_bomb:
+        name: "Primera Bomba"
+      detonate:
+        name: "Detonar"
+      sheer_heart_attack:
+        name: "Sheer Heart Attack"
+      coin_bomb:
+        name: "Moneda Bomba"
+      bites_the_dust:
+        name: "Bites the Dust"
+    shout:
+      touched: "<light_purple>Killer Queen ya lo ha tocado."
+      click: "<light_purple><bold>*clic*"
+      sheer: "<light_purple>¡Mira aquí!"
+      bites: "<light_purple><bold>Bites the Dust."
+      loop: "<light_purple>El tiempo vuelve atrás."
+      kill: "<light_purple>Solo quiero vivir una vida tranquila."
+    hud-bomb: "<light_purple>💣"
+    hud-dust: "<light_purple>Bites the Dust"
+    no-bomb: "<red>No hay bomba puesta."
+    too-far: "<red>La bomba está demasiado lejos."
+    tree:
+      branches:
+        bombs: "Bombas"
+        sheer_heart: "Sheer Heart Attack"
+        quiet_life: "Vida Tranquila"
+      nodes:
+        deadly_queen:
+          description: "Cada explosión golpea mucho más fuerte."
+        quiet_life:
+          description: "Tras un rato sin recibir daño, te curas poco a poco."
+        another_one:
+          description: "Los enemigos marcados explotan una segunda vez."
+  king_crimson:
+    name: "King Crimson (Diavolo)"
+    summary: "<gray>Borra el tiempo, ve el futuro con Epitaph y escóndete como Doppio."
+    abilities:
+      chop:
+        name: "Golpe"
+      epitaph:
+        name: "Epitaph"
+      donut_punch:
+        name: "Puñetazo Rosquilla"
+      blood_blind:
+        name: "Cegar con Sangre"
+      time_erase:
+        name: "King Crimson"
+      toggle_doppio:
+        name: "Doppio"
+      quick_slash:
+        name: "Corte Rápido"
+      arm_of_king_crimson:
+        name: "Brazo de King Crimson"
+    shout:
+      epitaph: "<light_purple>Epitaph muestra lo que viene."
+      erase: "<dark_red><bold>¡King Crimson! <red>El tiempo ha sido borrado."
+      doppio: "<light_purple>Doppio toma el control."
+      diavolo: "<dark_red>El jefe ha vuelto."
+      kill: "<dark_red>Solo yo sigo en la cima."
+    hud-doppio: "<light_purple>Doppio"
+    tree:
+      branches:
+        king: "Rey"
+        epitaph: "Epitaph"
+        doppio: "Doppio"
+      nodes:
+        predator:
+          description: "Ganas XP matando jugadores, como un depredador."
+        kings_dominion:
+          description: "El borrado del tiempo dura dos segundos más y su bonus dura más."
+        epitaph_vision:
+          description: "Epitaph ve mucho más adelante y esquivar cura más."
+        doppio_call:
+          description: "Doppio golpea mucho más fuerte y corre aún más rápido."
   magicians_red:
     name: "Magician's Red (Avdol)"
     summary: "<gray>Fuego que no quema a su dueño. Débil bajo la lluvia."
@@ -542,6 +620,17 @@ params:
   chain-range: "alcance del salto"
   speed-level: "nivel de velocidad"
   undead-stun: "aturdimiento a no muertos (s)"
+  blast-bonus: "bonus de explosión"
+  max-distance: "distancia máxima de la bomba"
+  doppio-speed: "velocidad de Doppio"
+  doppio-damage: "daño de Doppio"
+  dodge-heal: "curación por esquiva"
+  erase-bonus: "daño tras el borrado"
+  bleed: "daño de sangrado"
+  bleed-hits: "golpes de sangrado"
+  self-cost: "coste de sangre propia"
+  bonus-window: "ventana del bonus (s)"
+  slow-duration: "lentitud (s)"
   rain-weakness: "debilidad en la lluvia"
   fortune: "daño a objetivos brillantes"
   pierce: "objetivos atravesados"
@@ -549,7 +638,6 @@ params:
   cross-length: "largo de la cruz"
   cross-damage: "daño de la cruz"
   homing: "persecución"
-  slow-duration: "lentitud (s)"
   heavy: "peso (s)"
   flow: "empuje de la riada"
   virus-damage: "daño del virus"
