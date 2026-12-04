@@ -1,5 +1,7 @@
 package lineage.px.classes
 
+import lineage.px.classes.crazy_diamond.CrazyDiamondClass
+import lineage.px.classes.d4c.D4cClass
 import lineage.px.classes.diego_brando_au.DiegoAuClass
 import lineage.px.classes.dinosaur.DinosaurClass
 import lineage.px.classes.echoes.EchoesClass
@@ -16,6 +18,7 @@ import lineage.px.classes.stone_free.StoneFreeClass
 import lineage.px.classes.the_hand.TheHandClass
 import lineage.px.classes.spin.SpinClass
 import lineage.px.classes.star_platinum.StarPlatinumClass
+import lineage.px.classes.stone_mask.StoneMaskClass
 import lineage.px.classes.training.TrainingClass
 import lineage.px.classes.world.WorldClass
 import lineage.px.core.lineage.LineageClass
@@ -32,6 +35,9 @@ object Roster {
         SpinClass(),
         DiegoAuClass(),
         DinosaurClass(),
+        CrazyDiamondClass(),
+        D4cClass(),
+        StoneMaskClass(),
         HamonClass(),
         MagiciansRedClass(),
         EchoesClass(),

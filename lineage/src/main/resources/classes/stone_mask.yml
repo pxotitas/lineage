@@ -1,0 +1,54 @@
+# Stone Mask vampire. Burns in direct sunlight unless the head is covered; regenerates and sees at night. A predator. Servants give no XP.
+abilities:
+  passive: { hunt: 1.0, night-regen-level: 0 }
+  blood_drain: { cooldown: 4.0, reach: 3.0, damage: 4.0, lifesteal: 0.6 }
+  freeze_touch: { cooldown: 10.0, reach: 3.0, damage: 3.0, duration: 2.5, slow: 0.7 }
+  stingy_eyes: { cooldown: 12.0, range: 16, damage: 7.0, pierce: 2 }
+  wall_climb: { cooldown: 16.0, duration: 8, speed: 0.25 }
+  zombify: { cooldown: 90.0, count: 3, lifetime: 30 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: attack-damage, add: 0.5 }]
+
+tree:
+  branches: [blood, night, servants]
+  branch-icons: { blood: REDSTONE, night: BLACK_DYE, servants: ZOMBIE_HEAD }
+  nodes:
+    drain_damage: { branch: blood, tier: 1, column: 2, max: 3, icon: REDSTONE, name: { en-US: "Thirst", pt-BR: "Sede", es-ES: "Sed" }, modifiers: [{ ability: blood_drain, param: damage, add: 0.6 }] }
+    lifesteal: { branch: blood, tier: 1, column: 4, max: 2, icon: GHAST_TEAR, name: { en-US: "Deep Drink", pt-BR: "Gole Fundo", es-ES: "Trago Profundo" }, modifiers: [{ ability: blood_drain, param: lifesteal, add: 0.1 }] }
+    drain_cooldown: { branch: blood, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Hungry", pt-BR: "Faminto", es-ES: "Hambriento" }, modifiers: [{ ability: blood_drain, param: cooldown, add: -0.5 }] }
+    freeze_duration: { branch: blood, tier: 2, column: 1, max: 2, icon: PACKED_ICE, name: { en-US: "Deep Freeze", pt-BR: "Congelamento Profundo", es-ES: "Congelación Profunda" }, modifiers: [{ ability: freeze_touch, param: duration, add: 0.5 }] }
+    freeze_slow: { branch: blood, tier: 2, column: 3, max: 2, icon: BLUE_ICE, name: { en-US: "Frozen Solid", pt-BR: "Congelado", es-ES: "Congelado" }, modifiers: [{ ability: freeze_touch, param: slow, add: 0.1 }] }
+    freeze_cooldown: { branch: blood, tier: 2, column: 5, max: 2, icon: SNOWBALL, name: { en-US: "Cold Hands", pt-BR: "Mãos Frias", es-ES: "Manos Frías" }, modifiers: [{ ability: freeze_touch, param: cooldown, add: -1.5 }] }
+    freeze_damage: { branch: blood, tier: 2, column: 7, max: 2, icon: ICE, name: { en-US: "Frostbite", pt-BR: "Queimadura de Gelo", es-ES: "Congelamiento" }, modifiers: [{ ability: freeze_touch, param: damage, add: 1 }] }
+    drain_damage_2: { branch: blood, tier: 3, column: 2, max: 2, requires: [drain_damage], icon: REDSTONE_BLOCK, name: { en-US: "Feast", pt-BR: "Banquete", es-ES: "Festín" }, modifiers: [{ ability: blood_drain, param: damage, add: 0.6 }] }
+    eyes_damage: { branch: blood, tier: 3, column: 4, max: 2, icon: ENDER_EYE, name: { en-US: "Pressurised Eyes", pt-BR: "Olhos Pressurizados", es-ES: "Ojos Presurizados" }, modifiers: [{ ability: stingy_eyes, param: damage, add: 1.2 }] }
+    eyes_range: { branch: blood, tier: 3, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Sight", pt-BR: "Visão Longa", es-ES: "Vista Lejana" }, modifiers: [{ ability: stingy_eyes, param: range, add: 4 }] }
+    eyes_cooldown: { branch: blood, tier: 4, column: 3, max: 2, icon: CLOCK, name: { en-US: "Blink Again", pt-BR: "Piscar de Novo", es-ES: "Parpadear Otra Vez" }, modifiers: [{ ability: stingy_eyes, param: cooldown, add: -2 }] }
+    eyes_pierce: { branch: blood, tier: 4, column: 5, max: 2, icon: ARROW, name: { en-US: "Through Everything", pt-BR: "Através de Tudo", es-ES: "A Través de Todo" }, modifiers: [{ ability: stingy_eyes, param: pierce, add: 1 }] }
+    space_ripper: { branch: blood, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Space Ripper", pt-BR: "Space Ripper", es-ES: "Space Ripper" }, modifiers: [{ ability: stingy_eyes, param: damage, add: 3 }, { ability: stingy_eyes, param: pierce, add: 2 }] }
+    night_regen: { branch: night, tier: 1, column: 2, cost: 3, icon: BLACK_DYE, name: { en-US: "Night Lord", pt-BR: "Senhor da Noite", es-ES: "Señor de la Noche" }, modifiers: [{ ability: passive, param: night-regen-level, add: 1 }] }
+    health: { branch: night, tier: 1, column: 4, max: 2, icon: APPLE, name: { en-US: "Undead Body", pt-BR: "Corpo Morto-vivo", es-ES: "Cuerpo No Muerto" }, modifiers: [{ stat: max-health, add: 1 }] }
+    climb_duration: { branch: night, tier: 1, column: 6, max: 2, icon: VINE, name: { en-US: "Wall Walker", pt-BR: "Andarilho de Paredes", es-ES: "Caminante de Muros" }, modifiers: [{ ability: wall_climb, param: duration, add: 2 }] }
+    climb_speed: { branch: night, tier: 2, column: 1, max: 2, icon: LADDER, name: { en-US: "Spider Climb", pt-BR: "Escalada de Aranha", es-ES: "Escalada de Araña" }, modifiers: [{ ability: wall_climb, param: speed, add: 0.05 }] }
+    climb_cooldown: { branch: night, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Always Above", pt-BR: "Sempre Acima", es-ES: "Siempre Arriba" }, modifiers: [{ ability: wall_climb, param: cooldown, add: -3 }] }
+    armor: { branch: night, tier: 2, column: 5, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Stone Skin", pt-BR: "Pele de Pedra", es-ES: "Piel de Piedra" }, modifiers: [{ stat: armor, add: 1 }] }
+    speed: { branch: night, tier: 2, column: 7, max: 2, icon: FEATHER, name: { en-US: "Night Prowler", pt-BR: "Espreitador Noturno", es-ES: "Acechador Nocturno" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    health_2: { branch: night, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Immortal", pt-BR: "Imortal", es-ES: "Inmortal" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tenacity: { branch: night, tier: 3, column: 4, max: 2, icon: OBSIDIAN, name: { en-US: "Unfeeling", pt-BR: "Insensível", es-ES: "Insensible" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    knockback: { branch: night, tier: 3, column: 6, max: 2, icon: ANVIL, name: { en-US: "Unmoving", pt-BR: "Imóvel", es-ES: "Inmóvil" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    attack_speed: { branch: night, tier: 4, column: 3, max: 2, icon: GOLDEN_AXE, name: { en-US: "Quick Claws", pt-BR: "Garras Rápidas", es-ES: "Garras Rápidas" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    hunt: { branch: night, tier: 4, column: 5, max: 2, icon: CROSSBOW, name: { en-US: "Predator", pt-BR: "Predador", es-ES: "Depredador" }, modifiers: [{ ability: passive, param: hunt, add: 0.25 }] }
+    ultimate_being: { branch: night, tier: 5, column: 4, group: keystone, cost: 3, icon: SUNFLOWER, name: { en-US: "Ultimate Being", pt-BR: "Ser Supremo", es-ES: "Ser Supremo" } }
+    servant_count: { branch: servants, tier: 1, column: 2, cost: 2, icon: ZOMBIE_HEAD, name: { en-US: "More Servants", pt-BR: "Mais Servos", es-ES: "Más Siervos" }, modifiers: [{ ability: zombify, param: count, add: 1 }] }
+    servant_lifetime: { branch: servants, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Lasting Blood", pt-BR: "Sangue Duradouro", es-ES: "Sangre Duradera" }, modifiers: [{ ability: zombify, param: lifetime, add: 10 }] }
+    servant_cooldown: { branch: servants, tier: 1, column: 6, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Raise Again", pt-BR: "Erguer de Novo", es-ES: "Alzar Otra Vez" }, modifiers: [{ ability: zombify, param: cooldown, add: -10 }] }
+    attack_damage: { branch: servants, tier: 2, column: 1, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Vampire Strength", pt-BR: "Força Vampírica", es-ES: "Fuerza Vampírica" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    armor_2: { branch: servants, tier: 2, column: 3, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Cold Flesh", pt-BR: "Carne Fria", es-ES: "Carne Fría" }, modifiers: [{ stat: armor, add: 1 }] }
+    cooldowns: { branch: servants, tier: 2, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Centuries Old", pt-BR: "Séculos de Idade", es-ES: "Siglos de Edad" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    speed_2: { branch: servants, tier: 2, column: 7, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Shadow Step", pt-BR: "Passo Sombrio", es-ES: "Paso Sombrío" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    servant_lifetime_2: { branch: servants, tier: 3, column: 2, max: 2, requires: [servant_lifetime], icon: ROTTEN_FLESH, name: { en-US: "Bound by Blood", pt-BR: "Presos pelo Sangue", es-ES: "Atados por la Sangre" }, modifiers: [{ ability: zombify, param: lifetime, add: 10 }] }
+    tenacity_2: { branch: servants, tier: 3, column: 4, max: 2, icon: CRYING_OBSIDIAN, name: { en-US: "Pride of the Night", pt-BR: "Orgulho da Noite", es-ES: "Orgullo de la Noche" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    knockback_2: { branch: servants, tier: 3, column: 6, max: 2, icon: IRON_BLOCK, name: { en-US: "Heavy Body", pt-BR: "Corpo Pesado", es-ES: "Cuerpo Pesado" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    health_3: { branch: servants, tier: 4, column: 3, max: 2, icon: ENCHANTED_GOLDEN_APPLE, name: { en-US: "Stolen Life", pt-BR: "Vida Roubada", es-ES: "Vida Robada" }, modifiers: [{ stat: max-health, add: 1 }] }
+    attack_damage_2: { branch: servants, tier: 4, column: 5, max: 2, requires: [attack_damage], icon: IRON_SWORD, name: { en-US: "Iron Grip", pt-BR: "Pegada de Ferro", es-ES: "Agarre de Hierro" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    undead_army: { branch: servants, tier: 5, column: 4, group: keystone, cost: 3, icon: WITHER_SKELETON_SKULL, name: { en-US: "Undead Army", pt-BR: "Exército Morto-vivo", es-ES: "Ejército No Muerto" }, modifiers: [{ ability: zombify, param: count, add: 3 }, { ability: zombify, param: lifetime, add: 20 }] }

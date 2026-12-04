@@ -1,0 +1,54 @@
+# Crazy Diamond (Josuke Higashikata). memory is how far back (seconds) Restore remembers broken blocks, capped at 15 minutes.
+abilities:
+  passive: { fury-threshold: 0.3, fury-cooldown: 60, fury-duration: 5, fury-level: 0 }
+  dorarara: { cooldown: 7.0, duration: 1.5, interval-ticks: 3, range: 3.2, damage: 1.4, finisher-knockback: 1.1 }
+  restore: { cooldown: 20.0, radius: 8, memory: 600, max-blocks: 300, blocks-per-tick: 12, repair: 0.1 }
+  fragment: { cooldown: 12.0, count: 1, speed: 1.5, flight: 1.0, damage: 4.0, pull: 1.2, pull-speed: 0.9 }
+  fix: { cooldown: 15.0, reach: 5, heal: 6.0 }
+  angelo_rock: { cooldown: 90.0, range: 12, close: 0.5, root: 3.0, damage: 4.0, crush: 1.0 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [diamond, restoration, fragments]
+  branch-icons: { diamond: DIAMOND, restoration: AMETHYST_CLUSTER, fragments: PRISMARINE_SHARD }
+  nodes:
+    dora_damage: { branch: diamond, tier: 1, column: 2, max: 3, icon: DIAMOND, name: { en-US: "Harder Punches", pt-BR: "Socos Mais Fortes", es-ES: "Golpes Más Fuertes" }, modifiers: [{ ability: dorarara, param: damage, add: 0.15 }] }
+    dora_duration: { branch: diamond, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Rush", pt-BR: "Rajada Mais Longa", es-ES: "Ráfaga Más Larga" }, modifiers: [{ ability: dorarara, param: duration, add: 0.3 }] }
+    dora_range: { branch: diamond, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Reach", pt-BR: "Alcance Longo", es-ES: "Alcance Largo" }, modifiers: [{ ability: dorarara, param: range, add: 0.4 }] }
+    dora_cooldown: { branch: diamond, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "DORARARA", pt-BR: "DORARARA", es-ES: "DORARARA" }, modifiers: [{ ability: dorarara, param: cooldown, add: -0.8 }] }
+    dora_knockback: { branch: diamond, tier: 2, column: 3, max: 2, icon: PISTON, name: { en-US: "Final Blow", pt-BR: "Golpe Final", es-ES: "Golpe Final" }, modifiers: [{ ability: dorarara, param: finisher-knockback, add: 0.3 }] }
+    fury_duration: { branch: diamond, tier: 2, column: 5, max: 2, icon: BLAZE_POWDER, name: { en-US: "Don't Touch My Hair", pt-BR: "Não Mexe no Meu Cabelo", es-ES: "No Toques Mi Pelo" }, modifiers: [{ ability: passive, param: fury-duration, add: 2 }] }
+    fury_cooldown: { branch: diamond, tier: 2, column: 7, max: 2, icon: FLINT_AND_STEEL, name: { en-US: "Short Fuse", pt-BR: "Pavio Curto", es-ES: "Mecha Corta" }, modifiers: [{ ability: passive, param: fury-cooldown, add: -15 }] }
+    dora_damage_2: { branch: diamond, tier: 3, column: 2, max: 2, requires: [dora_damage], icon: DIAMOND_BLOCK, name: { en-US: "Diamond Fists", pt-BR: "Punhos de Diamante", es-ES: "Puños de Diamante" }, modifiers: [{ ability: dorarara, param: damage, add: 0.15 }] }
+    fury_level: { branch: diamond, tier: 3, column: 4, cost: 2, icon: NETHER_WART, name: { en-US: "Pompadour Rage", pt-BR: "Fúria do Topete", es-ES: "Furia del Tupé" }, modifiers: [{ ability: passive, param: fury-level, add: 1 }] }
+    coat: { branch: diamond, tier: 3, column: 6, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Delinquent's Coat", pt-BR: "Casaco de Delinquente", es-ES: "Abrigo de Delincuente" }, modifiers: [{ stat: armor, add: 1 }] }
+    morioh_born: { branch: diamond, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Morioh Born", pt-BR: "Nascido em Morioh", es-ES: "Nacido en Morioh" }, modifiers: [{ stat: max-health, add: 1 }] }
+    firm_stance: { branch: diamond, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Firm Stance", pt-BR: "Postura Firme", es-ES: "Postura Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    unbreakable: { branch: diamond, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Diamond is Unbreakable", pt-BR: "Diamond is Unbreakable", es-ES: "Diamond is Unbreakable" }, modifiers: [{ ability: dorarara, param: duration, add: 1 }, { ability: dorarara, param: damage, add: 0.4 }, { ability: dorarara, param: cooldown, add: 3 }] }
+    restore_radius: { branch: restoration, tier: 1, column: 2, max: 3, icon: AMETHYST_SHARD, name: { en-US: "Wider Repair", pt-BR: "Conserto Amplo", es-ES: "Reparación Amplia" }, modifiers: [{ ability: restore, param: radius, add: 2 }] }
+    heal_power: { branch: restoration, tier: 1, column: 4, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Gentle Hands", pt-BR: "Mãos Gentis", es-ES: "Manos Gentiles" }, modifiers: [{ ability: fix, param: heal, add: 1.5 }] }
+    repair: { branch: restoration, tier: 1, column: 6, max: 2, icon: ANVIL, name: { en-US: "Good as New", pt-BR: "Novo em Folha", es-ES: "Como Nuevo" }, modifiers: [{ ability: restore, param: repair, add: 0.05 }] }
+    memory: { branch: restoration, tier: 2, column: 1, max: 2, icon: WRITABLE_BOOK, name: { en-US: "Long Memory", pt-BR: "Memória Longa", es-ES: "Memoria Larga" }, modifiers: [{ ability: restore, param: memory, add: 150 }] }
+    fix_cooldown: { branch: restoration, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "First Aid", pt-BR: "Primeiros Socorros", es-ES: "Primeros Auxilios" }, modifiers: [{ ability: fix, param: cooldown, add: -2 }] }
+    restore_cooldown: { branch: restoration, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Rebuild", pt-BR: "Reconstruir", es-ES: "Reconstruir" }, modifiers: [{ ability: restore, param: cooldown, add: -3 }] }
+    fix_reach: { branch: restoration, tier: 2, column: 7, max: 2, icon: STICK, name: { en-US: "Reaching Out", pt-BR: "Mão Estendida", es-ES: "Mano Extendida" }, modifiers: [{ ability: fix, param: reach, add: 1.5 }] }
+    restore_speed: { branch: restoration, tier: 3, column: 2, max: 2, icon: SUGAR, name: { en-US: "Fast Rewind", pt-BR: "Rebobinar Rápido", es-ES: "Rebobinado Rápido" }, modifiers: [{ ability: restore, param: blocks-per-tick, add: 6 }] }
+    max_blocks: { branch: restoration, tier: 3, column: 4, max: 2, icon: BRICKS, name: { en-US: "Whole Buildings", pt-BR: "Prédios Inteiros", es-ES: "Edificios Enteros" }, modifiers: [{ ability: restore, param: max-blocks, add: 150 }] }
+    heal_power_2: { branch: restoration, tier: 3, column: 6, max: 2, requires: [heal_power], icon: GOLDEN_APPLE, name: { en-US: "Crazy Diamond's Touch", pt-BR: "Toque do Crazy Diamond", es-ES: "Toque de Crazy Diamond" }, modifiers: [{ ability: fix, param: heal, add: 1.5 }] }
+    stubborn: { branch: restoration, tier: 4, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Stubborn", pt-BR: "Teimoso", es-ES: "Terco" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    kind_heart: { branch: restoration, tier: 4, column: 5, max: 2, icon: PINK_TULIP, name: { en-US: "Kind Heart", pt-BR: "Coração Bondoso", es-ES: "Corazón Bondadoso" }, modifiers: [{ stat: max-health, add: 1 }] }
+    diamond_heart: { branch: restoration, tier: 5, column: 4, group: keystone, cost: 3, icon: DIAMOND_CHESTPLATE, name: { en-US: "Diamond Heart", pt-BR: "Coração de Diamante", es-ES: "Corazón de Diamante" } }
+    frag_damage: { branch: fragments, tier: 1, column: 2, max: 3, icon: PRISMARINE_SHARD, name: { en-US: "Sharp Shards", pt-BR: "Cacos Afiados", es-ES: "Fragmentos Afilados" }, modifiers: [{ ability: fragment, param: damage, add: 0.8 }] }
+    pull_time: { branch: fragments, tier: 1, column: 4, max: 2, icon: LEAD, name: { en-US: "Long Pull", pt-BR: "Puxão Longo", es-ES: "Tirón Largo" }, modifiers: [{ ability: fragment, param: pull, add: 0.4 }] }
+    frag_speed: { branch: fragments, tier: 1, column: 6, max: 2, icon: FEATHER, name: { en-US: "Fast Throw", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: fragment, param: speed, percent: 15 }] }
+    frag_cooldown: { branch: fragments, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Spare Pieces", pt-BR: "Peças Sobrando", es-ES: "Piezas de Sobra" }, modifiers: [{ ability: fragment, param: cooldown, add: -1.5 }] }
+    frag_count: { branch: fragments, tier: 2, column: 3, cost: 2, icon: DIAMOND, name: { en-US: "Many Pieces", pt-BR: "Muitos Pedaços", es-ES: "Muchos Pedazos" }, modifiers: [{ ability: fragment, param: count, add: 1 }] }
+    pull_speed: { branch: fragments, tier: 2, column: 5, max: 2, icon: FISHING_ROD, name: { en-US: "Strong Pull", pt-BR: "Puxão Forte", es-ES: "Tirón Fuerte" }, modifiers: [{ ability: fragment, param: pull-speed, add: 0.2 }] }
+    rock_range: { branch: fragments, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Long Arm", pt-BR: "Braço Longo", es-ES: "Brazo Largo" }, modifiers: [{ ability: angelo_rock, param: range, add: 3 }] }
+    rock_root: { branch: fragments, tier: 3, column: 2, max: 2, icon: STONE, name: { en-US: "Hard Rock", pt-BR: "Rocha Dura", es-ES: "Roca Dura" }, modifiers: [{ ability: angelo_rock, param: root, add: 0.5 }] }
+    rock_crush: { branch: fragments, tier: 3, column: 4, max: 2, icon: COBBLESTONE, name: { en-US: "Crushing Stone", pt-BR: "Pedra que Esmaga", es-ES: "Piedra Aplastante" }, modifiers: [{ ability: angelo_rock, param: crush, add: 0.5 }] }
+    rock_close: { branch: fragments, tier: 3, column: 6, max: 2, icon: SUGAR, name: { en-US: "Quick Stone", pt-BR: "Pedra Rápida", es-ES: "Piedra Rápida" }, modifiers: [{ ability: angelo_rock, param: close, add: -0.1 }] }
+    rock_cooldown: { branch: fragments, tier: 4, column: 3, max: 2, icon: MOSSY_COBBLESTONE, name: { en-US: "Angelo's Lesson", pt-BR: "Lição do Angelo", es-ES: "Lección de Angelo" }, modifiers: [{ ability: angelo_rock, param: cooldown, add: -10 }] }
+    morioh_streets: { branch: fragments, tier: 4, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Morioh Streets", pt-BR: "Ruas de Morioh", es-ES: "Calles de Morioh" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    back_home: { branch: fragments, tier: 5, column: 4, group: keystone, cost: 3, icon: RED_BED, name: { en-US: "Back Home", pt-BR: "Volta Pra Casa", es-ES: "De Vuelta a Casa" } }
