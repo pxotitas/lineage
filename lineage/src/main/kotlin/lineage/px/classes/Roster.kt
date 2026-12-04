@@ -10,6 +10,7 @@ import lineage.px.classes.gyro.GyroClass
 import lineage.px.classes.hamon.HamonClass
 import lineage.px.classes.killer_queen.KillerQueenClass
 import lineage.px.classes.king_crimson.KingCrimsonClass
+import lineage.px.classes.made_in_heaven.MadeInHeavenClass
 import lineage.px.classes.magicians_red.MagiciansRedClass
 import lineage.px.classes.november_rain.NovemberRainClass
 import lineage.px.classes.purple_haze.PurpleHazeClass
@@ -40,6 +41,7 @@ object Roster {
         D4cClass(),
         StoneMaskClass(),
         CMoonClass(),
+        MadeInHeavenClass(),
         HamonClass(),
         MagiciansRedClass(),
         EchoesClass(),
