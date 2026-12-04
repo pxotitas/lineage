@@ -1,7 +1,8 @@
-"""Stands built from a 64x64 player skin: the player model (base + outer layer) rigged like humanoid.py, same animations.
+"""Stands built from a 64x64 (or legacy 64x32) player skin: the player model (base + outer layer) rigged like humanoid.py, same animations.
 Facing north, so the character's right side is +X."""
 from PIL import Image
 
+import legacy
 from bbmodel import Model
 from humanoid import Spec, animate
 
@@ -40,7 +41,7 @@ def has_pixels(skin, origin, size):
 
 
 def build(name, skin_path, size=1.0, float_y=2):
-    skin = Image.open(skin_path).convert("RGBA")
+    skin = legacy.upgrade(Image.open(skin_path).convert("RGBA"))
     if skin.size != (64, 64):
         raise ValueError(f"{skin_path}: skins must be 64x64 (got {skin.size})")
     slim = is_slim(skin)
