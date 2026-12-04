@@ -266,6 +266,80 @@ classes:
           description: "November Storm follows you instead of staying where you cast it."
         mechanism:
           description: "Heavy Rain can be placed twice before its cooldown starts."
+  purple_haze:
+    name: "Purple Haze (Fugo)"
+    summary: "<gray>The deadliest virus in the game, deadly to Fugo too. Dies in sunlight."
+    abilities:
+      fork:
+        name: "Fork Stab"
+      capsule:
+        name: "Capsule"
+      contagion:
+        name: "Contagion"
+      clean_hands:
+        name: "Clean Hands"
+      viral_outbreak:
+        name: "Viral Outbreak"
+    shout:
+      outbreak: "<dark_purple><bold>UBASHAAA!"
+      kill: "<dark_purple>Purple Haze doesn't know restraint."
+    no-carriers: "<red>Nobody nearby carries the virus."
+    tree:
+      branches:
+        virus: "Virus"
+        capsules: "Capsules"
+        control: "Control"
+      nodes:
+        fury:
+          description: "You earn XP from killing players, like a predator."
+        no_cure:
+          description: "The virus stops its victims from regenerating."
+        feedback:
+          description: "The virus no longer hurts you or your allies, but clouds last less."
+        genius:
+          description: "Fugo's genius: cooldowns are shorter and Clean Hands lasts longer."
+        fork_charges:
+          description: "Fork Stab leaves one more virus charge."
+        contagion_charges:
+          description: "Contagion passes on one more charge."
+        clean_level:
+          description: "Clean Hands gives Resistance II."
+        outbreak_capsules:
+          description: "Viral Outbreak opens two more capsules."
+  ringo:
+    name: "Ringo Roadagain"
+    summary: "<gray>A duelist with a six-shooter who can turn time back six seconds."
+    abilities:
+      quick_draw:
+        name: "Quick Draw"
+      precise_shot:
+        name: "Precise Shot"
+      ambush:
+        name: "Ambush"
+      duel:
+        name: "Duel"
+      mandom:
+        name: "Mandom"
+    shout:
+      duel: "<gold><bold>Welcome to the world of real men."
+      mandom: "<light_purple><bold>Mandom. <gray>Six seconds back."
+      kill: "<gold>You were not yet a real man."
+    hud: "<gold><ammo>/<max> <gray>bullets"
+    reloading: "<red>Reloading..."
+    no-past: "<red>Mandom has nothing to go back to yet."
+    duel-broken: "<gray>The duel is broken."
+    tree:
+      branches:
+        revolver: "Revolver"
+        mandom: "Mandom"
+        real_men: "Real Men"
+      nodes:
+        seventh_bullet:
+          description: "One extra bullet; the last one in the cylinder ignores armour."
+        together:
+          description: "Mandom also takes your allies back, health included."
+        true_men_world:
+          description: "During a Duel, Mandom has half its cooldown."
 params:
   cooldown: "cooldown (s)"
   damage: "damage"
@@ -308,3 +382,18 @@ params:
   slow-duration: "slow (s)"
   heavy: "heavy (s)"
   flow: "flood push"
+  virus-damage: "virus damage"
+  max-charges: "max charges"
+  dark-bonus: "dark bonus"
+  sun-factor: "sunlight duration"
+  hunt: "hunt XP"
+  charges: "charges"
+  spread: "spread"
+  capsules: "capsules"
+  bullets: "bullets"
+  reload: "reload (s)"
+  ambush-bonus: "ambush bonus"
+  duel-break: "duel break distance"
+  windup-ticks: "aim time (ticks)"
+  bonus: "duel bonus"
+  penalty: "duel penalty"

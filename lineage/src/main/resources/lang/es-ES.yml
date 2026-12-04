@@ -266,6 +266,80 @@ classes:
           description: "La Tormenta de Noviembre te sigue en vez de quedarse donde la usaste."
         mechanism:
           description: "La Lluvia Pesada se puede colocar dos veces antes de que empiece la recarga."
+  purple_haze:
+    name: "Purple Haze (Fugo)"
+    summary: "<gray>El virus más letal del juego, letal incluso para Fugo. Muere bajo el sol."
+    abilities:
+      fork:
+        name: "Tenedorazo"
+      capsule:
+        name: "Cápsula"
+      contagion:
+        name: "Contagio"
+      clean_hands:
+        name: "Lavarse las Manos"
+      viral_outbreak:
+        name: "Brote Viral"
+    shout:
+      outbreak: "<dark_purple><bold>¡UBASHAAA!"
+      kill: "<dark_purple>Purple Haze no conoce la contención."
+    no-carriers: "<red>Nadie cerca lleva el virus."
+    tree:
+      branches:
+        virus: "Virus"
+        capsules: "Cápsulas"
+        control: "Control"
+      nodes:
+        fury:
+          description: "Ganas XP matando jugadores, como un depredador."
+        no_cure:
+          description: "El virus impide que sus víctimas se regeneren."
+        feedback:
+          description: "El virus ya no te daña a ti ni a tus aliados, pero las nubes duran menos."
+        genius:
+          description: "El genio de Fugo: recargas más cortas y Lavarse las Manos dura más."
+        fork_charges:
+          description: "El Tenedorazo deja una carga de virus más."
+        contagion_charges:
+          description: "El Contagio pasa una carga más."
+        clean_level:
+          description: "Lavarse las Manos da Resistencia II."
+        outbreak_capsules:
+          description: "El Brote Viral abre dos cápsulas más."
+  ringo:
+    name: "Ringo Roadagain"
+    summary: "<gray>Un duelista con revólver que retrocede el tiempo seis segundos."
+    abilities:
+      quick_draw:
+        name: "Desenfunde Rápido"
+      precise_shot:
+        name: "Disparo Preciso"
+      ambush:
+        name: "Emboscada"
+      duel:
+        name: "Duelo"
+      mandom:
+        name: "Mandom"
+    shout:
+      duel: "<gold><bold>Bienvenido al mundo de los hombres de verdad."
+      mandom: "<light_purple><bold>Mandom. <gray>Seis segundos atrás."
+      kill: "<gold>Todavía no eras un hombre de verdad."
+    hud: "<gold><ammo>/<max> <gray>balas"
+    reloading: "<red>Recargando..."
+    no-past: "<red>Mandom aún no tiene a dónde volver."
+    duel-broken: "<gray>El duelo se rompió."
+    tree:
+      branches:
+        revolver: "Revólver"
+        mandom: "Mandom"
+        real_men: "Hombres de Verdad"
+      nodes:
+        seventh_bullet:
+          description: "Una bala más; la última del tambor ignora la armadura."
+        together:
+          description: "Mandom también lleva de vuelta a tus aliados, con su vida."
+        true_men_world:
+          description: "Durante un Duelo, Mandom tiene la mitad de recarga."
 params:
   cooldown: "recarga (s)"
   damage: "daño"
@@ -308,3 +382,18 @@ params:
   slow-duration: "lentitud (s)"
   heavy: "peso (s)"
   flow: "empuje de la riada"
+  virus-damage: "daño del virus"
+  max-charges: "cargas máximas"
+  dark-bonus: "bonus en la oscuridad"
+  sun-factor: "duración al sol"
+  hunt: "XP de caza"
+  charges: "cargas"
+  spread: "dispersión"
+  capsules: "cápsulas"
+  bullets: "balas"
+  reload: "recarga (s)"
+  ambush-bonus: "bonus de emboscada"
+  duel-break: "distancia que rompe el duelo"
+  windup-ticks: "tiempo de puntería (ticks)"
+  bonus: "bonus del duelo"
+  penalty: "penalización del duelo"
