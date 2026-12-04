@@ -1,0 +1,54 @@
+# Stone Free (Jolyne Cujoh). String traps, pulls and nets. Adrenaline below the adrenaline fraction of health.
+abilities:
+  passive: { adrenaline: 0.35, adrenaline-level: 0 }
+  ora_rush: { cooldown: 7.0, duration: 1.5, interval-ticks: 3, range: 3.0, damage: 1.3, finisher-knockback: 1.0 }
+  string_trap: { cooldown: 10.0, length: 8, lifetime: 15, root: 1.0 }
+  string_pull: { cooldown: 9.0, range: 14, pull: 0.18, damage: 2.0, grapple: 0.2 }
+  string_net: { cooldown: 14.0, duration: 5, radius: 3 }
+  mobius: { cooldown: 90.0, duration: 5, reduction: 0.6 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [string, ora, mobius]
+  branch-icons: { string: STRING, ora: IRON_INGOT, mobius: CHAIN }
+  nodes:
+    trap_root: { branch: string, tier: 1, column: 2, max: 3, icon: COBWEB, name: { en-US: "Tight Knot", pt-BR: "Nó Apertado", es-ES: "Nudo Apretado" }, modifiers: [{ ability: string_trap, param: root, add: 0.3 }] }
+    trap_length: { branch: string, tier: 1, column: 4, max: 2, icon: STRING, name: { en-US: "Long Thread", pt-BR: "Fio Longo", es-ES: "Hilo Largo" }, modifiers: [{ ability: string_trap, param: length, add: 2 }] }
+    trap_lifetime: { branch: string, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Patient Spider", pt-BR: "Aranha Paciente", es-ES: "Araña Paciente" }, modifiers: [{ ability: string_trap, param: lifetime, add: 5 }] }
+    trap_cooldown: { branch: string, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Quick Weave", pt-BR: "Tecer Rápido", es-ES: "Tejer Rápido" }, modifiers: [{ ability: string_trap, param: cooldown, add: -1.5 }] }
+    pull_range: { branch: string, tier: 2, column: 3, max: 2, icon: FISHING_ROD, name: { en-US: "Long Reach", pt-BR: "Alcance Longo", es-ES: "Alcance Largo" }, modifiers: [{ ability: string_pull, param: range, add: 3 }] }
+    pull_strength: { branch: string, tier: 2, column: 5, max: 2, icon: LEAD, name: { en-US: "Strong Pull", pt-BR: "Puxão Forte", es-ES: "Tirón Fuerte" }, modifiers: [{ ability: string_pull, param: pull, add: 0.03 }] }
+    pull_cooldown: { branch: string, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Reel In", pt-BR: "Recolher", es-ES: "Recoger" }, modifiers: [{ ability: string_pull, param: cooldown, add: -1.5 }] }
+    trap_root_2: { branch: string, tier: 3, column: 2, max: 2, requires: [trap_root], icon: CHAIN, name: { en-US: "Unbreakable Thread", pt-BR: "Fio Inquebrável", es-ES: "Hilo Irrompible" }, modifiers: [{ ability: string_trap, param: root, add: 0.3 }] }
+    grapple: { branch: string, tier: 3, column: 4, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Swing", pt-BR: "Balanço", es-ES: "Balanceo" }, modifiers: [{ ability: string_pull, param: grapple, add: 0.04 }] }
+    pull_damage: { branch: string, tier: 3, column: 6, max: 2, icon: SHEARS, name: { en-US: "Cutting String", pt-BR: "Fio Cortante", es-ES: "Hilo Cortante" }, modifiers: [{ ability: string_pull, param: damage, add: 1 }] }
+    speed: { branch: string, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Green Dolphin Escape", pt-BR: "Fuga de Green Dolphin", es-ES: "Fuga de Green Dolphin" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: string, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Prison Routine", pt-BR: "Rotina da Prisão", es-ES: "Rutina de la Prisión" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    web: { branch: string, tier: 5, column: 4, group: keystone, cost: 3, icon: COBWEB, name: { en-US: "Web", pt-BR: "Teia", es-ES: "Telaraña" } }
+    ora_damage: { branch: ora, tier: 1, column: 2, max: 3, icon: IRON_INGOT, name: { en-US: "Heavy Fists", pt-BR: "Punhos Pesados", es-ES: "Puños Pesados" }, modifiers: [{ ability: ora_rush, param: damage, add: 0.15 }] }
+    ora_duration: { branch: ora, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Longer Rush", pt-BR: "Rajada Mais Longa", es-ES: "Ráfaga Más Larga" }, modifiers: [{ ability: ora_rush, param: duration, add: 0.3 }] }
+    ora_range: { branch: ora, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Unraveled Arms", pt-BR: "Braços Desfiados", es-ES: "Brazos Deshilachados" }, modifiers: [{ ability: ora_rush, param: range, add: 0.5 }] }
+    ora_cooldown: { branch: ora, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "ORA ORA", pt-BR: "ORA ORA", es-ES: "ORA ORA" }, modifiers: [{ ability: ora_rush, param: cooldown, add: -0.8 }] }
+    ora_knockback: { branch: ora, tier: 2, column: 3, max: 2, icon: PISTON, name: { en-US: "Final ORA", pt-BR: "ORA Final", es-ES: "ORA Final" }, modifiers: [{ ability: ora_rush, param: finisher-knockback, add: 0.3 }] }
+    adrenaline: { branch: ora, tier: 2, column: 5, max: 2, icon: REDSTONE, name: { en-US: "Adrenaline", pt-BR: "Adrenalina", es-ES: "Adrenalina" }, modifiers: [{ ability: passive, param: adrenaline, add: 0.05 }] }
+    attack_damage: { branch: ora, tier: 2, column: 7, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Joestar Blood", pt-BR: "Sangue Joestar", es-ES: "Sangre Joestar" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    ora_damage_2: { branch: ora, tier: 3, column: 2, max: 2, requires: [ora_damage], icon: IRON_BLOCK, name: { en-US: "Stone Ocean", pt-BR: "Stone Ocean", es-ES: "Stone Ocean" }, modifiers: [{ ability: ora_rush, param: damage, add: 0.15 }] }
+    adrenaline_level: { branch: ora, tier: 3, column: 4, cost: 2, icon: BLAZE_POWDER, name: { en-US: "Rush of Rage", pt-BR: "Onda de Raiva", es-ES: "Oleada de Rabia" }, modifiers: [{ ability: passive, param: adrenaline-level, add: 1 }] }
+    attack_speed: { branch: ora, tier: 3, column: 6, max: 2, icon: GOLDEN_AXE, name: { en-US: "Quick Jabs", pt-BR: "Jabs Rápidos", es-ES: "Jabs Rápidos" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    health: { branch: ora, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Tough Girl", pt-BR: "Garota Durona", es-ES: "Chica Dura" }, modifiers: [{ stat: max-health, add: 1 }] }
+    knockback: { branch: ora, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Standing Firm", pt-BR: "De Pé", es-ES: "De Pie" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    yare_yare_dawa: { branch: ora, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Yare Yare Dawa", pt-BR: "Yare Yare Dawa", es-ES: "Yare Yare Dawa" } }
+    mobius_duration: { branch: mobius, tier: 1, column: 2, max: 3, icon: CHAIN, name: { en-US: "Endless Strip", pt-BR: "Fita sem Fim", es-ES: "Cinta sin Fin" }, modifiers: [{ ability: mobius, param: duration, add: 0.7 }] }
+    mobius_reduction: { branch: mobius, tier: 1, column: 4, max: 2, icon: SHIELD, name: { en-US: "Slippery Body", pt-BR: "Corpo Escorregadio", es-ES: "Cuerpo Resbaladizo" }, modifiers: [{ ability: mobius, param: reduction, add: 0.05 }] }
+    mobius_cooldown: { branch: mobius, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Twist Again", pt-BR: "Torcer de Novo", es-ES: "Retorcer Otra Vez" }, modifiers: [{ ability: mobius, param: cooldown, add: -8 }] }
+    net_duration: { branch: mobius, tier: 2, column: 1, max: 2, icon: COBWEB, name: { en-US: "Long Net", pt-BR: "Rede Longa", es-ES: "Red Larga" }, modifiers: [{ ability: string_net, param: duration, add: 1 }] }
+    net_radius: { branch: mobius, tier: 2, column: 3, max: 2, icon: SCAFFOLDING, name: { en-US: "Broad Net", pt-BR: "Rede Larga", es-ES: "Red Ancha" }, modifiers: [{ ability: string_net, param: radius, add: 0.7 }] }
+    net_cooldown: { branch: mobius, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Safety Net", pt-BR: "Rede de Segurança", es-ES: "Red de Seguridad" }, modifiers: [{ ability: string_net, param: cooldown, add: -2 }] }
+    armor: { branch: mobius, tier: 2, column: 7, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Prison Uniform", pt-BR: "Uniforme da Prisão", es-ES: "Uniforme de la Prisión" }, modifiers: [{ stat: armor, add: 1 }] }
+    mobius_duration_2: { branch: mobius, tier: 3, column: 2, max: 2, requires: [mobius_duration], icon: LANTERN, name: { en-US: "Infinite Loop", pt-BR: "Laço Infinito", es-ES: "Bucle Infinito" }, modifiers: [{ ability: mobius, param: duration, add: 0.7 }] }
+    mobius_health: { branch: mobius, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Thread of Life", pt-BR: "Fio da Vida", es-ES: "Hilo de la Vida" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tenacity: { branch: mobius, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Free as Stone", pt-BR: "Livre como Pedra", es-ES: "Libre como la Piedra" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    armor_2: { branch: mobius, tier: 4, column: 3, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Woven Armour", pt-BR: "Armadura Tecida", es-ES: "Armadura Tejida" }, modifiers: [{ stat: armor, add: 1 }] }
+    mobius_health_2: { branch: mobius, tier: 4, column: 5, max: 2, requires: [mobius_health], icon: ENCHANTED_GOLDEN_APPLE, name: { en-US: "Stitched Up", pt-BR: "Costurada", es-ES: "Cosida" }, modifiers: [{ stat: max-health, add: 1 }] }
+    unravel: { branch: mobius, tier: 5, column: 4, group: keystone, cost: 3, icon: STRING, name: { en-US: "Unravel", pt-BR: "Desfiar", es-ES: "Deshilachar" } }
