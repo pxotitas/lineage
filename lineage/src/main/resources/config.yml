@@ -20,3 +20,9 @@ xp:
     elder_guardian: 250
 locale:
   default: en-US
+# Stand Arrow: crafted, then used (right click) by a level 40 Gold Experience to unlock Gold Experience Requiem.
+stand-arrow:
+  enabled: true
+  required-level: 40
+  shape: ["DND", "GAG", "DGD"]
+  ingredients: { D: DIAMOND, N: NETHER_STAR, G: GOLD_BLOCK, A: ARROW }
