@@ -21,8 +21,8 @@ Esta branch refaz tudo a partir do que ficou registrado. **Regra nova: commit + 
 | F2 | Hamon, Magician's Red, Echoes, November Rain, Purple Haze, Ringo, Soft & Wet, Stone Free, The Hand | compila, testes ok |
 | F3 | The World, Diego AU, Star Platinum, King Crimson (Epitaph na testa do Doppio), Killer Queen, Gyro, Johnny, Scary Monsters, Crazy Diamond, D4C, Stone Mask (máscara na cabeça) | compila, testes ok (faltam os modelos) |
 | F4 | Cadáver Santo e Duelos | ✅ compila |
-| F5 | Ferramentas de modelo (bbmodel.py, humanoid.py, import_svm.py) e stands | ✅ compila, 23 modelos gerados (importar do SVM pendente) |
-| F6 | Weather Report, Catch the Rainbow, C-Moon → Made in Heaven, Giorno → Giorno Requiem | — |
+| F5 | Ferramentas de modelo (bbmodel.py, humanoid.py, import_svm.py) e stands | ✅ 18 skins dos Stands aplicadas e prévias conferidas |
+| F6 | Weather Report, Catch the Rainbow, C-Moon → Made in Heaven, Giorno → Giorno Requiem | ✅ 6 classes, Flecha do Stand (receita no config.yml), 13 testes passando |
 | F7 | Lineage Bosses | — |
 
 ## Sistemas
