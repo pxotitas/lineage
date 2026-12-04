@@ -110,6 +110,77 @@ classes:
     tree:
       branches:
         basics: "Basics"
+  hamon:
+    name: "Hamon"
+    summary: "<gray>Breathe sunlight. Bane of the undead and of vampires."
+    abilities:
+      sunlight_overdrive:
+        name: "Sunlight Yellow Overdrive"
+      zoom_punch:
+        name: "Zoom Punch"
+      clackers:
+        name: "Clackers"
+      nigerundayo:
+        name: "NIGERUNDAYO"
+      scarlet_overdrive:
+        name: "Scarlet Overdrive"
+    shout:
+      overdrive: "<gold><bold>SUNLIGHT YELLOW OVERDRIVE!"
+      run: "<yellow><bold>NIGERUNDAYO!"
+      scarlet: "<red><bold>SCARLET OVERDRIVE!"
+      next-line: "<gold>Your next line is... \"how did he see that coming?!\""
+      kill: "<gold>The Ripple flows on."
+    hud: "<gold>Breath <yellow><bar>"
+    underwater: "<red>You can't breathe the Ripple under water."
+    no-breath: "<red>Out of breath."
+    tree:
+      branches:
+        sunlight: "Sunlight"
+        breathing: "Breathing"
+        tricks: "Joestar Tricks"
+      nodes:
+        ripple_chain:
+          description: "Sunlight Yellow Overdrive jumps to a second nearby enemy for half damage."
+        perfect_breath:
+          description: "Big hits no longer interrupt your breathing."
+        next_line:
+          description: "Every few seconds, the next hit you take is halved."
+        run_speed:
+          description: "NIGERUNDAYO gives one more level of Speed."
+  magicians_red:
+    name: "Magician's Red (Avdol)"
+    summary: "<gray>Fire that can't burn its master. Weak in the rain."
+    abilities:
+      flame_beam:
+        name: "Flame Beam"
+      crossfire_hurricane:
+        name: "Crossfire Hurricane"
+      red_bind:
+        name: "Red Bind"
+      life_detector:
+        name: "Life Detector"
+      crossfire_special:
+        name: "Crossfire Hurricane Special"
+    shout:
+      crossfire: "<red><bold>CROSSFIRE HURRICANE!"
+      special: "<red><bold>CROSSFIRE HURRICANE SPECIAL!"
+      yes: "<gold><bold>YES I AM!"
+      kill: "<red>The fire of Magician's Red has judged you."
+    detected: "<gold>Life Detector: <white><count></white> lives nearby."
+    tree:
+      branches:
+        flames: "Flames"
+        ankh: "Ankh"
+        fortune: "Fortune Teller"
+      nodes:
+        yes_i_am:
+          description: "The Flame Beam comes back almost instantly when it hits someone already burning."
+        eternal_ankh:
+          description: "Each ankh of the Special bursts into a small cross of fire on hit."
+        fortune_teller:
+          description: "Glowing targets (like the ones the Life Detector found) take extra damage from you."
+        special_count:
+          description: "The Special throws one more ankh."
 params:
   cooldown: "cooldown (s)"
   damage: "damage"
@@ -129,3 +200,19 @@ params:
   silence: "silence (s)"
   count: "count"
   level: "level"
+  breath: "breath"
+  breath-regen: "breath regen"
+  slayer: "undead damage"
+  wind-threshold: "hit to lose breath"
+  next-line-every: "next line every (s)"
+  undead-bonus: "undead bonus"
+  chain-range: "chain range"
+  speed-level: "speed level"
+  undead-stun: "undead stun (s)"
+  rain-weakness: "rain weakness"
+  fortune: "damage on glowing targets"
+  pierce: "targets pierced"
+  yes-cooldown: "YES I AM cooldown"
+  cross-length: "cross length"
+  cross-damage: "cross damage"
+  homing: "homing"

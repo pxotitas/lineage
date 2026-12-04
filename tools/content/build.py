@@ -64,6 +64,9 @@ def class_yaml(m):
     lines.append(f"  branches: [{', '.join(b[0] for b in m.BRANCHES)}]")
     lines.append(f"  branch-icons: {{ {', '.join(f'{b[0]}: {b[1]}' for b in m.BRANCHES)} }}")
     lines.append("  nodes:")
+    ids = [n["id"] for b in m.BRANCHES for n in m.NODES[b[0]]]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    assert not dupes, f"{m.ID}: duplicate node ids {dupes}"
     for branch, _, _ in m.BRANCHES:
         nodes = m.NODES[branch]
         assert len(nodes) == 13, f"{m.ID}.{branch} has {len(nodes)} nodes"

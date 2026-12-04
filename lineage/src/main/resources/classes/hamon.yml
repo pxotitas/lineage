@@ -1,0 +1,54 @@
+# Hamon (the Ripple). Every technique spends breath; breath refills faster in the sun and while sneaking, and a big hit knocks the rhythm out.
+abilities:
+  passive: { breath: 100, breath-regen: 6, slayer: 0.2, wind-threshold: 4, next-line-every: 10 }
+  sunlight_overdrive: { cooldown: 6.0, breath: 25, reach: 3.5, damage: 6.0, undead-bonus: 1.0, chain-range: 4 }
+  zoom_punch: { cooldown: 5.0, breath: 15, range: 6, damage: 5.0 }
+  clackers: { cooldown: 8.0, breath: 20, speed: 1.3, damage: 3.0 }
+  nigerundayo: { cooldown: 16.0, breath: 10, duration: 4, speed-level: 2 }
+  scarlet_overdrive: { cooldown: 40.0, breath: 50, reach: 4, damage: 10.0, burn: 4, stun: 1.0, undead-stun: 2.5 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: movement-speed, add: 3 }]
+
+tree:
+  branches: [sunlight, breathing, tricks]
+  branch-icons: { sunlight: SUNFLOWER, breathing: GLASS_BOTTLE, tricks: SLIME_BALL }
+  nodes:
+    overdrive_damage: { branch: sunlight, tier: 1, column: 2, max: 3, icon: SUNFLOWER, name: { en-US: "Brighter Overdrive", pt-BR: "Overdrive Mais Brilhante", es-ES: "Overdrive Más Brillante" }, modifiers: [{ ability: sunlight_overdrive, param: damage, add: 0.6 }] }
+    overdrive_reach: { branch: sunlight, tier: 1, column: 4, max: 2, icon: STICK, name: { en-US: "Long Stance", pt-BR: "Postura Longa", es-ES: "Postura Larga" }, modifiers: [{ ability: sunlight_overdrive, param: reach, add: 0.5 }] }
+    zoom_range: { branch: sunlight, tier: 1, column: 6, max: 2, icon: BONE, name: { en-US: "Dislocated Shoulder", pt-BR: "Ombro Deslocado", es-ES: "Hombro Dislocado" }, modifiers: [{ ability: zoom_punch, param: range, add: 1.5 }] }
+    overdrive_cooldown: { branch: sunlight, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Steady Rhythm", pt-BR: "Ritmo Constante", es-ES: "Ritmo Constante" }, modifiers: [{ ability: sunlight_overdrive, param: cooldown, add: -0.8 }] }
+    zoom_damage: { branch: sunlight, tier: 2, column: 3, max: 2, icon: IRON_INGOT, name: { en-US: "Zoom Punch", pt-BR: "Zoom Punch", es-ES: "Zoom Punch" }, modifiers: [{ ability: zoom_punch, param: damage, add: 0.8 }] }
+    undead_bonus: { branch: sunlight, tier: 2, column: 5, max: 2, icon: ROTTEN_FLESH, name: { en-US: "Bane of the Dead", pt-BR: "Ruína dos Mortos", es-ES: "Perdición de los Muertos" }, modifiers: [{ ability: sunlight_overdrive, param: undead-bonus, add: 0.25 }] }
+    slayer: { branch: sunlight, tier: 2, column: 7, max: 2, icon: GOLDEN_SWORD, name: { en-US: "Vampire Hunter", pt-BR: "Caçador de Vampiros", es-ES: "Cazavampiros" }, modifiers: [{ ability: passive, param: slayer, add: 0.1 }] }
+    overdrive_damage_2: { branch: sunlight, tier: 3, column: 2, max: 2, requires: [overdrive_damage], icon: GLOWSTONE, name: { en-US: "Sun in the Fist", pt-BR: "Sol no Punho", es-ES: "Sol en el Puño" }, modifiers: [{ ability: sunlight_overdrive, param: damage, add: 0.6 }] }
+    scarlet_damage: { branch: sunlight, tier: 3, column: 4, max: 2, icon: BLAZE_POWDER, name: { en-US: "Scarlet Overdrive", pt-BR: "Scarlet Overdrive", es-ES: "Scarlet Overdrive" }, modifiers: [{ ability: scarlet_overdrive, param: damage, add: 1.5 }] }
+    scarlet_burn: { branch: sunlight, tier: 3, column: 6, max: 2, icon: FIRE_CHARGE, name: { en-US: "Burning Blood", pt-BR: "Sangue Fervente", es-ES: "Sangre Ardiente" }, modifiers: [{ ability: scarlet_overdrive, param: burn, add: 1.5 }] }
+    scarlet_cooldown: { branch: sunlight, tier: 4, column: 3, max: 2, icon: MAGMA_CREAM, name: { en-US: "Second Wind", pt-BR: "Segundo Fôlego", es-ES: "Segundo Aliento" }, modifiers: [{ ability: scarlet_overdrive, param: cooldown, add: -6 }] }
+    undead_stun: { branch: sunlight, tier: 4, column: 5, max: 2, icon: WITHER_SKELETON_SKULL, name: { en-US: "Paralysing Light", pt-BR: "Luz Paralisante", es-ES: "Luz Paralizante" }, modifiers: [{ ability: scarlet_overdrive, param: undead-stun, add: 0.5 }] }
+    ripple_chain: { branch: sunlight, tier: 5, column: 4, group: keystone, cost: 3, icon: LIGHTNING_ROD, name: { en-US: "Ripple Conductor", pt-BR: "Condutor do Hamon", es-ES: "Conductor del Hamon" } }
+    breath_max: { branch: breathing, tier: 1, column: 2, max: 3, icon: GLASS_BOTTLE, name: { en-US: "Deep Lungs", pt-BR: "Pulmões Fundos", es-ES: "Pulmones Profundos" }, modifiers: [{ ability: passive, param: breath, add: 15 }] }
+    breath_regen: { branch: breathing, tier: 1, column: 4, max: 2, icon: POTION, name: { en-US: "Calm Breathing", pt-BR: "Respiração Calma", es-ES: "Respiración Tranquila" }, modifiers: [{ ability: passive, param: breath-regen, add: 1.5 }] }
+    wind: { branch: breathing, tier: 1, column: 6, max: 2, icon: FEATHER, name: { en-US: "Hard to Wind", pt-BR: "Difícil de Sufocar", es-ES: "Difícil de Ahogar" }, modifiers: [{ ability: passive, param: wind-threshold, add: 2 }] }
+    overdrive_breath: { branch: breathing, tier: 2, column: 1, max: 2, icon: SUGAR, name: { en-US: "Light Overdrive", pt-BR: "Overdrive Leve", es-ES: "Overdrive Ligero" }, modifiers: [{ ability: sunlight_overdrive, param: breath, add: -4 }] }
+    zoom_breath: { branch: breathing, tier: 2, column: 3, max: 2, icon: STRING, name: { en-US: "Light Zoom", pt-BR: "Zoom Leve", es-ES: "Zoom Ligero" }, modifiers: [{ ability: zoom_punch, param: breath, add: -3 }] }
+    scarlet_breath: { branch: breathing, tier: 2, column: 5, max: 2, icon: GUNPOWDER, name: { en-US: "Controlled Flame", pt-BR: "Chama Controlada", es-ES: "Llama Controlada" }, modifiers: [{ ability: scarlet_overdrive, param: breath, add: -8 }] }
+    lungs: { branch: breathing, tier: 2, column: 7, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Trained Body", pt-BR: "Corpo Treinado", es-ES: "Cuerpo Entrenado" }, modifiers: [{ stat: max-health, add: 1 }] }
+    breath_max_2: { branch: breathing, tier: 3, column: 2, max: 2, requires: [breath_max], icon: EXPERIENCE_BOTTLE, name: { en-US: "Mask of Breath", pt-BR: "Máscara de Respiração", es-ES: "Máscara de Respiración" }, modifiers: [{ ability: passive, param: breath, add: 20 }] }
+    breath_regen_2: { branch: breathing, tier: 3, column: 4, max: 2, requires: [breath_regen], icon: HONEY_BOTTLE, name: { en-US: "Ripple Meditation", pt-BR: "Meditação do Hamon", es-ES: "Meditación del Hamon" }, modifiers: [{ ability: passive, param: breath-regen, add: 2 }] }
+    tenacity: { branch: breathing, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Steel Will", pt-BR: "Vontade de Aço", es-ES: "Voluntad de Acero" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    armor: { branch: breathing, tier: 4, column: 3, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Ripple Skin", pt-BR: "Pele de Hamon", es-ES: "Piel de Hamon" }, modifiers: [{ stat: armor, add: 1 }] }
+    knockback: { branch: breathing, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Rooted Feet", pt-BR: "Pés Firmes", es-ES: "Pies Firmes" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    perfect_breath: { branch: breathing, tier: 5, column: 4, group: keystone, cost: 3, icon: HEART_OF_THE_SEA, name: { en-US: "Perfect Breathing", pt-BR: "Respiração Perfeita", es-ES: "Respiración Perfecta" } }
+    clackers_damage: { branch: tricks, tier: 1, column: 2, max: 3, icon: IRON_NUGGET, name: { en-US: "Heavy Clackers", pt-BR: "Clackers Pesados", es-ES: "Clackers Pesados" }, modifiers: [{ ability: clackers, param: damage, add: 0.6 }] }
+    clackers_speed: { branch: tricks, tier: 1, column: 4, max: 2, icon: ARROW, name: { en-US: "Fast Spin", pt-BR: "Giro Rápido", es-ES: "Giro Rápido" }, modifiers: [{ ability: clackers, param: speed, percent: 15 }] }
+    clackers_cooldown: { branch: tricks, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Clacker Volley", pt-BR: "Rajada de Clackers", es-ES: "Ráfaga de Clackers" }, modifiers: [{ ability: clackers, param: cooldown, add: -1 }] }
+    run_duration: { branch: tricks, tier: 2, column: 1, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Run Longer", pt-BR: "Correr Mais", es-ES: "Correr Más" }, modifiers: [{ ability: nigerundayo, param: duration, add: 1 }] }
+    run_cooldown: { branch: tricks, tier: 2, column: 3, max: 2, icon: SUGAR, name: { en-US: "Always Ready to Flee", pt-BR: "Sempre Pronto pra Fugir", es-ES: "Siempre Listo para Huir" }, modifiers: [{ ability: nigerundayo, param: cooldown, add: -3 }] }
+    run_speed: { branch: tricks, tier: 2, column: 5, cost: 2, icon: RABBIT_FOOT, name: { en-US: "Joestar Legs", pt-BR: "Pernas de Joestar", es-ES: "Piernas de Joestar" }, modifiers: [{ ability: nigerundayo, param: speed-level, add: 1 }] }
+    zoom_cooldown: { branch: tricks, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Snap Back", pt-BR: "Volta Rápida", es-ES: "Vuelta Rápida" }, modifiers: [{ ability: zoom_punch, param: cooldown, add: -0.8 }] }
+    next_line_every: { branch: tricks, tier: 3, column: 2, max: 2, icon: WRITABLE_BOOK, name: { en-US: "Predicted Moves", pt-BR: "Movimentos Previstos", es-ES: "Movimientos Previstos" }, modifiers: [{ ability: passive, param: next-line-every, add: -2 }] }
+    speed: { branch: tricks, tier: 3, column: 4, max: 2, icon: FEATHER, name: { en-US: "Light on Your Feet", pt-BR: "Pés Leves", es-ES: "Pies Ligeros" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    attack_speed: { branch: tricks, tier: 3, column: 6, max: 2, icon: GOLDEN_AXE, name: { en-US: "Quick Hands", pt-BR: "Mãos Rápidas", es-ES: "Manos Rápidas" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    tricky: { branch: tricks, tier: 4, column: 3, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Tricky Fighter", pt-BR: "Lutador Trapaceiro", es-ES: "Luchador Tramposo" }, modifiers: [{ ability: clackers, param: breath, add: -4 }] }
+    cooldowns: { branch: tricks, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Old Tricks", pt-BR: "Truques Antigos", es-ES: "Viejos Trucos" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    next_line: { branch: tricks, tier: 5, column: 4, group: keystone, cost: 3, icon: NAME_TAG, name: { en-US: "Your Next Line Is...", pt-BR: "Sua Próxima Fala Será...", es-ES: "Tu Próxima Frase Será..." } }
