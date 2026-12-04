@@ -1,0 +1,54 @@
+# Magician's Red (Muhammad Avdol). Immune to fire and lava; rain or water weaken every flame by rain-weakness.
+abilities:
+  passive: { rain-weakness: 0.4, fortune: 0.15 }
+  flame_beam: { cooldown: 4.0, range: 12, damage: 4.0, burn: 3, pierce: 3, yes-cooldown: 1.0 }
+  crossfire_hurricane: { cooldown: 9.0, speed: 1.1, damage: 5.0, burn: 4, cross-length: 4, cross-damage: 3.0 }
+  red_bind: { cooldown: 14.0, range: 8, root: 2.0, damage: 2.0, burn: 3 }
+  life_detector: { cooldown: 20.0, radius: 20, duration: 6 }
+  crossfire_special: { cooldown: 70.0, range: 14, count: 6, damage: 4.0, burn: 4, homing: 0.25 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [flames, ankh, fortune]
+  branch-icons: { flames: BLAZE_POWDER, ankh: TOTEM_OF_UNDYING, fortune: ENDER_EYE }
+  nodes:
+    beam_damage: { branch: flames, tier: 1, column: 2, max: 3, icon: BLAZE_POWDER, name: { en-US: "Hotter Beam", pt-BR: "Jato Mais Quente", es-ES: "Chorro Más Caliente" }, modifiers: [{ ability: flame_beam, param: damage, add: 0.6 }] }
+    beam_range: { branch: flames, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Long Flame", pt-BR: "Chama Longa", es-ES: "Llama Larga" }, modifiers: [{ ability: flame_beam, param: range, add: 2 }] }
+    beam_burn: { branch: flames, tier: 1, column: 6, max: 2, icon: FIRE_CHARGE, name: { en-US: "Lingering Fire", pt-BR: "Fogo que Fica", es-ES: "Fuego Persistente" }, modifiers: [{ ability: flame_beam, param: burn, add: 1 }] }
+    beam_cooldown: { branch: flames, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Quick Flame", pt-BR: "Chama Rápida", es-ES: "Llama Rápida" }, modifiers: [{ ability: flame_beam, param: cooldown, add: -0.5 }] }
+    beam_pierce: { branch: flames, tier: 2, column: 3, max: 2, icon: ARROW, name: { en-US: "Through the Crowd", pt-BR: "Atravessa a Multidão", es-ES: "A Través de la Multitud" }, modifiers: [{ ability: flame_beam, param: pierce, add: 1 }] }
+    rain_weakness: { branch: flames, tier: 2, column: 5, max: 2, icon: WATER_BUCKET, name: { en-US: "Fire in the Rain", pt-BR: "Fogo na Chuva", es-ES: "Fuego bajo la Lluvia" }, modifiers: [{ ability: passive, param: rain-weakness, add: -0.1 }] }
+    bind_root: { branch: flames, tier: 2, column: 7, max: 2, icon: CHAIN, name: { en-US: "Tight Ropes", pt-BR: "Cordas Apertadas", es-ES: "Cuerdas Apretadas" }, modifiers: [{ ability: red_bind, param: root, add: 0.4 }] }
+    beam_damage_2: { branch: flames, tier: 3, column: 2, max: 2, requires: [beam_damage], icon: MAGMA_BLOCK, name: { en-US: "Desert Heat", pt-BR: "Calor do Deserto", es-ES: "Calor del Desierto" }, modifiers: [{ ability: flame_beam, param: damage, add: 0.6 }] }
+    bind_damage: { branch: flames, tier: 3, column: 4, max: 2, icon: LAVA_BUCKET, name: { en-US: "Burning Ropes", pt-BR: "Cordas em Brasa", es-ES: "Cuerdas Ardientes" }, modifiers: [{ ability: red_bind, param: damage, add: 1 }] }
+    bind_cooldown: { branch: flames, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Red Bind", pt-BR: "Red Bind", es-ES: "Red Bind" }, modifiers: [{ ability: red_bind, param: cooldown, add: -2 }] }
+    bind_range: { branch: flames, tier: 4, column: 3, max: 2, icon: LEAD, name: { en-US: "Long Ropes", pt-BR: "Cordas Longas", es-ES: "Cuerdas Largas" }, modifiers: [{ ability: red_bind, param: range, add: 2 }] }
+    fire_armor: { branch: flames, tier: 4, column: 5, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Born of Fire", pt-BR: "Nascido do Fogo", es-ES: "Nacido del Fuego" }, modifiers: [{ stat: armor, add: 1 }] }
+    yes_i_am: { branch: flames, tier: 5, column: 4, group: keystone, cost: 3, icon: BLAZE_ROD, name: { en-US: "YES I AM!", pt-BR: "YES I AM!", es-ES: "¡YES I AM!" } }
+    cross_damage: { branch: ankh, tier: 1, column: 2, max: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Burning Cross", pt-BR: "Cruz em Chamas", es-ES: "Cruz Ardiente" }, modifiers: [{ ability: crossfire_hurricane, param: damage, add: 0.8 }] }
+    cross_length: { branch: ankh, tier: 1, column: 4, max: 2, icon: END_ROD, name: { en-US: "Wide Cross", pt-BR: "Cruz Larga", es-ES: "Cruz Ancha" }, modifiers: [{ ability: crossfire_hurricane, param: cross-length, add: 1 }] }
+    cross_speed: { branch: ankh, tier: 1, column: 6, max: 2, icon: FEATHER, name: { en-US: "Fast Ankh", pt-BR: "Ankh Rápido", es-ES: "Ankh Rápido" }, modifiers: [{ ability: crossfire_hurricane, param: speed, percent: 15 }] }
+    cross_cooldown: { branch: ankh, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Crossfire", pt-BR: "Crossfire", es-ES: "Crossfire" }, modifiers: [{ ability: crossfire_hurricane, param: cooldown, add: -1 }] }
+    cross_arms: { branch: ankh, tier: 2, column: 3, max: 2, icon: BLAZE_POWDER, name: { en-US: "Searing Arms", pt-BR: "Braços Escaldantes", es-ES: "Brazos Abrasadores" }, modifiers: [{ ability: crossfire_hurricane, param: cross-damage, add: 0.6 }] }
+    cross_burn: { branch: ankh, tier: 2, column: 5, max: 2, icon: FIRE_CHARGE, name: { en-US: "Ankh of Ashes", pt-BR: "Ankh de Cinzas", es-ES: "Ankh de Cenizas" }, modifiers: [{ ability: crossfire_hurricane, param: burn, add: 1 }] }
+    special_count: { branch: ankh, tier: 2, column: 7, cost: 2, icon: GOLD_INGOT, name: { en-US: "More Ankhs", pt-BR: "Mais Ankhs", es-ES: "Más Ankhs" }, modifiers: [{ ability: crossfire_special, param: count, add: 1 }] }
+    special_damage: { branch: ankh, tier: 3, column: 2, max: 2, icon: GOLD_BLOCK, name: { en-US: "Hurricane Special", pt-BR: "Hurricane Special", es-ES: "Hurricane Special" }, modifiers: [{ ability: crossfire_special, param: damage, add: 0.8 }] }
+    special_homing: { branch: ankh, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Seeking Flames", pt-BR: "Chamas que Perseguem", es-ES: "Llamas que Persiguen" }, modifiers: [{ ability: crossfire_special, param: homing, add: 0.08 }] }
+    special_cooldown: { branch: ankh, tier: 3, column: 6, max: 2, icon: SUNFLOWER, name: { en-US: "Endless Fire", pt-BR: "Fogo sem Fim", es-ES: "Fuego sin Fin" }, modifiers: [{ ability: crossfire_special, param: cooldown, add: -8 }] }
+    special_range: { branch: ankh, tier: 4, column: 3, max: 2, icon: SPYGLASS, name: { en-US: "Wide Hurricane", pt-BR: "Furacão Amplo", es-ES: "Huracán Amplio" }, modifiers: [{ ability: crossfire_special, param: range, add: 3 }] }
+    health: { branch: ankh, tier: 4, column: 5, max: 2, icon: APPLE, name: { en-US: "Avdol's Resolve", pt-BR: "Determinação do Avdol", es-ES: "Determinación de Avdol" }, modifiers: [{ stat: max-health, add: 1 }] }
+    eternal_ankh: { branch: ankh, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Eternal Ankh", pt-BR: "Ankh Eterno", es-ES: "Ankh Eterno" } }
+    detector_radius: { branch: fortune, tier: 1, column: 2, max: 3, icon: ENDER_EYE, name: { en-US: "Wide Sight", pt-BR: "Visão Ampla", es-ES: "Visión Amplia" }, modifiers: [{ ability: life_detector, param: radius, add: 5 }] }
+    detector_duration: { branch: fortune, tier: 1, column: 4, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Long Glow", pt-BR: "Brilho Longo", es-ES: "Brillo Largo" }, modifiers: [{ ability: life_detector, param: duration, add: 2 }] }
+    detector_cooldown: { branch: fortune, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Constant Watch", pt-BR: "Vigia Constante", es-ES: "Vigilancia Constante" }, modifiers: [{ ability: life_detector, param: cooldown, add: -4 }] }
+    fortune_bonus: { branch: fortune, tier: 2, column: 1, max: 2, icon: EMERALD, name: { en-US: "Read the Future", pt-BR: "Ler o Futuro", es-ES: "Leer el Futuro" }, modifiers: [{ ability: passive, param: fortune, add: 0.05 }] }
+    tenacity: { branch: fortune, tier: 2, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Calm Mind", pt-BR: "Mente Calma", es-ES: "Mente Tranquila" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    speed: { branch: fortune, tier: 2, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Desert Walker", pt-BR: "Andarilho do Deserto", es-ES: "Caminante del Desierto" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: fortune, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Foresight", pt-BR: "Previsão", es-ES: "Previsión" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    knockback: { branch: fortune, tier: 3, column: 2, max: 2, icon: ANVIL, name: { en-US: "Planted Feet", pt-BR: "Pés Plantados", es-ES: "Pies Plantados" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    health_2: { branch: fortune, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Strong Spirit", pt-BR: "Espírito Forte", es-ES: "Espíritu Fuerte" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: fortune, tier: 3, column: 6, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Robes of Cairo", pt-BR: "Túnica do Cairo", es-ES: "Túnica de El Cairo" }, modifiers: [{ stat: armor, add: 1 }] }
+    attack_speed: { branch: fortune, tier: 4, column: 3, max: 2, icon: GOLDEN_AXE, name: { en-US: "Swift Hands", pt-BR: "Mãos Ágeis", es-ES: "Manos Ágiles" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    tarot: { branch: fortune, tier: 4, column: 5, max: 2, icon: PAPER, name: { en-US: "Tarot Reader", pt-BR: "Leitor de Tarô", es-ES: "Lector de Tarot" }, modifiers: [{ ability: life_detector, param: radius, add: 5 }] }
+    fortune_teller: { branch: fortune, tier: 5, column: 4, group: keystone, cost: 3, icon: ENCHANTED_BOOK, name: { en-US: "Fortune Teller", pt-BR: "Vidente", es-ES: "Adivino" } }

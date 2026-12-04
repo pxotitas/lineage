@@ -110,6 +110,77 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  hamon:
+    name: "Hamon"
+    summary: "<gray>Respira luz solar. El terror de los no muertos y los vampiros."
+    abilities:
+      sunlight_overdrive:
+        name: "Sunlight Yellow Overdrive"
+      zoom_punch:
+        name: "Zoom Punch"
+      clackers:
+        name: "Clackers"
+      nigerundayo:
+        name: "NIGERUNDAYO"
+      scarlet_overdrive:
+        name: "Scarlet Overdrive"
+    shout:
+      overdrive: "<gold><bold>¡SUNLIGHT YELLOW OVERDRIVE!"
+      run: "<yellow><bold>¡NIGERUNDAYO!"
+      scarlet: "<red><bold>¡SCARLET OVERDRIVE!"
+      next-line: "<gold>Tu próxima frase será... \"¡¿cómo lo vio venir?!\""
+      kill: "<gold>El Hamon sigue fluyendo."
+    hud: "<gold>Aliento <yellow><bar>"
+    underwater: "<red>No puedes respirar el Hamon bajo el agua."
+    no-breath: "<red>Sin aliento."
+    tree:
+      branches:
+        sunlight: "Luz Solar"
+        breathing: "Respiración"
+        tricks: "Trucos Joestar"
+      nodes:
+        ripple_chain:
+          description: "El Sunlight Yellow Overdrive salta a un segundo enemigo cercano con la mitad del daño."
+        perfect_breath:
+          description: "Los golpes fuertes ya no interrumpen tu respiración."
+        next_line:
+          description: "Cada pocos segundos, el siguiente golpe que recibes hace la mitad de daño."
+        run_speed:
+          description: "NIGERUNDAYO da un nivel más de Velocidad."
+  magicians_red:
+    name: "Magician's Red (Avdol)"
+    summary: "<gray>Fuego que no quema a su dueño. Débil bajo la lluvia."
+    abilities:
+      flame_beam:
+        name: "Chorro de Llamas"
+      crossfire_hurricane:
+        name: "Crossfire Hurricane"
+      red_bind:
+        name: "Red Bind"
+      life_detector:
+        name: "Detector de Vida"
+      crossfire_special:
+        name: "Crossfire Hurricane Special"
+    shout:
+      crossfire: "<red><bold>¡CROSSFIRE HURRICANE!"
+      special: "<red><bold>¡CROSSFIRE HURRICANE SPECIAL!"
+      yes: "<gold><bold>¡YES I AM!"
+      kill: "<red>El fuego de Magician's Red te ha juzgado."
+    detected: "<gold>Detector de Vida: <white><count></white> vidas cerca."
+    tree:
+      branches:
+        flames: "Llamas"
+        ankh: "Ankh"
+        fortune: "Adivino"
+      nodes:
+        yes_i_am:
+          description: "El Chorro de Llamas vuelve casi al instante cuando golpea a alguien que ya arde."
+        eternal_ankh:
+          description: "Cada ankh del Special estalla en una pequeña cruz de fuego al golpear."
+        fortune_teller:
+          description: "Los objetivos brillantes (como los que halló el Detector de Vida) reciben daño extra de ti."
+        special_count:
+          description: "El Special lanza un ankh más."
 params:
   cooldown: "recarga (s)"
   damage: "daño"
@@ -129,3 +200,19 @@ params:
   silence: "silencio (s)"
   count: "cantidad"
   level: "nivel"
+  breath: "aliento"
+  breath-regen: "recuperación de aliento"
+  slayer: "daño a no muertos"
+  wind-threshold: "golpe para perder aliento"
+  next-line-every: "próxima frase cada (s)"
+  undead-bonus: "bonus contra no muertos"
+  chain-range: "alcance del salto"
+  speed-level: "nivel de velocidad"
+  undead-stun: "aturdimiento a no muertos (s)"
+  rain-weakness: "debilidad en la lluvia"
+  fortune: "daño a objetivos brillantes"
+  pierce: "objetivos atravesados"
+  yes-cooldown: "recarga del YES I AM"
+  cross-length: "largo de la cruz"
+  cross-damage: "daño de la cruz"
+  homing: "persecución"
