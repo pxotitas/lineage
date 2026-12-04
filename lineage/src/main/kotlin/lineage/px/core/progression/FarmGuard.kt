@@ -25,5 +25,7 @@ class FarmGuard : Listener {
         )
 
         fun farmed(entity: Entity): Boolean = entity.persistentDataContainer.has(KEY)
+
+        fun mark(entity: Entity) = entity.persistentDataContainer.set(KEY, PersistentDataType.BYTE, 1)
     }
 }

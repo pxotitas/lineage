@@ -64,7 +64,15 @@ import lineage.px.core.vfx.Telegraph
 import lineage.px.core.vfx.Vfx
 import lineage.px.core.vfx.VfxKit
 import net.kyori.adventure.text.Component
+import org.bukkit.Color
+import org.bukkit.Location
+import org.bukkit.entity.Entity
+import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
+import org.bukkit.util.Vector
+import lineage.px.core.status.StatusType
+import lineage.px.classes.gold_experience_requiem.GoldExperienceRequiemClass
 import java.io.File
 import org.bukkit.event.Listener
 import org.bukkit.plugin.ServicePriority
@@ -191,6 +199,32 @@ class LineagePlugin : JavaPlugin(), LineageApi {
     }
 
     override fun awardCorpsePart(player: Player): Boolean = corpse.award(player)
+
+    override fun locale(player: Player): String = services.messages.locale(player)
+
+    override fun applyStatus(target: LivingEntity, status: String, ticks: Int, source: Entity?, magnitude: Double): Boolean {
+        val type = StatusType.entries.firstOrNull { it.name.equals(status, true) } ?: return false
+        return services.status.apply(target, type, ticks, source, magnitude) > 0
+    }
+
+    override fun clearStatus(target: LivingEntity, status: String?) =
+        services.status.clear(target, status?.let { name -> StatusType.entries.firstOrNull { it.name.equals(name, true) } })
+
+    override fun telegraphCircle(center: Location, radius: Double, ticks: Int, color: Color, onDone: () -> Unit) =
+        services.vfx.telegraph.circle(center, radius, ticks, color, onDone)
+
+    override fun telegraphLine(from: Location, direction: Vector, length: Double, ticks: Int, color: Color, onDone: () -> Unit) =
+        services.vfx.telegraph.line(from, direction, length, ticks, color, onDone)
+
+    override fun telegraphCone(origin: Location, direction: Vector, length: Double, degrees: Double, ticks: Int, color: Color, onDone: () -> Unit) =
+        services.vfx.telegraph.cone(origin, direction, length, degrees, ticks, color, onDone)
+
+    override fun excludeFromXp(entity: Entity) = FarmGuard.mark(entity)
+
+    override fun item(id: String, player: Player?): ItemStack? = when (id) {
+        "stand_arrow" -> registry.all.filterIsInstance<GoldExperienceRequiemClass>().firstOrNull()?.arrow?.make(player)
+        else -> null
+    }
 
     companion object {
         val BUNDLED_MODELS = listOf(
