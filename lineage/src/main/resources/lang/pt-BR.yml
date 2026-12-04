@@ -385,6 +385,46 @@ classes:
           description: "O dano que suas criaturas devolvem também te cura pela metade."
         dream:
           description: "O Vento Dourado prende os inimigos por mais tempo e cura você e seus aliados dentro dele."
+  gold_experience_requiem:
+    name: "Gold Experience Requiem (Giorno)"
+    summary: "<gray>O Gold Experience despertado pela Flecha. Quem te ataca volta a zero."
+    abilities:
+      muda_muda:
+        name: "MUDA MUDA"
+      life_giving:
+        name: "Dar Vida"
+      life_overload:
+        name: "Sobrecarga de Vida"
+      scorpion:
+        name: "Escorpião"
+      requiem_counter:
+        name: "Contra-Ataque Requiem"
+      return_to_zero:
+        name: "Retorno a Zero"
+    shout:
+      muda: "<gold><bold>MUDA MUDA MUDA MUDA!"
+      zero: "<gold><bold>Você nunca vai chegar à verdade."
+      counter: "<gold>De volta a zero."
+      kill: "<gold>Arrivederci."
+    arrow:
+      name: "<gold>Flecha do Stand"
+      lore: "<gray>Use-a em si mesmo como Gold Experience (nível 40) pra despertar o Requiem."
+      need-giorno: "<red>Só o Gold Experience pode ser despertado pela Flecha."
+      need-level: "<red>Você precisa do nível <level> pra despertar o Requiem."
+      already: "<yellow>O Requiem já foi despertado."
+      awakened: "<gold><bold>O Gold Experience Requiem desperta!"
+    tree:
+      branches:
+        requiem: "Requiem"
+        life: "Vida"
+        zero: "Zero"
+      nodes:
+        overdrive:
+          description: "Cada soco do MUDA MUDA também sobrecarrega os sentidos do alvo, mas demora mais pra recarregar."
+        ladybug:
+          description: "O dano que suas criaturas devolvem também te cura pela metade."
+        truth:
+          description: "O Retorno a Zero dura mais e o loop da morte sem fim dura muito mais."
   gyro:
     name: "Gyro Zeppeli"
     summary: "<gray>Bolas de aço com o Spin. Cavalgue pra encher a Rotação Dourada."
@@ -1016,6 +1056,11 @@ params:
   reflect: "dano refletido"
   lifesteal: "roubo de vida refletido"
   delayed: "dano atrasado"
+  poison: "veneno (s)"
+  poison-level: "nível do veneno"
+  window: "janela (s)"
+  rewind: "volta a cada (s)"
+  loop: "loop da morte (s)"
   rotation-per-block: "rotação por bloco"
   golden-multiplier: "multiplicador dourado"
   spin: "giro (s)"
