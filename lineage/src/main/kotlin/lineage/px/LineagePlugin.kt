@@ -210,6 +210,8 @@ class LineagePlugin : JavaPlugin(), LineageApi {
     override fun clearStatus(target: LivingEntity, status: String?) =
         services.status.clear(target, status?.let { name -> StatusType.entries.firstOrNull { it.name.equals(name, true) } })
 
+    override fun isControlled(entity: Entity): Boolean = services.status.isControlled(entity) || services.timeStop.isFrozen(entity)
+
     override fun telegraphCircle(center: Location, radius: Double, ticks: Int, color: Color, onDone: () -> Unit) =
         services.vfx.telegraph.circle(center, radius, ticks, color, onDone)
 

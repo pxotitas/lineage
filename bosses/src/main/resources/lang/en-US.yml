@@ -1,0 +1,55 @@
+bosses:
+  spawned: "<dark_red>⚠ <red><boss> <gray>appeared near <white><player><gray>."
+  defeated: "<gold>✦ <yellow><boss> <gray>has been defeated!"
+  reward:
+    none: "<gray>You didn't contribute enough to get a reward."
+    xp: "<green>+<xp> XP <gray>(<share>% of the damage)"
+    corpse: "<gold>You received a part of the Saint's Corpse!"
+    arrow: "<gold>You received a Stand Arrow!"
+  kars:
+    name: "<white>Kars"
+    title: "Ultimate Form"
+    shout:
+      ultimate: "<white>Kars: <gray>I have become the ultimate being!"
+  dio:
+    name: "<yellow>DIO"
+    title: "The World"
+    shout:
+      spawn: "<yellow>DIO: <gray>Oh? You're approaching me?"
+      phase1: "<yellow>DIO: <gray>You've made me serious."
+      phase2: "<yellow>DIO: <gray>MUDA MUDA MUDA!"
+      muda: "<yellow>DIO: <gray>MUDA MUDA MUDA!"
+      za_warudo: "<yellow>DIO: <gold>ZA WARUDO!"
+      road_roller: "<yellow>DIO: <gold>ROAD ROLLER DA!"
+  kira:
+    name: "<light_purple>Yoshikage Kira"
+    title: "Killer Queen"
+    shout:
+      spawn: "<light_purple>Kira: <gray>All I want is a quiet life."
+      bites_the_dust: "<light_purple>Kira: <dark_purple>Bites the Dust!"
+      click: "<light_purple>Kira: <gray>*click*"
+      sha: "<light_purple>Kira: <gray>Sheer Heart Attack has no weakness."
+  diavolo:
+    name: "<red>Diavolo"
+    title: "King Crimson"
+    shout:
+      spawn: "<red>Diavolo: <gray>No one may see my face."
+      phase1: "<red>Diavolo: <gray>I am at the top, and I will stay there."
+      king_crimson: "<red>Diavolo: <dark_red>King Crimson!"
+      epitaph: "<red>Epitaph has seen you. <gray>Move!"
+      erased: "<dark_red>That hit was erased from time."
+  pucci:
+    name: "<green>Enrico Pucci"
+    title: "C-Moon"
+    shout:
+      spawn: "<green>Pucci: <gray>Count the prime numbers and stay calm."
+      heaven: "<green>Pucci: <white>Made in Heaven!"
+  valentine:
+    name: "<blue>Funny Valentine"
+    title: "D4C"
+    shout:
+      spawn: "<blue>Valentine: <gray>All for my country."
+      phase1: "<blue>Valentine: <gray>There are others of me."
+      dojyaaan: "<blue>D4C: <gray>Dojyaaan~"
+      love_train: "<blue>Valentine: <yellow>D4C — Love Train!"
+      train_off: "<gray>The Love Train stopped for a moment!"

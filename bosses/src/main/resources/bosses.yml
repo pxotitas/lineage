@@ -1,0 +1,92 @@
+spawn:
+  check-minutes: 5
+  max-alive: 2
+  min-distance: 24
+  max-distance: 40
+
+arena-radius: 40
+reset-seconds: 30
+despawn-minutes: 3
+min-share: 0.05
+damage-multiplier: 1.0
+health-per-extra-player: 0.5
+
+# skin: paste value + signature from mineskin.org, or set patch to a resource-pack texture key (e.g. lineage:entity/boss/dio)
+bosses:
+  kars:
+    enabled: true
+    health: 420
+    xp: 2200
+    chance: 0.04
+    time: night
+    biomes: [windswept_hills, windswept_gravelly_hills, windswept_forest, meadow, grove, snowy_slopes]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: DIAMOND, amount: 4, chance: 1.0 }
+      - { item: EMERALD, amount: 8, chance: 0.6 }
+      - { item: GOLDEN_APPLE, amount: 2, chance: 0.5 }
+      - { item: ENCHANTED_GOLDEN_APPLE, amount: 1, chance: 0.05 }
+  dio:
+    enabled: true
+    health: 460
+    xp: 2600
+    chance: 0.04
+    time: night
+    biomes: [desert]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: GOLD_BLOCK, amount: 3, chance: 1.0 }
+      - { item: DIAMOND, amount: 4, chance: 0.8 }
+      - { item: CLOCK, amount: 1, chance: 0.5 }
+      - { item: NETHERITE_SCRAP, amount: 1, chance: 0.15 }
+  kira:
+    enabled: true
+    health: 380
+    xp: 2000
+    chance: 0.04
+    time: any
+    biomes: [plains, sunflower_plains, meadow, savanna]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: TNT, amount: 6, chance: 1.0 }
+      - { item: DIAMOND, amount: 3, chance: 0.8 }
+      - { item: EMERALD, amount: 10, chance: 0.6 }
+      - { item: NETHERITE_SCRAP, amount: 1, chance: 0.1 }
+  diavolo:
+    enabled: true
+    health: 440
+    xp: 2400
+    chance: 0.04
+    time: any
+    biomes: [badlands, eroded_badlands, wooded_badlands]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: DIAMOND, amount: 5, chance: 1.0 }
+      - { item: REDSTONE_BLOCK, amount: 4, chance: 0.7 }
+      - { item: GOLDEN_APPLE, amount: 2, chance: 0.5 }
+      - { item: NETHERITE_SCRAP, amount: 1, chance: 0.15 }
+  pucci:
+    enabled: true
+    health: 500
+    xp: 3000
+    chance: 0.03
+    time: any
+    biomes: [stony_peaks]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: DIAMOND, amount: 6, chance: 1.0 }
+      - { item: ENDER_PEARL, amount: 8, chance: 0.7 }
+      - { item: NETHERITE_SCRAP, amount: 2, chance: 0.2 }
+  valentine:
+    enabled: true
+    health: 480
+    xp: 2800
+    chance: 0.04
+    time: day
+    biomes: [plains, sunflower_plains]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: GOLD_INGOT, amount: 12, chance: 1.0 }
+      - { item: DIAMOND, amount: 4, chance: 0.8 }
+      - { item: SADDLE, amount: 1, chance: 0.5 }
+      - { item: NETHERITE_SCRAP, amount: 1, chance: 0.15 }

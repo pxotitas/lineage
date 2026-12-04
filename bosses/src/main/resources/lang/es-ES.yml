@@ -1,0 +1,55 @@
+bosses:
+  spawned: "<dark_red>⚠ <red><boss> <gray>apareció cerca de <white><player><gray>."
+  defeated: "<gold>✦ <yellow><boss> <gray>ha sido derrotado!"
+  reward:
+    none: "<gray>No contribuiste lo suficiente para recibir recompensa."
+    xp: "<green>+<xp> XP <gray>(<share>% del daño)"
+    corpse: "<gold>¡Recibiste una parte del Cadáver del Santo!"
+    arrow: "<gold>¡Recibiste una Flecha del Stand!"
+  kars:
+    name: "<white>Kars"
+    title: "Forma Suprema"
+    shout:
+      ultimate: "<white>Kars: <gray>¡Me he convertido en el ser supremo!"
+  dio:
+    name: "<yellow>DIO"
+    title: "The World"
+    shout:
+      spawn: "<yellow>DIO: <gray>Vaya... ¿te acercas a mí?"
+      phase1: "<yellow>DIO: <gray>Me has hecho ponerme serio."
+      phase2: "<yellow>DIO: <gray>¡MUDA MUDA MUDA!"
+      muda: "<yellow>DIO: <gray>¡MUDA MUDA MUDA!"
+      za_warudo: "<yellow>DIO: <gold>¡ZA WARUDO!"
+      road_roller: "<yellow>DIO: <gold>¡ROAD ROLLER DA!"
+  kira:
+    name: "<light_purple>Yoshikage Kira"
+    title: "Killer Queen"
+    shout:
+      spawn: "<light_purple>Kira: <gray>Solo quiero una vida tranquila."
+      bites_the_dust: "<light_purple>Kira: <dark_purple>¡Bites the Dust!"
+      click: "<light_purple>Kira: <gray>*click*"
+      sha: "<light_purple>Kira: <gray>Sheer Heart Attack no tiene debilidades."
+  diavolo:
+    name: "<red>Diavolo"
+    title: "King Crimson"
+    shout:
+      spawn: "<red>Diavolo: <gray>Nadie puede ver mi rostro."
+      phase1: "<red>Diavolo: <gray>Estoy en la cima, y ahí me quedaré."
+      king_crimson: "<red>Diavolo: <dark_red>¡King Crimson!"
+      epitaph: "<red>Epitaph te ha visto. <gray>¡Muévete!"
+      erased: "<dark_red>Ese golpe fue borrado del tiempo."
+  pucci:
+    name: "<green>Enrico Pucci"
+    title: "C-Moon"
+    shout:
+      spawn: "<green>Pucci: <gray>Cuenta los números primos y mantén la calma."
+      heaven: "<green>Pucci: <white>¡Made in Heaven!"
+  valentine:
+    name: "<blue>Funny Valentine"
+    title: "D4C"
+    shout:
+      spawn: "<blue>Valentine: <gray>Todo por mi país."
+      phase1: "<blue>Valentine: <gray>Hay otros como yo."
+      dojyaaan: "<blue>D4C: <gray>Dojyaaan~"
+      love_train: "<blue>Valentine: <yellow>¡D4C — Love Train!"
+      train_off: "<gray>¡El Love Train se detuvo por un instante!"
