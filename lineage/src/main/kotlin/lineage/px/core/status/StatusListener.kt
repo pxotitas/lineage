@@ -1,7 +1,6 @@
 package lineage.px.core.status
 
 import org.bukkit.entity.LivingEntity
-import org.bukkit.entity.Projectile
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
@@ -20,7 +19,7 @@ class StatusListener(private val status: StatusManager) : Listener {
 
     @EventHandler(ignoreCancelled = true)
     fun onShoot(event: ProjectileLaunchEvent) {
-        val shooter = (event.entity as Projectile).shooter as? LivingEntity ?: return
+        val shooter = event.entity.shooter as? LivingEntity ?: return
         if (status.active(shooter).any { it.type.blocksAttack }) event.isCancelled = true
     }
 

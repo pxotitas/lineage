@@ -17,8 +17,8 @@ Esta branch refaz tudo a partir do que ficou registrado. **Regra nova: commit + 
 | Fase | Conteúdo | Estado |
 |---|---|---|
 | F0 | Esqueleto Gradle, loader do Kotlin, API, fichas de design | feito |
-| F1 | Núcleo: habilidades, binds, status, dano, VFX/rigs, projéteis, stands, árvore/params/stats, dados, progressão, HUD, menus, idiomas, testes | escrito, falta compilar |
-| F2 | Hamon, Magician's Red, Echoes, November Rain, Purple Haze, Ringo, Soft & Wet, Stone Free, The Hand | escrito, falta compilar |
+| F1 | Núcleo: habilidades, binds, status, dano, VFX/rigs, projéteis, stands, árvore/params/stats, dados, progressão, HUD, menus, idiomas, testes | compila, testes ok |
+| F2 | Hamon, Magician's Red, Echoes, November Rain, Purple Haze, Ringo, Soft & Wet, Stone Free, The Hand | compila, testes ok |
 | F3 | The World, Diego AU, Star Platinum, King Crimson (Epitaph na testa do Doppio), Killer Queen, Gyro, Johnny, Scary Monsters, Crazy Diamond, D4C, Stone Mask (máscara na cabeça) | — |
 | F4 | Cadáver Santo e Duelos | — |
 | F5 | Ferramentas de modelo (bbmodel.py, humanoid.py, import_svm.py) e stands | — |

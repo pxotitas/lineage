@@ -12,7 +12,7 @@ STATS = "[{ stat: max-health, add: 2 }]"
 BRANCHES = [
     ("string", "STRING", {"en": "String", "pt": "Fio", "es": "Hilo"}),
     ("ora", "IRON_INGOT", {"en": "ORA", "pt": "ORA", "es": "ORA"}),
-    ("mobius", "CHAIN", {"en": "Möbius", "pt": "Möbius", "es": "Möbius"}),
+    ("mobius", "IRON_CHAIN", {"en": "Möbius", "pt": "Möbius", "es": "Möbius"}),
 ]
 NODES = {
     "string": [
@@ -23,7 +23,7 @@ NODES = {
         N("pull_range", "FISHING_ROD", "Long Reach", "Alcance Longo", "Alcance Largo", A("string_pull", "range", 3)),
         N("pull_strength", "LEAD", "Strong Pull", "Puxão Forte", "Tirón Fuerte", A("string_pull", "pull", 0.03)),
         N("pull_cooldown", "CLOCK", "Reel In", "Recolher", "Recoger", A("string_pull", "cooldown", -1.5)),
-        N("trap_root_2", "CHAIN", "Unbreakable Thread", "Fio Inquebrável", "Hilo Irrompible", A("string_trap", "root", 0.3), requires=["trap_root"]),
+        N("trap_root_2", "IRON_CHAIN", "Unbreakable Thread", "Fio Inquebrável", "Hilo Irrompible", A("string_trap", "root", 0.3), requires=["trap_root"]),
         N("grapple", "TRIPWIRE_HOOK", "Swing", "Balanço", "Balanceo", A("string_pull", "grapple", 0.04)),
         N("pull_damage", "SHEARS", "Cutting String", "Fio Cortante", "Hilo Cortante", A("string_pull", "damage", 1)),
         N("speed", "LEATHER_BOOTS", "Green Dolphin Escape", "Fuga de Green Dolphin", "Fuga de Green Dolphin", S("movement-speed", 3)),
@@ -46,7 +46,7 @@ NODES = {
         N("yare_yare_dawa", "NETHER_STAR", "Yare Yare Dawa", "Yare Yare Dawa", "Yare Yare Dawa"),
     ],
     "mobius": [
-        N("mobius_duration", "CHAIN", "Endless Strip", "Fita sem Fim", "Cinta sin Fin", A("mobius", "duration", 0.7), max=3),
+        N("mobius_duration", "IRON_CHAIN", "Endless Strip", "Fita sem Fim", "Cinta sin Fin", A("mobius", "duration", 0.7), max=3),
         N("mobius_reduction", "SHIELD", "Slippery Body", "Corpo Escorregadio", "Cuerpo Resbaladizo", A("mobius", "reduction", 0.05)),
         N("mobius_cooldown", "CLOCK", "Twist Again", "Torcer de Novo", "Retorcer Otra Vez", A("mobius", "cooldown", -8)),
         N("net_duration", "COBWEB", "Long Net", "Rede Longa", "Red Larga", A("string_net", "duration", 1)),

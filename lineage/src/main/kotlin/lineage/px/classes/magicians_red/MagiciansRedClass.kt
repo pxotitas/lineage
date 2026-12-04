@@ -9,6 +9,7 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.Particle
 import org.bukkit.Sound
+import org.bukkit.damage.DamageType
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
 import org.bukkit.event.entity.EntityDamageEvent
@@ -49,7 +50,7 @@ class MagiciansRedClass : LineageClass("magicians_red") {
         if (has(player, "fortune_teller") && target.hasPotionEffect(PotionEffectType.GLOWING)) 1 + passive(player, "fortune", 0.15) else 1.0
 
     override fun onDamaged(player: Player, event: EntityDamageEvent) {
-        if (event.cause in FIRE) {
+        if (event.cause in FIRE || event.damageSource.damageType in HOT) {
             event.isCancelled = true
             player.fireTicks = 0
         }
@@ -61,7 +62,7 @@ class MagiciansRedClass : LineageClass("magicians_red") {
 
     companion object {
         const val STAND = "stand_magicians_red"
-        private val FIRE = setOf(EntityDamageEvent.DamageCause.FIRE, EntityDamageEvent.DamageCause.FIRE_TICK,
-            EntityDamageEvent.DamageCause.LAVA, EntityDamageEvent.DamageCause.HOT_FLOOR, EntityDamageEvent.DamageCause.CAMPFIRE)
+        private val FIRE = setOf(EntityDamageEvent.DamageCause.FIRE, EntityDamageEvent.DamageCause.FIRE_TICK, EntityDamageEvent.DamageCause.LAVA)
+        private val HOT by lazy { setOf(DamageType.HOT_FLOOR, DamageType.CAMPFIRE) }
     }
 }

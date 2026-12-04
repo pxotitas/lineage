@@ -1,7 +1,6 @@
 package lineage.px.core.lineage
 
 import lineage.px.core.combat.AbilityDamage
-import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
 import org.bukkit.entity.Projectile
 import org.bukkit.event.EventHandler
@@ -41,7 +40,7 @@ class ClassHookListener(plugin: Plugin, private val service: ClassService) : Lis
     @EventHandler
     fun onKill(event: EntityDeathEvent) {
         val killer = event.entity.killer ?: return
-        service.current(killer)?.onKill(killer, event.entity as LivingEntity)
+        service.current(killer)?.onKill(killer, event.entity)
     }
 
     @EventHandler

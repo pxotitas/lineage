@@ -11,7 +11,7 @@ stats: [{ stat: max-health, add: 2 }]
 
 tree:
   branches: [string, ora, mobius]
-  branch-icons: { string: STRING, ora: IRON_INGOT, mobius: CHAIN }
+  branch-icons: { string: STRING, ora: IRON_INGOT, mobius: IRON_CHAIN }
   nodes:
     trap_root: { branch: string, tier: 1, column: 2, max: 3, icon: COBWEB, name: { en-US: "Tight Knot", pt-BR: "Nó Apertado", es-ES: "Nudo Apretado" }, modifiers: [{ ability: string_trap, param: root, add: 0.3 }] }
     trap_length: { branch: string, tier: 1, column: 4, max: 2, icon: STRING, name: { en-US: "Long Thread", pt-BR: "Fio Longo", es-ES: "Hilo Largo" }, modifiers: [{ ability: string_trap, param: length, add: 2 }] }
@@ -20,7 +20,7 @@ tree:
     pull_range: { branch: string, tier: 2, column: 3, max: 2, icon: FISHING_ROD, name: { en-US: "Long Reach", pt-BR: "Alcance Longo", es-ES: "Alcance Largo" }, modifiers: [{ ability: string_pull, param: range, add: 3 }] }
     pull_strength: { branch: string, tier: 2, column: 5, max: 2, icon: LEAD, name: { en-US: "Strong Pull", pt-BR: "Puxão Forte", es-ES: "Tirón Fuerte" }, modifiers: [{ ability: string_pull, param: pull, add: 0.03 }] }
     pull_cooldown: { branch: string, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Reel In", pt-BR: "Recolher", es-ES: "Recoger" }, modifiers: [{ ability: string_pull, param: cooldown, add: -1.5 }] }
-    trap_root_2: { branch: string, tier: 3, column: 2, max: 2, requires: [trap_root], icon: CHAIN, name: { en-US: "Unbreakable Thread", pt-BR: "Fio Inquebrável", es-ES: "Hilo Irrompible" }, modifiers: [{ ability: string_trap, param: root, add: 0.3 }] }
+    trap_root_2: { branch: string, tier: 3, column: 2, max: 2, requires: [trap_root], icon: IRON_CHAIN, name: { en-US: "Unbreakable Thread", pt-BR: "Fio Inquebrável", es-ES: "Hilo Irrompible" }, modifiers: [{ ability: string_trap, param: root, add: 0.3 }] }
     grapple: { branch: string, tier: 3, column: 4, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Swing", pt-BR: "Balanço", es-ES: "Balanceo" }, modifiers: [{ ability: string_pull, param: grapple, add: 0.04 }] }
     pull_damage: { branch: string, tier: 3, column: 6, max: 2, icon: SHEARS, name: { en-US: "Cutting String", pt-BR: "Fio Cortante", es-ES: "Hilo Cortante" }, modifiers: [{ ability: string_pull, param: damage, add: 1 }] }
     speed: { branch: string, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Green Dolphin Escape", pt-BR: "Fuga de Green Dolphin", es-ES: "Fuga de Green Dolphin" }, modifiers: [{ stat: movement-speed, add: 3 }] }
@@ -39,7 +39,7 @@ tree:
     health: { branch: ora, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Tough Girl", pt-BR: "Garota Durona", es-ES: "Chica Dura" }, modifiers: [{ stat: max-health, add: 1 }] }
     knockback: { branch: ora, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Standing Firm", pt-BR: "De Pé", es-ES: "De Pie" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
     yare_yare_dawa: { branch: ora, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Yare Yare Dawa", pt-BR: "Yare Yare Dawa", es-ES: "Yare Yare Dawa" } }
-    mobius_duration: { branch: mobius, tier: 1, column: 2, max: 3, icon: CHAIN, name: { en-US: "Endless Strip", pt-BR: "Fita sem Fim", es-ES: "Cinta sin Fin" }, modifiers: [{ ability: mobius, param: duration, add: 0.7 }] }
+    mobius_duration: { branch: mobius, tier: 1, column: 2, max: 3, icon: IRON_CHAIN, name: { en-US: "Endless Strip", pt-BR: "Fita sem Fim", es-ES: "Cinta sin Fin" }, modifiers: [{ ability: mobius, param: duration, add: 0.7 }] }
     mobius_reduction: { branch: mobius, tier: 1, column: 4, max: 2, icon: SHIELD, name: { en-US: "Slippery Body", pt-BR: "Corpo Escorregadio", es-ES: "Cuerpo Resbaladizo" }, modifiers: [{ ability: mobius, param: reduction, add: 0.05 }] }
     mobius_cooldown: { branch: mobius, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Twist Again", pt-BR: "Torcer de Novo", es-ES: "Retorcer Otra Vez" }, modifiers: [{ ability: mobius, param: cooldown, add: -8 }] }
     net_duration: { branch: mobius, tier: 2, column: 1, max: 2, icon: COBWEB, name: { en-US: "Long Net", pt-BR: "Rede Longa", es-ES: "Red Larga" }, modifiers: [{ ability: string_net, param: duration, add: 1 }] }

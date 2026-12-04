@@ -51,7 +51,7 @@ tree:
     freeze_cooldown: { branch: act_three, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "3 FREEZE", pt-BR: "3 FREEZE", es-ES: "3 FREEZE" }, modifiers: [{ ability: three_freeze, param: cooldown, add: -1.5 }] }
     freeze_slow: { branch: act_three, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Crawling", pt-BR: "Rastejando", es-ES: "Arrastrándose" }, modifiers: [{ ability: three_freeze, param: slow, add: 0.1 }] }
     sink_damage: { branch: act_three, tier: 2, column: 5, max: 2, icon: STONE, name: { en-US: "Sink", pt-BR: "Afundar", es-ES: "Hundir" }, modifiers: [{ ability: sink, param: damage, add: 1 }] }
-    sink_root: { branch: act_three, tier: 2, column: 7, max: 2, icon: CHAIN, name: { en-US: "Pinned", pt-BR: "Preso no Chão", es-ES: "Clavado" }, modifiers: [{ ability: sink, param: root, add: 0.4 }] }
+    sink_root: { branch: act_three, tier: 2, column: 7, max: 2, icon: IRON_CHAIN, name: { en-US: "Pinned", pt-BR: "Preso no Chão", es-ES: "Clavado" }, modifiers: [{ ability: sink, param: root, add: 0.4 }] }
     rush_damage_2: { branch: act_three, tier: 3, column: 2, max: 2, requires: [rush_damage], icon: IRON_BLOCK, name: { en-US: "Act 3 Fists", pt-BR: "Punhos do Ato 3", es-ES: "Puños del Acto 3" }, modifiers: [{ ability: shit_rush, param: damage, add: 0.15 }] }
     field_radius: { branch: act_three, tier: 3, column: 4, max: 2, icon: HEAVY_CORE, name: { en-US: "Wide Freeze", pt-BR: "Freeze Amplo", es-ES: "Freeze Amplio" }, modifiers: [{ ability: freeze_field, param: radius, add: 1.5 }] }
     field_duration: { branch: act_three, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Long Freeze", pt-BR: "Freeze Longo", es-ES: "Freeze Largo" }, modifiers: [{ ability: freeze_field, param: duration, add: 0.5 }] }

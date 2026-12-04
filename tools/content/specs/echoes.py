@@ -60,7 +60,7 @@ NODES = {
         N("freeze_cooldown", "COMPASS", "3 FREEZE", "3 FREEZE", "3 FREEZE", A("three_freeze", "cooldown", -1.5)),
         N("freeze_slow", "COBWEB", "Crawling", "Rastejando", "Arrastrándose", A("three_freeze", "slow", 0.1)),
         N("sink_damage", "STONE", "Sink", "Afundar", "Hundir", A("sink", "damage", 1)),
-        N("sink_root", "CHAIN", "Pinned", "Preso no Chão", "Clavado", A("sink", "root", 0.4)),
+        N("sink_root", "IRON_CHAIN", "Pinned", "Preso no Chão", "Clavado", A("sink", "root", 0.4)),
         N("rush_damage_2", "IRON_BLOCK", "Act 3 Fists", "Punhos do Ato 3", "Puños del Acto 3", A("shit_rush", "damage", 0.15), requires=["rush_damage"]),
         N("field_radius", "HEAVY_CORE", "Wide Freeze", "Freeze Amplo", "Freeze Amplio", A("freeze_field", "radius", 1.5)),
         N("field_duration", "OBSIDIAN", "Long Freeze", "Freeze Longo", "Freeze Largo", A("freeze_field", "duration", 0.5)),
