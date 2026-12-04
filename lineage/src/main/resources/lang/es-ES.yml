@@ -113,6 +113,81 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  crazy_diamond:
+    name: "Crazy Diamond"
+    summary: "<gray>Arregla todo menos al propio Josuke: bloques, equipo, amigos, enemigos en roca."
+    abilities:
+      dorarara:
+        name: "DORARARA"
+      restore:
+        name: "Restaurar"
+      fragment:
+        name: "Fragmento"
+      fix:
+        name: "Curar"
+      angelo_rock:
+        name: "Roca de Angelo"
+    shout:
+      dora: "<light_purple><bold>¡DORARARARARA!"
+      hair: "<red><bold>¡¿Qué dijiste de mi pelo?!"
+      kill: "<light_purple>Crazy Diamond lo arregla todo... casi."
+    nothing-to-restore: "<red>Nada que restaurar cerca."
+    not-himself: "<red>Crazy Diamond no puede curar al propio Josuke."
+    tree:
+      branches:
+        diamond: "Diamante"
+        restoration: "Restauración"
+        fragments: "Fragmentos"
+      nodes:
+        fury_level:
+          description: "La furia del tupé da Fuerza II en vez de I."
+        diamond_heart:
+          description: "Curar también repara el 25% de la durabilidad de la armadura de un jugador."
+        back_home:
+          description: "Los fragmentos arrastran al objetivo hasta ti en vez de al punto desde donde lanzaste."
+        unbreakable:
+          description: "DORARARA dura un segundo más y golpea más fuerte, pero tarda más en recargarse."
+  d4c:
+    name: "D4C (Valentine)"
+    summary: "<gray>Copias de ti mismo de otras dimensiones. Con el Cadáver Santo completo, el Love Train."
+    abilities:
+      d4c_strike:
+        name: "Golpe D4C"
+      dimension_hop:
+        name: "Salto Dimensional"
+      other_self:
+        name: "Otro Yo"
+      parallel_swap:
+        name: "Cambio Paralelo"
+      parallel_army:
+        name: "Ejército Paralelo"
+      love_train:
+        name: "Love Train"
+    shout:
+      dojyaaan: "<aqua>Dojyaaan~"
+      napkin: "<gold>La primera servilleta siempre es de quien la toma."
+      swap: "<aqua>Otro yo toma el relevo."
+      army: "<aqua><bold>¡Dirty Deeds Done Dirt Cheap!"
+      love-train: "<gold><bold>¡LOVE TRAIN!"
+      kill: "<aqua>Por mi país."
+    no-room: "<red>No hay espacio en la otra dimensión."
+    no-copy: "<red>No hay otro tú cerca."
+    tree:
+      branches:
+        dirty_deeds: "Dirty Deeds"
+        dimensions: "Dimensiones"
+        president: "Presidente"
+      nodes:
+        army_count:
+          description: "El Ejército Paralelo trae una copia más."
+        max_copies:
+          description: "Otro Yo puede mantener una copia más."
+        dirty_deeds_done:
+          description: "El Ejército Paralelo trae tres copias más y estallan más fuerte."
+        parallel_life:
+          description: "El Cambio Paralelo cura mucho más y puedes mantener otra copia."
+        my_country:
+          description: "Love Train dura mucho más y devuelve más desgracia."
   diego_brando_au:
     name: "Diego Brando (Otro Mundo)"
     summary: "<gray>Un jinete con The World: detiene el tiempo, lanza cuchillos y caza jugadores."
@@ -662,6 +737,40 @@ classes:
           description: "La Cinta de Möbius también te libera de raíces, lentitud y agarres."
         adrenaline_level:
           description: "La Adrenalina da Fuerza II."
+  stone_mask:
+    name: "Máscara de Piedra"
+    summary: "<gray>Un vampiro: drena sangre, congela la carne, alza siervos. El sol quema la cabeza descubierta."
+    abilities:
+      blood_drain:
+        name: "Drenar Sangre"
+      freeze_touch:
+        name: "Congelación Vaporizante"
+      stingy_eyes:
+        name: "Space Ripper Stingy Eyes"
+      wall_climb:
+        name: "Trepar Muros"
+      zombify:
+        name: "Siervos"
+    shout:
+      eyes: "<aqua><bold>¡Space Ripper Stingy Eyes!"
+      servants: "<dark_green>Alzaos, mis siervos."
+      kill: "<dark_red>¡Rechazo mi humanidad!"
+    tree:
+      branches:
+        blood: "Sangre"
+        night: "Noche"
+        servants: "Siervos"
+      nodes:
+        night_regen:
+          description: "La regeneración nocturna es un nivel más fuerte."
+        ultimate_being:
+          description: "El sol ya no te quema, con máscara o sin ella."
+        servant_count:
+          description: "Siervos alza un zombi más."
+        space_ripper:
+          description: "Los Stingy Eyes golpean mucho más fuerte y atraviesan más objetivos."
+        undead_army:
+          description: "Siervos alza tres zombis más, que duran más."
   the_hand:
     name: "The Hand (Okuyasu)"
     summary: "<gray>Una mano derecha que borra el espacio: atrae enemigos, salta adelante, ZA HANDO."
@@ -752,6 +861,25 @@ params:
   silence: "silencio (s)"
   count: "cantidad"
   level: "nivel"
+  fury-threshold: "umbral de furia"
+  fury-cooldown: "recarga de la furia (s)"
+  fury-duration: "duración de la furia (s)"
+  fury-level: "fuerza de la furia"
+  memory: "memoria (s)"
+  max-blocks: "bloques máximos"
+  blocks-per-tick: "bloques por tick"
+  repair: "reparación del equipo"
+  flight: "vuelo (s)"
+  pull: "tirón (s)"
+  pull-speed: "velocidad del tirón"
+  close: "tiempo de cierre (s)"
+  crush: "daño de aplastamiento"
+  napkin-bonus: "bonus de la primera servilleta"
+  napkin-every: "primera servilleta cada (s)"
+  misfortune: "desgracia devuelta"
+  grace: "protección (s)"
+  max-copies: "copias"
+  heal: "curación"
   stopped-bonus: "daño en el tiempo detenido"
   primal-damage: "daño primitivo"
   max-raptors: "raptores máximos"
@@ -768,7 +896,6 @@ params:
   golden-multiplier: "multiplicador dorado"
   spin: "giro (s)"
   golden-stun: "aturdimiento dorado (s)"
-  heal: "curación"
   health: "vida"
   respawn: "regreso (s)"
   aging: "envejecimiento (s)"
@@ -830,12 +957,11 @@ params:
   adrenaline: "umbral de adrenalina"
   adrenaline-level: "fuerza de la adrenalina"
   length: "longitud"
-  pull: "tirón"
   grapple: "gancho"
   reduction: "reducción de daño"
+  lifesteal: "robo de vida"
   armor-pierce: "armadura ignorada"
   unstable: "lentitud de inestabilidad (s)"
   resolve-cooldown: "recarga de la determinación (s)"
   night-regen-level: "nivel de regeneración nocturna"
   time-resist: "moverse en el tiempo detenido (s)"
-  lifesteal: "robo de vida"

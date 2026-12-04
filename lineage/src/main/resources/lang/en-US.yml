@@ -113,6 +113,81 @@ classes:
     tree:
       branches:
         basics: "Basics"
+  crazy_diamond:
+    name: "Crazy Diamond"
+    summary: "<gray>Fixes everything except Josuke himself: blocks, gear, friends, enemies into rocks."
+    abilities:
+      dorarara:
+        name: "DORARARA"
+      restore:
+        name: "Restore"
+      fragment:
+        name: "Fragment"
+      fix:
+        name: "Fix"
+      angelo_rock:
+        name: "Angelo Rock"
+    shout:
+      dora: "<light_purple><bold>DORARARARARA!"
+      hair: "<red><bold>What did you say about my hair?!"
+      kill: "<light_purple>Crazy Diamond fixes everything... almost."
+    nothing-to-restore: "<red>Nothing to restore nearby."
+    not-himself: "<red>Crazy Diamond can't heal Josuke himself."
+    tree:
+      branches:
+        diamond: "Diamond"
+        restoration: "Restoration"
+        fragments: "Fragments"
+      nodes:
+        fury_level:
+          description: "Pompadour rage gives Strength II instead of I."
+        diamond_heart:
+          description: "Fix also mends 25% of a player's armour durability."
+        back_home:
+          description: "Fragments drag the target to you instead of to where you threw them."
+        unbreakable:
+          description: "DORARARA lasts a second longer and hits harder, but recharges slower."
+  d4c:
+    name: "D4C (Valentine)"
+    summary: "<gray>Copies of yourself from other dimensions. With the whole Saint's Corpse, the Love Train."
+    abilities:
+      d4c_strike:
+        name: "D4C Strike"
+      dimension_hop:
+        name: "Dimension Hop"
+      other_self:
+        name: "Other Self"
+      parallel_swap:
+        name: "Parallel Swap"
+      parallel_army:
+        name: "Parallel Army"
+      love_train:
+        name: "Love Train"
+    shout:
+      dojyaaan: "<aqua>Dojyaaan~"
+      napkin: "<gold>The first napkin always goes to whoever takes it."
+      swap: "<aqua>Another me takes over."
+      army: "<aqua><bold>Dirty Deeds Done Dirt Cheap!"
+      love-train: "<gold><bold>LOVE TRAIN!"
+      kill: "<aqua>For my country."
+    no-room: "<red>No room in the next dimension."
+    no-copy: "<red>There's no other you nearby."
+    tree:
+      branches:
+        dirty_deeds: "Dirty Deeds"
+        dimensions: "Dimensions"
+        president: "President"
+      nodes:
+        army_count:
+          description: "Parallel Army brings one more copy."
+        max_copies:
+          description: "Other Self can keep one more copy around."
+        dirty_deeds_done:
+          description: "Parallel Army brings three more copies and they burst harder."
+        parallel_life:
+          description: "Parallel Swap heals much more and you can keep another copy."
+        my_country:
+          description: "Love Train lasts much longer and sends back more misfortune."
   diego_brando_au:
     name: "Diego Brando (Another World)"
     summary: "<gray>A jockey with The World: stops time, throws knives, hunts players."
@@ -662,6 +737,40 @@ classes:
           description: "Möbius Strip also frees you from roots, slows and grabs."
         adrenaline_level:
           description: "Adrenaline gives Strength II."
+  stone_mask:
+    name: "Stone Mask"
+    summary: "<gray>A vampire: drains blood, freezes flesh, raises servants. The sun burns an uncovered head."
+    abilities:
+      blood_drain:
+        name: "Blood Drain"
+      freeze_touch:
+        name: "Vaporising Freeze"
+      stingy_eyes:
+        name: "Space Ripper Stingy Eyes"
+      wall_climb:
+        name: "Wall Climb"
+      zombify:
+        name: "Servants"
+    shout:
+      eyes: "<aqua><bold>Space Ripper Stingy Eyes!"
+      servants: "<dark_green>Rise, my servants."
+      kill: "<dark_red>I reject my humanity!"
+    tree:
+      branches:
+        blood: "Blood"
+        night: "Night"
+        servants: "Servants"
+      nodes:
+        night_regen:
+          description: "Night regeneration is one level stronger."
+        ultimate_being:
+          description: "The sun no longer burns you, mask or not."
+        servant_count:
+          description: "Servants raises one more zombie."
+        space_ripper:
+          description: "Stingy Eyes hits much harder and goes through more targets."
+        undead_army:
+          description: "Servants raises three more zombies that last longer."
   the_hand:
     name: "The Hand (Okuyasu)"
     summary: "<gray>A right hand that erases space: pull enemies in, skip ahead, ZA HANDO."
@@ -752,6 +861,25 @@ params:
   silence: "silence (s)"
   count: "count"
   level: "level"
+  fury-threshold: "rage threshold"
+  fury-cooldown: "rage cooldown (s)"
+  fury-duration: "rage duration (s)"
+  fury-level: "rage strength"
+  memory: "memory (s)"
+  max-blocks: "max blocks"
+  blocks-per-tick: "blocks per tick"
+  repair: "gear repair"
+  flight: "flight (s)"
+  pull: "pull (s)"
+  pull-speed: "pull speed"
+  close: "closing time (s)"
+  crush: "crush damage"
+  napkin-bonus: "first napkin bonus"
+  napkin-every: "first napkin every (s)"
+  misfortune: "misfortune returned"
+  grace: "grace (s)"
+  max-copies: "copies"
+  heal: "heal"
   stopped-bonus: "damage in stopped time"
   primal-damage: "primal damage"
   max-raptors: "max raptors"
@@ -768,7 +896,6 @@ params:
   golden-multiplier: "golden multiplier"
   spin: "spin (s)"
   golden-stun: "golden stun (s)"
-  heal: "heal"
   health: "health"
   respawn: "respawn (s)"
   aging: "aging (s)"
@@ -830,12 +957,11 @@ params:
   adrenaline: "adrenaline threshold"
   adrenaline-level: "adrenaline strength"
   length: "length"
-  pull: "pull"
   grapple: "grapple"
   reduction: "damage reduction"
+  lifesteal: "lifesteal"
   armor-pierce: "armour ignored"
   unstable: "instability slow (s)"
   resolve-cooldown: "resolve cooldown (s)"
   night-regen-level: "night regen level"
   time-resist: "move in stopped time (s)"
-  lifesteal: "lifesteal"

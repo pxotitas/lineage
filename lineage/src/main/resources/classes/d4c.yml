@@ -1,0 +1,55 @@
+# D4C (Funny Valentine). Copies of himself from other dimensions. The first hit on someone every napkin-every seconds deals napkin-bonus more. With the whole Saint's Corpse (unlock love_train), Love Train replaces Parallel Army.
+abilities:
+  passive: { napkin-bonus: 0.3, napkin-every: 30, misfortune: 0.5 }
+  d4c_strike: { cooldown: 3.5, reach: 3.5, damage: 5.0 }
+  dimension_hop: { cooldown: 10.0, range: 7, grace: 0.5 }
+  other_self: { cooldown: 18.0, max-copies: 1, lifetime: 30 }
+  parallel_swap: { cooldown: 12.0, heal: 0.3 }
+  parallel_army: { cooldown: 90.0, range: 16, count: 4, damage: 6.0, speed: 0.45, lifetime: 6 }
+  love_train: { cooldown: 120.0, duration: 6 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [dirty_deeds, dimensions, president]
+  branch-icons: { dirty_deeds: WHITE_BANNER, dimensions: ENDER_PEARL, president: GOLD_INGOT }
+  nodes:
+    strike_damage: { branch: dirty_deeds, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Clean Chop", pt-BR: "Golpe Limpo", es-ES: "Golpe Limpio" }, modifiers: [{ ability: d4c_strike, param: damage, add: 0.6 }] }
+    napkin_bonus: { branch: dirty_deeds, tier: 1, column: 4, max: 2, icon: PAPER, name: { en-US: "The First Napkin", pt-BR: "O Primeiro Guardanapo", es-ES: "La Primera Servilleta" }, modifiers: [{ ability: passive, param: napkin-bonus, add: 0.1 }] }
+    strike_cooldown: { branch: dirty_deeds, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Deed", pt-BR: "Ação Rápida", es-ES: "Acción Rápida" }, modifiers: [{ ability: d4c_strike, param: cooldown, add: -0.4 }] }
+    army_count: { branch: dirty_deeds, tier: 2, column: 1, cost: 2, icon: ARMOR_STAND, name: { en-US: "More of Me", pt-BR: "Mais de Mim", es-ES: "Más de Mí" }, modifiers: [{ ability: parallel_army, param: count, add: 1 }] }
+    army_damage: { branch: dirty_deeds, tier: 2, column: 3, max: 2, icon: TNT, name: { en-US: "Same Thing Meets", pt-BR: "A Mesma Coisa se Encontra", es-ES: "Lo Mismo se Encuentra" }, modifiers: [{ ability: parallel_army, param: damage, add: 1 }] }
+    army_speed: { branch: dirty_deeds, tier: 2, column: 5, max: 2, icon: SUGAR, name: { en-US: "Rushing Copies", pt-BR: "Cópias Apressadas", es-ES: "Copias Apresuradas" }, modifiers: [{ ability: parallel_army, param: speed, add: 0.08 }] }
+    army_range: { branch: dirty_deeds, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Wide Reach", pt-BR: "Alcance Amplo", es-ES: "Alcance Amplio" }, modifiers: [{ ability: parallel_army, param: range, add: 4 }] }
+    strike_damage_2: { branch: dirty_deeds, tier: 3, column: 2, max: 2, requires: [strike_damage], icon: DIAMOND_SWORD, name: { en-US: "Patriot", pt-BR: "Patriota", es-ES: "Patriota" }, modifiers: [{ ability: d4c_strike, param: damage, add: 0.6 }] }
+    army_cooldown: { branch: dirty_deeds, tier: 3, column: 4, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Endless Worlds", pt-BR: "Mundos sem Fim", es-ES: "Mundos sin Fin" }, modifiers: [{ ability: parallel_army, param: cooldown, add: -10 }] }
+    napkin_every: { branch: dirty_deeds, tier: 3, column: 6, max: 2, icon: CLOCK, name: { en-US: "Always First", pt-BR: "Sempre Primeiro", es-ES: "Siempre Primero" }, modifiers: [{ ability: passive, param: napkin-every, add: -8 }] }
+    attack_damage: { branch: dirty_deeds, tier: 4, column: 3, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "For My Country", pt-BR: "Pelo Meu País", es-ES: "Por Mi País" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    attack_speed: { branch: dirty_deeds, tier: 4, column: 5, max: 2, icon: GOLDEN_AXE, name: { en-US: "Decisive", pt-BR: "Decisivo", es-ES: "Decisivo" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    dirty_deeds_done: { branch: dirty_deeds, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Done Dirt Cheap", pt-BR: "Done Dirt Cheap", es-ES: "Done Dirt Cheap" }, modifiers: [{ ability: parallel_army, param: count, add: 3 }, { ability: parallel_army, param: damage, add: 2 }] }
+    hop_range: { branch: dimensions, tier: 1, column: 2, max: 3, icon: ENDER_PEARL, name: { en-US: "Further Hop", pt-BR: "Salto Mais Longe", es-ES: "Salto Más Lejos" }, modifiers: [{ ability: dimension_hop, param: range, add: 1.5 }] }
+    hop_cooldown: { branch: dimensions, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Between Worlds", pt-BR: "Entre Mundos", es-ES: "Entre Mundos" }, modifiers: [{ ability: dimension_hop, param: cooldown, add: -1.5 }] }
+    hop_grace: { branch: dimensions, tier: 1, column: 6, max: 2, icon: SHIELD, name: { en-US: "Untouched", pt-BR: "Intocado", es-ES: "Intacto" }, modifiers: [{ ability: dimension_hop, param: grace, add: 0.25 }] }
+    copy_lifetime: { branch: dimensions, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Patient Copy", pt-BR: "Cópia Paciente", es-ES: "Copia Paciente" }, modifiers: [{ ability: other_self, param: lifetime, add: 10 }] }
+    copy_cooldown: { branch: dimensions, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Another Me", pt-BR: "Outro Eu", es-ES: "Otro Yo" }, modifiers: [{ ability: other_self, param: cooldown, add: -3 }] }
+    max_copies: { branch: dimensions, tier: 2, column: 5, cost: 2, icon: ARMOR_STAND, name: { en-US: "Two of Me", pt-BR: "Dois de Mim", es-ES: "Dos de Mí" }, modifiers: [{ ability: other_self, param: max-copies, add: 1 }] }
+    swap_heal: { branch: dimensions, tier: 2, column: 7, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Fresh Body", pt-BR: "Corpo Novo", es-ES: "Cuerpo Nuevo" }, modifiers: [{ ability: parallel_swap, param: heal, add: 0.1 }] }
+    hop_range_2: { branch: dimensions, tier: 3, column: 2, max: 2, requires: [hop_range], icon: ENDER_EYE, name: { en-US: "Flag Between Worlds", pt-BR: "Bandeira Entre Mundos", es-ES: "Bandera Entre Mundos" }, modifiers: [{ ability: dimension_hop, param: range, add: 1.5 }] }
+    swap_cooldown: { branch: dimensions, tier: 3, column: 4, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Swap Again", pt-BR: "Trocar de Novo", es-ES: "Cambiar Otra Vez" }, modifiers: [{ ability: parallel_swap, param: cooldown, add: -2 }] }
+    speed: { branch: dimensions, tier: 3, column: 6, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Quick Step", pt-BR: "Passo Rápido", es-ES: "Paso Rápido" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: dimensions, tier: 4, column: 3, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Dimensional Ease", pt-BR: "Facilidade Dimensional", es-ES: "Facilidad Dimensional" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    tenacity: { branch: dimensions, tier: 4, column: 5, max: 2, icon: OBSIDIAN, name: { en-US: "Resolve", pt-BR: "Determinação", es-ES: "Determinación" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    parallel_life: { branch: dimensions, tier: 5, column: 4, group: keystone, cost: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Parallel Life", pt-BR: "Vida Paralela", es-ES: "Vida Paralela" }, modifiers: [{ ability: parallel_swap, param: heal, add: 0.4 }, { ability: other_self, param: max-copies, add: 1 }] }
+    health: { branch: president, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Presidential Health", pt-BR: "Saúde Presidencial", es-ES: "Salud Presidencial" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: president, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Fine Suit", pt-BR: "Terno Fino", es-ES: "Traje Fino" }, modifiers: [{ stat: armor, add: 1 }] }
+    knockback: { branch: president, tier: 1, column: 6, max: 2, icon: ANVIL, name: { en-US: "Unshaken", pt-BR: "Inabalável", es-ES: "Inquebrantable" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    misfortune: { branch: president, tier: 2, column: 1, max: 2, icon: BLACK_DYE, name: { en-US: "Misfortune", pt-BR: "Infortúnio", es-ES: "Desgracia" }, modifiers: [{ ability: passive, param: misfortune, add: 0.1 }] }
+    love_duration: { branch: president, tier: 2, column: 3, max: 2, icon: GOLD_BLOCK, name: { en-US: "Long Train", pt-BR: "Trem Longo", es-ES: "Tren Largo" }, modifiers: [{ ability: love_train, param: duration, add: 1 }] }
+    love_cooldown: { branch: president, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Next Train", pt-BR: "Próximo Trem", es-ES: "Próximo Tren" }, modifiers: [{ ability: love_train, param: cooldown, add: -15 }] }
+    tenacity_2: { branch: president, tier: 2, column: 7, max: 2, icon: CRYING_OBSIDIAN, name: { en-US: "For America", pt-BR: "Pela América", es-ES: "Por América" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    health_2: { branch: president, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "The Corpse's Blessing", pt-BR: "Bênção do Cadáver", es-ES: "Bendición del Cadáver" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: president, tier: 3, column: 4, max: 2, requires: [armor], icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Bodyguards", pt-BR: "Guarda-costas", es-ES: "Guardaespaldas" }, modifiers: [{ stat: armor, add: 1 }] }
+    misfortune_2: { branch: president, tier: 3, column: 6, max: 2, requires: [misfortune], icon: WITHER_ROSE, name: { en-US: "Redirected Fate", pt-BR: "Destino Desviado", es-ES: "Destino Desviado" }, modifiers: [{ ability: passive, param: misfortune, add: 0.1 }] }
+    speed_2: { branch: president, tier: 4, column: 3, max: 2, icon: FEATHER, name: { en-US: "Statesman's Stride", pt-BR: "Passo de Estadista", es-ES: "Paso de Estadista" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    knockback_2: { branch: president, tier: 4, column: 5, max: 2, icon: IRON_BLOCK, name: { en-US: "Steady", pt-BR: "Firme", es-ES: "Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    my_country: { branch: president, tier: 5, column: 4, group: keystone, cost: 3, icon: WHITE_BANNER, name: { en-US: "My Country First", pt-BR: "Meu País Primeiro", es-ES: "Mi País Primero" }, modifiers: [{ ability: love_train, param: duration, add: 3 }, { ability: passive, param: misfortune, add: 0.3 }] }

@@ -170,12 +170,10 @@ class LineagePlugin : JavaPlugin(), LineageApi {
 
     companion object {
         val BUNDLED_MODELS = listOf(
-            "stand_echoes",
-            "stand_magicians_red",
-            "stand_purple_haze",
-            "stand_soft_and_wet",
-            "stand_the_hand",
-            "stand_stone_free",
+            "stand_the_world", "stand_star_platinum", "stand_king_crimson", "stand_killer_queen", "stand_crazy_diamond", "stand_d4c",
+            "stand_echoes", "stand_magicians_red", "stand_purple_haze", "stand_soft_and_wet", "stand_the_hand", "stand_stone_free",
+            "stand_gold_experience", "stand_gold_experience_requiem", "stand_c_moon", "stand_made_in_heaven", "stand_weather_report",
+            "knife", "sheer_heart_attack", "steel_ball", "steel_ball_golden", "tusk_nail", "tusk_nail_golden",
         )
     }
 }
