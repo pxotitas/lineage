@@ -1,0 +1,16 @@
+name: LineageBosses
+version: '${version}'
+main: lineage.px.bosses.BossesPlugin
+api-version: '26.3'
+author: pxotitas
+description: World bosses for Lineage.
+dependencies:
+  server:
+    Lineage:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    BetterModel:
+      load: BEFORE
+      required: false
+      join-classpath: true
