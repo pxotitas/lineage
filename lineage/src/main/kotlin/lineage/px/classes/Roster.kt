@@ -8,6 +8,8 @@ import lineage.px.classes.dinosaur.DinosaurClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gold_experience.GoldExperienceClass
 import lineage.px.classes.gold_experience_requiem.GoldExperienceRequiemClass
+import lineage.px.classes.weather_report.WeatherReportClass
+import lineage.px.classes.catch_the_rainbow.CatchTheRainbowClass
 import lineage.px.classes.gyro.GyroClass
 import lineage.px.classes.hamon.HamonClass
 import lineage.px.classes.killer_queen.KillerQueenClass
@@ -46,6 +48,8 @@ object Roster {
         MadeInHeavenClass(),
         GoldExperienceClass(),
         GoldExperienceRequiemClass(),
+        WeatherReportClass(),
+        CatchTheRainbowClass(),
         HamonClass(),
         MagiciansRedClass(),
         EchoesClass(),

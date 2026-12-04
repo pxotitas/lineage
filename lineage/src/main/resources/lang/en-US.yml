@@ -158,6 +158,36 @@ classes:
           description: "Gravity Field hurts everything caught inside and throws projectiles back at their shooter."
         new_moon:
           description: "Wall Walk lasts longer and you take no fall damage while it is active."
+  catch_the_rainbow:
+    name: "Catch the Rainbow (Blackmore)"
+    summary: "<gray>Freezes the rain in midair. Strong in the rain, only a weak drizzle outside it."
+    abilities:
+      cutting_drops:
+        name: "Cutting Drops"
+      binding_drops:
+        name: "Binding Drops"
+      rain_stairs:
+        name: "Rain Stairs"
+      droplet_body:
+        name: "Droplet Body"
+      still_storm:
+        name: "Still Storm"
+    shout:
+      storm: "<aqua><bold>Catch the Rainbow."
+      kill: "<aqua>Even the rain stops for you."
+      dry: "<gray>The rain stopped..."
+    tree:
+      branches:
+        drops: "Drops"
+        rain: "Rain"
+        storm: "Still Storm"
+      nodes:
+        rain_blades:
+          description: "Cutting Drops hit much harder and make the target bleed longer."
+        rain_walker:
+          description: "Outside the rain your drizzle is stronger and recharges faster."
+        frozen_world:
+          description: "Still Storm covers a much larger area and cuts deeper."
   crazy_diamond:
     name: "Crazy Diamond"
     summary: "<gray>Fixes everything except Josuke himself: blocks, gear, friends, enemies into rocks."
@@ -949,6 +979,35 @@ classes:
           description: "Every cooldown is randomly either halved or full."
         resolve:
           description: "Once in a while, a lethal hit leaves you on half a heart instead."
+  weather_report:
+    name: "Weather Report (Wes)"
+    summary: "<gray>Bends the weather. Stronger under rain or snow, weaker in the Nether and the End."
+    abilities:
+      lightning:
+        name: "Lightning"
+      gust:
+        name: "Gust"
+      pure_oxygen:
+        name: "Pure Oxygen"
+      cloud_suit:
+        name: "Cloud Suit"
+      heavy_weather:
+        name: "Heavy Weather"
+    shout:
+      heavy: "<aqua><bold>Heavy Weather."
+      kill: "<aqua>Just the weather."
+    tree:
+      branches:
+        storm: "Storm"
+        air: "Air"
+        heavy: "Heavy Weather"
+      nodes:
+        frog_rain:
+          description: "Gust also drops a rain of poison frogs on whoever it hits."
+        memory:
+          description: "Pure Oxygen hurts much more and lasts longer."
+        heavy_total:
+          description: "Heavy Weather covers a huge area and lasts longer."
   world:
     name: "The World (DIO)"
     summary: "<gray>A vampire who stops time. Strong at night, a predator of players."
@@ -1020,6 +1079,13 @@ params:
   climb: "climb speed"
   impact: "impact damage"
   impact-cooldown: "impact interval (s)"
+  dry-damage: "power out of rain"
+  dry-cooldown: "cooldown out of rain"
+  bleed: "bleed per hit"
+  bleed-hits: "bleed hits"
+  height: "step height"
+  steps: "steps"
+  immune: "immune (s)"
   fury-threshold: "rage threshold"
   fury-cooldown: "rage cooldown (s)"
   fury-duration: "rage duration (s)"
@@ -1083,13 +1149,10 @@ params:
   doppio-damage: "Doppio damage"
   dodge-heal: "dodge heal"
   erase-bonus: "damage after erasing"
-  bleed: "bleed damage"
-  bleed-hits: "bleed hits"
   self-cost: "own blood cost"
   bonus-window: "bonus window (s)"
   slow-duration: "slow (s)"
   dashes: "dashes"
-  steps: "steps"
   absorption: "absorption"
   sky: "sky speed"
   cooldowns: "cooldowns while accelerated"
@@ -1135,5 +1198,12 @@ params:
   armor-pierce: "armour ignored"
   unstable: "instability slow (s)"
   resolve-cooldown: "resolve cooldown (s)"
+  weather-weakness: "Nether/End power"
+  storm-damage: "storm damage"
+  chain: "chain targets"
+  frogs: "frogs"
+  nausea: "nausea (s)"
+  slow-fall: "slow fall"
+  snail: "snail (s)"
   night-regen-level: "night regen level"
   time-resist: "move in stopped time (s)"

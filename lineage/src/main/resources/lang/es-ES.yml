@@ -158,6 +158,36 @@ classes:
           description: "Campo Gravitatorio daña todo lo que haya dentro y devuelve los proyectiles a quien los disparó."
         new_moon:
           description: "Caminar por las Paredes dura más y no recibes daño de caída mientras está activo."
+  catch_the_rainbow:
+    name: "Catch the Rainbow (Blackmore)"
+    summary: "<gray>Congela la lluvia en el aire. Fuerte bajo la lluvia, solo una llovizna débil fuera de ella."
+    abilities:
+      cutting_drops:
+        name: "Gotas Cortantes"
+      binding_drops:
+        name: "Gotas que Atrapan"
+      rain_stairs:
+        name: "Escalera de Lluvia"
+      droplet_body:
+        name: "Cuerpo de Gotas"
+      still_storm:
+        name: "Tormenta Quieta"
+    shout:
+      storm: "<aqua><bold>Catch the Rainbow."
+      kill: "<aqua>Hasta la lluvia se detiene por ti."
+      dry: "<gray>La lluvia paró..."
+    tree:
+      branches:
+        drops: "Gotas"
+        rain: "Lluvia"
+        storm: "Tormenta Quieta"
+      nodes:
+        rain_blades:
+          description: "Las Gotas Cortantes golpean mucho más fuerte y hacen sangrar más tiempo."
+        rain_walker:
+          description: "Fuera de la lluvia tu llovizna es más fuerte y recarga más rápido."
+        frozen_world:
+          description: "La Tormenta Quieta cubre un área mucho mayor y corta más hondo."
   crazy_diamond:
     name: "Crazy Diamond"
     summary: "<gray>Arregla todo menos al propio Josuke: bloques, equipo, amigos, enemigos en roca."
@@ -949,6 +979,35 @@ classes:
           description: "Cada recarga sale al azar a la mitad o completa."
         resolve:
           description: "De vez en cuando, un golpe letal te deja con medio corazón en vez de matarte."
+  weather_report:
+    name: "Weather Report (Wes)"
+    summary: "<gray>Doblega el clima. Más fuerte bajo lluvia o nieve, más débil en el Nether y el End."
+    abilities:
+      lightning:
+        name: "Rayo"
+      gust:
+        name: "Ráfaga"
+      pure_oxygen:
+        name: "Oxígeno Puro"
+      cloud_suit:
+        name: "Nube"
+      heavy_weather:
+        name: "Heavy Weather"
+    shout:
+      heavy: "<aqua><bold>Heavy Weather."
+      kill: "<aqua>Solo es el clima."
+    tree:
+      branches:
+        storm: "Tormenta"
+        air: "Aire"
+        heavy: "Heavy Weather"
+      nodes:
+        frog_rain:
+          description: "La Ráfaga también deja caer una lluvia de ranas venenosas sobre quien golpea."
+        memory:
+          description: "El Oxígeno Puro daña mucho más y dura más."
+        heavy_total:
+          description: "Heavy Weather cubre un área enorme y dura más."
   world:
     name: "The World (DIO)"
     summary: "<gray>Un vampiro que detiene el tiempo. Fuerte de noche, depredador de jugadores."
@@ -1020,6 +1079,13 @@ params:
   climb: "velocidad de escalada"
   impact: "daño del impacto"
   impact-cooldown: "intervalo del impacto (s)"
+  dry-damage: "fuerza fuera de la lluvia"
+  dry-cooldown: "recarga fuera de la lluvia"
+  bleed: "sangrado por tic"
+  bleed-hits: "tics de sangrado"
+  height: "altura del escalón"
+  steps: "escalones"
+  immune: "inmune (s)"
   fury-threshold: "umbral de furia"
   fury-cooldown: "recarga de la furia (s)"
   fury-duration: "duración de la furia (s)"
@@ -1083,13 +1149,10 @@ params:
   doppio-damage: "daño de Doppio"
   dodge-heal: "curación por esquiva"
   erase-bonus: "daño tras el borrado"
-  bleed: "daño de sangrado"
-  bleed-hits: "golpes de sangrado"
   self-cost: "coste de sangre propia"
   bonus-window: "ventana del bonus (s)"
   slow-duration: "lentitud (s)"
   dashes: "embestidas"
-  steps: "pasos"
   absorption: "absorción"
   sky: "velocidad del cielo"
   cooldowns: "recargas acelerado"
@@ -1135,5 +1198,12 @@ params:
   armor-pierce: "armadura ignorada"
   unstable: "lentitud de inestabilidad (s)"
   resolve-cooldown: "recarga de la determinación (s)"
+  weather-weakness: "fuerza en Nether/End"
+  storm-damage: "daño en tormenta"
+  chain: "objetivos en cadena"
+  frogs: "ranas"
+  nausea: "náusea (s)"
+  slow-fall: "caída lenta"
+  snail: "caracol (s)"
   night-regen-level: "nivel de regeneración nocturna"
   time-resist: "moverse en el tiempo detenido (s)"

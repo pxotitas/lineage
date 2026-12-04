@@ -1,0 +1,54 @@
+# Catch the Rainbow (Blackmore). Freezes raindrops in the air. Strong in the rain; outside it only a weak drizzle answers (less damage, longer cooldowns).
+abilities:
+  passive: { dry-damage: 0.6, dry-cooldown: 1.5 }
+  cutting_drops: { cooldown: 5.0, range: 12, damage: 2.0, bleed: 1.0, bleed-hits: 3 }
+  binding_drops: { cooldown: 10.0, range: 12, radius: 2.5, root: 1.5, damage: 1.0 }
+  rain_stairs: { cooldown: 9.0, height: 0.9, push: 1.2, steps: 3 }
+  droplet_body: { cooldown: 16.0, immune: 1.0, range: 8 }
+  still_storm: { cooldown: 100.0, radius: 10, duration: 7, damage: 1.0, bleed: 0.5, slow: 0.3 }
+
+stats: [{ stat: movement-speed, add: 3 }]
+
+tree:
+  branches: [drops, rain, storm]
+  branch-icons: { drops: PRISMARINE_SHARD, rain: WATER_BUCKET, storm: LIGHT_BLUE_STAINED_GLASS }
+  nodes:
+    cut_damage: { branch: drops, tier: 1, column: 2, max: 3, icon: PRISMARINE_SHARD, name: { en-US: "Sharp Drops", pt-BR: "Gotas Afiadas", es-ES: "Gotas Afiladas" }, modifiers: [{ ability: cutting_drops, param: damage, add: 0.5 }] }
+    cut_range: { branch: drops, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Drops", pt-BR: "Gotas Distantes", es-ES: "Gotas Lejanas" }, modifiers: [{ ability: cutting_drops, param: range, add: 3 }] }
+    cut_cooldown: { branch: drops, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Steady Rain", pt-BR: "Chuva Constante", es-ES: "Lluvia Constante" }, modifiers: [{ ability: cutting_drops, param: cooldown, add: -0.6 }] }
+    cut_bleed: { branch: drops, tier: 2, column: 1, max: 2, icon: REDSTONE, name: { en-US: "Deep Cuts", pt-BR: "Cortes Fundos", es-ES: "Cortes Profundos" }, modifiers: [{ ability: cutting_drops, param: bleed, add: 0.3 }] }
+    bind_root: { branch: drops, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Firm Grip", pt-BR: "Aperto Firme", es-ES: "Agarre Firme" }, modifiers: [{ ability: binding_drops, param: root, add: 0.4 }] }
+    bind_radius: { branch: drops, tier: 2, column: 5, max: 2, icon: ENDER_PEARL, name: { en-US: "Wide Net", pt-BR: "Rede Larga", es-ES: "Red Amplia" }, modifiers: [{ ability: binding_drops, param: radius, add: 0.8 }] }
+    bind_cooldown: { branch: drops, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Quick Net", pt-BR: "Rede Rápida", es-ES: "Red Rápida" }, modifiers: [{ ability: binding_drops, param: cooldown, add: -1.5 }] }
+    cut_bleed_hits: { branch: drops, tier: 3, column: 2, max: 2, requires: [cut_damage], icon: RED_DYE, name: { en-US: "Open Wounds", pt-BR: "Feridas Abertas", es-ES: "Heridas Abiertas" }, modifiers: [{ ability: cutting_drops, param: bleed-hits, add: 2 }] }
+    bind_damage: { branch: drops, tier: 3, column: 4, max: 2, icon: IRON_NUGGET, name: { en-US: "Piercing Net", pt-BR: "Rede Perfurante", es-ES: "Red Perforante" }, modifiers: [{ ability: binding_drops, param: damage, add: 1.0 }] }
+    bind_range: { branch: drops, tier: 3, column: 6, max: 2, icon: STRING, name: { en-US: "Long Net", pt-BR: "Rede Longa", es-ES: "Red Larga" }, modifiers: [{ ability: binding_drops, param: range, add: 3 }] }
+    hood: { branch: drops, tier: 4, column: 3, max: 2, icon: LEATHER_HELMET, name: { en-US: "Hood", pt-BR: "Capuz", es-ES: "Capucha" }, modifiers: [{ stat: armor, add: 1 }] }
+    patience: { branch: drops, tier: 4, column: 5, max: 2, icon: OBSIDIAN, name: { en-US: "Patience", pt-BR: "Paciência", es-ES: "Paciencia" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    rain_blades: { branch: drops, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Rain Blades", pt-BR: "Lâminas de Chuva", es-ES: "Cuchillas de Lluvia" }, modifiers: [{ ability: cutting_drops, param: damage, add: 1.5 }, { ability: cutting_drops, param: bleed-hits, add: 2 }] }
+    stairs_steps: { branch: rain, tier: 1, column: 2, max: 3, icon: OAK_STAIRS, name: { en-US: "More Steps", pt-BR: "Mais Degraus", es-ES: "Más Escalones" }, modifiers: [{ ability: rain_stairs, param: steps, add: 1 }] }
+    stairs_push: { branch: rain, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Long Stride", pt-BR: "Passada Longa", es-ES: "Zancada Larga" }, modifiers: [{ ability: rain_stairs, param: push, add: 0.3 }] }
+    stairs_height: { branch: rain, tier: 1, column: 6, max: 2, icon: LADDER, name: { en-US: "High Step", pt-BR: "Degrau Alto", es-ES: "Escalón Alto" }, modifiers: [{ ability: rain_stairs, param: height, add: 0.2 }] }
+    stairs_cooldown: { branch: rain, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Light Feet", pt-BR: "Pés Leves", es-ES: "Pies Ligeros" }, modifiers: [{ ability: rain_stairs, param: cooldown, add: -1.5 }] }
+    body_immune: { branch: rain, tier: 2, column: 3, max: 2, icon: GLASS, name: { en-US: "Scattered", pt-BR: "Espalhado", es-ES: "Disperso" }, modifiers: [{ ability: droplet_body, param: immune, add: 0.3 }] }
+    body_range: { branch: rain, tier: 2, column: 5, max: 2, icon: ENDER_EYE, name: { en-US: "Far Drift", pt-BR: "Deriva Longa", es-ES: "Deriva Larga" }, modifiers: [{ ability: droplet_body, param: range, add: 3 }] }
+    body_cooldown: { branch: rain, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Reform", pt-BR: "Reformar", es-ES: "Reformar" }, modifiers: [{ ability: droplet_body, param: cooldown, add: -2 }] }
+    stairs_steps_2: { branch: rain, tier: 3, column: 2, max: 2, requires: [stairs_steps], icon: STONE_STAIRS, name: { en-US: "Endless Stairs", pt-BR: "Escada Sem Fim", es-ES: "Escalera Sin Fin" }, modifiers: [{ ability: rain_stairs, param: steps, add: 1 }] }
+    body_immune_2: { branch: rain, tier: 3, column: 4, max: 2, requires: [body_immune], icon: TINTED_GLASS, name: { en-US: "Drops Everywhere", pt-BR: "Gotas em Todo Lugar", es-ES: "Gotas por Todas Partes" }, modifiers: [{ ability: droplet_body, param: immune, add: 0.3 }] }
+    dry_cooldown: { branch: rain, tier: 3, column: 6, max: 2, icon: SPONGE, name: { en-US: "Drizzle", pt-BR: "Garoa", es-ES: "Llovizna" }, modifiers: [{ ability: passive, param: dry-cooldown, add: -0.1 }] }
+    swift: { branch: rain, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Swift", pt-BR: "Ligeiro", es-ES: "Veloz" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    tough: { branch: rain, tier: 4, column: 5, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Tough", pt-BR: "Resistente", es-ES: "Resistente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    rain_walker: { branch: rain, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Rain Walker", pt-BR: "Andarilho da Chuva", es-ES: "Caminante de la Lluvia" }, modifiers: [{ ability: passive, param: dry-damage, add: 0.2 }, { ability: passive, param: dry-cooldown, add: -0.2 }] }
+    storm_duration: { branch: storm, tier: 1, column: 2, max: 3, icon: LIGHT_BLUE_STAINED_GLASS, name: { en-US: "Longer Storm", pt-BR: "Tempestade Mais Longa", es-ES: "Tormenta Más Larga" }, modifiers: [{ ability: still_storm, param: duration, add: 1 }] }
+    storm_radius: { branch: storm, tier: 1, column: 4, max: 2, icon: ENDER_EYE, name: { en-US: "Wider Storm", pt-BR: "Tempestade Maior", es-ES: "Tormenta Mayor" }, modifiers: [{ ability: still_storm, param: radius, add: 2 }] }
+    storm_damage: { branch: storm, tier: 1, column: 6, max: 2, icon: PRISMARINE_CRYSTALS, name: { en-US: "Frozen Edges", pt-BR: "Bordas Congeladas", es-ES: "Bordes Congelados" }, modifiers: [{ ability: still_storm, param: damage, add: 0.3 }] }
+    storm_bleed: { branch: storm, tier: 2, column: 1, max: 2, icon: REDSTONE, name: { en-US: "Hanging Blades", pt-BR: "Lâminas Suspensas", es-ES: "Cuchillas Suspendidas" }, modifiers: [{ ability: still_storm, param: bleed, add: 0.2 }] }
+    storm_slow: { branch: storm, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Thick Rain", pt-BR: "Chuva Densa", es-ES: "Lluvia Densa" }, modifiers: [{ ability: still_storm, param: slow, add: 0.1 }] }
+    storm_cooldown: { branch: storm, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Forecast", pt-BR: "Previsão", es-ES: "Pronóstico" }, modifiers: [{ ability: still_storm, param: cooldown, add: -10 }] }
+    cold: { branch: storm, tier: 2, column: 7, max: 2, icon: SNOWBALL, name: { en-US: "Cold Rain", pt-BR: "Chuva Fria", es-ES: "Lluvia Fría" }, modifiers: [{ stat: armor, add: 1 }] }
+    storm_duration_2: { branch: storm, tier: 3, column: 2, max: 2, requires: [storm_duration], icon: BLUE_STAINED_GLASS, name: { en-US: "Still Sky", pt-BR: "Céu Parado", es-ES: "Cielo Quieto" }, modifiers: [{ ability: still_storm, param: duration, add: 1 }] }
+    storm_damage_2: { branch: storm, tier: 3, column: 4, max: 2, requires: [storm_damage], icon: PRISMARINE_SHARD, name: { en-US: "Glass Rain", pt-BR: "Chuva de Vidro", es-ES: "Lluvia de Cristal" }, modifiers: [{ ability: still_storm, param: damage, add: 0.3 }] }
+    loner: { branch: storm, tier: 3, column: 6, max: 2, icon: LANTERN, name: { en-US: "Loner", pt-BR: "Solitário", es-ES: "Solitario" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    heart: { branch: storm, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Hard Life", pt-BR: "Vida Dura", es-ES: "Vida Dura" }, modifiers: [{ stat: max-health, add: 1 }] }
+    steady: { branch: storm, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Steady", pt-BR: "Firme", es-ES: "Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    frozen_world: { branch: storm, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Frozen World", pt-BR: "Mundo Congelado", es-ES: "Mundo Congelado" }, modifiers: [{ ability: still_storm, param: radius, add: 6 }, { ability: still_storm, param: damage, add: 0.8 }] }
