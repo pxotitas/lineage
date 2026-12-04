@@ -40,6 +40,21 @@ tree:
 mount:
   died: "<red>Your horse fell. It needs time to come back."
   locked: "<red>Your horse comes back in <seconds>s."
+corpse:
+  parts:
+    left_arm: "<gold>Saint's Left Arm"
+    eyes: "<gold>Saint's Eyes"
+    heart: "<gold>Saint's Heart"
+    spine: "<gold>Saint's Spine"
+    ribcage: "<gold>Saint's Ribcage"
+    right_arm: "<gold>Saint's Right Arm"
+    legs: "<gold>Saint's Legs"
+    ears: "<gold>Saint's Ears"
+    head: "<gold>Saint's Head"
+  lore: "<gray>A part of the Saint's Corpse. Only one exists."
+  chosen: "<gold>The Saint's Corpse has chosen you."
+  full: "<gold><bold>The Saint's Corpse is whole."
+  love-train: "<gold><bold>D4C: Love Train is yours."
 combat:
   hud: "<red>⚔ <white><seconds>s"
 progression:
