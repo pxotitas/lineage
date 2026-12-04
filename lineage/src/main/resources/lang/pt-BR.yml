@@ -37,6 +37,9 @@ tree:
   tier-locked: "<red>Gaste 3 pontos por tier abaixo antes."
   group-taken: "<red>Você já escolheu uma keystone."
   unknown: "<red>Nó desconhecido."
+mount:
+  died: "<red>Seu cavalo caiu. Ele precisa de um tempo pra voltar."
+  locked: "<red>Seu cavalo volta em <seconds>s."
 combat:
   hud: "<red>⚔ <white><seconds>s"
 progression:
@@ -166,6 +169,40 @@ classes:
           description: "Aliados que pisam nas suas palavras sonoras são curados no lugar."
         act_four:
           description: "Trocar de Ato não tem recarga."
+  gyro:
+    name: "Gyro Zeppeli"
+    summary: "<gray>Bolas de aço com o Spin. Cavalgue pra encher a Rotação Dourada."
+    abilities:
+      steel_ball:
+        name: "Steel Ball"
+      spin_heal:
+        name: "Cura de Spin"
+      spin_shield:
+        name: "Escudo de Spin"
+      valkyrie:
+        name: "Valkyrie"
+      ball_breaker:
+        name: "Ball Breaker"
+    shout:
+      golden: "<gold><bold>Rotação Dourada!"
+      ball-breaker: "<gold><bold>BALL BREAKER!"
+      kill: "<green>Nyo-ho-ho!"
+    hud: "<gold>⟳ <white><rotation>%"
+    horse: "<green>Valkyrie"
+    need-rotation: "<red>A Rotação Dourada não está cheia."
+    need-horse: "<red>Você precisa estar na Valkyrie."
+    tree:
+      branches:
+        steel_ball: "Steel Ball"
+        medicine: "Medicina Zeppeli"
+        valkyrie: "Valkyrie"
+      nodes:
+        perfect_rotation:
+          description: "O Ball Breaker não precisa mais do cavalo."
+        zeppeli_medicine:
+          description: "A Cura de Spin cura bem mais e recarrega mais rápido."
+        steel_ball_run:
+          description: "A Valkyrie corre bem mais e enche a Rotação Dourada mais rápido."
   hamon:
     name: "Hamon"
     summary: "<gray>Respire luz do sol. O terror dos mortos-vivos e dos vampiros."
@@ -453,6 +490,49 @@ classes:
           description: "O Roubar Visão solta uma bolha a mais."
         sound_bubbles:
           description: "O Roubar Som solta uma bolha a mais."
+  spin:
+    name: "Tusk (Johnny)"
+    summary: "<gray>Unhas giratórias, quatro Atos e a Rotação Infinita a cavalo."
+    abilities:
+      nail_shot:
+        name: "Tiro de Unha"
+      golden_hole:
+        name: "Buraco Dourado"
+      wormhole:
+        name: "Buraco de Minhoca"
+      slow_dancer:
+        name: "Slow Dancer"
+      infinite_rotation:
+        name: "Rotação Infinita"
+    shout:
+      golden: "<gold><bold>Unha dourada!"
+      act4: "<gold><bold>Tusk Ato 4!"
+      kill: "<aqua>Eu vou andar de novo."
+    hud: "<light_purple>Ato <act></light_purple> <dark_gray>·</dark_gray> <white><ammo>/<max></white> <gray>unhas <dark_gray>·</dark_gray> <gold>⟳ <rotation>%"
+    horse: "<aqua>Slow Dancer"
+    no-nails: "<red>Sem unhas."
+    need-act: "<red>O Tusk ainda não chegou nesse Ato."
+    need-rotation: "<red>A Rotação Dourada não está cheia."
+    need-horse: "<red>Você precisa estar no Slow Dancer."
+    no-room: "<red>Sem espaço na frente."
+    tree:
+      branches:
+        tusk: "Tusk"
+        nails: "Unhas"
+        slow_dancer: "Slow Dancer"
+      nodes:
+        act_2:
+          description: "Libera o Buraco Dourado."
+        act_3:
+          description: "Libera o Buraco de Minhoca."
+        act_4:
+          description: "Libera a Rotação Infinita."
+        golden_nails:
+          description: "As unhas douradas batem bem mais forte e a Rotação Infinita dura mais."
+        walk_again:
+          description: "Você não rasteja mais fora do cavalo."
+        slow_dancer_bond:
+          description: "O Slow Dancer fica mais rápido e resistente, e você bate mais forte montado."
   star_platinum:
     name: "Star Platinum (Jotaro)"
     summary: "<gray>Preciso, forte e rápido. Para o tempo por pouco e se move no tempo parado dos outros."
@@ -611,6 +691,15 @@ params:
   lifetime: "duração no chão (s)"
   ally-heal: "cura em aliados"
   launch: "lançamento"
+  rotation-per-block: "rotação por bloco"
+  golden-multiplier: "multiplicador dourado"
+  spin: "giro (s)"
+  golden-stun: "atordoamento dourado (s)"
+  heal: "cura"
+  jump: "pulo"
+  health: "vida"
+  respawn: "volta (s)"
+  aging: "envelhecimento (s)"
   breath: "fôlego"
   breath-regen: "recuperação de fôlego"
   slayer: "dano contra mortos-vivos"
@@ -661,6 +750,10 @@ params:
   lifetime-ticks: "vida da bolha (ticks)"
   slide: "deslize"
   lift: "subida"
+  nails: "unhas"
+  regrow: "recrescer unha (s)"
+  mounted-bonus: "dano montado"
+  crawl: "lentidão fora do cavalo"
   resistance: "nível de resistência"
   adrenaline: "limite da adrenalina"
   adrenaline-level: "força da adrenalina"

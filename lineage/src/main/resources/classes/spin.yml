@@ -1,0 +1,54 @@
+# Tusk (Johnny Joestar). Nails fired with the Spin (nails regrow every regrow seconds). act_2/act_3/act_4 unlock Golden Hole, Wormhole and the Infinite Rotation. Off the horse he crawls.
+abilities:
+  passive: { nails: 10, regrow: 2.0, mounted-bonus: 0.15, crawl: 0.15, rotation-per-block: 0.6 }
+  nail_shot: { cooldown: 0.8, speed: 2.0, damage: 3.5, golden-multiplier: 2.5 }
+  golden_hole: { cooldown: 12.0, range: 20, duration: 4, damage: 1.5 }
+  wormhole: { cooldown: 10.0, range: 10 }
+  slow_dancer: { cooldown: 5.0, speed: 0.32, jump: 0.8, health: 30, respawn: 60 }
+  infinite_rotation: { cooldown: 100.0, range: 30, duration: 6, damage: 2.5 }
+
+stats: [{ stat: max-health, add: 1 }]
+
+tree:
+  branches: [tusk, nails, slow_dancer]
+  branch-icons: { tusk: PRISMARINE_SHARD, nails: IRON_NUGGET, slow_dancer: SADDLE }
+  nodes:
+    nail_damage: { branch: tusk, tier: 1, column: 2, max: 3, icon: PRISMARINE_SHARD, name: { en-US: "Sharper Nails", pt-BR: "Unhas Mais Afiadas", es-ES: "Uñas Más Afiladas" }, modifiers: [{ ability: nail_shot, param: damage, add: 0.4 }] }
+    nail_speed: { branch: tusk, tier: 1, column: 4, max: 2, icon: ARROW, name: { en-US: "Faster Spin", pt-BR: "Giro Mais Rápido", es-ES: "Giro Más Rápido" }, modifiers: [{ ability: nail_shot, param: speed, percent: 15 }] }
+    golden_multiplier: { branch: tusk, tier: 1, column: 6, max: 2, icon: GOLD_NUGGET, name: { en-US: "Golden Nails", pt-BR: "Unhas Douradas", es-ES: "Uñas Doradas" }, modifiers: [{ ability: nail_shot, param: golden-multiplier, add: 0.5 }] }
+    act_2: { branch: tusk, tier: 2, column: 1, cost: 2, icon: ECHO_SHARD, name: { en-US: "Act 2", pt-BR: "Ato 2", es-ES: "Acto 2" } }
+    hole_damage: { branch: tusk, tier: 2, column: 3, max: 2, icon: BLACK_DYE, name: { en-US: "Deeper Hole", pt-BR: "Buraco Mais Fundo", es-ES: "Agujero Más Profundo" }, modifiers: [{ ability: golden_hole, param: damage, add: 0.4 }] }
+    hole_duration: { branch: tusk, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Chasing Hole", pt-BR: "Buraco Perseguidor", es-ES: "Agujero Perseguidor" }, modifiers: [{ ability: golden_hole, param: duration, add: 1 }] }
+    hole_cooldown: { branch: tusk, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Another Hole", pt-BR: "Outro Buraco", es-ES: "Otro Agujero" }, modifiers: [{ ability: golden_hole, param: cooldown, add: -1.5 }] }
+    act_3: { branch: tusk, tier: 3, column: 2, cost: 2, requires: [act_2], icon: ENDER_PEARL, name: { en-US: "Act 3", pt-BR: "Ato 3", es-ES: "Acto 3" } }
+    wormhole_range: { branch: tusk, tier: 3, column: 4, max: 2, icon: CHORUS_FRUIT, name: { en-US: "Long Wormhole", pt-BR: "Buraco de Minhoca Longo", es-ES: "Agujero de Gusano Largo" }, modifiers: [{ ability: wormhole, param: range, add: 3 }] }
+    wormhole_cooldown: { branch: tusk, tier: 3, column: 6, max: 2, icon: CLOCK, name: { en-US: "Through Again", pt-BR: "Atravessar de Novo", es-ES: "Atravesar Otra Vez" }, modifiers: [{ ability: wormhole, param: cooldown, add: -2 }] }
+    act_4: { branch: tusk, tier: 4, column: 3, cost: 3, requires: [act_3], icon: NETHER_STAR, name: { en-US: "Act 4", pt-BR: "Ato 4", es-ES: "Acto 4" } }
+    infinite_damage: { branch: tusk, tier: 4, column: 5, max: 2, icon: GOLD_BLOCK, name: { en-US: "Infinite Spin", pt-BR: "Giro Infinito", es-ES: "Giro Infinito" }, modifiers: [{ ability: infinite_rotation, param: damage, add: 0.6 }] }
+    golden_nails: { branch: tusk, tier: 5, column: 4, group: keystone, cost: 3, icon: GOLDEN_APPLE, name: { en-US: "Golden Spin", pt-BR: "Spin Dourado", es-ES: "Spin Dorado" }, modifiers: [{ ability: nail_shot, param: golden-multiplier, add: 1.5 }, { ability: infinite_rotation, param: duration, add: 2 }] }
+    nail_count: { branch: nails, tier: 1, column: 2, max: 3, icon: IRON_NUGGET, name: { en-US: "Ten Nails", pt-BR: "Dez Unhas", es-ES: "Diez Uñas" }, modifiers: [{ ability: passive, param: nails, add: 1 }] }
+    regrow: { branch: nails, tier: 1, column: 4, max: 2, icon: BONE_MEAL, name: { en-US: "Fast Regrowth", pt-BR: "Crescem Rápido", es-ES: "Crecen Rápido" }, modifiers: [{ ability: passive, param: regrow, add: -0.3 }] }
+    nail_cooldown: { branch: nails, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Rapid Fire", pt-BR: "Tiro Rápido", es-ES: "Fuego Rápido" }, modifiers: [{ ability: nail_shot, param: cooldown, add: -0.1 }] }
+    nail_damage_2: { branch: nails, tier: 2, column: 1, max: 2, requires: [nail_damage], icon: DIAMOND, name: { en-US: "Nail Bullet", pt-BR: "Unha Bala", es-ES: "Uña Bala" }, modifiers: [{ ability: nail_shot, param: damage, add: 0.4 }] }
+    regrow_2: { branch: nails, tier: 2, column: 3, max: 2, requires: [regrow], icon: GLOW_BERRIES, name: { en-US: "Endless Nails", pt-BR: "Unhas sem Fim", es-ES: "Uñas sin Fin" }, modifiers: [{ ability: passive, param: regrow, add: -0.3 }] }
+    hole_range: { branch: nails, tier: 2, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Far Hole", pt-BR: "Buraco Distante", es-ES: "Agujero Lejano" }, modifiers: [{ ability: golden_hole, param: range, add: 5 }] }
+    attack_speed: { branch: nails, tier: 2, column: 7, max: 2, icon: GOLDEN_AXE, name: { en-US: "Trigger Finger", pt-BR: "Dedo no Gatilho", es-ES: "Dedo en el Gatillo" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    infinite_duration: { branch: nails, tier: 3, column: 2, max: 2, icon: CLOCK, name: { en-US: "It Never Ends", pt-BR: "Nunca Acaba", es-ES: "Nunca Termina" }, modifiers: [{ ability: infinite_rotation, param: duration, add: 1 }] }
+    infinite_cooldown: { branch: nails, tier: 3, column: 4, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Again, Infinitely", pt-BR: "De Novo, Infinitamente", es-ES: "Otra Vez, Infinitamente" }, modifiers: [{ ability: infinite_rotation, param: cooldown, add: -10 }] }
+    infinite_range: { branch: nails, tier: 3, column: 6, max: 2, icon: ENDER_EYE, name: { en-US: "Long Shot", pt-BR: "Tiro Longo", es-ES: "Tiro Largo" }, modifiers: [{ ability: infinite_rotation, param: range, add: 6 }] }
+    cooldowns: { branch: nails, tier: 4, column: 3, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Focus", pt-BR: "Foco", es-ES: "Enfoque" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    tenacity: { branch: nails, tier: 4, column: 5, max: 2, icon: OBSIDIAN, name: { en-US: "Resolve", pt-BR: "Determinação", es-ES: "Determinación" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    walk_again: { branch: nails, tier: 5, column: 4, group: keystone, cost: 3, icon: LEATHER_BOOTS, name: { en-US: "I Can Walk Again", pt-BR: "Eu Posso Andar de Novo", es-ES: "Puedo Volver a Caminar" } }
+    horse_speed: { branch: slow_dancer, tier: 1, column: 2, max: 3, icon: SADDLE, name: { en-US: "Fast Horse", pt-BR: "Cavalo Rápido", es-ES: "Caballo Rápido" }, modifiers: [{ ability: slow_dancer, param: speed, add: 0.02 }] }
+    horse_jump: { branch: slow_dancer, tier: 1, column: 4, max: 2, icon: RABBIT_FOOT, name: { en-US: "High Jump", pt-BR: "Salto Alto", es-ES: "Salto Alto" }, modifiers: [{ ability: slow_dancer, param: jump, add: 0.1 }] }
+    horse_health: { branch: slow_dancer, tier: 1, column: 6, max: 2, icon: HAY_BLOCK, name: { en-US: "Sturdy Horse", pt-BR: "Cavalo Forte", es-ES: "Caballo Fuerte" }, modifiers: [{ ability: slow_dancer, param: health, add: 6 }] }
+    horse_respawn: { branch: slow_dancer, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Loyal Horse", pt-BR: "Cavalo Leal", es-ES: "Caballo Leal" }, modifiers: [{ ability: slow_dancer, param: respawn, add: -15 }] }
+    mounted_bonus: { branch: slow_dancer, tier: 2, column: 3, max: 2, icon: IRON_SWORD, name: { en-US: "Rider's Aim", pt-BR: "Mira do Cavaleiro", es-ES: "Puntería del Jinete" }, modifiers: [{ ability: passive, param: mounted-bonus, add: 0.05 }] }
+    rotation_rate: { branch: slow_dancer, tier: 2, column: 5, max: 2, icon: GOLD_NUGGET, name: { en-US: "Rider's Rhythm", pt-BR: "Ritmo do Cavaleiro", es-ES: "Ritmo del Jinete" }, modifiers: [{ ability: passive, param: rotation-per-block, add: 0.15 }] }
+    crawl: { branch: slow_dancer, tier: 2, column: 7, max: 2, icon: LEATHER_LEGGINGS, name: { en-US: "Strong Arms", pt-BR: "Braços Fortes", es-ES: "Brazos Fuertes" }, modifiers: [{ ability: passive, param: crawl, add: -0.05 }] }
+    horse_speed_2: { branch: slow_dancer, tier: 3, column: 2, max: 2, requires: [horse_speed], icon: IRON_HORSE_ARMOR, name: { en-US: "Race Horse", pt-BR: "Cavalo de Corrida", es-ES: "Caballo de Carreras" }, modifiers: [{ ability: slow_dancer, param: speed, add: 0.02 }] }
+    rotation_rate_2: { branch: slow_dancer, tier: 3, column: 4, max: 2, requires: [rotation_rate], icon: GOLD_INGOT, name: { en-US: "Natural Rotation", pt-BR: "Rotação Natural", es-ES: "Rotación Natural" }, modifiers: [{ ability: passive, param: rotation-per-block, add: 0.15 }] }
+    health: { branch: slow_dancer, tier: 3, column: 6, max: 2, icon: APPLE, name: { en-US: "Joestar Blood", pt-BR: "Sangue Joestar", es-ES: "Sangre Joestar" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: slow_dancer, tier: 4, column: 3, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Riding Gear", pt-BR: "Equipamento de Montaria", es-ES: "Equipo de Montar" }, modifiers: [{ stat: armor, add: 1 }] }
+    knockback: { branch: slow_dancer, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Steady Seat", pt-BR: "Sela Firme", es-ES: "Silla Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    slow_dancer_bond: { branch: slow_dancer, tier: 5, column: 4, group: keystone, cost: 3, icon: DIAMOND_HORSE_ARMOR, name: { en-US: "Slow Dancer", pt-BR: "Slow Dancer", es-ES: "Slow Dancer" }, modifiers: [{ ability: slow_dancer, param: speed, add: 0.05 }, { ability: slow_dancer, param: health, add: 15 }, { ability: passive, param: mounted-bonus, add: 0.1 }] }

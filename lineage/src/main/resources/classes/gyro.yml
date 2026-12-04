@@ -1,0 +1,54 @@
+# Gyro Zeppeli. Steel balls with the Spin, Zeppeli medicine and Valkyrie. Riding fills the Golden Rotation (rotation-per-block); a full meter makes the next ball golden.
+abilities:
+  passive: { rotation-per-block: 0.6 }
+  steel_ball: { cooldown: 3.0, speed: 1.4, damage: 4.5, golden-multiplier: 2.0, spin: 1.5, slow: 0.3, golden-stun: 1.0 }
+  spin_heal: { cooldown: 14.0, range: 6, heal: 6.0 }
+  spin_shield: { cooldown: 12.0, radius: 3.5, duration: 3 }
+  valkyrie: { cooldown: 5.0, speed: 0.3, jump: 0.8, health: 30, respawn: 60 }
+  ball_breaker: { cooldown: 90.0, range: 20, damage: 16.0, aging: 8 }
+
+stats: [{ stat: max-health, add: 1 }]
+
+tree:
+  branches: [steel_ball, medicine, valkyrie]
+  branch-icons: { steel_ball: SLIME_BALL, medicine: GLISTERING_MELON_SLICE, valkyrie: SADDLE }
+  nodes:
+    ball_damage: { branch: steel_ball, tier: 1, column: 2, max: 3, icon: SLIME_BALL, name: { en-US: "Heavier Ball", pt-BR: "Bola Mais Pesada", es-ES: "Bola Más Pesada" }, modifiers: [{ ability: steel_ball, param: damage, add: 0.6 }] }
+    ball_speed: { branch: steel_ball, tier: 1, column: 4, max: 2, icon: ARROW, name: { en-US: "Faster Throw", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: steel_ball, param: speed, percent: 15 }] }
+    ball_spin: { branch: steel_ball, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Longer Spin", pt-BR: "Giro Mais Longo", es-ES: "Giro Más Largo" }, modifiers: [{ ability: steel_ball, param: spin, add: 0.5 }] }
+    ball_cooldown: { branch: steel_ball, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Second Ball", pt-BR: "Segunda Bola", es-ES: "Segunda Bola" }, modifiers: [{ ability: steel_ball, param: cooldown, add: -0.4 }] }
+    ball_slow: { branch: steel_ball, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Dizzy", pt-BR: "Tonto", es-ES: "Mareado" }, modifiers: [{ ability: steel_ball, param: slow, add: 0.1 }] }
+    golden_multiplier: { branch: steel_ball, tier: 2, column: 5, max: 2, icon: GOLD_INGOT, name: { en-US: "Golden Ratio", pt-BR: "Proporção Áurea", es-ES: "Proporción Áurea" }, modifiers: [{ ability: steel_ball, param: golden-multiplier, add: 0.4 }] }
+    golden_stun: { branch: steel_ball, tier: 2, column: 7, max: 2, icon: GOLD_BLOCK, name: { en-US: "Golden Stun", pt-BR: "Atordoamento Dourado", es-ES: "Aturdimiento Dorado" }, modifiers: [{ ability: steel_ball, param: golden-stun, add: 0.3 }] }
+    ball_damage_2: { branch: steel_ball, tier: 3, column: 2, max: 2, requires: [ball_damage], icon: EMERALD, name: { en-US: "Steel Ball Run", pt-BR: "Steel Ball Run", es-ES: "Steel Ball Run" }, modifiers: [{ ability: steel_ball, param: damage, add: 0.6 }] }
+    breaker_damage: { branch: steel_ball, tier: 3, column: 4, max: 2, icon: NETHER_STAR, name: { en-US: "Breaker", pt-BR: "Quebrador", es-ES: "Rompedor" }, modifiers: [{ ability: ball_breaker, param: damage, add: 2 }] }
+    breaker_aging: { branch: steel_ball, tier: 3, column: 6, max: 2, icon: BONE, name: { en-US: "Aging Wave", pt-BR: "Onda de Envelhecimento", es-ES: "Onda de Envejecimiento" }, modifiers: [{ ability: ball_breaker, param: aging, add: 2 }] }
+    breaker_cooldown: { branch: steel_ball, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Again, Ball Breaker", pt-BR: "De Novo, Ball Breaker", es-ES: "Otra Vez, Ball Breaker" }, modifiers: [{ ability: ball_breaker, param: cooldown, add: -10 }] }
+    attack_damage: { branch: steel_ball, tier: 4, column: 5, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Executioner Family", pt-BR: "Família de Carrascos", es-ES: "Familia de Verdugos" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    perfect_rotation: { branch: steel_ball, tier: 5, column: 4, group: keystone, cost: 3, icon: GOLDEN_APPLE, name: { en-US: "Perfect Rotation", pt-BR: "Rotação Perfeita", es-ES: "Rotación Perfecta" } }
+    heal_amount: { branch: medicine, tier: 1, column: 2, max: 3, icon: GLISTERING_MELON_SLICE, name: { en-US: "Steady Hands", pt-BR: "Mãos Firmes", es-ES: "Manos Firmes" }, modifiers: [{ ability: spin_heal, param: heal, add: 1.5 }] }
+    heal_cooldown: { branch: medicine, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "House Call", pt-BR: "Visita Médica", es-ES: "Visita Médica" }, modifiers: [{ ability: spin_heal, param: cooldown, add: -2 }] }
+    heal_range: { branch: medicine, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Long Reach", pt-BR: "Alcance Longo", es-ES: "Alcance Largo" }, modifiers: [{ ability: spin_heal, param: range, add: 2 }] }
+    shield_duration: { branch: medicine, tier: 2, column: 1, max: 2, icon: SHIELD, name: { en-US: "Spinning Guard", pt-BR: "Guarda Giratória", es-ES: "Guardia Giratoria" }, modifiers: [{ ability: spin_shield, param: duration, add: 1 }] }
+    shield_radius: { branch: medicine, tier: 2, column: 3, max: 2, icon: IRON_BARS, name: { en-US: "Wide Guard", pt-BR: "Guarda Larga", es-ES: "Guardia Ancha" }, modifiers: [{ ability: spin_shield, param: radius, add: 0.7 }] }
+    shield_cooldown: { branch: medicine, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Ready Ball", pt-BR: "Bola Pronta", es-ES: "Bola Lista" }, modifiers: [{ ability: spin_shield, param: cooldown, add: -2 }] }
+    health: { branch: medicine, tier: 2, column: 7, max: 2, icon: APPLE, name: { en-US: "Doctor's Son", pt-BR: "Filho de Médico", es-ES: "Hijo de Médico" }, modifiers: [{ stat: max-health, add: 1 }] }
+    heal_amount_2: { branch: medicine, tier: 3, column: 2, max: 2, requires: [heal_amount], icon: GOLDEN_CARROT, name: { en-US: "Spin Surgery", pt-BR: "Cirurgia de Spin", es-ES: "Cirugía de Spin" }, modifiers: [{ ability: spin_heal, param: heal, add: 1.5 }] }
+    tenacity: { branch: medicine, tier: 3, column: 4, max: 2, icon: OBSIDIAN, name: { en-US: "Pizza Mozzarella", pt-BR: "Pizza Mozzarella", es-ES: "Pizza Mozzarella" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    armor: { branch: medicine, tier: 3, column: 6, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Riding Gear", pt-BR: "Equipamento de Montaria", es-ES: "Equipo de Montar" }, modifiers: [{ stat: armor, add: 1 }] }
+    cooldowns: { branch: medicine, tier: 4, column: 3, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Practice", pt-BR: "Prática", es-ES: "Práctica" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    health_2: { branch: medicine, tier: 4, column: 5, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Hardy", pt-BR: "Resistente", es-ES: "Resistente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    zeppeli_medicine: { branch: medicine, tier: 5, column: 4, group: keystone, cost: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Zeppeli Medicine", pt-BR: "Medicina Zeppeli", es-ES: "Medicina Zeppeli" }, modifiers: [{ ability: spin_heal, param: heal, add: 4 }, { ability: spin_heal, param: cooldown, add: -3 }] }
+    horse_speed: { branch: valkyrie, tier: 1, column: 2, max: 3, icon: SADDLE, name: { en-US: "Fast Horse", pt-BR: "Cavalo Rápido", es-ES: "Caballo Rápido" }, modifiers: [{ ability: valkyrie, param: speed, add: 0.02 }] }
+    horse_jump: { branch: valkyrie, tier: 1, column: 4, max: 2, icon: RABBIT_FOOT, name: { en-US: "High Jump", pt-BR: "Salto Alto", es-ES: "Salto Alto" }, modifiers: [{ ability: valkyrie, param: jump, add: 0.1 }] }
+    horse_health: { branch: valkyrie, tier: 1, column: 6, max: 2, icon: HAY_BLOCK, name: { en-US: "Sturdy Horse", pt-BR: "Cavalo Forte", es-ES: "Caballo Fuerte" }, modifiers: [{ ability: valkyrie, param: health, add: 6 }] }
+    horse_respawn: { branch: valkyrie, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Loyal Horse", pt-BR: "Cavalo Leal", es-ES: "Caballo Leal" }, modifiers: [{ ability: valkyrie, param: respawn, add: -15 }] }
+    rotation_rate: { branch: valkyrie, tier: 2, column: 3, max: 2, icon: GOLD_NUGGET, name: { en-US: "Rider's Rhythm", pt-BR: "Ritmo do Cavaleiro", es-ES: "Ritmo del Jinete" }, modifiers: [{ ability: passive, param: rotation-per-block, add: 0.15 }] }
+    speed: { branch: valkyrie, tier: 2, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Sure Footed", pt-BR: "Passo Firme", es-ES: "Paso Firme" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    knockback: { branch: valkyrie, tier: 2, column: 7, max: 2, icon: ANVIL, name: { en-US: "Steady Seat", pt-BR: "Sela Firme", es-ES: "Silla Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    horse_speed_2: { branch: valkyrie, tier: 3, column: 2, max: 2, requires: [horse_speed], icon: IRON_HORSE_ARMOR, name: { en-US: "Race Horse", pt-BR: "Cavalo de Corrida", es-ES: "Caballo de Carreras" }, modifiers: [{ ability: valkyrie, param: speed, add: 0.02 }] }
+    rotation_rate_2: { branch: valkyrie, tier: 3, column: 4, max: 2, requires: [rotation_rate], icon: GOLD_INGOT, name: { en-US: "Natural Rotation", pt-BR: "Rotação Natural", es-ES: "Rotación Natural" }, modifiers: [{ ability: passive, param: rotation-per-block, add: 0.15 }] }
+    horse_health_2: { branch: valkyrie, tier: 3, column: 6, max: 2, requires: [horse_health], icon: GOLDEN_CARROT, name: { en-US: "Well Fed", pt-BR: "Bem Alimentado", es-ES: "Bien Alimentado" }, modifiers: [{ ability: valkyrie, param: health, add: 6 }] }
+    attack_speed: { branch: valkyrie, tier: 4, column: 3, max: 2, icon: GOLDEN_AXE, name: { en-US: "Quick Draw", pt-BR: "Saque Rápido", es-ES: "Desenfunde Rápido" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    tenacity_2: { branch: valkyrie, tier: 4, column: 5, max: 2, icon: CRYING_OBSIDIAN, name: { en-US: "Gyro's Pride", pt-BR: "Orgulho do Gyro", es-ES: "Orgullo de Gyro" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    steel_ball_run: { branch: valkyrie, tier: 5, column: 4, group: keystone, cost: 3, icon: DIAMOND_HORSE_ARMOR, name: { en-US: "Steel Ball Run", pt-BR: "Steel Ball Run", es-ES: "Steel Ball Run" }, modifiers: [{ ability: valkyrie, param: speed, add: 0.05 }, { ability: passive, param: rotation-per-block, add: 0.4 }] }

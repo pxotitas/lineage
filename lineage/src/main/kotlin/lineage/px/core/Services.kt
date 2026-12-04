@@ -5,6 +5,8 @@ import lineage.px.core.combat.AbilityDamage
 import lineage.px.core.combat.Bleed
 import lineage.px.core.locale.Messages
 import lineage.px.core.model.StandFollower
+import lineage.px.core.mount.GoldenRotation
+import lineage.px.core.mount.MountService
 import lineage.px.core.projectile.Shots
 import lineage.px.core.status.StatusManager
 import lineage.px.core.timestop.TimeStopEngine
@@ -22,4 +24,6 @@ class Services(
     val bleed: Bleed,
     val messages: Messages,
     val cooldowns: Cooldowns,
+    val mounts: MountService,
+    val rotation: GoldenRotation,
 )

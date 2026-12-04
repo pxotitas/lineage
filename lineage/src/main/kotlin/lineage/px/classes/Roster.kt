@@ -1,6 +1,7 @@
 package lineage.px.classes
 
 import lineage.px.classes.echoes.EchoesClass
+import lineage.px.classes.gyro.GyroClass
 import lineage.px.classes.hamon.HamonClass
 import lineage.px.classes.killer_queen.KillerQueenClass
 import lineage.px.classes.king_crimson.KingCrimsonClass
@@ -11,6 +12,7 @@ import lineage.px.classes.ringo.RingoClass
 import lineage.px.classes.soft_and_wet.SoftAndWetClass
 import lineage.px.classes.stone_free.StoneFreeClass
 import lineage.px.classes.the_hand.TheHandClass
+import lineage.px.classes.spin.SpinClass
 import lineage.px.classes.star_platinum.StarPlatinumClass
 import lineage.px.classes.training.TrainingClass
 import lineage.px.classes.world.WorldClass
@@ -24,6 +26,8 @@ object Roster {
         StarPlatinumClass(),
         KingCrimsonClass(),
         KillerQueenClass(),
+        GyroClass(),
+        SpinClass(),
         HamonClass(),
         MagiciansRedClass(),
         EchoesClass(),

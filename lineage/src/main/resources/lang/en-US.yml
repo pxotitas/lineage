@@ -37,6 +37,9 @@ tree:
   tier-locked: "<red>Spend 3 points per tier below first."
   group-taken: "<red>You already chose a keystone."
   unknown: "<red>Unknown node."
+mount:
+  died: "<red>Your horse fell. It needs time to come back."
+  locked: "<red>Your horse comes back in <seconds>s."
 combat:
   hud: "<red>⚔ <white><seconds>s"
 progression:
@@ -166,6 +169,40 @@ classes:
           description: "Allies who step on your sound words are healed instead."
         act_four:
           description: "Switching Acts has no cooldown."
+  gyro:
+    name: "Gyro Zeppeli"
+    summary: "<gray>Steel balls with the Spin. Ride to fill the Golden Rotation."
+    abilities:
+      steel_ball:
+        name: "Steel Ball"
+      spin_heal:
+        name: "Spin Heal"
+      spin_shield:
+        name: "Spin Shield"
+      valkyrie:
+        name: "Valkyrie"
+      ball_breaker:
+        name: "Ball Breaker"
+    shout:
+      golden: "<gold><bold>Golden Rotation!"
+      ball-breaker: "<gold><bold>BALL BREAKER!"
+      kill: "<green>Nyo-ho-ho!"
+    hud: "<gold>⟳ <white><rotation>%"
+    horse: "<green>Valkyrie"
+    need-rotation: "<red>The Golden Rotation isn't full."
+    need-horse: "<red>You need to be on Valkyrie."
+    tree:
+      branches:
+        steel_ball: "Steel Ball"
+        medicine: "Zeppeli Medicine"
+        valkyrie: "Valkyrie"
+      nodes:
+        perfect_rotation:
+          description: "Ball Breaker no longer needs the horse."
+        zeppeli_medicine:
+          description: "Spin Heal heals much more and recharges faster."
+        steel_ball_run:
+          description: "Valkyrie runs much faster and fills the Golden Rotation quicker."
   hamon:
     name: "Hamon"
     summary: "<gray>Breathe sunlight. Bane of the undead and of vampires."
@@ -453,6 +490,49 @@ classes:
           description: "Steal Sight fires one more bubble."
         sound_bubbles:
           description: "Steal Sound fires one more bubble."
+  spin:
+    name: "Tusk (Johnny)"
+    summary: "<gray>Spinning nails, four Acts and the Infinite Rotation from horseback."
+    abilities:
+      nail_shot:
+        name: "Nail Shot"
+      golden_hole:
+        name: "Golden Hole"
+      wormhole:
+        name: "Wormhole"
+      slow_dancer:
+        name: "Slow Dancer"
+      infinite_rotation:
+        name: "Infinite Rotation"
+    shout:
+      golden: "<gold><bold>Golden nail!"
+      act4: "<gold><bold>Tusk Act 4!"
+      kill: "<aqua>I'm going to walk again."
+    hud: "<light_purple>Act <act></light_purple> <dark_gray>·</dark_gray> <white><ammo>/<max></white> <gray>nails <dark_gray>·</dark_gray> <gold>⟳ <rotation>%"
+    horse: "<aqua>Slow Dancer"
+    no-nails: "<red>Out of nails."
+    need-act: "<red>Tusk hasn't reached that Act yet."
+    need-rotation: "<red>The Golden Rotation isn't full."
+    need-horse: "<red>You need to be on Slow Dancer."
+    no-room: "<red>No room ahead."
+    tree:
+      branches:
+        tusk: "Tusk"
+        nails: "Nails"
+        slow_dancer: "Slow Dancer"
+      nodes:
+        act_2:
+          description: "Unlocks Golden Hole."
+        act_3:
+          description: "Unlocks Wormhole."
+        act_4:
+          description: "Unlocks the Infinite Rotation."
+        golden_nails:
+          description: "Golden nails hit far harder and the Infinite Rotation lasts longer."
+        walk_again:
+          description: "You no longer crawl off the horse."
+        slow_dancer_bond:
+          description: "Slow Dancer is faster and tougher, and you hit harder while riding."
   star_platinum:
     name: "Star Platinum (Jotaro)"
     summary: "<gray>Precise, strong and fast. A short time stop, and it moves in anyone else's."
@@ -611,6 +691,15 @@ params:
   lifetime: "lifetime (s)"
   ally-heal: "ally heal"
   launch: "launch"
+  rotation-per-block: "rotation per block"
+  golden-multiplier: "golden multiplier"
+  spin: "spin (s)"
+  golden-stun: "golden stun (s)"
+  heal: "heal"
+  jump: "jump"
+  health: "health"
+  respawn: "respawn (s)"
+  aging: "aging (s)"
   breath: "breath"
   breath-regen: "breath regen"
   slayer: "undead damage"
@@ -661,6 +750,10 @@ params:
   lifetime-ticks: "bubble lifetime (ticks)"
   slide: "slide"
   lift: "lift"
+  nails: "nails"
+  regrow: "nail regrow (s)"
+  mounted-bonus: "damage while riding"
+  crawl: "slow off the horse"
   resistance: "resistance level"
   adrenaline: "adrenaline threshold"
   adrenaline-level: "adrenaline strength"
