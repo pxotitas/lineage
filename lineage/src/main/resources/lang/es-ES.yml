@@ -375,6 +375,38 @@ classes:
           description: "Robar Vista lanza una burbuja más."
         sound_bubbles:
           description: "Robar Sonido lanza una burbuja más."
+  star_platinum:
+    name: "Star Platinum (Jotaro)"
+    summary: "<gray>Preciso, fuerte y rápido. Detiene el tiempo poco y se mueve en el tiempo detenido de otros."
+    abilities:
+      ora_rush:
+        name: "ORA ORA"
+      star_finger:
+        name: "Star Finger"
+      bearing_shot:
+        name: "Disparo de Rodamiento"
+      precise_catch:
+        name: "Atrapada Precisa"
+      star_platinum_the_world:
+        name: "Star Platinum: The World"
+    shout:
+      ora: "<dark_purple><bold>¡ORA ORA ORA ORA!"
+      the-world: "<dark_purple><bold>¡Star Platinum: The World!"
+      kill: "<dark_purple>Yare yare daze."
+    tree:
+      branches:
+        ora: "ORA"
+        precision: "Precisión"
+        jotaro: "Jotaro"
+      nodes:
+        ora_ora_ora:
+          description: "La ráfaga ORA dura un segundo más y golpea más fuerte, pero tarda más en recargarse."
+        yare_yare_daze:
+          description: "Tu tiempo detenido dura un segundo más y te mueves más tiempo en el de otros."
+        good_grief:
+          description: "Un cuerpo mucho más resistente: más vida y armadura."
+        catch_resistance:
+          description: "La Atrapada Precisa da Resistencia II."
   stone_free:
     name: "Stone Free (Jolyne)"
     summary: "<gray>Deshazte en hilo: trampas, tirones, redes y la cinta de Möbius."
@@ -439,6 +471,45 @@ classes:
           description: "Cada recarga sale al azar a la mitad o completa."
         resolve:
           description: "De vez en cuando, un golpe letal te deja con medio corazón en vez de matarte."
+  world:
+    name: "The World (DIO)"
+    summary: "<gray>Un vampiro que detiene el tiempo. Fuerte de noche, depredador de jugadores."
+    abilities:
+      muda_rush:
+        name: "MUDA MUDA"
+      knives:
+        name: "Cuchillos"
+      road_roller:
+        name: "Apisonadora"
+      vampire_drain:
+        name: "Drenaje Vampírico"
+      za_warudo:
+        name: "ZA WARUDO"
+    shout:
+      muda: "<gold><bold>¡MUDA MUDA MUDA MUDA!"
+      za-warudo: "<gold><bold>¡ZA WARUDO! <yellow>¡Toki wo tomare!"
+      road-roller: "<gold><bold>¡ROAD ROLLER DA!"
+      kill: "<gold>¿Creíste que ganarías? ¡Pero era yo, DIO!"
+    road-roller-needs-stop: "<red>La Apisonadora solo cae en el tiempo detenido."
+    road-roller-used: "<red>Solo una Apisonadora por detención."
+    tree:
+      branches:
+        the_world: "The World"
+        knives: "Cuchillos"
+        vampire: "Vampiro"
+      nodes:
+        nine_seconds:
+          description: "ZA WARUDO dura mucho más y cubre más terreno."
+        road_roller_da:
+          description: "La Apisonadora también puede caer fuera del tiempo detenido."
+        sun_mask:
+          description: "La luz del sol ya no te debilita."
+        night_regen:
+          description: "La regeneración nocturna es un nivel más fuerte."
+        knife_count:
+          description: "Cuchillos lanza un cuchillo más."
+        knife_count_2:
+          description: "Cuchillos lanza dos cuchillos más."
 params:
   cooldown: "recarga (s)"
   damage: "daño"
@@ -502,6 +573,7 @@ params:
   lifetime-ticks: "vida de la burbuja (ticks)"
   slide: "deslizamiento"
   lift: "elevación"
+  resistance: "nivel de resistencia"
   adrenaline: "umbral de adrenalina"
   adrenaline-level: "fuerza de la adrenalina"
   length: "longitud"
@@ -511,3 +583,6 @@ params:
   armor-pierce: "armadura ignorada"
   unstable: "lentitud de inestabilidad (s)"
   resolve-cooldown: "recarga de la determinación (s)"
+  night-regen-level: "nivel de regeneración nocturna"
+  time-resist: "moverse en el tiempo detenido (s)"
+  lifesteal: "robo de vida"

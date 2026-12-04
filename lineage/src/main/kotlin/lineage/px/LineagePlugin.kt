@@ -48,6 +48,8 @@ import lineage.px.core.tree.TreeDef
 import lineage.px.core.tree.TreeListener
 import lineage.px.core.tree.TreeRules
 import lineage.px.core.tree.TreeService
+import lineage.px.core.timestop.TimeStopEngine
+import lineage.px.core.timestop.TimeStopListener
 import lineage.px.core.vfx.DisplayFx
 import lineage.px.core.vfx.Rigs
 import lineage.px.core.vfx.Telegraph
@@ -81,7 +83,9 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         val kit = VfxKit(vfx, Telegraph(vfx), DisplayFx(this), Rigs(this))
         val stands = StandFollower(this)
         val cooldowns = Cooldowns()
-        services = Services(this, damage, status, kit, stands, Shots(this), Bleed(this, damage), messages, cooldowns)
+        val timeStop = TimeStopEngine(this, status)
+        val shots = Shots(this).also { it.frozenAt = timeStop::frozenAt }
+        services = Services(this, damage, status, timeStop, kit, stands, shots, Bleed(this, damage), messages, cooldowns)
 
         val tree = TreeService(data, StatApplier(this)) { treeRules }
         status.tenacity = { tree.stat(it, StatKind.TENACITY) }
@@ -100,6 +104,8 @@ class LineagePlugin : JavaPlugin(), LineageApi {
             Duels.multiplier(source, target) * (classService.current(source)?.damageMultiplier(source, target) ?: 1.0)
         }
 
+        timeStop.resistance = { player -> classService.current(player)?.let { (it.passive(player, "time-resist", 0.0) * 20).toInt() } ?: 0 }
+
         progression = Progression(data, classService, { settings }, messages)
         val combat = CombatMode(data, messages)
         val caster = AbilityCaster(data, registry, params, services, tree, cooldowns, messages, listOf(status))
@@ -114,7 +120,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         }
 
         val listeners = mutableListOf<Listener>(
-            data, stands, MenuListener(), TreeListener(this, tree), StatusListener(status),
+            data, stands, MenuListener(), TimeStopListener(timeStop), TreeListener(this, tree), StatusListener(status),
             InputListener(BindDispatcher(data, caster, combat)), ClassHookListener(this, classService),
             CombatLogListener(combatTag), FarmGuard(), XpListener(progression) { xpRules },
             HuntListener(classService, tree, progression, DamageLedger(), HuntLedger()) { settings.huntXp },
@@ -132,6 +138,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
             server.onlinePlayers.forEach { player -> classService.current(player)?.onQuit(player) }
             services.stands.dismissAll()
             services.shots.clear()
+            services.timeStop.clear()
             services.vfx.rigs.clear()
         }
     }
