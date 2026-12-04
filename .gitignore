@@ -7,3 +7,4 @@ bin/
 run/
 
 agents/
+__pycache__/
