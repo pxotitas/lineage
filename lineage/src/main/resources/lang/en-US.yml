@@ -203,6 +203,84 @@ classes:
           description: "Every few seconds, the next hit you take is halved."
         run_speed:
           description: "NIGERUNDAYO gives one more level of Speed."
+  killer_queen:
+    name: "Killer Queen (Kira)"
+    summary: "<gray>Turn anything into a bomb. A predator who just wants a quiet life."
+    abilities:
+      first_bomb:
+        name: "First Bomb"
+      detonate:
+        name: "Detonate"
+      sheer_heart_attack:
+        name: "Sheer Heart Attack"
+      coin_bomb:
+        name: "Coin Bomb"
+      bites_the_dust:
+        name: "Bites the Dust"
+    shout:
+      touched: "<light_purple>Killer Queen has already touched it."
+      click: "<light_purple><bold>*click*"
+      sheer: "<light_purple>Look over here!"
+      bites: "<light_purple><bold>Bites the Dust."
+      loop: "<light_purple>Time loops back."
+      kill: "<light_purple>I just want to live a quiet life."
+    hud-bomb: "<light_purple>💣"
+    hud-dust: "<light_purple>Bites the Dust"
+    no-bomb: "<red>No bomb set."
+    too-far: "<red>The bomb is too far away."
+    tree:
+      branches:
+        bombs: "Bombs"
+        sheer_heart: "Sheer Heart Attack"
+        quiet_life: "Quiet Life"
+      nodes:
+        deadly_queen:
+          description: "Every explosion hits a lot harder."
+        quiet_life:
+          description: "After a while without taking damage, you slowly heal."
+        another_one:
+          description: "Marked enemies explode a second time."
+  king_crimson:
+    name: "King Crimson (Diavolo)"
+    summary: "<gray>Erase time, see the future with Epitaph, and hide as Doppio."
+    abilities:
+      chop:
+        name: "Chop"
+      epitaph:
+        name: "Epitaph"
+      donut_punch:
+        name: "Donut Punch"
+      blood_blind:
+        name: "Blood Blind"
+      time_erase:
+        name: "King Crimson"
+      toggle_doppio:
+        name: "Doppio"
+      quick_slash:
+        name: "Quick Slash"
+      arm_of_king_crimson:
+        name: "Arm of King Crimson"
+    shout:
+      epitaph: "<light_purple>Epitaph shows what's coming."
+      erase: "<dark_red><bold>King Crimson! <red>Time has been erased."
+      doppio: "<light_purple>Doppio takes over."
+      diavolo: "<dark_red>The boss is back."
+      kill: "<dark_red>Only I remain at the top."
+    hud-doppio: "<light_purple>Doppio"
+    tree:
+      branches:
+        king: "King"
+        epitaph: "Epitaph"
+        doppio: "Doppio"
+      nodes:
+        predator:
+          description: "You earn XP from killing players, like a predator."
+        kings_dominion:
+          description: "Time Erase lasts two seconds longer and its bonus lingers."
+        epitaph_vision:
+          description: "Epitaph sees much further ahead and dodging heals more."
+        doppio_call:
+          description: "Doppio hits much harder and runs even faster."
   magicians_red:
     name: "Magician's Red (Avdol)"
     summary: "<gray>Fire that can't burn its master. Weak in the rain."
@@ -542,6 +620,17 @@ params:
   chain-range: "chain range"
   speed-level: "speed level"
   undead-stun: "undead stun (s)"
+  blast-bonus: "explosion bonus"
+  max-distance: "max bomb distance"
+  doppio-speed: "Doppio speed"
+  doppio-damage: "Doppio damage"
+  dodge-heal: "dodge heal"
+  erase-bonus: "damage after erasing"
+  bleed: "bleed damage"
+  bleed-hits: "bleed hits"
+  self-cost: "own blood cost"
+  bonus-window: "bonus window (s)"
+  slow-duration: "slow (s)"
   rain-weakness: "rain weakness"
   fortune: "damage on glowing targets"
   pierce: "targets pierced"
@@ -549,7 +638,6 @@ params:
   cross-length: "cross length"
   cross-damage: "cross damage"
   homing: "homing"
-  slow-duration: "slow (s)"
   heavy: "heavy (s)"
   flow: "flood push"
   virus-damage: "virus damage"
