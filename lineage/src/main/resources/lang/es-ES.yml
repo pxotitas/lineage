@@ -503,6 +503,36 @@ classes:
           description: "Epitaph ve mucho más adelante y esquivar cura más."
         doppio_call:
           description: "Doppio golpea mucho más fuerte y corre aún más rápido."
+  made_in_heaven:
+    name: "Made in Heaven (Pucci)"
+    summary: "<gray>C-Moon, completo. El propio tiempo se acelera para ti."
+    abilities:
+      afterimage_rush:
+        name: "Ráfaga de Imágenes"
+      heavens_step:
+        name: "Paso del Cielo"
+      accelerated_knives:
+        name: "Cuchillos Acelerados"
+      own_speed:
+        name: "Velocidad Propia"
+      accelerate:
+        name: "Aceleración"
+    shout:
+      accelerate: "<aqua><bold>¡MADE IN HEAVEN!"
+      reset: "<aqua>El universo vuelve a empezar."
+      kill: "<aqua>Tu destino ya estaba decidido."
+    tree:
+      branches:
+        speed: "Velocidad"
+        heaven: "Cielo"
+        time: "Tiempo"
+      nodes:
+        untouchable:
+          description: "Ráfaga de Imágenes te vuelve intocable mientras dura, pero tarda más en recargarse."
+        stairway:
+          description: "Cada Paso del Cielo te da corazones de absorción."
+        new_universe:
+          description: "Cuando termina la Aceleración, el universo se reinicia: tus otras recargas se reinician y te curas por completo. Tarda más en recargarse."
   magicians_red:
     name: "Magician's Red (Avdol)"
     summary: "<gray>Fuego que no quema a su dueño. Débil bajo la lluvia."
@@ -977,6 +1007,11 @@ params:
   self-cost: "coste de sangre propia"
   bonus-window: "ventana del bonus (s)"
   slow-duration: "lentitud (s)"
+  dashes: "embestidas"
+  steps: "pasos"
+  absorption: "absorción"
+  sky: "velocidad del cielo"
+  cooldowns: "recargas acelerado"
   rain-weakness: "debilidad en la lluvia"
   fortune: "daño a objetivos brillantes"
   pierce: "objetivos atravesados"

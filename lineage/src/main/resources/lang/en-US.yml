@@ -503,6 +503,36 @@ classes:
           description: "Epitaph sees much further ahead and dodging heals more."
         doppio_call:
           description: "Doppio hits much harder and runs even faster."
+  made_in_heaven:
+    name: "Made in Heaven (Pucci)"
+    summary: "<gray>C-Moon, complete. Time itself speeds up for you."
+    abilities:
+      afterimage_rush:
+        name: "Afterimage Rush"
+      heavens_step:
+        name: "Heaven's Step"
+      accelerated_knives:
+        name: "Accelerated Knives"
+      own_speed:
+        name: "Own Speed"
+      accelerate:
+        name: "Accelerate"
+    shout:
+      accelerate: "<aqua><bold>MADE IN HEAVEN!"
+      reset: "<aqua>The universe starts over."
+      kill: "<aqua>Your fate was already decided."
+    tree:
+      branches:
+        speed: "Speed"
+        heaven: "Heaven"
+        time: "Time"
+      nodes:
+        untouchable:
+          description: "Afterimage Rush makes you untouchable while it lasts, but recharges slower."
+        stairway:
+          description: "Every Heaven's Step gives you absorption hearts."
+        new_universe:
+          description: "When Accelerate ends, the universe resets: your other cooldowns are cleared and you heal fully. It recharges slower."
   magicians_red:
     name: "Magician's Red (Avdol)"
     summary: "<gray>Fire that can't burn its master. Weak in the rain."
@@ -977,6 +1007,11 @@ params:
   self-cost: "own blood cost"
   bonus-window: "bonus window (s)"
   slow-duration: "slow (s)"
+  dashes: "dashes"
+  steps: "steps"
+  absorption: "absorption"
+  sky: "sky speed"
+  cooldowns: "cooldowns while accelerated"
   rain-weakness: "rain weakness"
   fortune: "damage on glowing targets"
   pierce: "targets pierced"

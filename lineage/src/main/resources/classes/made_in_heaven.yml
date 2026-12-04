@@ -1,0 +1,54 @@
+# Made in Heaven (Enrico Pucci). C-Moon, complete; unlocked from C-Moon. Accelerate only speeds up time for its user (their own sky) and slows everyone around.
+abilities:
+  passive: { speed-level: 0, fall: 0.5, fist: 3.0, explosion: 1.3 }
+  afterimage_rush: { cooldown: 12.0, dashes: 4, interval-ticks: 5, distance: 3.5, width: 1.6, damage: 3.0 }
+  heavens_step: { cooldown: 9.0, steps: 3, distance: 5, interval-ticks: 4, absorption: 0 }
+  accelerated_knives: { cooldown: 7.0, count: 3, spread: 12, speed: 3.2, damage: 3.0 }
+  own_speed: { cooldown: 18.0, duration: 5, level: 2 }
+  accelerate: { cooldown: 120.0, duration: 10, radius: 16, slow: 0.45, sky: 300, cooldowns: 0.5 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: movement-speed, add: 3 }]
+
+tree:
+  branches: [speed, heaven, time]
+  branch-icons: { speed: SUGAR, heaven: FEATHER, time: CLOCK }
+  nodes:
+    rush_damage: { branch: speed, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Sharp Images", pt-BR: "Imagens Afiadas", es-ES: "Imágenes Afiladas" }, modifiers: [{ ability: afterimage_rush, param: damage, add: 0.6 }] }
+    rush_dashes: { branch: speed, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "More Images", pt-BR: "Mais Imagens", es-ES: "Más Imágenes" }, modifiers: [{ ability: afterimage_rush, param: dashes, add: 1 }] }
+    rush_distance: { branch: speed, tier: 1, column: 6, max: 2, icon: SUGAR, name: { en-US: "Long Dash", pt-BR: "Dash Longo", es-ES: "Embestida Larga" }, modifiers: [{ ability: afterimage_rush, param: distance, add: 0.5 }] }
+    rush_cooldown: { branch: speed, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Quick Rush", pt-BR: "Rajada Rápida", es-ES: "Ráfaga Rápida" }, modifiers: [{ ability: afterimage_rush, param: cooldown, add: -1.5 }] }
+    rush_width: { branch: speed, tier: 2, column: 3, max: 2, icon: SHEARS, name: { en-US: "Wide Cut", pt-BR: "Corte Largo", es-ES: "Corte Ancho" }, modifiers: [{ ability: afterimage_rush, param: width, add: 0.3 }] }
+    speed_level: { branch: speed, tier: 2, column: 5, max: 2, icon: RABBIT_FOOT, name: { en-US: "Faster", pt-BR: "Mais Rápido", es-ES: "Más Rápido" }, modifiers: [{ ability: own_speed, param: level, add: 1 }] }
+    speed_duration: { branch: speed, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Sustained Speed", pt-BR: "Velocidade Constante", es-ES: "Velocidad Constante" }, modifiers: [{ ability: own_speed, param: duration, add: 1 }] }
+    rush_damage_2: { branch: speed, tier: 3, column: 2, max: 2, requires: [rush_damage], icon: DIAMOND_SWORD, name: { en-US: "Blur", pt-BR: "Borrão", es-ES: "Borrón" }, modifiers: [{ ability: afterimage_rush, param: damage, add: 0.6 }] }
+    fist: { branch: speed, tier: 3, column: 4, max: 2, icon: IRON_INGOT, name: { en-US: "Empty Hand", pt-BR: "Mão Vazia", es-ES: "Mano Vacía" }, modifiers: [{ ability: passive, param: fist, add: 0.5 }] }
+    speed_cooldown: { branch: speed, tier: 3, column: 6, max: 2, icon: SUGAR_CANE, name: { en-US: "Second Wind", pt-BR: "Segundo Fôlego", es-ES: "Segundo Aire" }, modifiers: [{ ability: own_speed, param: cooldown, add: -2 }] }
+    velocity: { branch: speed, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Velocity", pt-BR: "Velocidade Pura", es-ES: "Velocidad Pura" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    prime: { branch: speed, tier: 4, column: 5, max: 2, icon: ANVIL, name: { en-US: "Prime Number", pt-BR: "Número Primo", es-ES: "Número Primo" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    untouchable: { branch: speed, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Untouchable", pt-BR: "Intocável", es-ES: "Intocable" }, modifiers: [{ ability: afterimage_rush, param: cooldown, add: 1 }] }
+    step_count: { branch: heaven, tier: 1, column: 2, max: 3, icon: FEATHER, name: { en-US: "More Steps", pt-BR: "Mais Passos", es-ES: "Más Pasos" }, modifiers: [{ ability: heavens_step, param: steps, add: 1 }] }
+    step_distance: { branch: heaven, tier: 1, column: 4, max: 2, icon: ENDER_PEARL, name: { en-US: "Long Steps", pt-BR: "Passos Longos", es-ES: "Pasos Largos" }, modifiers: [{ ability: heavens_step, param: distance, add: 1 }] }
+    step_cooldown: { branch: heaven, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Quick Steps", pt-BR: "Passos Rápidos", es-ES: "Pasos Rápidos" }, modifiers: [{ ability: heavens_step, param: cooldown, add: -1 }] }
+    knife_count: { branch: heaven, tier: 2, column: 1, max: 2, icon: IRON_SWORD, name: { en-US: "More Knives", pt-BR: "Mais Facas", es-ES: "Más Cuchillos" }, modifiers: [{ ability: accelerated_knives, param: count, add: 1 }] }
+    knife_damage: { branch: heaven, tier: 2, column: 3, max: 2, icon: FLINT, name: { en-US: "Sharp Knives", pt-BR: "Facas Afiadas", es-ES: "Cuchillos Afilados" }, modifiers: [{ ability: accelerated_knives, param: damage, add: 0.6 }] }
+    knife_speed: { branch: heaven, tier: 2, column: 5, max: 2, icon: ARROW, name: { en-US: "Faster Knives", pt-BR: "Facas Mais Rápidas", es-ES: "Cuchillos Más Rápidos" }, modifiers: [{ ability: accelerated_knives, param: speed, percent: 15 }] }
+    knife_cooldown: { branch: heaven, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Quick Throw", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: accelerated_knives, param: cooldown, add: -1 }] }
+    step_count_2: { branch: heaven, tier: 3, column: 2, max: 2, requires: [step_count], icon: PHANTOM_MEMBRANE, name: { en-US: "Endless Stairs", pt-BR: "Escada Sem Fim", es-ES: "Escalera Sin Fin" }, modifiers: [{ ability: heavens_step, param: steps, add: 1 }] }
+    feather_fall: { branch: heaven, tier: 3, column: 4, max: 2, icon: FEATHER, name: { en-US: "Landing", pt-BR: "Aterrissagem", es-ES: "Aterrizaje" }, modifiers: [{ ability: passive, param: fall, add: -0.15 }] }
+    knife_count_2: { branch: heaven, tier: 3, column: 6, max: 2, requires: [knife_count], icon: NETHERITE_SWORD, name: { en-US: "Knife Storm", pt-BR: "Chuva de Facas", es-ES: "Lluvia de Cuchillos" }, modifiers: [{ ability: accelerated_knives, param: count, add: 1 }] }
+    pucci: { branch: heaven, tier: 4, column: 3, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Priest's Robe", pt-BR: "Batina", es-ES: "Sotana" }, modifiers: [{ stat: armor, add: 1 }] }
+    green_dolphin: { branch: heaven, tier: 4, column: 5, max: 2, icon: APPLE, name: { en-US: "Green Dolphin", pt-BR: "Green Dolphin", es-ES: "Green Dolphin" }, modifiers: [{ stat: max-health, add: 1 }] }
+    stairway: { branch: heaven, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "Stairway to Heaven", pt-BR: "Escada pro Céu", es-ES: "Escalera al Cielo" }, modifiers: [{ ability: heavens_step, param: absorption, add: 4 }] }
+    acc_duration: { branch: time, tier: 1, column: 2, max: 3, icon: CLOCK, name: { en-US: "Faster Time", pt-BR: "Tempo Mais Rápido", es-ES: "Tiempo Más Rápido" }, modifiers: [{ ability: accelerate, param: duration, add: 1 }] }
+    acc_radius: { branch: time, tier: 1, column: 4, max: 2, icon: ENDER_EYE, name: { en-US: "Wider World", pt-BR: "Mundo Maior", es-ES: "Mundo Más Grande" }, modifiers: [{ ability: accelerate, param: radius, add: 3 }] }
+    acc_slow: { branch: time, tier: 1, column: 6, max: 2, icon: COBWEB, name: { en-US: "Left Behind", pt-BR: "Deixados Pra Trás", es-ES: "Dejados Atrás" }, modifiers: [{ ability: accelerate, param: slow, add: 0.08 }] }
+    acc_cooldown: { branch: time, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Time Lord", pt-BR: "Senhor do Tempo", es-ES: "Señor del Tiempo" }, modifiers: [{ ability: accelerate, param: cooldown, add: -10 }] }
+    acc_cooldowns: { branch: time, tier: 2, column: 3, max: 2, icon: REPEATER, name: { en-US: "Clockwork", pt-BR: "Engrenagem", es-ES: "Engranaje" }, modifiers: [{ ability: accelerate, param: cooldowns, add: -0.08 }] }
+    clock: { branch: time, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Tidal Lock", pt-BR: "Rotação Sincronizada", es-ES: "Rotación Sincrónica" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    dense: { branch: time, tier: 2, column: 7, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Dense", pt-BR: "Denso", es-ES: "Denso" }, modifiers: [{ stat: max-health, add: 1 }] }
+    acc_duration_2: { branch: time, tier: 3, column: 2, max: 2, requires: [acc_duration], icon: RECOVERY_COMPASS, name: { en-US: "Heaven Reached", pt-BR: "Céu Alcançado", es-ES: "Cielo Alcanzado" }, modifiers: [{ ability: accelerate, param: duration, add: 1 }] }
+    blast_guard: { branch: time, tier: 3, column: 4, max: 2, icon: OBSIDIAN, name: { en-US: "Blast Guard", pt-BR: "Proteção Contra Explosões", es-ES: "Protección Contra Explosiones" }, modifiers: [{ ability: passive, param: explosion, add: -0.1 }] }
+    clock_2: { branch: time, tier: 3, column: 6, max: 2, requires: [clock], icon: COMPARATOR, name: { en-US: "Accelerated Mind", pt-BR: "Mente Acelerada", es-ES: "Mente Acelerada" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    stubborn: { branch: time, tier: 4, column: 3, max: 2, icon: CRYING_OBSIDIAN, name: { en-US: "Stubborn", pt-BR: "Teimoso", es-ES: "Terco" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    diary: { branch: time, tier: 4, column: 5, max: 2, icon: WRITABLE_BOOK, name: { en-US: "DIO's Diary", pt-BR: "Diário do DIO", es-ES: "Diario de DIO" }, modifiers: [{ stat: max-health, add: 1 }] }
+    new_universe: { branch: time, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHER_STAR, name: { en-US: "New Universe", pt-BR: "Universo Novo", es-ES: "Universo Nuevo" }, modifiers: [{ ability: accelerate, param: cooldown, add: 20 }] }
