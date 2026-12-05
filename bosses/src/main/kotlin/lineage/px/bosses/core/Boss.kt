@@ -1,7 +1,6 @@
 package lineage.px.bosses.core
 
 import net.kyori.adventure.bossbar.BossBar
-import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.Color
 import org.bukkit.GameMode
@@ -22,7 +21,7 @@ import kotlin.random.Random
 class Boss(val def: BossDef, val entry: BossSettings.Entry, val body: Mannequin, val home: Location, val ctx: BossContext) {
     var stand: BossStand? = def.stand?.let { BossStand.spawn(it, body.location) }
         private set
-    val bar: BossBar = BossBar.bossBar(Component.text(ctx.lang.raw(Lang.FALLBACK, "bosses.${def.id}.name") ?: def.id), 1f, def.color, BossBar.Overlay.NOTCHED_10)
+    val bar: BossBar = BossBar.bossBar(ctx.lang.render(Lang.FALLBACK, "bosses.${def.id}.name"), 1f, def.color, BossBar.Overlay.NOTCHED_10)
     val damage = HashMap<UUID, Double>()
     val flags = HashMap<String, Any>()
     var phase = 0
