@@ -359,6 +359,35 @@ classes:
           description: "La Manada de Raptores llama a dos raptores más y la infección levanta más a la vez."
         tyrant:
           description: "La Forma Primitiva dura mucho más, golpea más fuerte y te hace más grande."
+  druid:
+    name: "Druid"
+    summary: "<gray>Guardiana de los bosques de flores. Espinas, raíces, curación y forma de oso."
+    abilities:
+      thorns:
+        name: "Espinas"
+      roots:
+        name: "Raíces"
+      bloom:
+        name: "Florecer"
+      wild_shape:
+        name: "Forma Salvaje"
+      ancient_grove:
+        name: "Bosque Ancestral"
+    shout:
+      ancient_grove: "<green><bold>El bosque antiguo despierta."
+      kill: "<green>De vuelta a la tierra."
+    tree:
+      branches:
+        thorns: "Espinas"
+        roots: "Raíces"
+        bloom: "Floración"
+      nodes:
+        rose_thorns:
+          description: "Florecer también daña a los enemigos del radio."
+        deep_roots:
+          description: "Quien está atrapado por las Raíces recibe un 20% más de daño tuyo."
+        ancient_bear:
+          description: "La Forma Salvaje dura el doble y cada golpe te cura."
   echoes:
     name: "Echoes (Koichi)"
     summary: "<gray>Un Stand que crece: sonidos, trampas sonoras y luego peso aplastante."
@@ -1248,6 +1277,19 @@ params:
   raptor-damage: "daño del raptor"
   scale: "tamaño"
   jump: "salto"
+  staff-damage: "daño del bastón"
+  slow-chance: "probabilidad de lentitud"
+  slow-seconds: "lentitud (s)"
+  roots-bonus: "bonus de Raíces Profundas"
+  grow-radius: "radio de crecimiento"
+  grow-tries: "intentos de crecimiento"
+  windup-ticks: "preparación (ticks)"
+  slow-duration: "lentitud (s)"
+  thorns-damage: "daño de espinas"
+  armor: "armadura"
+  melee-bonus: "bonus cuerpo a cuerpo"
+  bear-heal: "curación por golpe"
+  final-root: "atrapada final (s)"
   hits: "golpes"
   ally-heal: "curación a aliados"
   launch: "lanzamiento"
@@ -1297,7 +1339,6 @@ params:
   erase-bonus: "daño tras el borrado"
   self-cost: "coste de sangre propia"
   bonus-window: "ventana del bonus (s)"
-  slow-duration: "lentitud (s)"
   dashes: "embestidas"
   absorption: "absorción"
   sky: "velocidad del cielo"
@@ -1321,7 +1362,6 @@ params:
   save-chance: "probabilidad de ahorrar flecha"
   alpha-respawn: "regreso del Alfa (s)"
   trapper-max: "trampas con Trampera"
-  windup-ticks: "preparación (ticks)"
   mark: "marca (s)"
   mark-bonus: "bonus de la marca"
   hawk-radius: "radio del Ojo de Halcón"

@@ -359,6 +359,35 @@ classes:
           description: "O Bando de Raptors chama dois raptors a mais e a infecção levanta mais de uma vez."
         tyrant:
           description: "A Forma Primitiva dura bem mais, bate mais forte e te deixa maior."
+  druid:
+    name: "Druid"
+    summary: "<gray>Guardiã das florestas de flores. Espinhos, raízes, cura e forma de urso."
+    abilities:
+      thorns:
+        name: "Espinhos"
+      roots:
+        name: "Raízes"
+      bloom:
+        name: "Florescer"
+      wild_shape:
+        name: "Forma Selvagem"
+      ancient_grove:
+        name: "Bosque Ancestral"
+    shout:
+      ancient_grove: "<green><bold>A floresta antiga acorda."
+      kill: "<green>De volta pra terra."
+    tree:
+      branches:
+        thorns: "Espinhos"
+        roots: "Raízes"
+        bloom: "Florada"
+      nodes:
+        rose_thorns:
+          description: "O Florescer também machuca os inimigos do raio."
+        deep_roots:
+          description: "Quem está preso pelas Raízes leva 20% a mais de dano seu."
+        ancient_bear:
+          description: "A Forma Selvagem dura o dobro e cada golpe cura você."
   echoes:
     name: "Echoes (Koichi)"
     summary: "<gray>Um Stand que cresce: sons, armadilhas sonoras e depois peso esmagador."
@@ -1248,6 +1277,19 @@ params:
   raptor-damage: "dano do raptor"
   scale: "tamanho"
   jump: "pulo"
+  staff-damage: "dano do cajado"
+  slow-chance: "chance de lentidão"
+  slow-seconds: "lentidão (s)"
+  roots-bonus: "bônus das Raízes Profundas"
+  grow-radius: "raio de crescimento"
+  grow-tries: "tentativas de crescimento"
+  windup-ticks: "preparo (ticks)"
+  slow-duration: "lentidão (s)"
+  thorns-damage: "dano dos espinhos"
+  armor: "armadura"
+  melee-bonus: "bônus corpo a corpo"
+  bear-heal: "cura por golpe"
+  final-root: "prisão final (s)"
   hits: "acertos"
   ally-heal: "cura em aliados"
   launch: "lançamento"
@@ -1297,7 +1339,6 @@ params:
   erase-bonus: "dano depois do apagão"
   self-cost: "custo de sangue próprio"
   bonus-window: "janela do bônus (s)"
-  slow-duration: "lentidão (s)"
   dashes: "dashes"
   absorption: "absorção"
   sky: "velocidade do céu"
@@ -1321,7 +1362,6 @@ params:
   save-chance: "chance de poupar flecha"
   alpha-respawn: "volta do Alfa (s)"
   trapper-max: "armadilhas com Armadilheira"
-  windup-ticks: "preparo (ticks)"
   mark: "marca (s)"
   mark-bonus: "bônus da marca"
   hawk-radius: "raio do Olho de Falcão"

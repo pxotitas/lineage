@@ -359,6 +359,35 @@ classes:
           description: "Raptor Pack calls two more raptors and the infection can raise more at once."
         tyrant:
           description: "Primal Form lasts much longer, hits harder and makes you bigger."
+  druid:
+    name: "Druid"
+    summary: "<gray>Keeper of the flower forests. Thorns, roots, healing and a bear form."
+    abilities:
+      thorns:
+        name: "Thorns"
+      roots:
+        name: "Roots"
+      bloom:
+        name: "Bloom"
+      wild_shape:
+        name: "Wild Shape"
+      ancient_grove:
+        name: "Ancient Grove"
+    shout:
+      ancient_grove: "<green><bold>The old forest wakes."
+      kill: "<green>Back to the soil."
+    tree:
+      branches:
+        thorns: "Thorns"
+        roots: "Roots"
+        bloom: "Bloom"
+      nodes:
+        rose_thorns:
+          description: "Bloom also hurts the enemies in its radius."
+        deep_roots:
+          description: "Enemies held by Roots take 20% more damage from you."
+        ancient_bear:
+          description: "Wild Shape lasts twice as long and every hit heals you."
   echoes:
     name: "Echoes (Koichi)"
     summary: "<gray>A Stand that grows: sounds, sound traps, then crushing weight."
@@ -1248,6 +1277,19 @@ params:
   raptor-damage: "raptor damage"
   scale: "size"
   jump: "jump"
+  staff-damage: "staff damage"
+  slow-chance: "slow chance"
+  slow-seconds: "slow (s)"
+  roots-bonus: "Deep Roots bonus"
+  grow-radius: "growth radius"
+  grow-tries: "growth tries"
+  windup-ticks: "windup (ticks)"
+  slow-duration: "slow (s)"
+  thorns-damage: "thorn damage"
+  armor: "armour"
+  melee-bonus: "melee bonus"
+  bear-heal: "heal per hit"
+  final-root: "final root (s)"
   hits: "hits"
   ally-heal: "ally heal"
   launch: "launch"
@@ -1297,7 +1339,6 @@ params:
   erase-bonus: "damage after erasing"
   self-cost: "own blood cost"
   bonus-window: "bonus window (s)"
-  slow-duration: "slow (s)"
   dashes: "dashes"
   absorption: "absorption"
   sky: "sky speed"
@@ -1321,7 +1362,6 @@ params:
   save-chance: "chance to save an arrow"
   alpha-respawn: "Alpha return (s)"
   trapper-max: "traps with Trapper"
-  windup-ticks: "windup (ticks)"
   mark: "mark (s)"
   mark-bonus: "mark bonus"
   hawk-radius: "Hawk Eye radius"
