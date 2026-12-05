@@ -39,7 +39,7 @@ Cada classe com 3 primárias, utilitária, ultimate e passiva, árvore de 35–4
 | Lote | Tema | Classes | Estado |
 |---|---|---|---|
 | A | Lâmina e pólvora | Samurai, Ranger, Gunslinger, Beastmaster | ✅ código (falta testar no jogo) |
-| B | Natureza | Druid, Apiarist, Jungle Shaman, Sporeling | — |
+| B | Natureza | Druid, Apiarist, Jungle Shaman, Sporeling | fichas pra aprovar |
 | C | Frio, água e tempestade | Frostborn, Iceologer, Mariner, Stormcaller | — |
 | D | Nether | Infernal Smith, Magmaborn, Warped Seer, Necromancer | — |
 | E | Escuro e cavernas | Deepdelver, Sculk Warden, Pale Guardian, Arachno | — |
