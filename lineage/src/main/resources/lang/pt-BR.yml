@@ -644,6 +644,36 @@ classes:
           description: "A cada poucos segundos, o próximo golpe que você leva causa metade do dano."
         run_speed:
           description: "O NIGERUNDAYO dá um nível a mais de Velocidade."
+  jungle_shaman:
+    name: "Jungle Shaman"
+    summary: "<gray>Xamã dos espíritos da selva. Dardos venenosos, totens, névoa e cipós."
+    abilities:
+      poison_dart:
+        name: "Dardo Venenoso"
+      spirit_totem:
+        name: "Totem Espiritual"
+      jungle_mist:
+        name: "Névoa da Selva"
+      vine_swing:
+        name: "Balanço no Cipó"
+      jaguar_spirit:
+        name: "Espírito da Onça"
+    shout:
+      jaguar_spirit: "<green><bold>A onça caça!"
+      kill: "<green>A selva te leva."
+      parrot: "<yellow>Currupaco! Inimigo perto!"
+    tree:
+      branches:
+        venom: "Veneno"
+        spirits: "Espíritos"
+        canopy: "Copa"
+      nodes:
+        curare:
+          description: "O veneno dos dardos também deixa lento."
+        ancestral_totem:
+          description: "Você pode ter dois Totens Espirituais ao mesmo tempo."
+        canopy_queen:
+          description: "O Balanço no Cipó tem duas cargas."
   killer_queen:
     name: "Killer Queen (Kira)"
     summary: "<gray>Transforme qualquer coisa em bomba. Um predador que só quer uma vida tranquila."
@@ -1373,6 +1403,14 @@ params:
   chain-range: "alcance do salto"
   speed-level: "nível de velocidade"
   undead-stun: "atordoamento em mortos-vivos (s)"
+  bolt-poison: "veneno do virote (s)"
+  explosion-weakness: "fraqueza a explosões"
+  parrot-range: "alcance do papagaio"
+  burst: "dano da detonação"
+  curare-slow: "lentidão do Curare"
+  jaguar-cooldown: "recarga do dardo na onça (s)"
+  power: "força do balanço"
+  fall-grace: "sem dano de queda (s)"
   blast-bonus: "bônus de explosão"
   max-distance: "distância máxima da bomba"
   doppio-speed: "velocidade do Doppio"
