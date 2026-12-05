@@ -1058,6 +1058,35 @@ classes:
           description: "Ya no te arrastras fuera del caballo."
         slow_dancer_bond:
           description: "Slow Dancer es más rápido y resistente, y golpeas más fuerte montado."
+  sporeling:
+    name: "Sporeling"
+    summary: "<gray>Una colonia de hongos que camina. Esporas, micelio y anillos de hadas."
+    abilities:
+      puffball:
+        name: "Bejín"
+      spore_cloud:
+        name: "Nube de Esporas"
+      mycelium_patch:
+        name: "Alfombra de Micelio"
+      shroom_launch:
+        name: "Salto de Hongo"
+      fairy_ring:
+        name: "Anillo de Hadas"
+    shout:
+      fairy_ring: "<red><bold>Entra en el anillo..."
+      kill: "<red>Abono."
+    tree:
+      branches:
+        spores: "Esporas"
+        mycelium: "Micelio"
+        mushroom: "Hongo"
+      nodes:
+        parasitic_spores:
+          description: "Te curas un 30% del daño que causan tus esporas."
+        mycelial_network:
+          description: "La Alfombra de Micelio se mueve contigo."
+        giant_mushroom:
+          description: "El Salto de Hongo deja un hongo-trampolín por 6s que lanza a los aliados."
   star_platinum:
     name: "Star Platinum (Jotaro)"
     summary: "<gray>Preciso, fuerte y rápido. Detiene el tiempo poco y se mueve en el tiempo detenido de otros."
@@ -1472,6 +1501,21 @@ params:
   regrow: "regenerar uña (s)"
   mounted-bonus: "daño montado"
   crawl: "lentitud fuera del caballo"
+  poison-chance: "probabilidad de veneno"
+  poison-taken: "veneno recibido"
+  hunger: "hambre extra"
+  parasite: "robo de vida de esporas"
+  meal-cooldown: "recarga de comida (s)"
+  meal-food: "comida"
+  throw: "fuerza de lanzamiento"
+  flight-ticks: "vuelo (ticks)"
+  patch: "mancha de esporas (s)"
+  patch-damage: "daño de la mancha"
+  nausea: "náusea (s)"
+  air-time: "tiempo en el aire (s)"
+  trampoline: "trampolín (s)"
+  bounce: "impulso"
+  caps: "hongos"
   resistance: "nivel de resistencia"
   adrenaline: "umbral de adrenalina"
   adrenaline-level: "fuerza de la adrenalina"
@@ -1484,7 +1528,6 @@ params:
   storm-damage: "daño en tormenta"
   chain: "objetivos en cadena"
   frogs: "ranas"
-  nausea: "náusea (s)"
   slow-fall: "caída lenta"
   snail: "caracol (s)"
   night-regen-level: "nivel de regeneración nocturna"

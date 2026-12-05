@@ -9,6 +9,7 @@ import lineage.px.classes.dinosaur.DinosaurClass
 import lineage.px.classes.druid.DruidClass
 import lineage.px.classes.apiarist.ApiaristClass
 import lineage.px.classes.jungle_shaman.JungleShamanClass
+import lineage.px.classes.sporeling.SporelingClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gold_experience.GoldExperienceClass
 import lineage.px.classes.gold_experience_requiem.GoldExperienceRequiemClass
@@ -73,5 +74,6 @@ object Roster {
         DruidClass(),
         ApiaristClass(),
         JungleShamanClass(),
+        SporelingClass(),
     )
 }

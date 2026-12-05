@@ -1,0 +1,54 @@
+# Sporeling. Living Mycelium: Regeneration on mycelium, no hostile spawns within 16 blocks, poison-taken multiplier, satchel (bundle) hits add staff-damage and may poison, right-click satchel for a meal. Hunger 15% faster. Cooldowns are seconds.
+abilities:
+  passive: { staff-damage: 3.0, poison-chance: 0.3, poison-taken: 0.5, hunger: 0.15, parasite: 0.3, meal-cooldown: 60.0, meal-food: 6 }
+  puffball: { cooldown: 6.0, throw: 1.2, flight-ticks: 40, radius: 3.0, damage: 4.0, slow: 0.3, slow-duration: 1.5, patch: 4.0, patch-damage: 1.0 }
+  spore_cloud: { cooldown: 16.0, radius: 5.0, nausea: 3.0, poison: 3.0, slow: 0.3 }
+  mycelium_patch: { cooldown: 22.0, radius: 5.0, duration: 8.0 }
+  shroom_launch: { cooldown: 14.0, power: 1.4, lift: 1.0, air-time: 4.0, radius: 3.0, slow: 0.35, slow-duration: 2.0, trampoline: 6.0, bounce: 1.3 }
+  fairy_ring: { cooldown: 100.0, radius: 7.0, windup-ticks: 20, duration: 10.0, caps: 14, root: 1.0, damage: 5.0, heal: 1.0 }
+
+stats: []
+
+tree:
+  branches: [spores, mycelium, mushroom]
+  branch-icons: { spores: BROWN_MUSHROOM, mycelium: MYCELIUM, mushroom: RED_MUSHROOM_BLOCK }
+  nodes:
+    puff_damage: { branch: spores, tier: 1, column: 2, max: 3, icon: RED_MUSHROOM, name: { en-US: "Fat Puffball", pt-BR: "Bufa Gorda", es-ES: "Bejín Gordo" }, modifiers: [{ ability: puffball, param: damage, add: 0.5 }] }
+    puff_radius: { branch: spores, tier: 1, column: 4, max: 2, icon: BROWN_MUSHROOM, name: { en-US: "Wide Pop", pt-BR: "Estouro Largo", es-ES: "Estallido Amplio" }, modifiers: [{ ability: puffball, param: radius, add: 0.5 }] }
+    puff_patch: { branch: spores, tier: 1, column: 6, max: 2, icon: PODZOL, name: { en-US: "Lingering Spores", pt-BR: "Esporos Persistentes", es-ES: "Esporas Persistentes" }, modifiers: [{ ability: puffball, param: patch, add: 1 }] }
+    staff_damage: { branch: spores, tier: 2, column: 1, max: 2, icon: BUNDLE, name: { en-US: "Heavy Satchel", pt-BR: "Bolsa Pesada", es-ES: "Bolsa Pesada" }, modifiers: [{ ability: passive, param: staff-damage, add: 1 }] }
+    cloud_radius: { branch: spores, tier: 2, column: 3, max: 2, icon: BROWN_WOOL, name: { en-US: "Big Cloud", pt-BR: "Nuvem Grande", es-ES: "Nube Grande" }, modifiers: [{ ability: spore_cloud, param: radius, add: 1 }] }
+    puff_cooldown: { branch: spores, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Toss", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: puffball, param: cooldown, add: -0.5 }] }
+    poison_chance: { branch: spores, tier: 2, column: 7, max: 2, icon: SPIDER_EYE, name: { en-US: "Toxic Satchel", pt-BR: "Bolsa Tóxica", es-ES: "Bolsa Tóxica" }, modifiers: [{ ability: passive, param: poison-chance, add: 0.1 }] }
+    puff_damage_2: { branch: spores, tier: 3, column: 2, max: 2, requires: [puff_damage], icon: CRIMSON_FUNGUS, name: { en-US: "Nether Spores", pt-BR: "Esporos do Nether", es-ES: "Esporas del Nether" }, modifiers: [{ ability: puffball, param: damage, add: 0.5 }] }
+    patch_damage: { branch: spores, tier: 3, column: 4, max: 2, icon: WARPED_FUNGUS, name: { en-US: "Biting Patch", pt-BR: "Mancha que Morde", es-ES: "Mancha que Muerde" }, modifiers: [{ ability: puffball, param: patch-damage, add: 0.5 }] }
+    cloud_nausea: { branch: spores, tier: 3, column: 6, max: 2, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Dizzy Spores", pt-BR: "Esporos Tontos", es-ES: "Esporas Mareantes" }, modifiers: [{ ability: spore_cloud, param: nausea, add: 1 }] }
+    cloud_cooldown: { branch: spores, tier: 4, column: 3, max: 2, icon: COMPASS, name: { en-US: "Constant Bloom", pt-BR: "Florada Constante", es-ES: "Floración Constante" }, modifiers: [{ ability: spore_cloud, param: cooldown, add: -1 }] }
+    cloud_poison: { branch: spores, tier: 4, column: 5, max: 2, icon: POISONOUS_POTATO, name: { en-US: "Thick Spores", pt-BR: "Esporos Densos", es-ES: "Esporas Densas" }, modifiers: [{ ability: spore_cloud, param: poison, add: 1 }] }
+    parasitic_spores: { branch: spores, tier: 5, column: 4, group: keystone, cost: 3, icon: SCULK_VEIN, name: { en-US: "Parasitic Spores", pt-BR: "Esporos Parasitas", es-ES: "Esporas Parásitas" } }
+    patch_duration: { branch: mycelium, tier: 1, column: 2, max: 3, icon: MYCELIUM, name: { en-US: "Deep Mycelium", pt-BR: "Micélio Profundo", es-ES: "Micelio Profundo" }, modifiers: [{ ability: mycelium_patch, param: duration, add: 1 }] }
+    patch_radius: { branch: mycelium, tier: 1, column: 4, max: 2, icon: PODZOL, name: { en-US: "Spreading Mat", pt-BR: "Tapete que Cresce", es-ES: "Alfombra que Crece" }, modifiers: [{ ability: mycelium_patch, param: radius, add: 1 }] }
+    patch_cooldown: { branch: mycelium, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Fast Growth", pt-BR: "Crescimento Rápido", es-ES: "Crecimiento Rápido" }, modifiers: [{ ability: mycelium_patch, param: cooldown, add: -1 }] }
+    health: { branch: mycelium, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Spongy Body", pt-BR: "Corpo Esponjoso", es-ES: "Cuerpo Esponjoso" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: mycelium, tier: 2, column: 3, max: 2, icon: MUSHROOM_STEM, name: { en-US: "Stem Skin", pt-BR: "Pele de Talo", es-ES: "Piel de Tallo" }, modifiers: [{ stat: armor, add: 1 }] }
+    ring_heal: { branch: mycelium, tier: 2, column: 5, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Fairy Blessing", pt-BR: "Bênção das Fadas", es-ES: "Bendición de Hadas" }, modifiers: [{ ability: fairy_ring, param: heal, add: 0.25 }] }
+    ring_damage: { branch: mycelium, tier: 2, column: 7, max: 2, icon: RED_MUSHROOM_BLOCK, name: { en-US: "Biting Ring", pt-BR: "Anel que Morde", es-ES: "Anillo que Muerde" }, modifiers: [{ ability: fairy_ring, param: damage, add: 1 }] }
+    patch_duration_2: { branch: mycelium, tier: 3, column: 2, max: 2, requires: [patch_duration], icon: MOSS_BLOCK, name: { en-US: "Old Mycelium", pt-BR: "Micélio Antigo", es-ES: "Micelio Antiguo" }, modifiers: [{ ability: mycelium_patch, param: duration, add: 1 }] }
+    health_2: { branch: mycelium, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Fruiting Body", pt-BR: "Corpo de Frutificação", es-ES: "Cuerpo Fructífero" }, modifiers: [{ stat: max-health, add: 1 }] }
+    ring_radius: { branch: mycelium, tier: 3, column: 6, max: 2, icon: BROWN_MUSHROOM_BLOCK, name: { en-US: "Wide Ring", pt-BR: "Anel Largo", es-ES: "Anillo Amplio" }, modifiers: [{ ability: fairy_ring, param: radius, add: 1 }] }
+    ring_root: { branch: mycelium, tier: 4, column: 3, max: 2, icon: MANGROVE_ROOTS, name: { en-US: "Grasping Ring", pt-BR: "Anel que Agarra", es-ES: "Anillo que Agarra" }, modifiers: [{ ability: fairy_ring, param: root, add: 0.5 }] }
+    poison_resist: { branch: mycelium, tier: 4, column: 5, max: 2, icon: MILK_BUCKET, name: { en-US: "Immune", pt-BR: "Imune", es-ES: "Inmune" }, modifiers: [{ ability: passive, param: poison-taken, add: -0.15 }] }
+    mycelial_network: { branch: mycelium, tier: 5, column: 4, group: keystone, cost: 3, icon: SCULK, name: { en-US: "Mycelial Network", pt-BR: "Rede Micelial", es-ES: "Red Micelial" } }
+    launch_power: { branch: mushroom, tier: 1, column: 2, max: 3, icon: RED_MUSHROOM, name: { en-US: "Strong Spring", pt-BR: "Mola Forte", es-ES: "Muelle Fuerte" }, modifiers: [{ ability: shroom_launch, param: power, add: 0.15 }] }
+    launch_lift: { branch: mushroom, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "High Jump", pt-BR: "Pulo Alto", es-ES: "Salto Alto" }, modifiers: [{ ability: shroom_launch, param: lift, add: 0.1 }] }
+    launch_cooldown: { branch: mushroom, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Spring", pt-BR: "Mola Rápida", es-ES: "Muelle Rápido" }, modifiers: [{ ability: shroom_launch, param: cooldown, add: -1 }] }
+    speed: { branch: mushroom, tier: 2, column: 1, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Light Spores", pt-BR: "Esporos Leves", es-ES: "Esporas Ligeras" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    landing_slow: { branch: mushroom, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Heavy Landing", pt-BR: "Pouso Pesado", es-ES: "Aterrizaje Pesado" }, modifiers: [{ ability: shroom_launch, param: slow-duration, add: 0.5 }] }
+    landing_radius: { branch: mushroom, tier: 2, column: 5, max: 2, icon: BROWN_MUSHROOM, name: { en-US: "Wide Landing", pt-BR: "Pouso Largo", es-ES: "Aterrizaje Amplio" }, modifiers: [{ ability: shroom_launch, param: radius, add: 1 }] }
+    cooldowns: { branch: mushroom, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Seasons", pt-BR: "Estações", es-ES: "Estaciones" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    launch_power_2: { branch: mushroom, tier: 3, column: 2, max: 2, requires: [launch_power], icon: SLIME_BALL, name: { en-US: "Bouncy Caps", pt-BR: "Chapéus Saltitantes", es-ES: "Sombreros Saltarines" }, modifiers: [{ ability: shroom_launch, param: power, add: 0.15 }] }
+    meal_cooldown: { branch: mushroom, tier: 3, column: 4, max: 2, icon: MUSHROOM_STEW, name: { en-US: "Full Satchel", pt-BR: "Bolsa Cheia", es-ES: "Bolsa Llena" }, modifiers: [{ ability: passive, param: meal-cooldown, add: -15 }] }
+    bounce: { branch: mushroom, tier: 3, column: 6, max: 2, icon: SLIME_BLOCK, name: { en-US: "Springy Cap", pt-BR: "Chapéu Elástico", es-ES: "Sombrero Elástico" }, modifiers: [{ ability: shroom_launch, param: bounce, add: 0.2 }] }
+    ring_cooldown: { branch: mushroom, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Fairy Return", pt-BR: "Volta das Fadas", es-ES: "Regreso de Hadas" }, modifiers: [{ ability: fairy_ring, param: cooldown, add: -10 }] }
+    hunger: { branch: mushroom, tier: 4, column: 5, max: 2, icon: BREAD, name: { en-US: "Slow Digestion", pt-BR: "Digestão Lenta", es-ES: "Digestión Lenta" }, modifiers: [{ ability: passive, param: hunger, add: -0.1 }] }
+    giant_mushroom: { branch: mushroom, tier: 5, column: 4, group: keystone, cost: 3, icon: MUSHROOM_STEM, name: { en-US: "Giant Mushroom", pt-BR: "Cogumelo Gigante", es-ES: "Hongo Gigante" } }
