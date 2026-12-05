@@ -771,6 +771,36 @@ classes:
           description: "Mandom también lleva de vuelta a tus aliados, con su vida."
         true_men_world:
           description: "Durante un Duelo, Mandom tiene la mitad de recarga."
+  samurai:
+    name: "Samurái"
+    summary: "<gray>Una hoja disciplinada de los bosques de cerezos. Cortes rápidos, contraataques y sangrado."
+    abilities:
+      tsubame_gaeshi:
+        name: "Tsubame Gaeshi"
+      iai_counter:
+        name: "Iai Counter"
+      petal_storm:
+        name: "Tormenta de Pétalos"
+      light_step:
+        name: "Paso Ligero"
+      thousand_cuts:
+        name: "Mil Cortes"
+    shout:
+      counter: "<light_purple><bold>¡Iai!"
+      thousand_cuts: "<light_purple><bold>Mil cortes."
+      kill: "<light_purple>Los pétalos caen."
+    tree:
+      branches:
+        blade: "Hoja"
+        discipline: "Disciplina"
+        sakura: "Sakura"
+      nodes:
+        ronin:
+          description: "Sin peto, haces un 15% más de daño."
+        mushin:
+          description: "Una vez cada 30s, el Iai Counter se activa solo cuando te golpean."
+        hanami:
+          description: "La Tormenta de Pétalos te cura un poco por cada enemigo golpeado."
   soft_and_wet:
     name: "Soft & Wet (Gappy)"
     summary: "<gray>Burbujas lentas que roban fricción, vista o sonido. Go Beyond no se ve venir."
@@ -1180,6 +1210,20 @@ params:
   windup-ticks: "tiempo de puntería (ticks)"
   bonus: "bonus del duelo"
   penalty: "penalización del duelo"
+  combo-hits: "golpes para el sangrado"
+  combo-window: "ventana del combo (s)"
+  focus-crit: "multiplicador del crítico"
+  ronin-bonus: "bonus de Ronin"
+  mushin-cooldown: "recarga de Mushin (s)"
+  lunge: "avance (bloques)"
+  arc: "arco (grados)"
+  return-damage: "daño de vuelta"
+  return-ticks: "retraso de vuelta (ticks)"
+  hanami-heal: "curación de Hanami"
+  distance: "distancia (bloques)"
+  focus: "ventana del crítico (s)"
+  targets: "objetivos"
+  final-damage: "daño del último corte"
   water-speed: "velocidad bajo el agua"
   plunder-heal: "curación por robo"
   bubbles: "burbujas"

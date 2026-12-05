@@ -771,6 +771,36 @@ classes:
           description: "Mandom also takes your allies back, health included."
         true_men_world:
           description: "During a Duel, Mandom has half its cooldown."
+  samurai:
+    name: "Samurai"
+    summary: "<gray>A disciplined blade from the cherry groves. Quick cuts, counters and bleeding wounds."
+    abilities:
+      tsubame_gaeshi:
+        name: "Tsubame Gaeshi"
+      iai_counter:
+        name: "Iai Counter"
+      petal_storm:
+        name: "Petal Storm"
+      light_step:
+        name: "Light Step"
+      thousand_cuts:
+        name: "Thousand Cuts"
+    shout:
+      counter: "<light_purple><bold>Iai!"
+      thousand_cuts: "<light_purple><bold>A thousand cuts."
+      kill: "<light_purple>The petals fall."
+    tree:
+      branches:
+        blade: "Blade"
+        discipline: "Discipline"
+        sakura: "Sakura"
+      nodes:
+        ronin:
+          description: "Without a chestplate, you deal 15% more damage."
+        mushin:
+          description: "Once every 30s, the Iai Counter fires by itself when you are hit."
+        hanami:
+          description: "Petal Storm heals you a little for each enemy it hits."
   soft_and_wet:
     name: "Soft & Wet (Gappy)"
     summary: "<gray>Slow bubbles that steal friction, sight or sound. Go Beyond can't be seen coming."
@@ -1180,6 +1210,20 @@ params:
   windup-ticks: "aim time (ticks)"
   bonus: "duel bonus"
   penalty: "duel penalty"
+  combo-hits: "hits for a bleed"
+  combo-window: "combo window (s)"
+  focus-crit: "critical multiplier"
+  ronin-bonus: "Ronin bonus"
+  mushin-cooldown: "Mushin cooldown (s)"
+  lunge: "lunge (blocks)"
+  arc: "arc (degrees)"
+  return-damage: "return damage"
+  return-ticks: "return delay (ticks)"
+  hanami-heal: "Hanami heal"
+  distance: "distance (blocks)"
+  focus: "critical window (s)"
+  targets: "targets"
+  final-damage: "last cut damage"
   water-speed: "speed under water"
   plunder-heal: "heal per theft"
   bubbles: "bubbles"
