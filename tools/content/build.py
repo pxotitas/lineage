@@ -1,5 +1,5 @@
 """Regenerates lang/*.yml and classes/<id>.yml from base_lang.py and every spec in specs/. Run: python3 tools/content/build.py"""
-import glob, importlib.util, json, os, runpy
+import glob, importlib.util, json, os, re, runpy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "../../lineage/src/main/resources")
@@ -89,10 +89,50 @@ def class_lang(m, short):
     return [f"  {m.ID}:"] + dump(lang, 4)
 
 
+SHEETS = os.path.join(HERE, "../../design/classes")
+
+
+def sheet_cooldowns(path):
+    rows, column = [], None
+    for line in open(path):
+        cells = [c.strip() for c in line.split("|")]
+        if line.startswith("| Slot"):
+            column = cells.index("CD") if "CD" in cells else None
+        elif column and line.startswith("|") and not line.startswith("|---"):
+            rows.append(cells)
+        elif column and not line.startswith("|"):
+            break
+    out = []
+    for row in rows:
+        found = re.search(r"(\d+(?:[.,]\d+)?)\s*s", row[column])
+        out.append((row[2].strip(), float(found.group(1).replace(",", ".")) if found else None))
+    return out
+
+
+def check_cooldowns(m):
+    path = os.path.join(SHEETS, f"{m.ID}.md")
+    if not os.path.exists(path):
+        return
+    spec = []
+    for line in m.ABILITIES.strip().splitlines():
+        key = line.split(":")[0].strip()
+        if key == "passive":
+            continue
+        found = re.search(r"cooldown:\s*([\d.]+)", line)
+        spec.append((key, float(found.group(1)) if found else None))
+    sheet = sheet_cooldowns(path)
+    if len(sheet) != len(spec):
+        return
+    for (key, cd), (name, expected) in zip(spec, sheet):
+        if cd and expected and max(cd, expected) / min(cd, expected) >= 3:
+            raise SystemExit(f"{m.ID}.{key}: cooldown {cd}s, but the sheet says {expected}s for {name}")
+
+
 def main():
     runpy.run_path(os.path.join(HERE, "base_lang.py"))
     specs = [load(p) for p in sorted(glob.glob(os.path.join(HERE, "specs/*.py")))]
     for m in specs:
+        check_cooldowns(m)
         class_yaml(m)
     for short, locale in LOC.items():
         path = f"{RES}/lang/{locale}.yml"

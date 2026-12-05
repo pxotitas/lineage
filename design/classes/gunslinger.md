@@ -15,10 +15,10 @@
 ## Moveset
 | Slot | Habilidade | CD | Efeito | Telegraph | Contrajogo |
 |---|---|---|---|---|---|
-| 1 | Fan the Hammer | ~10s | Seis virotes rápidos num cone estreito | — | Sair da frente |
+| 1 | Cano Serrado | 7s | Escopeta: 8 chumbos num cone de 6 blocos, mais dano de perto. O coice joga você 3 blocos pra trás e empurra quem levou | Fumaça no cano | Manter distância |
 | 2 | Dinamite | ~12s | Banana de dinamite com pavio de 1,5s: explode em raio 3 sem quebrar blocos | Pavio aceso e círculo no chão | Correr |
 | 3 | Laço | ~14s | Linha de 12 blocos: o primeiro atingido é puxado até você e fica preso 0,5s | — | Sair da linha |
-| Utilitária | Rolamento | ~8s | Rola pro lado e recarrega: o Fan the Hammer volta 30% mais rápido | — | — |
+| Utilitária | Rolamento | ~8s | Rola pro lado e recarrega: o Cano Serrado volta 30% mais rápido | — | — |
 | Ultimate | High Noon | ~90s | Mira por 2s em todos os inimigos à frente (até 30 blocos), depois um tiro enorme em cada um | Linha vermelha até cada alvo | Quebrar a linha de visão |
 
 ## Passiva
@@ -28,10 +28,10 @@
 1 coração a menos.
 
 ## Árvore
-- **Gatilho:** dano dos virotes, Fan the Hammer.
+- **Gatilho:** dano dos chumbos, Cano Serrado.
 - **Pólvora:** raio e dano da dinamite.
 - **Fora da Lei:** laço, rolamento, vida.
-- **Keystones:** "Dinamite Grudenta" (a dinamite gruda no primeiro inimigo que acerta), "Recompensa" (matar um jogador zera a recarga do High Noon pela metade) e "Duas Armas" (o Fan the Hammer dispara 10 virotes).
+- **Keystones:** "Dinamite Grudenta" (a dinamite gruda no primeiro inimigo que acerta), "Recompensa" (matar um jogador zera a recarga do High Noon pela metade) e "Dois Canos" (o Cano Serrado dispara de novo 0,3s depois, sem coice).
 
 ## Modelos e VFX
 | Peça | Tipo | Origem |
