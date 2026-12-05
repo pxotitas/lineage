@@ -27,6 +27,35 @@ Esta branch refaz tudo a partir do que ficou registrado. **Regra nova: commit + 
 | F8 | Revisão geral | ✅ chave YAML booleana, time stop ao sair/descarregar, autosave, céu do Pucci, nomes formatados dos bosses |
 | F9 | Release | ✅ v2.0.0 (pré-release), `main` = Lineage 2, Lineage 1 na branch `lineage-1` |
 
+## F10: classes que não são de JoJo
+
+### Contexto
+O Lineage 1 tinha 24 classes que não são de JoJo, e elas ficaram de fora do 2.0. Todas voltam refeitas no padrão do 2.0. A identidade de cada uma (bioma, arma, passiva, fraqueza, habilidades marcantes) vem do Lineage 1, na branch `lineage-1`.
+
+### Objetivo
+Cada classe com 3 primárias, utilitária, ultimate e passiva, árvore de 35–45 nós com keystones, status compartilhados, telegraphs, VFX e os três idiomas. Os ids continuam os mesmos do Lineage 1.
+
+### Lotes
+| Lote | Tema | Classes | Estado |
+|---|---|---|---|
+| A | Lâmina e pólvora | Samurai, Ranger, Gunslinger, Beastmaster | fichas pra aprovar |
+| B | Natureza | Druid, Apiarist, Jungle Shaman, Sporeling | — |
+| C | Frio, água e tempestade | Frostborn, Iceologer, Mariner, Stormcaller | — |
+| D | Nether | Infernal Smith, Magmaborn, Warped Seer, Necromancer | — |
+| E | Escuro e cavernas | Deepdelver, Sculk Warden, Pale Guardian, Arachno | — |
+| F | Místicos | Bog Witch, Nomad, Bard, Herobrine | — |
+
+### Passos por lote
+1. Fichas em `design/classes/<id>.md`, que a Chloe aprova antes do código.
+2. Spec em `tools/content/specs/<id>.py`: números, árvore e textos nos três idiomas.
+3. Código em `classes/<id>/`, um arquivo por habilidade, e entrada no `Roster`.
+4. Build, testes, commit + push por classe.
+
+### Restrições
+- Classes parecidas com as de JoJo ficam diferentes de propósito: Gunslinger × Ringo, Stormcaller × Weather Report, Necromancer × Stone Mask, os blinks de Warped Seer × Herobrine × The Hand.
+- Herobrine continua secreto (`requiresUnlock`).
+- Nada que quebre ou coloque blocos no mundo (anti-grief), como no resto do 2.0.
+
 ## Próximos bosses
 Personagens que já têm modelo ou equipamento pronto, pra um próximo lote:
 - **Ringo Roadagain** (Mandom): volta 6 segundos no tempo; duelo de pistola na planície.
