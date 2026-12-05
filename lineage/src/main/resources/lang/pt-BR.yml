@@ -961,6 +961,35 @@ classes:
           description: "A Onda cura 3 de vida nos aliados que ela atravessa."
         neptune:
           description: "A Correnteza tem duas cargas e você não toma dano de queda depois dela."
+  necromancer:
+    name: "Necromancer"
+    summary: "<gray>Guardiã dos vales de areia das almas. Junta almas e ergue os mortos."
+    abilities:
+      soul_scythe:
+        name: "Foice das Almas"
+      bone_spear:
+        name: "Lança de Osso"
+      corpse_explosion:
+        name: "Explosão de Cadáver"
+      raise_dead:
+        name: "Erguer Mortos"
+      soul_valley:
+        name: "Vale das Almas"
+    shout:
+      soul_valley: "<aqua><bold>Levantem, todos vocês!"
+      kill: "<aqua>Mais um pro vale."
+    tree:
+      branches:
+        reap: "Ceifa"
+        bones: "Ossos"
+        souls: "Almas"
+      nodes:
+        ossuary:
+          description: "A Lança de Osso estoura em 3 estilhaços quando para."
+        lady_of_the_dead:
+          description: "Os servos são esqueletos wither e duram o dobro."
+        reaper:
+          description: "Cada inimigo atingido pela Foice das Almas dá 1 Alma."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Chuva que só esmaga o que o Jodio escolhe. Aliados ficam secos."
@@ -1711,6 +1740,16 @@ params:
   salt-heal: "cura do Sal Marinho"
   spin-ticks: "giro (ticks)"
   flood: "alagado (s)"
+  scythe-damage: "dano da foice"
+  soul-range: "alcance das Almas"
+  max-souls: "Almas máximas"
+  heal-weakness: "redução de cura"
+  shard-damage: "dano do estilhaço"
+  weakness: "Weakness (s)"
+  self-scale: "explosão sem servo"
+  base: "esqueletos"
+  max-extra: "esqueletos extras por Alma"
+  risen-seconds: "duração dos erguidos (s)"
   heavy: "peso (s)"
   flow: "empurrão da enxurrada"
   virus-damage: "dano do vírus"
@@ -1793,7 +1832,6 @@ params:
   blind-seconds: "cegueira (s)"
   angle: "ângulo do olhar"
   glow: "brilho (s)"
-  weakness: "Weakness (s)"
   betray-blind: "cegueira da traição (s)"
   betray-window: "janela da traição (s)"
   betray-bonus: "bônus da traição"

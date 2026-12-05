@@ -1,0 +1,54 @@
+# Necromancer. Keeper of Graves: undead ignore her until she hits them, hoe hits add scythe-damage, deaths within soul-range give a Soul (max-souls). Healing potions and Regeneration heal heal-weakness less. Cooldowns are seconds.
+abilities:
+  passive: { scythe-damage: 3.0, soul-range: 12.0, max-souls: 5, heal-weakness: 0.5 }
+  soul_scythe: { cooldown: 5.0, range: 4.0, degrees: 120.0, damage: 5.0, lifesteal: 0.25 }
+  bone_spear: { cooldown: 12.0, windup: 0.3, range: 20.0, width: 0.4, damage: 6.0, slow: 1.5, shard-damage: 3.0 }
+  corpse_explosion: { cooldown: 18.0, range: 20.0, windup: 0.5, radius: 4.0, damage: 8.0, weakness: 4.0, self-scale: 0.5 }
+  raise_dead: { cooldown: 30.0, base: 2, max-extra: 3, duration: 20.0 }
+  soul_valley: { cooldown: 100.0, range: 20.0, radius: 7.0, windup: 1.0, duration: 8.0, interval: 1.0, damage: 3.0, risen-seconds: 15.0 }
+
+stats: [{ stat: max-health, add: -2 }]
+
+tree:
+  branches: [reap, bones, souls]
+  branch-icons: { reap: IRON_HOE, bones: BONE, souls: SOUL_LANTERN }
+  nodes:
+    scythe_damage: { branch: reap, tier: 1, column: 2, max: 3, icon: IRON_HOE, name: { en-US: "Sharp Scythe", pt-BR: "Foice Afiada", es-ES: "Guadaña Afilada" }, modifiers: [{ ability: soul_scythe, param: damage, add: 0.5 }] }
+    scythe_range: { branch: reap, tier: 1, column: 4, max: 2, icon: GOLDEN_HOE, name: { en-US: "Long Reach", pt-BR: "Alcance Longo", es-ES: "Alcance Largo" }, modifiers: [{ ability: soul_scythe, param: range, add: 0.5 }] }
+    lifesteal: { branch: reap, tier: 1, column: 6, max: 2, icon: GHAST_TEAR, name: { en-US: "Soul Drinker", pt-BR: "Bebedora de Almas", es-ES: "Bebedora de Almas" }, modifiers: [{ ability: soul_scythe, param: lifesteal, add: 0.05 }] }
+    hoe_damage: { branch: reap, tier: 2, column: 1, max: 2, icon: DIAMOND_HOE, name: { en-US: "Grim Edge", pt-BR: "Fio Sombrio", es-ES: "Filo Sombrío" }, modifiers: [{ ability: passive, param: scythe-damage, add: 0.5 }] }
+    spear_damage: { branch: reap, tier: 2, column: 3, max: 2, icon: BONE, name: { en-US: "Heavy Spear", pt-BR: "Lança Pesada", es-ES: "Lanza Pesada" }, modifiers: [{ ability: bone_spear, param: damage, add: 0.5 }] }
+    scythe_cooldown: { branch: reap, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Reap", pt-BR: "Ceifa Rápida", es-ES: "Siega Rápida" }, modifiers: [{ ability: soul_scythe, param: cooldown, add: -0.5 }] }
+    spear_slow: { branch: reap, tier: 2, column: 7, max: 2, icon: COBWEB, name: { en-US: "Pinning Spear", pt-BR: "Lança Prendedora", es-ES: "Lanza Clavadora" }, modifiers: [{ ability: bone_spear, param: slow, add: 0.5 }] }
+    scythe_damage_2: { branch: reap, tier: 3, column: 2, max: 2, requires: [scythe_damage], icon: NETHERITE_HOE, name: { en-US: "Harvest", pt-BR: "Colheita", es-ES: "Cosecha" }, modifiers: [{ ability: soul_scythe, param: damage, add: 0.5 }] }
+    spear_cooldown: { branch: reap, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Quick Spear", pt-BR: "Lança Rápida", es-ES: "Lanza Rápida" }, modifiers: [{ ability: bone_spear, param: cooldown, add: -1 }] }
+    scythe_angle: { branch: reap, tier: 3, column: 6, max: 2, icon: SOUL_CAMPFIRE, name: { en-US: "Wide Sweep", pt-BR: "Varrida Larga", es-ES: "Barrido Amplio" }, modifiers: [{ ability: soul_scythe, param: degrees, add: 20 }] }
+    spear_width: { branch: reap, tier: 4, column: 3, max: 2, icon: BONE_BLOCK, name: { en-US: "Wide Spear", pt-BR: "Lança Larga", es-ES: "Lanza Ancha" }, modifiers: [{ ability: bone_spear, param: width, add: 0.2 }] }
+    shard_damage: { branch: reap, tier: 4, column: 5, max: 2, icon: BONE_MEAL, name: { en-US: "Sharp Shards", pt-BR: "Estilhaços Afiados", es-ES: "Astillas Afiladas" }, modifiers: [{ ability: bone_spear, param: shard-damage, add: 1 }] }
+    ossuary: { branch: reap, tier: 5, column: 4, group: keystone, cost: 3, icon: SKELETON_SKULL, name: { en-US: "Ossuary", pt-BR: "Ossuário", es-ES: "Osario" } }
+    raise_duration: { branch: bones, tier: 1, column: 2, max: 3, icon: SKELETON_SPAWN_EGG, name: { en-US: "Restless Dead", pt-BR: "Mortos Inquietos", es-ES: "Muertos Inquietos" }, modifiers: [{ ability: raise_dead, param: duration, add: 3 }] }
+    raise_cooldown: { branch: bones, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Quick Raise", pt-BR: "Erguer Rápido", es-ES: "Alzar Rápido" }, modifiers: [{ ability: raise_dead, param: cooldown, add: -2 }] }
+    corpse_damage: { branch: bones, tier: 1, column: 6, max: 2, icon: TNT, name: { en-US: "Volatile Corpse", pt-BR: "Cadáver Volátil", es-ES: "Cadáver Volátil" }, modifiers: [{ ability: corpse_explosion, param: damage, add: 0.5 }] }
+    corpse_radius: { branch: bones, tier: 2, column: 1, max: 2, icon: FIRE_CHARGE, name: { en-US: "Wide Blast", pt-BR: "Explosão Larga", es-ES: "Explosión Amplia" }, modifiers: [{ ability: corpse_explosion, param: radius, add: 0.5 }] }
+    corpse_weakness: { branch: bones, tier: 2, column: 3, max: 2, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Rotten Blast", pt-BR: "Explosão Podre", es-ES: "Explosión Podrida" }, modifiers: [{ ability: corpse_explosion, param: weakness, add: 2 }] }
+    corpse_cooldown: { branch: bones, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Quick Blast", pt-BR: "Explosão Rápida", es-ES: "Explosión Rápida" }, modifiers: [{ ability: corpse_explosion, param: cooldown, add: -1 }] }
+    raise_base: { branch: bones, tier: 2, column: 7, max: 2, icon: BOW, name: { en-US: "Third Archer", pt-BR: "Terceiro Arqueiro", es-ES: "Tercer Arquero" }, modifiers: [{ ability: raise_dead, param: base, add: 1 }] }
+    raise_duration_2: { branch: bones, tier: 3, column: 2, max: 2, requires: [raise_duration], icon: SKELETON_SKULL, name: { en-US: "Undying", pt-BR: "Imorredouros", es-ES: "Imperecederos" }, modifiers: [{ ability: raise_dead, param: duration, add: 3 }] }
+    corpse_self: { branch: bones, tier: 3, column: 4, max: 2, icon: ROTTEN_FLESH, name: { en-US: "Own Bones", pt-BR: "Próprios Ossos", es-ES: "Huesos Propios" }, modifiers: [{ ability: corpse_explosion, param: self-scale, add: 0.15 }] }
+    corpse_windup: { branch: bones, tier: 3, column: 6, max: 2, icon: GUNPOWDER, name: { en-US: "Short Fuse", pt-BR: "Pavio Curto", es-ES: "Mecha Corta" }, modifiers: [{ ability: corpse_explosion, param: windup, add: -0.15 }] }
+    corpse_range: { branch: bones, tier: 4, column: 3, max: 2, icon: SPYGLASS, name: { en-US: "Far Command", pt-BR: "Comando Distante", es-ES: "Orden Lejana" }, modifiers: [{ ability: corpse_explosion, param: range, add: 4 }] }
+    cooldowns: { branch: bones, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Old Rites", pt-BR: "Ritos Antigos", es-ES: "Ritos Antiguos" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    lady_of_the_dead: { branch: bones, tier: 5, column: 4, group: keystone, cost: 3, icon: WITHER_SKELETON_SKULL, name: { en-US: "Lady of the Dead", pt-BR: "Senhora dos Mortos", es-ES: "Señora de los Muertos" } }
+    health: { branch: souls, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Grave Vigor", pt-BR: "Vigor do Túmulo", es-ES: "Vigor de la Tumba" }, modifiers: [{ stat: max-health, add: 1 }] }
+    max_souls: { branch: souls, tier: 1, column: 4, max: 2, icon: SOUL_LANTERN, name: { en-US: "Soul Jar", pt-BR: "Jarro de Almas", es-ES: "Jarra de Almas" }, modifiers: [{ ability: passive, param: max-souls, add: 1 }] }
+    soul_range: { branch: souls, tier: 1, column: 6, max: 2, icon: SOUL_TORCH, name: { en-US: "Wide Harvest", pt-BR: "Colheita Larga", es-ES: "Cosecha Amplia" }, modifiers: [{ ability: passive, param: soul-range, add: 4 }] }
+    heal_weakness: { branch: souls, tier: 2, column: 1, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Living Warmth", pt-BR: "Calor da Vida", es-ES: "Calor de la Vida" }, modifiers: [{ ability: passive, param: heal-weakness, add: -0.15 }] }
+    valley_damage: { branch: souls, tier: 2, column: 3, max: 2, icon: SOUL_CAMPFIRE, name: { en-US: "Burning Souls", pt-BR: "Almas Ardentes", es-ES: "Almas Ardientes" }, modifiers: [{ ability: soul_valley, param: damage, add: 0.5 }] }
+    valley_radius: { branch: souls, tier: 2, column: 5, max: 2, icon: SOUL_SAND, name: { en-US: "Wide Valley", pt-BR: "Vale Largo", es-ES: "Valle Amplio" }, modifiers: [{ ability: soul_valley, param: radius, add: 1 }] }
+    valley_duration: { branch: souls, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Long Valley", pt-BR: "Vale Longo", es-ES: "Valle Largo" }, modifiers: [{ ability: soul_valley, param: duration, add: 2 }] }
+    health_2: { branch: souls, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Deathless", pt-BR: "Sem Morte", es-ES: "Sin Muerte" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: souls, tier: 3, column: 4, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Bone Plates", pt-BR: "Placas de Osso", es-ES: "Placas de Hueso" }, modifiers: [{ stat: armor, add: 1 }] }
+    risen_seconds: { branch: souls, tier: 3, column: 6, max: 2, icon: WITHER_ROSE, name: { en-US: "Long Return", pt-BR: "Volta Longa", es-ES: "Regreso Largo" }, modifiers: [{ ability: soul_valley, param: risen-seconds, add: 5 }] }
+    valley_cooldown: { branch: souls, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Thin Grave", pt-BR: "Cova Rasa", es-ES: "Tumba Rasa" }, modifiers: [{ ability: soul_valley, param: cooldown, add: -10 }] }
+    max_extra: { branch: souls, tier: 4, column: 5, max: 2, icon: SCULK, name: { en-US: "Soul Bargain", pt-BR: "Barganha de Almas", es-ES: "Trato de Almas" }, modifiers: [{ ability: raise_dead, param: max-extra, add: 1 }] }
+    reaper: { branch: souls, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHERITE_HOE, name: { en-US: "Reaper", pt-BR: "Ceifadora", es-ES: "Segadora" } }
