@@ -2,10 +2,10 @@
 
 ## Identidade
 - **Fantasia:** illager maga da taiga nevada que derruba geleiras em quem atravessa o caminho.
-- **Papel:** controle à distância e invocação
+- **Papel:** maga de controle à distância e invocação
 - **Homeland:** Taiga Nevada.
-- **Origem:** Lineage 1 (Ice Chunk, Blizzard, Vex Summon).
-- **Não confundir com:** Frostborn. A Iceologer não briga de perto; ela marca o chão de longe (blocos caindo, nevasca) e manda vexes.
+- **Origem:** Lineage 1 (Ice Chunk, Blizzard, Vex Summon). As Presas vêm da magia dos evocadores.
+- **Não confundir com:** Frostborn. A Iceologer não briga de perto. Ela é maga: duas magias de gelo (bloco caindo, nevasca), uma magia illager (presas) e os vexes.
 
 ## Orçamento
 | Dano | CC | Mobilidade | Sustain | Utilidade |
@@ -15,7 +15,7 @@
 ## Moveset
 | Slot | Habilidade | CD | Efeito | Telegraph | Contrajogo |
 |---|---|---|---|---|---|
-| 1 | Estilhaços | 5s | Três estilhaços de gelo em leque: dano + SLOW curto (0,8s) | Brilho azul na mão | Desviar dos estilhaços |
+| 1 | Presas | 5s | Magia illager: uma fileira de presas de evocador brota do chão à sua frente, uma depois da outra (8 blocos): dano e um pequeno levantamento | Runas no chão um instante antes de cada presa | Sair da fileira pro lado |
 | 2 | Bloco de Gelo | 10s | Um bloco de gelo gigante aparece em cima do alvo mirado (até 20 blocos), segue ele por 1s, para 0,3s e cai: dano alto em raio 2 + STUN 0,5s | Bloco visível em cima e sombra no chão | Correr quando ele parar |
 | 3 | Nevasca | 24s | Área mirada (raio 5) por 5s: dano por segundo, SLOW e tela de congelar | Nuvem de neve por 0,6s | Sair da área |
 | Utilitária | Vexes | 25s | Chama 2 vexes por 10s que perseguem quem você mira | Vexes saindo de você | Matar os vexes, fugir |
@@ -30,15 +30,15 @@
 Aldeões não negociam com você e golens de ferro atacam você à vista.
 
 ## Árvore
-- **Gelo:** Estilhaços, Bloco de Gelo, ultimate.
-- **Nevasca:** raio, duração e dano da Nevasca, controle.
+- **Gelo:** Bloco de Gelo, Nevasca, ultimate.
+- **Feitiçaria:** Presas (dano, comprimento, recarga), controle.
 - **Conclave:** Vexes, vida, recargas.
-- **Keystones:** "Geleira" (o Bloco de Gelo deixa o chão gelado em raio 3 por 3s: SLOW em quem pisar), "Rainha dos Vexes" (os Vexes vêm em 4 e cada golpe deles cura você 1 de vida) e "Olho da Tempestade" (dentro da sua Nevasca você ganha Speed II e Resistance I).
+- **Keystones:** "Geleira" (o Bloco de Gelo deixa o chão gelado em raio 3 por 3s: SLOW em quem pisar), "Leque de Presas" (as Presas saem em 3 fileiras abertas em leque) e "Rainha dos Vexes" (os Vexes vêm em 4 e cada golpe deles cura você 1 de vida).
 
 ## Modelos e VFX
 | Peça | Tipo | Origem |
 |---|---|---|
-| Estilhaços | display de item (gelo) | vanilla |
+| Presas | presas de evocador vanilla (só visual) + dano do plugin | vanilla |
 | Bloco de Gelo | display de bloco (gelo compactado) grande + sombra de partículas | vanilla |
 | Nevasca | partículas de neve + tela de congelar | vanilla |
 | Vexes | vex vanilla (invocação) | vanilla |
