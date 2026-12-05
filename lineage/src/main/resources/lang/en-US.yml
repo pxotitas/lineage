@@ -1391,6 +1391,35 @@ classes:
           description: "Every cooldown is randomly either halved or full."
         resolve:
           description: "Once in a while, a lethal hit leaves you on half a heart instead."
+  warped_seer:
+    name: "Warped Seer"
+    summary: "<gray>Seer of the warped forest. Vanishes and reappears like an enderman."
+    abilities:
+      warped_ray:
+        name: "Warped Ray"
+      stare:
+        name: "Stare"
+      swap:
+        name: "Swap"
+      blink:
+        name: "Blink"
+      end_rift:
+        name: "End Rift"
+    shout:
+      end_rift: "<light_purple><bold>The End opens!"
+      kill: "<light_purple>Lost in the void."
+    tree:
+      branches:
+        void: "Void"
+        gaze: "Gaze"
+        step: "Step"
+      nodes:
+        void_gaze:
+          description: "Stare stuns even if the target isn't looking at you."
+        treacherous_swap:
+          description: "After Swap the target is blinded for 1.5s and your next hit deals +30%."
+        double_echo:
+          description: "Blink has 2 charges. With a charge left, sneak to go back to the Echo."
   weather_report:
     name: "Weather Report (Wes)"
     summary: "<gray>Bends the weather. Stronger under rain or snow, weaker in the Nether and the End."
@@ -1760,6 +1789,15 @@ params:
   armor-pierce: "armour ignored"
   unstable: "instability slow (s)"
   resolve-cooldown: "resolve cooldown (s)"
+  blind-chance: "blind chance"
+  blind-seconds: "blind (s)"
+  angle: "eye contact angle"
+  glow: "glow (s)"
+  weakness: "Weakness (s)"
+  betray-blind: "betrayal blind (s)"
+  betray-window: "betrayal window (s)"
+  betray-bonus: "betrayal bonus"
+  echo: "Echo lasts (s)"
   weather-weakness: "Nether/End power"
   storm-damage: "storm damage"
   chain: "chain targets"

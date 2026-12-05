@@ -1,0 +1,54 @@
+# Warped Seer. End Blood: endermen stay calm, ender pearls deal no damage, warped fungus staff hits add staff-damage with blind-chance to blind. Water and rain deal water-damage every second. Cooldowns are seconds.
+abilities:
+  passive: { staff-damage: 3.0, blind-chance: 0.2, blind-seconds: 1.0, water-damage: 1.0 }
+  warped_ray: { cooldown: 5.0, windup-ticks: 5, range: 14.0, width: 0.4, damage: 6.0, slow: 1.0 }
+  stare: { cooldown: 14.0, range: 16.0, angle: 35.0, glow: 3.0, stun: 1.5, weakness: 4.0, slow: 2.0 }
+  swap: { cooldown: 12.0, range: 20.0, windup: 0.3, betray-blind: 1.5, betray-window: 4.0, betray-bonus: 0.3 }
+  blink: { cooldown: 6.0, range: 16.0, echo: 3.0 }
+  end_rift: { cooldown: 100.0, range: 20.0, radius: 6.0, windup: 1.0, duration: 6.0, interval: 1.0, damage: 3.0, nausea: 3.0 }
+
+stats: [{ stat: max-health, add: -2 }, { stat: movement-speed, add: 3 }]
+
+tree:
+  branches: [void, gaze, step]
+  branch-icons: { void: ENDER_EYE, gaze: ENDERMAN_SPAWN_EGG, step: ENDER_PEARL }
+  nodes:
+    ray_damage: { branch: void, tier: 1, column: 2, max: 3, icon: AMETHYST_SHARD, name: { en-US: "Sharp Ray", pt-BR: "Raio Afiado", es-ES: "Rayo Afilado" }, modifiers: [{ ability: warped_ray, param: damage, add: 0.5 }] }
+    ray_range: { branch: void, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Long Ray", pt-BR: "Raio Longo", es-ES: "Rayo Largo" }, modifiers: [{ ability: warped_ray, param: range, add: 3 }] }
+    staff_damage: { branch: void, tier: 1, column: 6, max: 2, icon: WARPED_FUNGUS_ON_A_STICK, name: { en-US: "Heavy Staff", pt-BR: "Cajado Pesado", es-ES: "Bastón Pesado" }, modifiers: [{ ability: passive, param: staff-damage, add: 0.5 }] }
+    blind_chance: { branch: void, tier: 2, column: 1, max: 2, icon: INK_SAC, name: { en-US: "Dark Touch", pt-BR: "Toque Sombrio", es-ES: "Toque Oscuro" }, modifiers: [{ ability: passive, param: blind-chance, add: 0.05 }] }
+    ray_slow: { branch: void, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Heavy Ray", pt-BR: "Raio Pesado", es-ES: "Rayo Pesado" }, modifiers: [{ ability: warped_ray, param: slow, add: 0.5 }] }
+    ray_cooldown: { branch: void, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Ray", pt-BR: "Raio Rápido", es-ES: "Rayo Rápido" }, modifiers: [{ ability: warped_ray, param: cooldown, add: -0.5 }] }
+    rift_damage: { branch: void, tier: 2, column: 7, max: 2, icon: END_CRYSTAL, name: { en-US: "Tearing Rift", pt-BR: "Fenda Cortante", es-ES: "Grieta Cortante" }, modifiers: [{ ability: end_rift, param: damage, add: 1 }] }
+    ray_damage_2: { branch: void, tier: 3, column: 2, max: 2, requires: [ray_damage], icon: PURPLE_DYE, name: { en-US: "Void Ray", pt-BR: "Raio do Vazio", es-ES: "Rayo del Vacío" }, modifiers: [{ ability: warped_ray, param: damage, add: 0.5 }] }
+    rift_radius: { branch: void, tier: 3, column: 4, max: 2, icon: END_STONE, name: { en-US: "Wide Rift", pt-BR: "Fenda Larga", es-ES: "Grieta Amplia" }, modifiers: [{ ability: end_rift, param: radius, add: 1 }] }
+    rift_duration: { branch: void, tier: 3, column: 6, max: 2, icon: CLOCK, name: { en-US: "Long Rift", pt-BR: "Fenda Longa", es-ES: "Grieta Larga" }, modifiers: [{ ability: end_rift, param: duration, add: 2 }] }
+    rift_cooldown: { branch: void, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Thin Veil", pt-BR: "Véu Fino", es-ES: "Velo Fino" }, modifiers: [{ ability: end_rift, param: cooldown, add: -10 }] }
+    ray_windup: { branch: void, tier: 4, column: 5, max: 2, icon: BLAZE_POWDER, name: { en-US: "Quick Cast", pt-BR: "Conjuração Rápida", es-ES: "Conjuro Rápido" }, modifiers: [{ ability: warped_ray, param: windup-ticks, add: -2 }] }
+    void_gaze: { branch: void, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "Void Gaze", pt-BR: "Olhar do Vazio", es-ES: "Mirada del Vacío" } }
+    stare_stun: { branch: gaze, tier: 1, column: 2, max: 3, icon: CARVED_PUMPKIN, name: { en-US: "Piercing Gaze", pt-BR: "Olhar Penetrante", es-ES: "Mirada Penetrante" }, modifiers: [{ ability: stare, param: stun, add: 0.2 }] }
+    stare_range: { branch: gaze, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Gaze", pt-BR: "Olhar Distante", es-ES: "Mirada Lejana" }, modifiers: [{ ability: stare, param: range, add: 4 }] }
+    stare_angle: { branch: gaze, tier: 1, column: 6, max: 2, icon: OBSERVER, name: { en-US: "Wide Eyes", pt-BR: "Olhos Abertos", es-ES: "Ojos Abiertos" }, modifiers: [{ ability: stare, param: angle, add: 10 }] }
+    swap_range: { branch: gaze, tier: 2, column: 1, max: 2, icon: ENDER_PEARL, name: { en-US: "Far Swap", pt-BR: "Troca Distante", es-ES: "Cambio Lejano" }, modifiers: [{ ability: swap, param: range, add: 4 }] }
+    stare_weakness: { branch: gaze, tier: 2, column: 3, max: 2, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Dread", pt-BR: "Pavor", es-ES: "Pavor" }, modifiers: [{ ability: stare, param: weakness, add: 2 }] }
+    stare_cooldown: { branch: gaze, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Gaze", pt-BR: "Olhar Rápido", es-ES: "Mirada Rápida" }, modifiers: [{ ability: stare, param: cooldown, add: -1 }] }
+    swap_cooldown: { branch: gaze, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Quick Swap", pt-BR: "Troca Rápida", es-ES: "Cambio Rápido" }, modifiers: [{ ability: swap, param: cooldown, add: -1 }] }
+    stare_stun_2: { branch: gaze, tier: 3, column: 2, max: 2, requires: [stare_stun], icon: JACK_O_LANTERN, name: { en-US: "Petrifying Gaze", pt-BR: "Olhar Petrificante", es-ES: "Mirada Petrificante" }, modifiers: [{ ability: stare, param: stun, add: 0.2 }] }
+    stare_slow: { branch: gaze, tier: 3, column: 4, max: 2, icon: COBWEB, name: { en-US: "Heavy Gaze", pt-BR: "Olhar Pesado", es-ES: "Mirada Pesada" }, modifiers: [{ ability: stare, param: slow, add: 1 }] }
+    stare_glow: { branch: gaze, tier: 3, column: 6, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Marked", pt-BR: "Marcado", es-ES: "Marcado" }, modifiers: [{ ability: stare, param: glow, add: 2 }] }
+    swap_windup: { branch: gaze, tier: 4, column: 3, max: 2, icon: FEATHER, name: { en-US: "Quick Swap Cast", pt-BR: "Troca Instantânea", es-ES: "Cambio Instantáneo" }, modifiers: [{ ability: swap, param: windup, add: -0.1 }] }
+    cooldowns: { branch: gaze, tier: 4, column: 5, max: 2, icon: AMETHYST_CLUSTER, name: { en-US: "Foresight", pt-BR: "Presságio", es-ES: "Presagio" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    treacherous_swap: { branch: gaze, tier: 5, column: 4, group: keystone, cost: 3, icon: CHORUS_FRUIT, name: { en-US: "Treacherous Swap", pt-BR: "Troca Traiçoeira", es-ES: "Cambio Traicionero" } }
+    blink_range: { branch: step, tier: 1, column: 2, max: 3, icon: ENDER_PEARL, name: { en-US: "Long Step", pt-BR: "Passo Longo", es-ES: "Paso Largo" }, modifiers: [{ ability: blink, param: range, add: 2 }] }
+    blink_cooldown: { branch: step, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Quick Step", pt-BR: "Passo Rápido", es-ES: "Paso Rápido" }, modifiers: [{ ability: blink, param: cooldown, add: -0.5 }] }
+    echo_seconds: { branch: step, tier: 1, column: 6, max: 2, icon: ECHO_SHARD, name: { en-US: "Lingering Echo", pt-BR: "Eco Persistente", es-ES: "Eco Persistente" }, modifiers: [{ ability: blink, param: echo, add: 1 }] }
+    speed: { branch: step, tier: 2, column: 1, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Light Feet", pt-BR: "Pés Leves", es-ES: "Pies Ligeros" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    health: { branch: step, tier: 2, column: 3, max: 2, icon: APPLE, name: { en-US: "Endurance", pt-BR: "Resistência", es-ES: "Resistencia" }, modifiers: [{ stat: max-health, add: 1 }] }
+    water_resist: { branch: step, tier: 2, column: 5, max: 2, icon: TURTLE_HELMET, name: { en-US: "Dry Skin", pt-BR: "Pele Seca", es-ES: "Piel Seca" }, modifiers: [{ ability: passive, param: water-damage, add: -0.25 }] }
+    blink_cooldown_2: { branch: step, tier: 2, column: 7, max: 2, requires: [blink_cooldown], icon: COMPASS, name: { en-US: "Restless", pt-BR: "Inquieta", es-ES: "Inquieta" }, modifiers: [{ ability: blink, param: cooldown, add: -0.5 }] }
+    speed_2: { branch: step, tier: 3, column: 2, max: 2, requires: [speed], icon: RABBIT_FOOT, name: { en-US: "Phase Runner", pt-BR: "Corredora de Fase", es-ES: "Corredora de Fase" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    health_2: { branch: step, tier: 3, column: 4, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "End Born", pt-BR: "Nascida no Fim", es-ES: "Nacida en el Fin" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: step, tier: 3, column: 6, max: 2, icon: CHAINMAIL_CHESTPLATE, name: { en-US: "Shimmering Skin", pt-BR: "Pele Cintilante", es-ES: "Piel Brillante" }, modifiers: [{ stat: armor, add: 1 }] }
+    blind_seconds: { branch: step, tier: 4, column: 3, max: 2, icon: BLACK_DYE, name: { en-US: "Long Dark", pt-BR: "Escuridão Longa", es-ES: "Oscuridad Larga" }, modifiers: [{ ability: passive, param: blind-seconds, add: 0.5 }] }
+    rift_nausea: { branch: step, tier: 4, column: 5, max: 2, icon: POISONOUS_POTATO, name: { en-US: "Disorienting", pt-BR: "Desorientadora", es-ES: "Desorientadora" }, modifiers: [{ ability: end_rift, param: nausea, add: 1 }] }
+    double_echo: { branch: step, tier: 5, column: 4, group: keystone, cost: 3, icon: END_ROD, name: { en-US: "Double Echo", pt-BR: "Eco Duplo", es-ES: "Eco Doble" } }

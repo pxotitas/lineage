@@ -1391,6 +1391,35 @@ classes:
           description: "Cada recarga sai aleatoriamente pela metade ou inteira."
         resolve:
           description: "De tempos em tempos, um golpe fatal te deixa com meio coração em vez de matar."
+  warped_seer:
+    name: "Warped Seer"
+    summary: "<gray>Vidente da floresta distorcida. Some e aparece como um enderman."
+    abilities:
+      warped_ray:
+        name: "Raio Distorcido"
+      stare:
+        name: "Encarar"
+      swap:
+        name: "Trocar"
+      blink:
+        name: "Piscar"
+      end_rift:
+        name: "Fenda do Fim"
+    shout:
+      end_rift: "<light_purple><bold>O Fim se abre!"
+      kill: "<light_purple>Perdido no vazio."
+    tree:
+      branches:
+        void: "Vazio"
+        gaze: "Olhar"
+        step: "Passo"
+      nodes:
+        void_gaze:
+          description: "O Encarar atordoa mesmo se o alvo não estiver olhando pra você."
+        treacherous_swap:
+          description: "Depois de Trocar, o alvo fica cego 1,5s e seu próximo golpe dá +30%."
+        double_echo:
+          description: "O Piscar tem 2 cargas. Com carga sobrando, agache pra voltar pro Eco."
   weather_report:
     name: "Weather Report (Wes)"
     summary: "<gray>Dobra o clima. Mais forte na chuva ou na neve, mais fraco no Nether e no End."
@@ -1760,6 +1789,15 @@ params:
   armor-pierce: "armadura ignorada"
   unstable: "lentidão da instabilidade (s)"
   resolve-cooldown: "recarga da determinação (s)"
+  blind-chance: "chance de cegar"
+  blind-seconds: "cegueira (s)"
+  angle: "ângulo do olhar"
+  glow: "brilho (s)"
+  weakness: "Weakness (s)"
+  betray-blind: "cegueira da traição (s)"
+  betray-window: "janela da traição (s)"
+  betray-bonus: "bônus da traição"
+  echo: "duração do Eco (s)"
   weather-weakness: "força no Nether/End"
   storm-damage: "dano na tempestade"
   chain: "alvos em cadeia"

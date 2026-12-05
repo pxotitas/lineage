@@ -1391,6 +1391,35 @@ classes:
           description: "Cada recarga sale al azar a la mitad o completa."
         resolve:
           description: "De vez en cuando, un golpe letal te deja con medio corazón en vez de matarte."
+  warped_seer:
+    name: "Warped Seer"
+    summary: "<gray>Vidente del bosque distorsionado. Desaparece y aparece como un enderman."
+    abilities:
+      warped_ray:
+        name: "Rayo Distorsionado"
+      stare:
+        name: "Mirar"
+      swap:
+        name: "Intercambio"
+      blink:
+        name: "Parpadeo"
+      end_rift:
+        name: "Grieta del Fin"
+    shout:
+      end_rift: "<light_purple><bold>¡El Fin se abre!"
+      kill: "<light_purple>Perdido en el vacío."
+    tree:
+      branches:
+        void: "Vacío"
+        gaze: "Mirada"
+        step: "Paso"
+      nodes:
+        void_gaze:
+          description: "Mirar aturde aunque el objetivo no te esté mirando."
+        treacherous_swap:
+          description: "Tras el Intercambio el objetivo queda ciego 1,5s y tu siguiente golpe hace +30%."
+        double_echo:
+          description: "El Parpadeo tiene 2 cargas. Con carga de sobra, agáchate para volver al Eco."
   weather_report:
     name: "Weather Report (Wes)"
     summary: "<gray>Doblega el clima. Más fuerte bajo lluvia o nieve, más débil en el Nether y el End."
@@ -1760,6 +1789,15 @@ params:
   armor-pierce: "armadura ignorada"
   unstable: "lentitud de inestabilidad (s)"
   resolve-cooldown: "recarga de la determinación (s)"
+  blind-chance: "probabilidad de cegar"
+  blind-seconds: "ceguera (s)"
+  angle: "ángulo de la mirada"
+  glow: "brillo (s)"
+  weakness: "Debilidad (s)"
+  betray-blind: "ceguera de la traición (s)"
+  betray-window: "ventana de la traición (s)"
+  betray-bonus: "bonus de la traición"
+  echo: "duración del Eco (s)"
   weather-weakness: "fuerza en Nether/End"
   storm-damage: "daño en tormenta"
   chain: "objetivos en cadena"
