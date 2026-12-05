@@ -25,7 +25,7 @@ class FlameBeam(private val owner: MagiciansRedClass) : Ability("flame_beam", Ab
         }
         player.world.playSound(player.location, Sound.ENTITY_BLAZE_SHOOT, 1f, 1.2f)
         if (crit && context.has("yes_i_am")) {
-            context.services.messages.actionBar(player, "classes.magicians_red.shout.yes")
+            context.services.messages.actionBar(player, "classes.magicians_red.shout.yes_i_am")
             return CastResult.Cooldown(context.ticks("yes-cooldown", 1.0))
         }
         return CastResult.Ok

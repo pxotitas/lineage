@@ -39,9 +39,14 @@ def node_line(n, branch, index):
     return f"    {n['id']}: {{ {', '.join(parts)} }}"
 
 
+YAML_BOOLEANS = {"y", "n", "yes", "no", "on", "off", "true", "false"}
+
+
 def dump(value, indent):
     out = []
     for key, v in value.items():
+        if str(key).lower() in YAML_BOOLEANS:
+            raise SystemExit(f"lang key '{key}' reads as a boolean in YAML 1.1, rename it")
         if isinstance(v, dict):
             out.append(" " * indent + f"{key}:")
             out += dump(v, indent + 2)

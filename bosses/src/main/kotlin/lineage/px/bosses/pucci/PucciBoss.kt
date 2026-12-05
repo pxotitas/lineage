@@ -34,7 +34,9 @@ class PucciBoss : BossDef("pucci") {
 
     override fun onTick(boss: Boss) {
         if (boss.phase < 1) return
-        boss.nearby(24.0).forEach { player ->
+        val inside = boss.nearby(24.0)
+        sky.removeAll { id -> inside.none { it.uniqueId == id }.also { left -> if (left) Bukkit.getPlayer(id)?.resetPlayerTime() } }
+        inside.forEach { player ->
             sky += player.uniqueId
             player.setPlayerTime(player.playerTime + 300, false)
             if (boss.now % 10 == 0) boss.status(player, "SLOW", 15, 0.35)

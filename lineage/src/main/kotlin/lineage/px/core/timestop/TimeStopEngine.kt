@@ -55,6 +55,14 @@ class TimeStopEngine(private val plugin: Plugin, private val status: StatusManag
 
     fun clear() = zones.toList().forEach(::end)
 
+    // Lets go of an entity that is leaving the world (quit, chunk unload) so it isn't saved floating.
+    fun release(entity: Entity) {
+        if (zones.count { it.frozen.remove(entity.uniqueId) } == 0) return
+        entity.setGravity(true)
+        savedVelocity.remove(entity.uniqueId)
+        if (entity is LivingEntity) status.clear(entity, StatusType.TIME_STOP)
+    }
+
     private fun tick() {
         val now = Bukkit.getCurrentTick()
         zones.toList().forEach { zone ->
