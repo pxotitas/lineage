@@ -1,0 +1,54 @@
+# Iceologer. Illager Conclave: illagers, ravagers and vexes ignore her, powder snow can't freeze her, crossbow bolts slow. Villagers refuse to trade and iron golems attack. Cooldowns are seconds.
+abilities:
+  passive: { bolt-slow: 1.0 }
+  fangs: { cooldown: 5.0, length: 8, gap-ticks: 2, damage: 5.0, lift: 0.35, fan-angle: 25.0 }
+  ice_chunk: { cooldown: 10.0, range: 20.0, follow: 1.0, pause-ticks: 6, size: 2.4, height: 5.0, radius: 2.0, damage: 8.0, stun: 0.5, glacier-radius: 3.0, glacier-duration: 3.0 }
+  blizzard: { cooldown: 24.0, range: 20.0, radius: 5.0, windup-ticks: 12, duration: 5.0, damage: 2.0, slow: 0.35 }
+  vexes: { cooldown: 25.0, range: 24.0, count: 2, duration: 10.0, damage: 3.0, queen-heal: 1.0 }
+  avalanche: { cooldown: 100.0, duration: 8.0, interval: 1.0, search: 12.0, follow: 1.0, pause-ticks: 6, size: 2.4, height: 5.0, radius: 2.0, damage: 6.0, stun: 0.5, glacier-radius: 3.0, glacier-duration: 3.0 }
+
+stats: []
+
+tree:
+  branches: [ice, sorcery, conclave]
+  branch-icons: { ice: PACKED_ICE, sorcery: TOTEM_OF_UNDYING, conclave: CROSSBOW }
+  nodes:
+    chunk_damage: { branch: ice, tier: 1, column: 2, max: 3, icon: PACKED_ICE, name: { en-US: "Heavier Ice", pt-BR: "Gelo Mais Pesado", es-ES: "Hielo Más Pesado" }, modifiers: [{ ability: ice_chunk, param: damage, add: 1 }] }
+    chunk_radius: { branch: ice, tier: 1, column: 4, max: 2, icon: BLUE_ICE, name: { en-US: "Wide Crash", pt-BR: "Queda Larga", es-ES: "Caída Amplia" }, modifiers: [{ ability: ice_chunk, param: radius, add: 0.5 }] }
+    chunk_range: { branch: ice, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Sight", pt-BR: "Vista Longa", es-ES: "Vista Lejana" }, modifiers: [{ ability: ice_chunk, param: range, add: 4 }] }
+    blizzard_damage: { branch: ice, tier: 2, column: 1, max: 2, icon: SNOWBALL, name: { en-US: "Biting Snow", pt-BR: "Neve que Morde", es-ES: "Nieve que Muerde" }, modifiers: [{ ability: blizzard, param: damage, add: 0.5 }] }
+    blizzard_radius: { branch: ice, tier: 2, column: 3, max: 2, icon: SNOW_BLOCK, name: { en-US: "Wide Blizzard", pt-BR: "Nevasca Larga", es-ES: "Ventisca Amplia" }, modifiers: [{ ability: blizzard, param: radius, add: 1 }] }
+    chunk_cooldown: { branch: ice, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Chunk", pt-BR: "Bloco Rápido", es-ES: "Bloque Rápido" }, modifiers: [{ ability: ice_chunk, param: cooldown, add: -1 }] }
+    blizzard_duration: { branch: ice, tier: 2, column: 7, max: 2, icon: POWDER_SNOW_BUCKET, name: { en-US: "Long Blizzard", pt-BR: "Nevasca Longa", es-ES: "Ventisca Larga" }, modifiers: [{ ability: blizzard, param: duration, add: 1 }] }
+    chunk_damage_2: { branch: ice, tier: 3, column: 2, max: 2, requires: [chunk_damage], icon: ICE, name: { en-US: "Glacier Weight", pt-BR: "Peso de Geleira", es-ES: "Peso de Glaciar" }, modifiers: [{ ability: ice_chunk, param: damage, add: 1 }] }
+    blizzard_cooldown: { branch: ice, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Quick Storm", pt-BR: "Tempestade Rápida", es-ES: "Tormenta Rápida" }, modifiers: [{ ability: blizzard, param: cooldown, add: -2 }] }
+    avalanche_damage: { branch: ice, tier: 3, column: 6, max: 2, icon: SNOW, name: { en-US: "Heavy Avalanche", pt-BR: "Avalanche Pesada", es-ES: "Avalancha Pesada" }, modifiers: [{ ability: avalanche, param: damage, add: 1 }] }
+    avalanche_duration: { branch: ice, tier: 4, column: 3, max: 2, icon: WHITE_WOOL, name: { en-US: "Long Avalanche", pt-BR: "Avalanche Longa", es-ES: "Avalancha Larga" }, modifiers: [{ ability: avalanche, param: duration, add: 2 }] }
+    avalanche_cooldown: { branch: ice, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Endless Snow", pt-BR: "Neve sem Fim", es-ES: "Nieve sin Fin" }, modifiers: [{ ability: avalanche, param: cooldown, add: -10 }] }
+    glacier: { branch: ice, tier: 5, column: 4, group: keystone, cost: 3, icon: BLUE_ICE, name: { en-US: "Glacier", pt-BR: "Geleira", es-ES: "Glaciar" } }
+    fang_damage: { branch: sorcery, tier: 1, column: 2, max: 3, icon: IRON_NUGGET, name: { en-US: "Sharp Fangs", pt-BR: "Presas Afiadas", es-ES: "Colmillos Afilados" }, modifiers: [{ ability: fangs, param: damage, add: 0.5 }] }
+    fang_length: { branch: sorcery, tier: 1, column: 4, max: 2, icon: STICK, name: { en-US: "Long Row", pt-BR: "Fileira Longa", es-ES: "Hilera Larga" }, modifiers: [{ ability: fangs, param: length, add: 2 }] }
+    fang_cooldown: { branch: sorcery, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Spell", pt-BR: "Feitiço Rápido", es-ES: "Hechizo Rápido" }, modifiers: [{ ability: fangs, param: cooldown, add: -0.5 }] }
+    fang_lift: { branch: sorcery, tier: 2, column: 1, max: 2, icon: FEATHER, name: { en-US: "Biting Upward", pt-BR: "Mordida pra Cima", es-ES: "Mordida Hacia Arriba" }, modifiers: [{ ability: fangs, param: lift, add: 0.15 }] }
+    fang_gap: { branch: sorcery, tier: 2, column: 3, max: 2, icon: SUGAR, name: { en-US: "Swift Fangs", pt-BR: "Presas Ligeiras", es-ES: "Colmillos Veloces" }, modifiers: [{ ability: fangs, param: gap-ticks, add: -1 }] }
+    bolt_slow: { branch: sorcery, tier: 2, column: 5, max: 2, icon: CROSSBOW, name: { en-US: "Frost Bolts", pt-BR: "Virotes Gélidos", es-ES: "Virotes Helados" }, modifiers: [{ ability: passive, param: bolt-slow, add: 0.5 }] }
+    cooldowns: { branch: sorcery, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Arcana", pt-BR: "Arcano", es-ES: "Arcano" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    fang_damage_2: { branch: sorcery, tier: 3, column: 2, max: 2, requires: [fang_damage], icon: EMERALD, name: { en-US: "Evoker's Gift", pt-BR: "Dom do Evocador", es-ES: "Don del Evocador" }, modifiers: [{ ability: fangs, param: damage, add: 0.5 }] }
+    blizzard_slow: { branch: sorcery, tier: 3, column: 4, max: 2, icon: COBWEB, name: { en-US: "Numbing Cold", pt-BR: "Frio Dormente", es-ES: "Frío Adormecedor" }, modifiers: [{ ability: blizzard, param: slow, add: 0.1 }] }
+    chunk_stun: { branch: sorcery, tier: 3, column: 6, max: 2, icon: ANVIL, name: { en-US: "Crushing Ice", pt-BR: "Gelo Esmagador", es-ES: "Hielo Aplastante" }, modifiers: [{ ability: ice_chunk, param: stun, add: 0.25 }] }
+    fang_angle: { branch: sorcery, tier: 4, column: 3, max: 2, icon: BOW, name: { en-US: "Wide Fan", pt-BR: "Leque Aberto", es-ES: "Abanico Amplio" }, modifiers: [{ ability: fangs, param: fan-angle, add: 10 }] }
+    chunk_pause: { branch: sorcery, tier: 4, column: 5, max: 2, icon: ENDER_EYE, name: { en-US: "Sure Aim", pt-BR: "Mira Certeira", es-ES: "Puntería Segura" }, modifiers: [{ ability: ice_chunk, param: follow, add: 0.25 }] }
+    fang_fan: { branch: sorcery, tier: 5, column: 4, group: keystone, cost: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Fan of Fangs", pt-BR: "Leque de Presas", es-ES: "Abanico de Colmillos" } }
+    vex_damage: { branch: conclave, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Sharp Vexes", pt-BR: "Vexes Afiados", es-ES: "Vexes Afilados" }, modifiers: [{ ability: vexes, param: damage, add: 0.5 }] }
+    vex_duration: { branch: conclave, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Lasting Vexes", pt-BR: "Vexes Duradouros", es-ES: "Vexes Duraderos" }, modifiers: [{ ability: vexes, param: duration, add: 2 }] }
+    vex_cooldown: { branch: conclave, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Quick Summon", pt-BR: "Invocação Rápida", es-ES: "Invocación Rápida" }, modifiers: [{ ability: vexes, param: cooldown, add: -2 }] }
+    health: { branch: conclave, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Illager Blood", pt-BR: "Sangue Illager", es-ES: "Sangre Illager" }, modifiers: [{ stat: max-health, add: 1 }] }
+    vex_count: { branch: conclave, tier: 2, column: 3, max: 2, icon: VEX_SPAWN_EGG, name: { en-US: "Third Vex", pt-BR: "Terceiro Vex", es-ES: "Tercer Vex" }, modifiers: [{ ability: vexes, param: count, add: 1 }] }
+    armor: { branch: conclave, tier: 2, column: 5, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Robes", pt-BR: "Mantos", es-ES: "Túnicas" }, modifiers: [{ stat: armor, add: 1 }] }
+    speed: { branch: conclave, tier: 2, column: 7, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Swift Robes", pt-BR: "Mantos Ligeiros", es-ES: "Túnicas Ligeras" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    vex_damage_2: { branch: conclave, tier: 3, column: 2, max: 2, requires: [vex_damage], icon: DIAMOND_SWORD, name: { en-US: "Cruel Vexes", pt-BR: "Vexes Cruéis", es-ES: "Vexes Crueles" }, modifiers: [{ ability: vexes, param: damage, add: 0.5 }] }
+    health_2: { branch: conclave, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Conclave Blessing", pt-BR: "Bênção do Conclave", es-ES: "Bendición del Cónclave" }, modifiers: [{ stat: max-health, add: 1 }] }
+    queen_heal: { branch: conclave, tier: 3, column: 6, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Loyal Vexes", pt-BR: "Vexes Leais", es-ES: "Vexes Leales" }, modifiers: [{ ability: vexes, param: queen-heal, add: 0.5 }] }
+    tenacity: { branch: conclave, tier: 4, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Stubborn", pt-BR: "Teimosa", es-ES: "Terca" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    vex_range: { branch: conclave, tier: 4, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Marked Prey", pt-BR: "Presa Marcada", es-ES: "Presa Marcada" }, modifiers: [{ ability: vexes, param: range, add: 8 }] }
+    vex_queen: { branch: conclave, tier: 5, column: 4, group: keystone, cost: 3, icon: VEX_SPAWN_EGG, name: { en-US: "Vex Queen", pt-BR: "Rainha dos Vexes", es-ES: "Reina de los Vexes" } }

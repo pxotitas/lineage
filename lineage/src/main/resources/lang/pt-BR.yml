@@ -673,6 +673,35 @@ classes:
           description: "A cada poucos segundos, o próximo golpe que você leva causa metade do dano."
         run_speed:
           description: "O NIGERUNDAYO dá um nível a mais de Velocidade."
+  iceologer:
+    name: "Iceologer"
+    summary: "<gray>Maga illager da taiga nevada. Presas, gelo caindo, nevascas e vexes."
+    abilities:
+      fangs:
+        name: "Presas"
+      ice_chunk:
+        name: "Bloco de Gelo"
+      blizzard:
+        name: "Nevasca"
+      vexes:
+        name: "Vexes"
+      avalanche:
+        name: "Avalanche"
+    shout:
+      avalanche: "<aqua><bold>Olha pra cima."
+      kill: "<aqua>Enterrado no gelo."
+    tree:
+      branches:
+        ice: "Gelo"
+        sorcery: "Feitiçaria"
+        conclave: "Conclave"
+      nodes:
+        glacier:
+          description: "O Bloco de Gelo deixa o chão gelado num raio de 3 por 3s, deixando lento quem pisar."
+        fang_fan:
+          description: "As Presas saem em três fileiras abertas em leque."
+        vex_queen:
+          description: "Os Vexes vêm em quatro e cada golpe deles cura você 1 de vida."
   jungle_shaman:
     name: "Jungle Shaman"
     summary: "<gray>Xamã dos espíritos da selva. Dardos venenosos, totens, névoa e cipós."
@@ -1471,6 +1500,16 @@ params:
   chain-range: "alcance do salto"
   speed-level: "nível de velocidade"
   undead-stun: "atordoamento em mortos-vivos (s)"
+  bolt-slow: "lentidão do virote (s)"
+  fan-angle: "abertura do leque"
+  follow: "perseguição (s)"
+  pause-ticks: "parada (ticks)"
+  size: "tamanho"
+  glacier-radius: "raio do chão gelado"
+  glacier-duration: "chão gelado (s)"
+  queen-heal: "cura por golpe"
+  interval: "intervalo (s)"
+  search: "raio de busca"
   bolt-poison: "veneno do virote (s)"
   explosion-weakness: "fraqueza a explosões"
   parrot-range: "alcance do papagaio"

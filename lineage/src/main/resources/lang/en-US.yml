@@ -673,6 +673,35 @@ classes:
           description: "Every few seconds, the next hit you take is halved."
         run_speed:
           description: "NIGERUNDAYO gives one more level of Speed."
+  iceologer:
+    name: "Iceologer"
+    summary: "<gray>Illager mage of the snowy taiga. Fangs, falling ice, blizzards and vexes."
+    abilities:
+      fangs:
+        name: "Fangs"
+      ice_chunk:
+        name: "Ice Chunk"
+      blizzard:
+        name: "Blizzard"
+      vexes:
+        name: "Vexes"
+      avalanche:
+        name: "Avalanche"
+    shout:
+      avalanche: "<aqua><bold>Look up."
+      kill: "<aqua>Buried in ice."
+    tree:
+      branches:
+        ice: "Ice"
+        sorcery: "Sorcery"
+        conclave: "Conclave"
+      nodes:
+        glacier:
+          description: "Ice Chunk leaves icy ground in a 3 block radius for 3s that slows whoever steps on it."
+        fang_fan:
+          description: "Fangs come out in three rows, fanned out."
+        vex_queen:
+          description: "Vexes come in four and each of their hits heals you 1 health."
   jungle_shaman:
     name: "Jungle Shaman"
     summary: "<gray>Spirit caller of the jungle. Poison darts, totems, mist and vines."
@@ -1471,6 +1500,16 @@ params:
   chain-range: "chain range"
   speed-level: "speed level"
   undead-stun: "undead stun (s)"
+  bolt-slow: "bolt slow (s)"
+  fan-angle: "fan angle"
+  follow: "follow (s)"
+  pause-ticks: "pause (ticks)"
+  size: "size"
+  glacier-radius: "icy ground radius"
+  glacier-duration: "icy ground (s)"
+  queen-heal: "heal per hit"
+  interval: "interval (s)"
+  search: "search radius"
   bolt-poison: "bolt poison (s)"
   explosion-weakness: "explosion weakness"
   parrot-range: "parrot range"

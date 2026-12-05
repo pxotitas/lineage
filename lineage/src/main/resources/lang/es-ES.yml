@@ -673,6 +673,35 @@ classes:
           description: "Cada pocos segundos, el siguiente golpe que recibes hace la mitad de daño."
         run_speed:
           description: "NIGERUNDAYO da un nivel más de Velocidad."
+  iceologer:
+    name: "Iceologer"
+    summary: "<gray>Maga illager de la taiga nevada. Colmillos, hielo que cae, ventiscas y vexes."
+    abilities:
+      fangs:
+        name: "Colmillos"
+      ice_chunk:
+        name: "Bloque de Hielo"
+      blizzard:
+        name: "Ventisca"
+      vexes:
+        name: "Vexes"
+      avalanche:
+        name: "Avalancha"
+    shout:
+      avalanche: "<aqua><bold>Mira arriba."
+      kill: "<aqua>Enterrado en hielo."
+    tree:
+      branches:
+        ice: "Hielo"
+        sorcery: "Hechicería"
+        conclave: "Cónclave"
+      nodes:
+        glacier:
+          description: "El Bloque de Hielo deja el suelo helado en un radio de 3 por 3s y ralentiza a quien lo pise."
+        fang_fan:
+          description: "Los Colmillos salen en tres hileras abiertas en abanico."
+        vex_queen:
+          description: "Los Vexes vienen de a cuatro y cada golpe suyo te cura 1 de vida."
   jungle_shaman:
     name: "Jungle Shaman"
     summary: "<gray>Chamana de los espíritus de la selva. Dardos venenosos, tótems, niebla y lianas."
@@ -1471,6 +1500,16 @@ params:
   chain-range: "alcance del salto"
   speed-level: "nivel de velocidad"
   undead-stun: "aturdimiento a no muertos (s)"
+  bolt-slow: "lentitud del virote (s)"
+  fan-angle: "apertura del abanico"
+  follow: "persecución (s)"
+  pause-ticks: "pausa (ticks)"
+  size: "tamaño"
+  glacier-radius: "radio del suelo helado"
+  glacier-duration: "suelo helado (s)"
+  queen-heal: "curación por golpe"
+  interval: "intervalo (s)"
+  search: "radio de búsqueda"
   bolt-poison: "veneno del virote (s)"
   explosion-weakness: "debilidad a explosiones"
   parrot-range: "alcance del loro"
