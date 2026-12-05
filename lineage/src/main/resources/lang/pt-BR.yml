@@ -455,6 +455,35 @@ classes:
           description: "O dano que suas criaturas devolvem também te cura pela metade."
         truth:
           description: "O Retorno a Zero dura mais e o loop da morte sem fim dura muito mais."
+  gunslinger:
+    name: "Gunslinger"
+    summary: "<gray>Uma fora da lei das terras áridas. Escopeta, dinamite e laço."
+    abilities:
+      sawed_off:
+        name: "Cano Serrado"
+      dynamite:
+        name: "Dinamite"
+      lasso:
+        name: "Laço"
+      roll:
+        name: "Rolamento"
+      high_noon:
+        name: "High Noon"
+    shout:
+      high_noon: "<gold><bold>É meio-dia."
+      kill: "<gold>Viva ou morta."
+    tree:
+      branches:
+        trigger: "Gatilho"
+        powder: "Pólvora"
+        outlaw: "Fora da Lei"
+      nodes:
+        double_barrel:
+          description: "O Cano Serrado dispara de novo logo depois, sem coice."
+        sticky:
+          description: "A dinamite gruda no primeiro inimigo que encosta."
+        bounty:
+          description: "Matar um jogador corta pela metade o que falta da recarga do High Noon."
   gyro:
     name: "Gyro Zeppeli"
     summary: "<gray>Bolas de aço com o Spin. Cavalgue pra encher a Rotação Dourada."
@@ -1188,6 +1217,19 @@ params:
   window: "janela (s)"
   rewind: "volta a cada (s)"
   loop: "loop da morte (s)"
+  bolt-bonus: "bônus dos virotes"
+  gold-chance: "chance de ouro extra"
+  pellets: "chumbos"
+  spread: "abertura (graus)"
+  close-bonus: "bônus à queima-roupa"
+  recoil: "coice (blocos)"
+  second-delay-ticks: "atraso do segundo tiro (ticks)"
+  fuse: "pavio (s)"
+  distance: "distância (blocos)"
+  reload: "recarga"
+  arc: "arco (graus)"
+  aim: "mira (s)"
+  self-slow: "lentidão mirando"
   rotation-per-block: "rotação por bloco"
   golden-multiplier: "multiplicador dourado"
   spin: "giro (s)"
@@ -1232,7 +1274,6 @@ params:
   sun-factor: "duração no sol"
   hunt: "XP de caça"
   charges: "cargas"
-  spread: "espalhamento"
   capsules: "cápsulas"
   save-chance: "chance de poupar flecha"
   alpha-respawn: "volta do Alfa (s)"
@@ -1244,7 +1285,6 @@ params:
   wolf-damage: "dano dos lobos"
   wolf-health: "vida dos lobos"
   bullets: "balas"
-  reload: "recarga (s)"
   ambush-bonus: "bônus da emboscada"
   duel-break: "distância que quebra o duelo"
   bonus: "bônus do duelo"
@@ -1255,11 +1295,9 @@ params:
   ronin-bonus: "bônus do Ronin"
   mushin-cooldown: "recarga do Mushin (s)"
   lunge: "avanço (blocos)"
-  arc: "arco (graus)"
   return-damage: "dano da volta"
   return-ticks: "atraso da volta (ticks)"
   hanami-heal: "cura do Hanami"
-  distance: "distância (blocos)"
   focus: "janela do crítico (s)"
   targets: "alvos"
   final-damage: "dano do último corte"
