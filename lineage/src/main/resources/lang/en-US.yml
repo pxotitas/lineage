@@ -455,6 +455,35 @@ classes:
           description: "Damage your creatures reflect also heals you for half of it."
         truth:
           description: "Return to Zero lasts longer and its endless death loop lasts much longer."
+  gunslinger:
+    name: "Gunslinger"
+    summary: "<gray>A badlands outlaw. Shotgun blasts, dynamite and a lasso."
+    abilities:
+      sawed_off:
+        name: "Sawed-Off"
+      dynamite:
+        name: "Dynamite"
+      lasso:
+        name: "Lasso"
+      roll:
+        name: "Roll"
+      high_noon:
+        name: "High Noon"
+    shout:
+      high_noon: "<gold><bold>It's high noon."
+      kill: "<gold>Dead or alive."
+    tree:
+      branches:
+        trigger: "Trigger"
+        powder: "Powder"
+        outlaw: "Outlaw"
+      nodes:
+        double_barrel:
+          description: "The Sawed-Off fires a second blast right after, without the kick."
+        sticky:
+          description: "Dynamite sticks to the first enemy it touches."
+        bounty:
+          description: "Killing a player takes half of High Noon's remaining cooldown away."
   gyro:
     name: "Gyro Zeppeli"
     summary: "<gray>Steel balls with the Spin. Ride to fill the Golden Rotation."
@@ -1188,6 +1217,19 @@ params:
   window: "window (s)"
   rewind: "rewind every (s)"
   loop: "death loop (s)"
+  bolt-bonus: "bolt bonus"
+  gold-chance: "extra gold chance"
+  pellets: "pellets"
+  spread: "spread (degrees)"
+  close-bonus: "point blank bonus"
+  recoil: "kick (blocks)"
+  second-delay-ticks: "second blast delay (ticks)"
+  fuse: "fuse (s)"
+  distance: "distance (blocks)"
+  reload: "reload"
+  arc: "arc (degrees)"
+  aim: "aim (s)"
+  self-slow: "slow while aiming"
   rotation-per-block: "rotation per block"
   golden-multiplier: "golden multiplier"
   spin: "spin (s)"
@@ -1232,7 +1274,6 @@ params:
   sun-factor: "sunlight duration"
   hunt: "hunt XP"
   charges: "charges"
-  spread: "spread"
   capsules: "capsules"
   save-chance: "chance to save an arrow"
   alpha-respawn: "Alpha return (s)"
@@ -1244,7 +1285,6 @@ params:
   wolf-damage: "wolf damage"
   wolf-health: "wolf health"
   bullets: "bullets"
-  reload: "reload (s)"
   ambush-bonus: "ambush bonus"
   duel-break: "duel break distance"
   bonus: "duel bonus"
@@ -1255,11 +1295,9 @@ params:
   ronin-bonus: "Ronin bonus"
   mushin-cooldown: "Mushin cooldown (s)"
   lunge: "lunge (blocks)"
-  arc: "arc (degrees)"
   return-damage: "return damage"
   return-ticks: "return delay (ticks)"
   hanami-heal: "Hanami heal"
-  distance: "distance (blocks)"
   focus: "critical window (s)"
   targets: "targets"
   final-damage: "last cut damage"

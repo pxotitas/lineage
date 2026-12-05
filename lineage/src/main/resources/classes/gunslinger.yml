@@ -1,0 +1,54 @@
+# Gunslinger. Endless Ammo: the crossbow never spends bolts, bolts deal bolt-bonus more, gold ore has gold-chance of extra gold. One heart less. Cooldowns are seconds.
+abilities:
+  passive: { bolt-bonus: 0.25, gold-chance: 0.5 }
+  sawed_off: { cooldown: 7.0, pellets: 8, spread: 35, range: 6.0, damage: 1.2, close-bonus: 0.5, recoil: 3.0, knockback: 0.6, second-delay-ticks: 6 }
+  dynamite: { cooldown: 12.0, speed: 0.9, fuse: 1.5, radius: 3.0, damage: 8.0, knockback: 1.0 }
+  lasso: { cooldown: 14.0, range: 12, damage: 2.0, pull: 1.0, root: 0.5 }
+  roll: { cooldown: 8.0, distance: 4.0, reload: 0.3 }
+  high_noon: { cooldown: 90.0, range: 30, arc: 90, aim: 2.0, self-slow: 0.5, damage: 12.0 }
+
+stats: [{ stat: max-health, add: -2 }]
+
+tree:
+  branches: [trigger, powder, outlaw]
+  branch-icons: { trigger: CROSSBOW, powder: TNT, outlaw: LEAD }
+  nodes:
+    pellet_damage: { branch: trigger, tier: 1, column: 2, max: 3, icon: IRON_NUGGET, name: { en-US: "Buckshot", pt-BR: "Chumbo Grosso", es-ES: "Perdigón Grueso" }, modifiers: [{ ability: sawed_off, param: damage, add: 0.1 }] }
+    pellets: { branch: trigger, tier: 1, column: 4, max: 2, icon: GUNPOWDER, name: { en-US: "Packed Shell", pt-BR: "Cartucho Cheio", es-ES: "Cartucho Lleno" }, modifiers: [{ ability: sawed_off, param: pellets, add: 1 }] }
+    close_bonus: { branch: trigger, tier: 1, column: 6, max: 2, icon: IRON_SWORD, name: { en-US: "Point Blank", pt-BR: "À Queima-Roupa", es-ES: "A Quemarropa" }, modifiers: [{ ability: sawed_off, param: close-bonus, add: 0.15 }] }
+    bolt_bonus: { branch: trigger, tier: 2, column: 1, max: 2, icon: ARROW, name: { en-US: "Hard Bolts", pt-BR: "Virotes Duros", es-ES: "Virotes Duros" }, modifiers: [{ ability: passive, param: bolt-bonus, add: 0.05 }] }
+    range: { branch: trigger, tier: 2, column: 3, max: 2, icon: SPYGLASS, name: { en-US: "Longer Barrel", pt-BR: "Cano Mais Longo", es-ES: "Cañón Más Largo" }, modifiers: [{ ability: sawed_off, param: range, add: 1 }] }
+    tight_spread: { branch: trigger, tier: 2, column: 5, max: 2, icon: TARGET, name: { en-US: "Choke", pt-BR: "Estrangulador", es-ES: "Estrangulador" }, modifiers: [{ ability: sawed_off, param: spread, add: -5 }] }
+    sawed_cooldown: { branch: trigger, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Quick Reload", pt-BR: "Recarga Rápida", es-ES: "Recarga Rápida" }, modifiers: [{ ability: sawed_off, param: cooldown, add: -0.5 }] }
+    pellet_damage_2: { branch: trigger, tier: 3, column: 2, max: 2, requires: [pellet_damage], icon: GOLD_NUGGET, name: { en-US: "Slugs", pt-BR: "Balotes", es-ES: "Balas Sólidas" }, modifiers: [{ ability: sawed_off, param: damage, add: 0.1 }] }
+    sawed_knockback: { branch: trigger, tier: 3, column: 4, max: 2, icon: PISTON, name: { en-US: "Stopping Power", pt-BR: "Poder de Parada", es-ES: "Poder de Parada" }, modifiers: [{ ability: sawed_off, param: knockback, add: 0.2 }] }
+    attack_speed: { branch: trigger, tier: 3, column: 6, max: 2, icon: GOLDEN_AXE, name: { en-US: "Fast Fingers", pt-BR: "Dedos Rápidos", es-ES: "Dedos Rápidos" }, modifiers: [{ stat: attack-speed, add: 0.1 }] }
+    noon_damage: { branch: trigger, tier: 4, column: 3, max: 2, icon: BELL, name: { en-US: "Showdown", pt-BR: "Acerto de Contas", es-ES: "Ajuste de Cuentas" }, modifiers: [{ ability: high_noon, param: damage, add: 2 }] }
+    noon_aim: { branch: trigger, tier: 4, column: 5, max: 2, icon: ENDER_EYE, name: { en-US: "Quick Eye", pt-BR: "Olho Rápido", es-ES: "Ojo Rápido" }, modifiers: [{ ability: high_noon, param: aim, add: -0.3 }] }
+    double_barrel: { branch: trigger, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHERITE_SCRAP, name: { en-US: "Double Barrel", pt-BR: "Dois Canos", es-ES: "Doble Cañón" } }
+    dynamite_damage: { branch: powder, tier: 1, column: 2, max: 3, icon: TNT, name: { en-US: "Bigger Bang", pt-BR: "Estrondo Maior", es-ES: "Estruendo Mayor" }, modifiers: [{ ability: dynamite, param: damage, add: 1 }] }
+    dynamite_radius: { branch: powder, tier: 1, column: 4, max: 2, icon: FIRE_CHARGE, name: { en-US: "Wide Blast", pt-BR: "Explosão Larga", es-ES: "Explosión Amplia" }, modifiers: [{ ability: dynamite, param: radius, add: 0.5 }] }
+    dynamite_fuse: { branch: powder, tier: 1, column: 6, max: 2, icon: STRING, name: { en-US: "Short Fuse", pt-BR: "Pavio Curto", es-ES: "Mecha Corta" }, modifiers: [{ ability: dynamite, param: fuse, add: -0.2 }] }
+    dynamite_speed: { branch: powder, tier: 2, column: 1, max: 2, icon: FEATHER, name: { en-US: "Strong Arm", pt-BR: "Braço Forte", es-ES: "Brazo Fuerte" }, modifiers: [{ ability: dynamite, param: speed, add: 0.2 }] }
+    dynamite_knockback: { branch: powder, tier: 2, column: 3, max: 2, icon: PISTON, name: { en-US: "Shockwave", pt-BR: "Onda de Choque", es-ES: "Onda Expansiva" }, modifiers: [{ ability: dynamite, param: knockback, add: 0.3 }] }
+    dynamite_cooldown: { branch: powder, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Spare Sticks", pt-BR: "Bananas Extras", es-ES: "Cartuchos Extra" }, modifiers: [{ ability: dynamite, param: cooldown, add: -1 }] }
+    health: { branch: powder, tier: 2, column: 7, max: 2, icon: APPLE, name: { en-US: "Thick Skin", pt-BR: "Couro Grosso", es-ES: "Piel Gruesa" }, modifiers: [{ stat: max-health, add: 1 }] }
+    dynamite_damage_2: { branch: powder, tier: 3, column: 2, max: 2, requires: [dynamite_damage], icon: TNT_MINECART, name: { en-US: "Nitro", pt-BR: "Nitro", es-ES: "Nitro" }, modifiers: [{ ability: dynamite, param: damage, add: 1 }] }
+    armor: { branch: powder, tier: 3, column: 4, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Duster Coat", pt-BR: "Sobretudo", es-ES: "Guardapolvo" }, modifiers: [{ stat: armor, add: 1 }] }
+    cooldowns: { branch: powder, tier: 3, column: 6, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Ready for More", pt-BR: "Pronta pra Mais", es-ES: "Lista para Más" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    dynamite_radius_2: { branch: powder, tier: 4, column: 3, max: 2, requires: [dynamite_radius], icon: CREEPER_HEAD, name: { en-US: "Mining Charge", pt-BR: "Carga de Mineração", es-ES: "Carga Minera" }, modifiers: [{ ability: dynamite, param: radius, add: 0.5 }] }
+    gold_chance: { branch: powder, tier: 4, column: 5, max: 2, icon: RAW_GOLD, name: { en-US: "Prospector", pt-BR: "Garimpeira", es-ES: "Buscadora de Oro" }, modifiers: [{ ability: passive, param: gold-chance, add: 0.15 }] }
+    sticky: { branch: powder, tier: 5, column: 4, group: keystone, cost: 3, icon: SLIME_BALL, name: { en-US: "Sticky Dynamite", pt-BR: "Dinamite Grudenta", es-ES: "Dinamita Pegajosa" } }
+    lasso_range: { branch: outlaw, tier: 1, column: 2, max: 3, icon: LEAD, name: { en-US: "Long Rope", pt-BR: "Corda Longa", es-ES: "Cuerda Larga" }, modifiers: [{ ability: lasso, param: range, add: 2 }] }
+    lasso_root: { branch: outlaw, tier: 1, column: 4, max: 2, icon: COBWEB, name: { en-US: "Hogtie", pt-BR: "Amarrado", es-ES: "Amarrado" }, modifiers: [{ ability: lasso, param: root, add: 0.2 }] }
+    lasso_cooldown: { branch: outlaw, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Toss", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: lasso, param: cooldown, add: -1 }] }
+    roll_distance: { branch: outlaw, tier: 2, column: 1, max: 2, icon: RABBIT_FOOT, name: { en-US: "Long Roll", pt-BR: "Rolamento Longo", es-ES: "Rodada Larga" }, modifiers: [{ ability: roll, param: distance, add: 1 }] }
+    roll_reload: { branch: outlaw, tier: 2, column: 3, max: 2, icon: GUNPOWDER, name: { en-US: "Reload on the Move", pt-BR: "Recarregar Rolando", es-ES: "Recargar Rodando" }, modifiers: [{ ability: roll, param: reload, add: 0.1 }] }
+    roll_cooldown: { branch: outlaw, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Light Boots", pt-BR: "Botas Leves", es-ES: "Botas Ligeras" }, modifiers: [{ ability: roll, param: cooldown, add: -1 }] }
+    health_2: { branch: outlaw, tier: 2, column: 7, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Tough Hide", pt-BR: "Couro Curtido", es-ES: "Cuero Curtido" }, modifiers: [{ stat: max-health, add: 1 }] }
+    lasso_range_2: { branch: outlaw, tier: 3, column: 2, max: 2, requires: [lasso_range], icon: FISHING_ROD, name: { en-US: "Lariat", pt-BR: "Laçada", es-ES: "Lazada" }, modifiers: [{ ability: lasso, param: range, add: 2 }] }
+    speed: { branch: outlaw, tier: 3, column: 4, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Spurs", pt-BR: "Esporas", es-ES: "Espuelas" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    tenacity: { branch: outlaw, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Hard to Catch", pt-BR: "Difícil de Pegar", es-ES: "Difícil de Atrapar" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    knockback: { branch: outlaw, tier: 4, column: 3, max: 2, icon: ANVIL, name: { en-US: "Planted", pt-BR: "Plantada", es-ES: "Plantada" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    noon_cooldown: { branch: outlaw, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Every Day at Noon", pt-BR: "Todo Dia ao Meio-Dia", es-ES: "Cada Día a Mediodía" }, modifiers: [{ ability: high_noon, param: cooldown, add: -8 }] }
+    bounty: { branch: outlaw, tier: 5, column: 4, group: keystone, cost: 3, icon: GOLD_INGOT, name: { en-US: "Bounty", pt-BR: "Recompensa", es-ES: "Recompensa" } }
