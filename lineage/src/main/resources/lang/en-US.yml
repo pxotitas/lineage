@@ -702,6 +702,35 @@ classes:
           description: "Fangs come out in three rows, fanned out."
         vex_queen:
           description: "Vexes come in four and each of their hits heals you 1 health."
+  infernal_smith:
+    name: "Infernal Smith"
+    summary: "<gray>Smith of the crimson forest. Every blow heats up her forge."
+    abilities:
+      hammer:
+        name: "Hammer Blow"
+      forge_burst:
+        name: "Forge Burst"
+      anvil:
+        name: "Anvil"
+      molten_armor:
+        name: "Molten Armor"
+      bastion_forge:
+        name: "Bastion Forge"
+    shout:
+      bastion_forge: "<gold><bold>The forge is lit!"
+      kill: "<gold>Hammered flat."
+    tree:
+      branches:
+        forge: "Forge"
+        anvil: "Anvil"
+        bastion: "Bastion"
+      nodes:
+        tempered_steel:
+          description: "While your forge is lit you also have Resistance I."
+        double_anvil:
+          description: "A second anvil falls on the same spot a second later."
+        living_ember:
+          description: "Forge Burst leaves the ground smouldering for 3s, burning whoever steps on it."
   jungle_shaman:
     name: "Jungle Shaman"
     summary: "<gray>Spirit caller of the jungle. Poison darts, totems, mist and vines."
@@ -1568,6 +1597,19 @@ params:
   queen-heal: "heal per hit"
   interval: "interval (s)"
   search: "search radius"
+  axe-heat: "Heat per axe hit"
+  ability-heat: "Heat per ability"
+  forge-seconds: "forge lasts (s)"
+  forge-bonus: "forge damage bonus"
+  forge-burn: "forge burn (s)"
+  water-damage: "water damage"
+  dent: "Dented (s)"
+  dent-bonus: "Dented bonus"
+  shield-break: "shield disabled (s)"
+  ember-seconds: "embers last (s)"
+  ember-damage: "ember damage"
+  leap: "leap"
+  thorns: "burn damage"
   bolt-poison: "bolt poison (s)"
   explosion-weakness: "explosion weakness"
   parrot-range: "parrot range"

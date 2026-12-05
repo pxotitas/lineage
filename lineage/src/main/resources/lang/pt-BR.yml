@@ -702,6 +702,35 @@ classes:
           description: "As Presas saem em três fileiras abertas em leque."
         vex_queen:
           description: "Os Vexes vêm em quatro e cada golpe deles cura você 1 de vida."
+  infernal_smith:
+    name: "Infernal Smith"
+    summary: "<gray>Ferreira da floresta carmesim. Cada golpe esquenta a forja dela."
+    abilities:
+      hammer:
+        name: "Martelada"
+      forge_burst:
+        name: "Explosão da Forja"
+      anvil:
+        name: "Bigorna"
+      molten_armor:
+        name: "Armadura Derretida"
+      bastion_forge:
+        name: "Forja do Bastião"
+    shout:
+      bastion_forge: "<gold><bold>A forja está acesa!"
+      kill: "<gold>Achatado."
+    tree:
+      branches:
+        forge: "Forja"
+        anvil: "Bigorna"
+        bastion: "Bastião"
+      nodes:
+        tempered_steel:
+          description: "Com a forja acesa você também ganha Resistance I."
+        double_anvil:
+          description: "Uma segunda bigorna cai no mesmo lugar 1s depois."
+        living_ember:
+          description: "A Explosão da Forja deixa o chão em brasa por 3s, queimando quem pisar."
   jungle_shaman:
     name: "Jungle Shaman"
     summary: "<gray>Xamã dos espíritos da selva. Dardos venenosos, totens, névoa e cipós."
@@ -1568,6 +1597,19 @@ params:
   queen-heal: "cura por golpe"
   interval: "intervalo (s)"
   search: "raio de busca"
+  axe-heat: "Calor por golpe"
+  ability-heat: "Calor por habilidade"
+  forge-seconds: "duração da forja (s)"
+  forge-bonus: "bônus da forja"
+  forge-burn: "queimadura da forja (s)"
+  water-damage: "dano da água"
+  dent: "Amassado (s)"
+  dent-bonus: "bônus do Amassado"
+  shield-break: "escudo desativado (s)"
+  ember-seconds: "duração da brasa (s)"
+  ember-damage: "dano da brasa"
+  leap: "salto"
+  thorns: "dano de queimadura"
   bolt-poison: "veneno do virote (s)"
   explosion-weakness: "fraqueza a explosões"
   parrot-range: "alcance do papagaio"
