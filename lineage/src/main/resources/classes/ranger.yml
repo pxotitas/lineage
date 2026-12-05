@@ -1,0 +1,54 @@
+# Ranger. Trailblazer: Speed I in forests and taigas, save-chance of not spending an arrow; Slowness I in an iron, diamond or netherite chestplate. Cooldowns are seconds.
+abilities:
+  passive: { save-chance: 0.3, alpha-respawn: 30.0 }
+  grapple_arrow: { cooldown: 9.0, speed: 2.5, range: 20, damage: 4.0, pull: 3.0, slow: 0.3, slow-duration: 1.5 }
+  bear_trap: { cooldown: 14.0, range: 8, radius: 1.2, lifetime: 30, damage: 4.0, root: 2.0, trapper-max: 3 }
+  marked_shot: { cooldown: 8.0, windup-ticks: 8, range: 40, damage: 6.0, mark: 6.0, mark-bonus: 0.15, hawk-radius: 10 }
+  call_pack: { cooldown: 30.0, count: 2, lifetime: 20, wolf-damage: 3.0, wolf-health: 20 }
+  arrow_rain: { cooldown: 90.0, range: 30, radius: 6.0, windup-ticks: 20, duration: 4.0, interval-ticks: 5, damage: 2.0, slow: 0.3 }
+
+stats: [{ stat: max-health, add: 1 }, { stat: movement-speed, add: 2 }]
+
+tree:
+  branches: [bow, pack, hunt]
+  branch-icons: { bow: BOW, pack: BONE, hunt: IRON_TRAPDOOR }
+  nodes:
+    marked_damage: { branch: bow, tier: 1, column: 2, max: 3, icon: ARROW, name: { en-US: "Heavy Arrow", pt-BR: "Flecha Pesada", es-ES: "Flecha Pesada" }, modifiers: [{ ability: marked_shot, param: damage, add: 1 }] }
+    marked_windup: { branch: bow, tier: 1, column: 4, max: 2, icon: STRING, name: { en-US: "Quick Draw", pt-BR: "Puxada Rápida", es-ES: "Tensado Rápido" }, modifiers: [{ ability: marked_shot, param: windup-ticks, add: -2 }] }
+    marked_bonus: { branch: bow, tier: 1, column: 6, max: 2, icon: TARGET, name: { en-US: "Weak Spot", pt-BR: "Ponto Fraco", es-ES: "Punto Débil" }, modifiers: [{ ability: marked_shot, param: mark-bonus, add: 0.05 }] }
+    grapple_damage: { branch: bow, tier: 2, column: 1, max: 2, icon: TRIPWIRE_HOOK, name: { en-US: "Barbed Hook", pt-BR: "Gancho Farpado", es-ES: "Gancho con Púas" }, modifiers: [{ ability: grapple_arrow, param: damage, add: 0.75 }] }
+    grapple_range: { branch: bow, tier: 2, column: 3, max: 2, icon: LEAD, name: { en-US: "Long Rope", pt-BR: "Corda Longa", es-ES: "Cuerda Larga" }, modifiers: [{ ability: grapple_arrow, param: range, add: 4 }] }
+    grapple_cooldown: { branch: bow, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Coiled Rope", pt-BR: "Corda Enrolada", es-ES: "Cuerda Enrollada" }, modifiers: [{ ability: grapple_arrow, param: cooldown, add: -1 }] }
+    save_chance: { branch: bow, tier: 2, column: 7, max: 2, icon: SPECTRAL_ARROW, name: { en-US: "Frugal Quiver", pt-BR: "Aljava Econômica", es-ES: "Carcaj Ahorrador" }, modifiers: [{ ability: passive, param: save-chance, add: 0.1 }] }
+    marked_damage_2: { branch: bow, tier: 3, column: 2, max: 2, requires: [marked_damage], icon: TIPPED_ARROW, name: { en-US: "Broadhead", pt-BR: "Ponta Larga", es-ES: "Punta Ancha" }, modifiers: [{ ability: marked_shot, param: damage, add: 1 }] }
+    marked_duration: { branch: bow, tier: 3, column: 4, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Lasting Mark", pt-BR: "Marca Duradoura", es-ES: "Marca Duradera" }, modifiers: [{ ability: marked_shot, param: mark, add: 1.5 }] }
+    marked_cooldown: { branch: bow, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Next Shot", pt-BR: "Próximo Tiro", es-ES: "Siguiente Disparo" }, modifiers: [{ ability: marked_shot, param: cooldown, add: -1 }] }
+    rain_damage: { branch: bow, tier: 4, column: 3, max: 2, icon: FLINT, name: { en-US: "Sharp Rain", pt-BR: "Chuva Afiada", es-ES: "Lluvia Afilada" }, modifiers: [{ ability: arrow_rain, param: damage, add: 0.5 }] }
+    rain_radius: { branch: bow, tier: 4, column: 5, max: 2, icon: FEATHER, name: { en-US: "Wide Volley", pt-BR: "Saraivada Larga", es-ES: "Andanada Amplia" }, modifiers: [{ ability: arrow_rain, param: radius, add: 1 }] }
+    hawk_eye: { branch: bow, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "Hawk Eye", pt-BR: "Olho de Falcão", es-ES: "Ojo de Halcón" } }
+    wolf_damage: { branch: pack, tier: 1, column: 2, max: 3, icon: BONE, name: { en-US: "Sharp Fangs", pt-BR: "Presas Afiadas", es-ES: "Colmillos Afilados" }, modifiers: [{ ability: call_pack, param: wolf-damage, add: 0.5 }] }
+    wolf_health: { branch: pack, tier: 1, column: 4, max: 2, icon: COOKED_BEEF, name: { en-US: "Well Fed", pt-BR: "Bem Alimentados", es-ES: "Bien Alimentados" }, modifiers: [{ ability: call_pack, param: wolf-health, add: 4 }] }
+    wolf_lifetime: { branch: pack, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Loyal", pt-BR: "Leais", es-ES: "Leales" }, modifiers: [{ ability: call_pack, param: lifetime, add: 4 }] }
+    health: { branch: pack, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Hardy", pt-BR: "Resistente", es-ES: "Resistente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    pack_cooldown: { branch: pack, tier: 2, column: 3, max: 2, icon: GOAT_HORN, name: { en-US: "Quick Howl", pt-BR: "Uivo Rápido", es-ES: "Aullido Rápido" }, modifiers: [{ ability: call_pack, param: cooldown, add: -3 }] }
+    speed: { branch: pack, tier: 2, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Run with Wolves", pt-BR: "Correr com Lobos", es-ES: "Correr con Lobos" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    armor: { branch: pack, tier: 2, column: 7, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Hide Armor", pt-BR: "Armadura de Couro", es-ES: "Armadura de Cuero" }, modifiers: [{ stat: armor, add: 1 }] }
+    wolf_damage_2: { branch: pack, tier: 3, column: 2, max: 2, requires: [wolf_damage], icon: WOLF_ARMOR, name: { en-US: "Pack Hunter", pt-BR: "Caçador em Bando", es-ES: "Cazador en Manada" }, modifiers: [{ ability: call_pack, param: wolf-damage, add: 0.5 }] }
+    wolf_count: { branch: pack, tier: 3, column: 4, max: 1, icon: LEAD, name: { en-US: "Bigger Pack", pt-BR: "Matilha Maior", es-ES: "Manada Mayor" }, modifiers: [{ ability: call_pack, param: count, add: 1 }] }
+    health_2: { branch: pack, tier: 3, column: 6, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Wild Blood", pt-BR: "Sangue Selvagem", es-ES: "Sangre Salvaje" }, modifiers: [{ stat: max-health, add: 1 }] }
+    knockback: { branch: pack, tier: 4, column: 3, max: 2, icon: OAK_LOG, name: { en-US: "Deep Roots", pt-BR: "Raízes Fundas", es-ES: "Raíces Profundas" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    alpha_respawn: { branch: pack, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Back to Me", pt-BR: "De Volta pra Mim", es-ES: "De Vuelta a Mí" }, modifiers: [{ ability: passive, param: alpha-respawn, add: -5 }] }
+    alpha: { branch: pack, tier: 5, column: 4, group: keystone, cost: 3, icon: WOLF_SPAWN_EGG, name: { en-US: "Alpha", pt-BR: "Alfa", es-ES: "Alfa" } }
+    trap_damage: { branch: hunt, tier: 1, column: 2, max: 3, icon: IRON_TRAPDOOR, name: { en-US: "Jagged Jaws", pt-BR: "Mandíbulas Serrilhadas", es-ES: "Mandíbulas Dentadas" }, modifiers: [{ ability: bear_trap, param: damage, add: 1 }] }
+    trap_root: { branch: hunt, tier: 1, column: 4, max: 2, icon: COBWEB, name: { en-US: "Tight Grip", pt-BR: "Aperto Forte", es-ES: "Agarre Fuerte" }, modifiers: [{ ability: bear_trap, param: root, add: 0.3 }] }
+    trap_cooldown: { branch: hunt, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Spare Traps", pt-BR: "Armadilhas Extras", es-ES: "Trampas de Repuesto" }, modifiers: [{ ability: bear_trap, param: cooldown, add: -1 }] }
+    trap_radius: { branch: hunt, tier: 2, column: 1, max: 2, icon: HEAVY_WEIGHTED_PRESSURE_PLATE, name: { en-US: "Wide Plate", pt-BR: "Placa Larga", es-ES: "Placa Ancha" }, modifiers: [{ ability: bear_trap, param: radius, add: 0.3 }] }
+    grapple_slow: { branch: hunt, tier: 2, column: 3, max: 2, icon: SLIME_BALL, name: { en-US: "Tangled", pt-BR: "Enroscado", es-ES: "Enredado" }, modifiers: [{ ability: grapple_arrow, param: slow-duration, add: 0.5 }] }
+    grapple_pull: { branch: hunt, tier: 2, column: 5, max: 2, icon: FISHING_ROD, name: { en-US: "Reel In", pt-BR: "Puxar a Linha", es-ES: "Recoger el Sedal" }, modifiers: [{ ability: grapple_arrow, param: pull, add: 1 }] }
+    cooldowns: { branch: hunt, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Patient Hunter", pt-BR: "Caçadora Paciente", es-ES: "Cazadora Paciente" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    trap_damage_2: { branch: hunt, tier: 3, column: 2, max: 2, requires: [trap_damage], icon: ANVIL, name: { en-US: "Steel Jaws", pt-BR: "Mandíbulas de Aço", es-ES: "Mandíbulas de Acero" }, modifiers: [{ ability: bear_trap, param: damage, add: 1 }] }
+    rain_duration: { branch: hunt, tier: 3, column: 4, max: 2, icon: WATER_BUCKET, name: { en-US: "Long Storm", pt-BR: "Tempestade Longa", es-ES: "Tormenta Larga" }, modifiers: [{ ability: arrow_rain, param: duration, add: 1 }] }
+    rain_cooldown: { branch: hunt, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Full Quiver", pt-BR: "Aljava Cheia", es-ES: "Carcaj Lleno" }, modifiers: [{ ability: arrow_rain, param: cooldown, add: -8 }] }
+    tenacity: { branch: hunt, tier: 4, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Steady", pt-BR: "Firme", es-ES: "Firme" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    rain_slow: { branch: hunt, tier: 4, column: 5, max: 2, icon: POWDER_SNOW_BUCKET, name: { en-US: "Pinned Down", pt-BR: "Encurralado", es-ES: "Acorralado" }, modifiers: [{ ability: arrow_rain, param: slow, add: 0.1 }] }
+    trapper: { branch: hunt, tier: 5, column: 4, group: keystone, cost: 3, icon: CHEST, name: { en-US: "Trapper", pt-BR: "Armadilheira", es-ES: "Trampera" } }

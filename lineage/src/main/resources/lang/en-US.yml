@@ -737,6 +737,37 @@ classes:
           description: "Clean Hands gives Resistance II."
         outbreak_capsules:
           description: "Viral Outbreak opens two more capsules."
+  ranger:
+    name: "Ranger"
+    summary: "<gray>A hunter of the woods. Rope arrows, traps, marks and a pack of wolves."
+    abilities:
+      grapple_arrow:
+        name: "Grapple Arrow"
+      bear_trap:
+        name: "Bear Trap"
+      marked_shot:
+        name: "Marked Shot"
+      call_pack:
+        name: "Call the Pack"
+      arrow_rain:
+        name: "Arrow Rain"
+    shout:
+      arrow_rain: "<green><bold>Cover the sky."
+      kill: "<green>Another trophy."
+    wolf: "Wolf"
+    alpha: "Alpha"
+    tree:
+      branches:
+        bow: "Bow"
+        pack: "Pack"
+        hunt: "Hunt"
+      nodes:
+        hawk_eye:
+          description: "Marked Shot also makes every enemy near the first target glow."
+        alpha:
+          description: "A wolf stays with you all the time and comes back after it dies."
+        trapper:
+          description: "Up to 3 Bear Traps on the ground at once."
   ringo:
     name: "Ringo Roadagain"
     summary: "<gray>A duelist with a six-shooter who can turn time back six seconds."
@@ -1203,11 +1234,19 @@ params:
   charges: "charges"
   spread: "spread"
   capsules: "capsules"
+  save-chance: "chance to save an arrow"
+  alpha-respawn: "Alpha return (s)"
+  trapper-max: "traps with Trapper"
+  windup-ticks: "windup (ticks)"
+  mark: "mark (s)"
+  mark-bonus: "mark bonus"
+  hawk-radius: "Hawk Eye radius"
+  wolf-damage: "wolf damage"
+  wolf-health: "wolf health"
   bullets: "bullets"
   reload: "reload (s)"
   ambush-bonus: "ambush bonus"
   duel-break: "duel break distance"
-  windup-ticks: "aim time (ticks)"
   bonus: "duel bonus"
   penalty: "duel penalty"
   combo-hits: "hits for a bleed"

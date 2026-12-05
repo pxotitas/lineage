@@ -737,6 +737,37 @@ classes:
           description: "Lavarse las Manos da Resistencia II."
         outbreak_capsules:
           description: "El Brote Viral abre dos cápsulas más."
+  ranger:
+    name: "Ranger"
+    summary: "<gray>Una cazadora de los bosques. Flechas con cuerda, trampas, marcas y una manada de lobos."
+    abilities:
+      grapple_arrow:
+        name: "Flecha Gancho"
+      bear_trap:
+        name: "Trampa para Osos"
+      marked_shot:
+        name: "Disparo Marcado"
+      call_pack:
+        name: "Llamar a la Manada"
+      arrow_rain:
+        name: "Lluvia de Flechas"
+    shout:
+      arrow_rain: "<green><bold>Cubran el cielo."
+      kill: "<green>Otro trofeo."
+    wolf: "Lobo"
+    alpha: "Alfa"
+    tree:
+      branches:
+        bow: "Arco"
+        pack: "Manada"
+        hunt: "Caza"
+      nodes:
+        hawk_eye:
+          description: "El Disparo Marcado también hace brillar a todo enemigo cerca del primer objetivo."
+        alpha:
+          description: "Un lobo se queda contigo todo el tiempo y vuelve después de morir."
+        trapper:
+          description: "Hasta 3 Trampas para Osos en el suelo a la vez."
   ringo:
     name: "Ringo Roadagain"
     summary: "<gray>Un duelista con revólver que retrocede el tiempo seis segundos."
@@ -1203,11 +1234,19 @@ params:
   charges: "cargas"
   spread: "dispersión"
   capsules: "cápsulas"
+  save-chance: "probabilidad de ahorrar flecha"
+  alpha-respawn: "regreso del Alfa (s)"
+  trapper-max: "trampas con Trampera"
+  windup-ticks: "preparación (ticks)"
+  mark: "marca (s)"
+  mark-bonus: "bonus de la marca"
+  hawk-radius: "radio del Ojo de Halcón"
+  wolf-damage: "daño de los lobos"
+  wolf-health: "vida de los lobos"
   bullets: "balas"
   reload: "recarga (s)"
   ambush-bonus: "bonus de emboscada"
   duel-break: "distancia que rompe el duelo"
-  windup-ticks: "tiempo de puntería (ticks)"
   bonus: "bonus del duelo"
   penalty: "penalización del duelo"
   combo-hits: "golpes para el sangrado"
