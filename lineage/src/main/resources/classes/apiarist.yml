@@ -1,0 +1,54 @@
+# Apiarist. Hive Keeper: bees never attack her, honey bottles heal honey-heal, Regeneration in meadows, honeycomb in hand adds staff-damage. Fire burns 25% more. Cooldowns are seconds.
+abilities:
+  passive: { staff-damage: 3.0, honey-heal: 6.0, fire-weakness: 0.25, leash: 12.0 }
+  stinger: { cooldown: 5.0, shots: 3, gap-ticks: 3, speed: 2.2, range-ticks: 14, damage: 2.5, stacks: 3, poison: 3.0 }
+  swarm: { cooldown: 15.0, bees: 3, duration: 12.0, sting: 2.0 }
+  royal_jelly: { cooldown: 20.0, radius: 5.0, regen: 6.0, sticky: 3.0, slow: 0.35, cure: 4.0 }
+  hive_mind: { cooldown: 12.0, range: 24.0, duration: 10.0, bonus: 0.2 }
+  furious_hive: { cooldown: 90.0, range: 16.0, duration: 10.0, bees: 8, radius: 5.0 }
+
+stats: []
+
+tree:
+  branches: [sting, swarm, honey]
+  branch-icons: { sting: POINTED_DRIPSTONE, swarm: BEE_NEST, honey: HONEY_BOTTLE }
+  nodes:
+    stinger_damage: { branch: sting, tier: 1, column: 2, max: 3, icon: POINTED_DRIPSTONE, name: { en-US: "Sharp Stingers", pt-BR: "Ferrões Afiados", es-ES: "Aguijones Afilados" }, modifiers: [{ ability: stinger, param: damage, add: 0.4 }] }
+    stinger_speed: { branch: sting, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Fast Stingers", pt-BR: "Ferrões Rápidos", es-ES: "Aguijones Rápidos" }, modifiers: [{ ability: stinger, param: speed, add: 0.4 }] }
+    stinger_poison: { branch: sting, tier: 1, column: 6, max: 2, icon: SPIDER_EYE, name: { en-US: "Venom Sac", pt-BR: "Bolsa de Veneno", es-ES: "Saco de Veneno" }, modifiers: [{ ability: stinger, param: poison, add: 1.0 }] }
+    staff_damage: { branch: sting, tier: 2, column: 1, max: 2, icon: HONEYCOMB, name: { en-US: "Hard Comb", pt-BR: "Favo Duro", es-ES: "Panal Duro" }, modifiers: [{ ability: passive, param: staff-damage, add: 1 }] }
+    stinger_range: { branch: sting, tier: 2, column: 3, max: 2, icon: SPYGLASS, name: { en-US: "Long Flight", pt-BR: "Voo Longo", es-ES: "Vuelo Largo" }, modifiers: [{ ability: stinger, param: range-ticks, add: 4 }] }
+    stinger_cooldown: { branch: sting, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Sting", pt-BR: "Ferroada Rápida", es-ES: "Picadura Rápida" }, modifiers: [{ ability: stinger, param: cooldown, add: -0.5 }] }
+    stinger_shots: { branch: sting, tier: 2, column: 7, max: 2, icon: ARROW, name: { en-US: "Fourth Stinger", pt-BR: "Quarto Ferrão", es-ES: "Cuarto Aguijón" }, modifiers: [{ ability: stinger, param: shots, add: 1 }] }
+    stinger_damage_2: { branch: sting, tier: 3, column: 2, max: 2, requires: [stinger_damage], icon: FERMENTED_SPIDER_EYE, name: { en-US: "Barbed Stingers", pt-BR: "Ferrões Farpados", es-ES: "Aguijones Dentados" }, modifiers: [{ ability: stinger, param: damage, add: 0.4 }] }
+    stinger_stacks: { branch: sting, tier: 3, column: 4, max: 2, icon: GLASS_BOTTLE, name: { en-US: "Quick Venom", pt-BR: "Veneno Rápido", es-ES: "Veneno Rápido" }, modifiers: [{ ability: stinger, param: stacks, add: -1 }] }
+    mark_bonus: { branch: sting, tier: 3, column: 6, max: 2, icon: TARGET, name: { en-US: "Pheromones", pt-BR: "Feromônios", es-ES: "Feromonas" }, modifiers: [{ ability: hive_mind, param: bonus, add: 0.05 }] }
+    mark_range: { branch: sting, tier: 4, column: 3, max: 2, icon: ENDER_EYE, name: { en-US: "Scent Trail", pt-BR: "Rastro de Cheiro", es-ES: "Rastro de Olor" }, modifiers: [{ ability: hive_mind, param: range, add: 6 }] }
+    stinger_gap: { branch: sting, tier: 4, column: 5, max: 2, icon: SUGAR, name: { en-US: "Rapid Burst", pt-BR: "Rajada Rápida", es-ES: "Ráfaga Rápida" }, modifiers: [{ ability: stinger, param: gap-ticks, add: -1 }] }
+    eternal_swarm: { branch: sting, tier: 5, column: 4, group: keystone, cost: 3, icon: BEEHIVE, name: { en-US: "Eternal Swarm", pt-BR: "Enxame Eterno", es-ES: "Enjambre Eterno" } }
+    swarm_sting: { branch: swarm, tier: 1, column: 2, max: 3, icon: BEE_SPAWN_EGG, name: { en-US: "Angry Bees", pt-BR: "Abelhas Bravas", es-ES: "Abejas Furiosas" }, modifiers: [{ ability: swarm, param: sting, add: 0.4 }] }
+    swarm_size: { branch: swarm, tier: 1, column: 4, max: 2, icon: BEE_NEST, name: { en-US: "Bigger Swarm", pt-BR: "Enxame Maior", es-ES: "Enjambre Mayor" }, modifiers: [{ ability: swarm, param: bees, add: 1 }] }
+    swarm_duration: { branch: swarm, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Long Flight", pt-BR: "Voo Demorado", es-ES: "Vuelo Largo" }, modifiers: [{ ability: swarm, param: duration, add: 2 }] }
+    health: { branch: swarm, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Worker's Body", pt-BR: "Corpo de Operária", es-ES: "Cuerpo de Obrera" }, modifiers: [{ stat: max-health, add: 1 }] }
+    swarm_cooldown: { branch: swarm, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Busy Hive", pt-BR: "Colmeia Ativa", es-ES: "Colmena Activa" }, modifiers: [{ ability: swarm, param: cooldown, add: -1 }] }
+    leash: { branch: swarm, tier: 2, column: 5, max: 2, icon: LEAD, name: { en-US: "Wide Patrol", pt-BR: "Patrulha Larga", es-ES: "Patrulla Amplia" }, modifiers: [{ ability: passive, param: leash, add: 4 }] }
+    hive_bees: { branch: swarm, tier: 2, column: 7, max: 2, icon: HONEYCOMB_BLOCK, name: { en-US: "Crowded Hive", pt-BR: "Colmeia Lotada", es-ES: "Colmena Llena" }, modifiers: [{ ability: furious_hive, param: bees, add: 2 }] }
+    swarm_sting_2: { branch: swarm, tier: 3, column: 2, max: 2, requires: [swarm_sting], icon: BLAZE_POWDER, name: { en-US: "Killer Bees", pt-BR: "Abelhas Assassinas", es-ES: "Abejas Asesinas" }, modifiers: [{ ability: swarm, param: sting, add: 0.4 }] }
+    hive_duration: { branch: swarm, tier: 3, column: 4, max: 2, icon: BEEHIVE, name: { en-US: "Lasting Hive", pt-BR: "Colmeia Duradoura", es-ES: "Colmena Duradera" }, modifiers: [{ ability: furious_hive, param: duration, add: 2 }] }
+    hive_radius: { branch: swarm, tier: 3, column: 6, max: 2, icon: SUNFLOWER, name: { en-US: "Warm Hive", pt-BR: "Colmeia Quente", es-ES: "Colmena Cálida" }, modifiers: [{ ability: furious_hive, param: radius, add: 1 }] }
+    hive_cooldown: { branch: swarm, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "New Queen", pt-BR: "Nova Rainha", es-ES: "Nueva Reina" }, modifiers: [{ ability: furious_hive, param: cooldown, add: -10 }] }
+    hive_range: { branch: swarm, tier: 4, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Thrown Hive", pt-BR: "Colmeia Arremessada", es-ES: "Colmena Lanzada" }, modifiers: [{ ability: furious_hive, param: range, add: 4 }] }
+    queen: { branch: swarm, tier: 5, column: 4, group: keystone, cost: 3, icon: GOLDEN_HELMET, name: { en-US: "Queen", pt-BR: "Rainha", es-ES: "Reina" } }
+    jelly_regen: { branch: honey, tier: 1, column: 2, max: 3, icon: HONEY_BOTTLE, name: { en-US: "Rich Jelly", pt-BR: "Geleia Rica", es-ES: "Jalea Rica" }, modifiers: [{ ability: royal_jelly, param: regen, add: 1 }] }
+    jelly_radius: { branch: honey, tier: 1, column: 4, max: 2, icon: HONEY_BLOCK, name: { en-US: "Wide Splash", pt-BR: "Respingo Largo", es-ES: "Salpicadura Amplia" }, modifiers: [{ ability: royal_jelly, param: radius, add: 1 }] }
+    jelly_sticky: { branch: honey, tier: 1, column: 6, max: 2, icon: SLIME_BALL, name: { en-US: "Sticky Honey", pt-BR: "Mel Grudento", es-ES: "Miel Pegajosa" }, modifiers: [{ ability: royal_jelly, param: sticky, add: 0.5 }] }
+    honey_heal: { branch: honey, tier: 2, column: 1, max: 2, icon: HONEY_BOTTLE, name: { en-US: "Sweet Tooth", pt-BR: "Formiga", es-ES: "Golosa" }, modifiers: [{ ability: passive, param: honey-heal, add: 2 }] }
+    jelly_cooldown: { branch: honey, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Fresh Jelly", pt-BR: "Geleia Fresca", es-ES: "Jalea Fresca" }, modifiers: [{ ability: royal_jelly, param: cooldown, add: -1 }] }
+    mark_duration: { branch: honey, tier: 2, column: 5, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Lasting Scent", pt-BR: "Cheiro Duradouro", es-ES: "Olor Duradero" }, modifiers: [{ ability: hive_mind, param: duration, add: 2 }] }
+    health_2: { branch: honey, tier: 2, column: 7, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Royal Body", pt-BR: "Corpo Real", es-ES: "Cuerpo Real" }, modifiers: [{ stat: max-health, add: 1 }] }
+    jelly_regen_2: { branch: honey, tier: 3, column: 2, max: 2, requires: [jelly_regen], icon: GOLDEN_CARROT, name: { en-US: "Queen's Jelly", pt-BR: "Geleia da Rainha", es-ES: "Jalea de la Reina" }, modifiers: [{ ability: royal_jelly, param: regen, add: 1 }] }
+    mark_cooldown: { branch: honey, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Quick Mark", pt-BR: "Marca Rápida", es-ES: "Marca Rápida" }, modifiers: [{ ability: hive_mind, param: cooldown, add: -1 }] }
+    fire_resist: { branch: honey, tier: 3, column: 6, max: 2, icon: MAGMA_CREAM, name: { en-US: "Smoked Hive", pt-BR: "Colmeia Defumada", es-ES: "Colmena Ahumada" }, modifiers: [{ ability: passive, param: fire-weakness, add: -0.1 }] }
+    jelly_slow: { branch: honey, tier: 4, column: 3, max: 2, icon: COBWEB, name: { en-US: "Thick Honey", pt-BR: "Mel Grosso", es-ES: "Miel Espesa" }, modifiers: [{ ability: royal_jelly, param: slow, add: 0.1 }] }
+    speed: { branch: honey, tier: 4, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Flower Paths", pt-BR: "Trilhas de Flores", es-ES: "Senderos de Flores" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    sweet_cure: { branch: honey, tier: 5, column: 4, group: keystone, cost: 3, icon: GLISTERING_MELON_SLICE, name: { en-US: "Sweet Cure", pt-BR: "Doce Cura", es-ES: "Dulce Cura" } }
