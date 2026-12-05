@@ -11,10 +11,14 @@ import org.bukkit.plugin.Plugin
 import java.io.File
 import java.util.UUID
 
-// One YAML file per player in players/. Loaded on join, saved on quit and on shutdown.
+// One YAML file per player in players/. Loaded on join, saved on quit, every five minutes and on shutdown.
 class PlayerDataStore(private val plugin: Plugin) : Listener {
     private val cache = HashMap<UUID, PlayerData>()
     private val folder = File(plugin.dataFolder, "players")
+
+    init {
+        plugin.server.scheduler.runTaskTimer(plugin, Runnable { saveAll(plugin.server.onlinePlayers) }, AUTOSAVE, AUTOSAVE)
+    }
 
     operator fun get(player: Player): PlayerData = cache.getOrPut(player.uniqueId) { load(player.uniqueId) }
 
@@ -40,5 +44,9 @@ class PlayerDataStore(private val plugin: Plugin) : Listener {
     private fun load(id: UUID): PlayerData {
         val file = File(folder, "$id.yml")
         return if (file.exists()) PlayerDataCodec.read(YamlConfiguration.loadConfiguration(file)) else PlayerData()
+    }
+
+    private companion object {
+        const val AUTOSAVE = 20L * 60 * 5
     }
 }

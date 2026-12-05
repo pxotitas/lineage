@@ -651,7 +651,7 @@ classes:
     shout:
       crossfire: "<red><bold>CROSSFIRE HURRICANE!"
       special: "<red><bold>CROSSFIRE HURRICANE SPECIAL!"
-      yes: "<gold><bold>YES I AM!"
+      yes_i_am: "<gold><bold>YES I AM!"
       kill: "<red>The fire of Magician's Red has judged you."
     detected: "<gold>Life Detector: <white><count></white> lives nearby."
     tree:
