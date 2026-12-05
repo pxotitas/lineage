@@ -1272,6 +1272,35 @@ classes:
           description: "Los Stingy Eyes golpean mucho más fuerte y atraviesan más objetivos."
         undead_army:
           description: "Siervos alza tres zombis más, que duran más."
+  stormcaller:
+    name: "Stormcaller"
+    summary: "<gray>Chamana de las colinas ventosas. Guarda rayos y los suelta por la vara."
+    abilities:
+      lightning_lance:
+        name: "Lanza Eléctrica"
+      thunderclap:
+        name: "Trueno"
+      tailwind:
+        name: "Viento de Cola"
+      lightning_leap:
+        name: "Salto Relámpago"
+      eye_of_the_storm:
+        name: "Ojo de la Tormenta"
+    shout:
+      eye_of_the_storm: "<yellow><bold>¡La tormenta responde!"
+      kill: "<yellow>A tierra."
+    tree:
+      branches:
+        lightning: "Relámpago"
+        thunder: "Trueno"
+        wind: "Viento"
+      nodes:
+        chain:
+          description: "La Lanza Eléctrica salta a dos enemigos cerca de cada uno que golpea."
+        supercharge:
+          description: "La Carga máxima es 5 y cada Carga da +5% de velocidad."
+        hurricane:
+          description: "El Viento de Cola también aleja a los enemigos y da Caída Lenta a los aliados."
   the_hand:
     name: "The Hand (Okuyasu)"
     summary: "<gray>Una mano derecha que borra el espacio: atrae enemigos, salta adelante, ZA HANDO."
@@ -1634,6 +1663,19 @@ params:
   adrenaline-level: "fuerza de la adrenalina"
   grapple: "gancho"
   reduction: "reducción de daño"
+  rod-damage: "daño de la vara"
+  max-charge: "Carga máxima"
+  charge-seconds: "duración de la Carga (s)"
+  charge-damage: "daño por Carga"
+  jump-range: "alcance del salto"
+  jump-damage: "daño del salto"
+  lightning-resist: "resistencia al rayo"
+  water-weakness: "debilidad en el agua"
+  chain-targets: "objetivos de la cadena"
+  chain-damage: "daño de la cadena"
+  wet-stun: "aturdir mojado (s)"
+  gust: "ráfaga"
+  mark-ticks: "marca (ticks)"
   armor-pierce: "armadura ignorada"
   unstable: "lentitud de inestabilidad (s)"
   resolve-cooldown: "recarga de la determinación (s)"

@@ -1272,6 +1272,35 @@ classes:
           description: "Stingy Eyes hits much harder and goes through more targets."
         undead_army:
           description: "Servants raises three more zombies that last longer."
+  stormcaller:
+    name: "Stormcaller"
+    summary: "<gray>Shaman of the windswept hills. Stores lightning and lets it out through her rod."
+    abilities:
+      lightning_lance:
+        name: "Lightning Lance"
+      thunderclap:
+        name: "Thunderclap"
+      tailwind:
+        name: "Tailwind"
+      lightning_leap:
+        name: "Lightning Leap"
+      eye_of_the_storm:
+        name: "Eye of the Storm"
+    shout:
+      eye_of_the_storm: "<yellow><bold>The storm answers!"
+      kill: "<yellow>Grounded."
+    tree:
+      branches:
+        lightning: "Lightning"
+        thunder: "Thunder"
+        wind: "Wind"
+      nodes:
+        chain:
+          description: "Lightning Lance jumps to two enemies near each one it hits."
+        supercharge:
+          description: "Max Charge is 5 and every Charge gives +5% speed."
+        hurricane:
+          description: "Tailwind also blows enemies away from you and gives allies Slow Falling."
   the_hand:
     name: "The Hand (Okuyasu)"
     summary: "<gray>A right hand that erases space: pull enemies in, skip ahead, ZA HANDO."
@@ -1634,6 +1663,19 @@ params:
   adrenaline-level: "adrenaline strength"
   grapple: "grapple"
   reduction: "damage reduction"
+  rod-damage: "rod damage"
+  max-charge: "max Charge"
+  charge-seconds: "Charge lasts (s)"
+  charge-damage: "damage per Charge"
+  jump-range: "jump range"
+  jump-damage: "jump damage"
+  lightning-resist: "lightning resistance"
+  water-weakness: "water weakness"
+  chain-targets: "chain targets"
+  chain-damage: "chain damage"
+  wet-stun: "wet stun (s)"
+  gust: "gust"
+  mark-ticks: "mark (ticks)"
   armor-pierce: "armour ignored"
   unstable: "instability slow (s)"
   resolve-cooldown: "resolve cooldown (s)"
