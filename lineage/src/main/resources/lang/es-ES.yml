@@ -961,6 +961,35 @@ classes:
           description: "La Ola cura 3 de vida a los aliados que atraviesa."
         neptune:
           description: "La Corriente tiene dos cargas y no recibes daño de caída después."
+  necromancer:
+    name: "Necromancer"
+    summary: "<gray>Guardiana de los valles de arena de almas. Reúne almas y alza a los muertos."
+    abilities:
+      soul_scythe:
+        name: "Guadaña de Almas"
+      bone_spear:
+        name: "Lanza de Hueso"
+      corpse_explosion:
+        name: "Explosión de Cadáver"
+      raise_dead:
+        name: "Alzar Muertos"
+      soul_valley:
+        name: "Valle de Almas"
+    shout:
+      soul_valley: "<aqua><bold>¡Levantaos, todos!"
+      kill: "<aqua>Uno más para el valle."
+    tree:
+      branches:
+        reap: "Siega"
+        bones: "Huesos"
+        souls: "Almas"
+      nodes:
+        ossuary:
+          description: "La Lanza de Hueso estalla en 3 astillas al detenerse."
+        lady_of_the_dead:
+          description: "Tus siervos son esqueletos wither y duran el doble."
+        reaper:
+          description: "Cada enemigo golpeado por la Guadaña de Almas da 1 Alma."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Lluvia que solo aplasta lo que Jodio elige. Los aliados siguen secos."
@@ -1711,6 +1740,16 @@ params:
   salt-heal: "curación de Sal Marina"
   spin-ticks: "giro (ticks)"
   flood: "inundado (s)"
+  scythe-damage: "daño de la guadaña"
+  soul-range: "alcance de las Almas"
+  max-souls: "Almas máximas"
+  heal-weakness: "reducción de curación"
+  shard-damage: "daño de la astilla"
+  weakness: "Debilidad (s)"
+  self-scale: "explosión sin siervo"
+  base: "esqueletos"
+  max-extra: "esqueletos extra por Alma"
+  risen-seconds: "duración de los alzados (s)"
   heavy: "peso (s)"
   flow: "empuje de la riada"
   virus-damage: "daño del virus"
@@ -1793,7 +1832,6 @@ params:
   blind-seconds: "ceguera (s)"
   angle: "ángulo de la mirada"
   glow: "brillo (s)"
-  weakness: "Debilidad (s)"
   betray-blind: "ceguera de la traición (s)"
   betray-window: "ventana de la traición (s)"
   betray-bonus: "bonus de la traición"

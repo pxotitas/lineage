@@ -33,7 +33,7 @@
 - **Vazio:** Raio Distorcido, Fenda do Fim, dano do cajado.
 - **Olhar:** Encarar, Trocar, controle.
 - **Passo:** Piscar, Eco, velocidade.
-- **Keystones:** "Olhar do Vazio" (o Encarar atordoa mesmo se o alvo não estiver olhando), "Troca Traiçoeira" (depois de Trocar, o alvo fica cego 1,5s e seu próximo golpe dá +30%) e "Eco Duplo" (o Piscar tem 2 cargas).
+- **Keystones:** "Olhar do Vazio" (o Encarar atordoa mesmo se o alvo não estiver olhando), "Troca Traiçoeira" (depois de Trocar, o alvo fica cego 1,5s e seu próximo golpe dá +30%) e "Eco Duplo" (o Piscar tem 2 cargas; com carga sobrando, agachar volta pro Eco).
 
 ## Modelos e VFX
 | Peça | Tipo | Origem |

@@ -7,7 +7,7 @@ import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
 import org.bukkit.entity.Tameable
 
-// Who an area ability helps (the caster and allied players) and who it hurts (everything else, minus the caster's own pets).
+// Who an area ability helps (the caster and allied players) and who it hurts (everything else, minus the caster's own pets and minions).
 object Friends {
     fun around(player: Player, center: Location, radius: Double): List<Player> =
         center.world.players.filter {
@@ -16,6 +16,6 @@ object Friends {
 
     fun foes(player: Player, center: Location, radius: Double): List<LivingEntity> =
         Targeting.radius(center, radius, player).filter {
-            !Allies.allied(player, it) && it != player.vehicle && (it as? Tameable)?.owner != player
+            !Allies.allied(player, it) && it != player.vehicle && (it as? Tameable)?.owner != player && Minions.masterOf(it) != player
         }
 }

@@ -961,6 +961,35 @@ classes:
           description: "Tidal Wave heals allies it passes through by 3 health."
         neptune:
           description: "Riptide Surge has two charges and you take no fall damage after it."
+  necromancer:
+    name: "Necromancer"
+    summary: "<gray>Keeper of the soul sand valleys. Gathers souls and raises the dead."
+    abilities:
+      soul_scythe:
+        name: "Soul Scythe"
+      bone_spear:
+        name: "Bone Spear"
+      corpse_explosion:
+        name: "Corpse Explosion"
+      raise_dead:
+        name: "Raise Dead"
+      soul_valley:
+        name: "Soul Valley"
+    shout:
+      soul_valley: "<aqua><bold>Rise, all of you!"
+      kill: "<aqua>One more for the valley."
+    tree:
+      branches:
+        reap: "Reaping"
+        bones: "Bones"
+        souls: "Souls"
+      nodes:
+        ossuary:
+          description: "Bone Spear bursts into 3 shards where it stops."
+        lady_of_the_dead:
+          description: "Your servants are wither skeletons and last twice as long."
+        reaper:
+          description: "Every enemy hit by Soul Scythe gives 1 Soul."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Rain that crushes only what Jodio chooses. Allies stay dry."
@@ -1711,6 +1740,16 @@ params:
   salt-heal: "Sea Salt heal"
   spin-ticks: "spin (ticks)"
   flood: "flood (s)"
+  scythe-damage: "scythe damage"
+  soul-range: "Soul range"
+  max-souls: "max Souls"
+  heal-weakness: "healing penalty"
+  shard-damage: "shard damage"
+  weakness: "Weakness (s)"
+  self-scale: "blast without servant"
+  base: "skeletons"
+  max-extra: "extra skeletons from Souls"
+  risen-seconds: "risen last (s)"
   heavy: "heavy (s)"
   flow: "flood push"
   virus-damage: "virus damage"
@@ -1793,7 +1832,6 @@ params:
   blind-seconds: "blind (s)"
   angle: "eye contact angle"
   glow: "glow (s)"
-  weakness: "Weakness (s)"
   betray-blind: "betrayal blind (s)"
   betray-window: "betrayal window (s)"
   betray-bonus: "betrayal bonus"
