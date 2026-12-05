@@ -1,5 +1,7 @@
 """Regenerates lang/*.yml and classes/<id>.yml from base_lang.py and every spec in specs/. Run: python3 tools/content/build.py"""
-import glob, importlib.util, json, os, re, runpy
+import glob, importlib.util, json, os, re, runpy, sys
+
+sys.dont_write_bytecode = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "../../lineage/src/main/resources")

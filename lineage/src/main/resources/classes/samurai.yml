@@ -1,0 +1,54 @@
+# Samurai. Bushido: faster swings; hitting the same target combo-hits times within combo-window seconds opens a bleed. Cooldowns are seconds.
+abilities:
+  passive: { combo-hits: 3, combo-window: 3.0, bleed: 1.0, bleed-hits: 3, focus-crit: 1.5, ronin-bonus: 0.15, mushin-cooldown: 30.0 }
+  tsubame_gaeshi: { cooldown: 7.0, lunge: 2.5, range: 3.5, arc: 110, damage: 5.0, return-damage: 4.0, return-ticks: 8, bleed: 1.0, bleed-hits: 3 }
+  iai_counter: { cooldown: 14.0, window: 1.0, damage: 6.0, stun: 0.5 }
+  petal_storm: { cooldown: 12.0, radius: 4.0, windup-ticks: 6, damage: 5.0, slow: 0.4, slow-duration: 1.5, hanami-heal: 1.0 }
+  light_step: { cooldown: 10.0, distance: 5.0, focus: 3.0 }
+  thousand_cuts: { cooldown: 90.0, range: 8.0, arc: 70, windup-ticks: 10, targets: 5, interval-ticks: 6, damage: 4.0, final-damage: 10.0 }
+
+stats: [{ stat: attack-speed, add: 0.4 }, { stat: armor, add: -2 }]
+
+tree:
+  branches: [blade, discipline, sakura]
+  branch-icons: { blade: NETHERITE_SWORD, discipline: SHIELD, sakura: PINK_PETALS }
+  nodes:
+    tsubame_damage: { branch: blade, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Swallow's Edge", pt-BR: "Fio da Andorinha", es-ES: "Filo de Golondrina" }, modifiers: [{ ability: tsubame_gaeshi, param: damage, add: 0.5 }] }
+    return_damage: { branch: blade, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Return Cut", pt-BR: "Corte de Volta", es-ES: "Corte de Vuelta" }, modifiers: [{ ability: tsubame_gaeshi, param: return-damage, add: 0.5 }] }
+    bleed: { branch: blade, tier: 1, column: 6, max: 2, icon: REDSTONE, name: { en-US: "Deep Wound", pt-BR: "Ferida Funda", es-ES: "Herida Profunda" }, modifiers: [{ ability: passive, param: bleed, add: 0.25 }] }
+    attack_damage: { branch: blade, tier: 2, column: 1, max: 2, icon: NETHERITE_SCRAP, name: { en-US: "Tempered Steel", pt-BR: "Aço Temperado", es-ES: "Acero Templado" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    combo_hits: { branch: blade, tier: 2, column: 3, max: 1, icon: LEAD, name: { en-US: "Flowing Strikes", pt-BR: "Golpes Fluidos", es-ES: "Golpes Fluidos" }, modifiers: [{ ability: passive, param: combo-hits, add: -1 }] }
+    bleed_hits: { branch: blade, tier: 2, column: 5, max: 2, icon: RED_DYE, name: { en-US: "Open Veins", pt-BR: "Veias Abertas", es-ES: "Venas Abiertas" }, modifiers: [{ ability: passive, param: bleed-hits, add: 1 }] }
+    attack_speed: { branch: blade, tier: 2, column: 7, max: 2, icon: GOLDEN_SWORD, name: { en-US: "Quick Hands", pt-BR: "Mãos Ligeiras", es-ES: "Manos Ligeras" }, modifiers: [{ stat: attack-speed, add: 0.2 }] }
+    tsubame_damage_2: { branch: blade, tier: 3, column: 2, max: 2, requires: [tsubame_damage], icon: DIAMOND_SWORD, name: { en-US: "Second Swallow", pt-BR: "Segunda Andorinha", es-ES: "Segunda Golondrina" }, modifiers: [{ ability: tsubame_gaeshi, param: damage, add: 0.5 }] }
+    tsubame_bleed: { branch: blade, tier: 3, column: 4, max: 2, icon: CRIMSON_ROOTS, name: { en-US: "Red Petals", pt-BR: "Pétalas Vermelhas", es-ES: "Pétalos Rojos" }, modifiers: [{ ability: tsubame_gaeshi, param: bleed, add: 0.25 }] }
+    combo_window: { branch: blade, tier: 3, column: 6, max: 2, icon: CLOCK, name: { en-US: "Relentless", pt-BR: "Implacável", es-ES: "Implacable" }, modifiers: [{ ability: passive, param: combo-window, add: 1 }] }
+    cuts_damage: { branch: blade, tier: 4, column: 3, max: 2, icon: IRON_INGOT, name: { en-US: "Many Cuts", pt-BR: "Muitos Cortes", es-ES: "Muchos Cortes" }, modifiers: [{ ability: thousand_cuts, param: damage, add: 0.5 }] }
+    final_damage: { branch: blade, tier: 4, column: 5, max: 2, icon: NETHERITE_INGOT, name: { en-US: "Last Cut", pt-BR: "Último Corte", es-ES: "Último Corte" }, modifiers: [{ ability: thousand_cuts, param: final-damage, add: 2 }] }
+    ronin: { branch: blade, tier: 5, column: 4, group: keystone, cost: 3, icon: LEATHER_CHESTPLATE, name: { en-US: "Ronin", pt-BR: "Ronin", es-ES: "Ronin" } }
+    counter_damage: { branch: discipline, tier: 1, column: 2, max: 3, icon: SHIELD, name: { en-US: "Answer", pt-BR: "Resposta", es-ES: "Respuesta" }, modifiers: [{ ability: iai_counter, param: damage, add: 1 }] }
+    counter_window: { branch: discipline, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Patient Stance", pt-BR: "Postura Paciente", es-ES: "Postura Paciente" }, modifiers: [{ ability: iai_counter, param: window, add: 0.15 }] }
+    counter_stun: { branch: discipline, tier: 1, column: 6, max: 2, icon: ANVIL, name: { en-US: "Shocking Cut", pt-BR: "Corte Atordoante", es-ES: "Corte Aturdidor" }, modifiers: [{ ability: iai_counter, param: stun, add: 0.15 }] }
+    health: { branch: discipline, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Steady Breath", pt-BR: "Respiração Firme", es-ES: "Respiración Firme" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: discipline, tier: 2, column: 3, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Lacquered Plates", pt-BR: "Placas Laqueadas", es-ES: "Placas Lacadas" }, modifiers: [{ stat: armor, add: 1 }] }
+    tenacity: { branch: discipline, tier: 2, column: 5, max: 2, icon: OBSIDIAN, name: { en-US: "Unshaken", pt-BR: "Inabalável", es-ES: "Inquebrantable" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    counter_cooldown: { branch: discipline, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Ready Again", pt-BR: "Pronto de Novo", es-ES: "Listo Otra Vez" }, modifiers: [{ ability: iai_counter, param: cooldown, add: -1 }] }
+    counter_damage_2: { branch: discipline, tier: 3, column: 2, max: 2, requires: [counter_damage], icon: DIAMOND, name: { en-US: "Perfect Answer", pt-BR: "Resposta Perfeita", es-ES: "Respuesta Perfecta" }, modifiers: [{ ability: iai_counter, param: damage, add: 1 }] }
+    focus_crit: { branch: discipline, tier: 3, column: 4, max: 2, icon: ARROW, name: { en-US: "Opening", pt-BR: "Brecha", es-ES: "Apertura" }, modifiers: [{ ability: passive, param: focus-crit, add: 0.15 }] }
+    focus_window: { branch: discipline, tier: 3, column: 6, max: 2, icon: SUGAR, name: { en-US: "Held Focus", pt-BR: "Foco Contido", es-ES: "Foco Contenido" }, modifiers: [{ ability: light_step, param: focus, add: 1 }] }
+    knockback: { branch: discipline, tier: 4, column: 3, max: 2, icon: IRON_BLOCK, name: { en-US: "Rooted", pt-BR: "Enraizado", es-ES: "Enraizado" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    health_2: { branch: discipline, tier: 4, column: 5, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Calm Mind", pt-BR: "Mente Calma", es-ES: "Mente Calma" }, modifiers: [{ stat: max-health, add: 1 }] }
+    mushin: { branch: discipline, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "Mushin", pt-BR: "Mushin", es-ES: "Mushin" } }
+    tsubame_range: { branch: sakura, tier: 1, column: 2, max: 3, icon: PINK_PETALS, name: { en-US: "Long Arc", pt-BR: "Arco Longo", es-ES: "Arco Largo" }, modifiers: [{ ability: tsubame_gaeshi, param: range, add: 0.5 }] }
+    tsubame_cooldown: { branch: sakura, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Swift Swallow", pt-BR: "Andorinha Veloz", es-ES: "Golondrina Veloz" }, modifiers: [{ ability: tsubame_gaeshi, param: cooldown, add: -0.5 }] }
+    lunge: { branch: sakura, tier: 1, column: 6, max: 2, icon: FEATHER, name: { en-US: "Wind Step", pt-BR: "Passo do Vento", es-ES: "Paso del Viento" }, modifiers: [{ ability: tsubame_gaeshi, param: lunge, add: 1 }] }
+    storm_damage: { branch: sakura, tier: 2, column: 1, max: 2, icon: CHERRY_LEAVES, name: { en-US: "Sharp Petals", pt-BR: "Pétalas Afiadas", es-ES: "Pétalos Afilados" }, modifiers: [{ ability: petal_storm, param: damage, add: 0.75 }] }
+    storm_radius: { branch: sakura, tier: 2, column: 3, max: 2, icon: CHERRY_SAPLING, name: { en-US: "Wide Bloom", pt-BR: "Florada Ampla", es-ES: "Floración Amplia" }, modifiers: [{ ability: petal_storm, param: radius, add: 0.5 }] }
+    storm_cooldown: { branch: sakura, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Spring Again", pt-BR: "Outra Primavera", es-ES: "Otra Primavera" }, modifiers: [{ ability: petal_storm, param: cooldown, add: -1 }] }
+    step_cooldown: { branch: sakura, tier: 2, column: 7, max: 2, icon: RABBIT_FOOT, name: { en-US: "Light Feet", pt-BR: "Pés Leves", es-ES: "Pies Ligeros" }, modifiers: [{ ability: light_step, param: cooldown, add: -1 }] }
+    speed: { branch: sakura, tier: 3, column: 2, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Falling Petal", pt-BR: "Pétala Caindo", es-ES: "Pétalo Cayendo" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    storm_slow: { branch: sakura, tier: 3, column: 4, max: 2, icon: COBWEB, name: { en-US: "Petal Veil", pt-BR: "Véu de Pétalas", es-ES: "Velo de Pétalos" }, modifiers: [{ ability: petal_storm, param: slow-duration, add: 0.5 }] }
+    cooldowns: { branch: sakura, tier: 3, column: 6, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Seasons", pt-BR: "Estações", es-ES: "Estaciones" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    cuts_targets: { branch: sakura, tier: 4, column: 3, max: 2, icon: ENDER_PEARL, name: { en-US: "One More", pt-BR: "Mais Um", es-ES: "Uno Más" }, modifiers: [{ ability: thousand_cuts, param: targets, add: 1 }] }
+    cuts_cooldown: { branch: sakura, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Blossom Cycle", pt-BR: "Ciclo da Florada", es-ES: "Ciclo de Floración" }, modifiers: [{ ability: thousand_cuts, param: cooldown, add: -8 }] }
+    hanami: { branch: sakura, tier: 5, column: 4, group: keystone, cost: 3, icon: CHERRY_LOG, name: { en-US: "Hanami", pt-BR: "Hanami", es-ES: "Hanami" } }

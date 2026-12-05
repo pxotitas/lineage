@@ -771,6 +771,36 @@ classes:
           description: "O Mandom também leva seus aliados de volta, com a vida junto."
         true_men_world:
           description: "Durante um Duelo, o Mandom tem metade da recarga."
+  samurai:
+    name: "Samurai"
+    summary: "<gray>Uma lâmina disciplinada dos bosques de cerejeira. Cortes rápidos, contra-ataques e sangramento."
+    abilities:
+      tsubame_gaeshi:
+        name: "Tsubame Gaeshi"
+      iai_counter:
+        name: "Iai Counter"
+      petal_storm:
+        name: "Tempestade de Pétalas"
+      light_step:
+        name: "Passo Leve"
+      thousand_cuts:
+        name: "Mil Cortes"
+    shout:
+      counter: "<light_purple><bold>Iai!"
+      thousand_cuts: "<light_purple><bold>Mil cortes."
+      kill: "<light_purple>As pétalas caem."
+    tree:
+      branches:
+        blade: "Lâmina"
+        discipline: "Disciplina"
+        sakura: "Sakura"
+      nodes:
+        ronin:
+          description: "Sem peitoral, você dá 15% a mais de dano."
+        mushin:
+          description: "Uma vez a cada 30s, o Iai Counter dispara sozinho quando você apanha."
+        hanami:
+          description: "A Tempestade de Pétalas cura você um pouco por inimigo atingido."
   soft_and_wet:
     name: "Soft & Wet (Gappy)"
     summary: "<gray>Bolhas lentas que roubam atrito, visão ou som. O Go Beyond não dá pra ver chegando."
@@ -1180,6 +1210,20 @@ params:
   windup-ticks: "tempo de mira (ticks)"
   bonus: "bônus do duelo"
   penalty: "penalidade do duelo"
+  combo-hits: "golpes pro sangramento"
+  combo-window: "janela do combo (s)"
+  focus-crit: "multiplicador do crítico"
+  ronin-bonus: "bônus do Ronin"
+  mushin-cooldown: "recarga do Mushin (s)"
+  lunge: "avanço (blocos)"
+  arc: "arco (graus)"
+  return-damage: "dano da volta"
+  return-ticks: "atraso da volta (ticks)"
+  hanami-heal: "cura do Hanami"
+  distance: "distância (blocos)"
+  focus: "janela do crítico (s)"
+  targets: "alvos"
+  final-damage: "dano do último corte"
   water-speed: "velocidade debaixo d'água"
   plunder-heal: "cura por roubo"
   bubbles: "bolhas"
