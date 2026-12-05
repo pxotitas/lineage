@@ -473,6 +473,35 @@ classes:
           description: "Aliados que pisam nas suas palavras sonoras são curados no lugar."
         act_four:
           description: "Trocar de Ato não tem recarga."
+  frostborn:
+    name: "Frostborn"
+    summary: "<gray>Nascida nos picos congelados. Machado de geleira, Frio e muralhas de gelo."
+    abilities:
+      frost_cleave:
+        name: "Corte Glacial"
+      glacial_prison:
+        name: "Prisão Glacial"
+      frost_nova:
+        name: "Nova Congelante"
+      ice_wall:
+        name: "Muralha de Gelo"
+      eternal_winter:
+        name: "Inverno Eterno"
+    shout:
+      eternal_winter: "<aqua><bold>O inverno não acaba."
+      kill: "<aqua>Congelou."
+    tree:
+      branches:
+        winter: "Inverno"
+        glacier: "Geleira"
+        permafrost: "Permafrost"
+      nodes:
+        ice_heart:
+          description: "Congelar um inimigo te dá Absorção por 10s."
+        shatter:
+          description: "O gelo da Prisão Glacial explode num raio de 3 e dá Frio em quem estiver perto."
+        living_glacier:
+          description: "A Muralha de Gelo dura o dobro e quem encosta nela ganha Frio."
   gold_experience:
     name: "Gold Experience (Giorno)"
     summary: "<gray>Dá vida a qualquer coisa. Bata no que ele cria e o dano volta pra você."
@@ -1395,6 +1424,17 @@ params:
   hits: "acertos"
   ally-heal: "cura em aliados"
   launch: "lançamento"
+  axe-damage: "dano do machado"
+  chill-seconds: "duração do Frio (s)"
+  chill-stacks: "Frio pra congelar"
+  freeze-seconds: "congelado (s)"
+  degrees: "ângulo"
+  chill: "Frio por golpe"
+  shatter-radius: "raio do estilhaço"
+  shatter-damage: "dano do estilhaço"
+  distance: "distância"
+  push: "empurrão"
+  shatter: "bônus de estilhaçar"
   kill-heal: "cura ao matar"
   projectile: "dano de projétil recebido"
   reflect: "dano refletido"
@@ -1412,7 +1452,6 @@ params:
   recoil: "coice (blocos)"
   second-delay-ticks: "atraso do segundo tiro (ticks)"
   fuse: "pavio (s)"
-  distance: "distância (blocos)"
   reload: "recarga"
   arc: "arco (graus)"
   aim: "mira (s)"

@@ -1,0 +1,54 @@
+# Frostborn. Cold Blood: can't freeze, Resistance I in cold biomes, axe hits add axe-damage and Chill (chill-stacks freeze for freeze-seconds). Fire and lava +50%. Cooldowns are seconds.
+abilities:
+  passive: { axe-damage: 1.0, chill-seconds: 4.0, chill-stacks: 3, freeze-seconds: 1.0, fire-weakness: 0.5 }
+  frost_cleave: { cooldown: 5.0, range: 3.5, degrees: 100.0, damage: 5.0, chill: 1 }
+  glacial_prison: { cooldown: 15.0, range: 12.0, windup-ticks: 8, stun: 1.5, lift: 0.45, damage: 6.0, shatter-radius: 3.0, shatter-damage: 3.0 }
+  frost_nova: { cooldown: 18.0, radius: 5.0, windup-ticks: 10, damage: 5.0, slow: 0.35, slow-duration: 2.0 }
+  ice_wall: { cooldown: 22.0, distance: 2.5, width: 5, height: 3, duration: 5.0, push: 0.6 }
+  eternal_winter: { cooldown: 100.0, duration: 10.0, radius: 6.0, shatter: 0.5 }
+
+stats: [{ stat: armor, add: 2 }]
+
+tree:
+  branches: [winter, glacier, permafrost]
+  branch-icons: { winter: SNOWBALL, glacier: PACKED_ICE, permafrost: BLUE_ICE }
+  nodes:
+    nova_damage: { branch: winter, tier: 1, column: 2, max: 3, icon: SNOWBALL, name: { en-US: "Biting Cold", pt-BR: "Frio Cortante", es-ES: "Frío Cortante" }, modifiers: [{ ability: frost_nova, param: damage, add: 0.5 }] }
+    nova_radius: { branch: winter, tier: 1, column: 4, max: 2, icon: SNOW_BLOCK, name: { en-US: "Wide Nova", pt-BR: "Nova Larga", es-ES: "Nova Amplia" }, modifiers: [{ ability: frost_nova, param: radius, add: 0.5 }] }
+    nova_slow: { branch: winter, tier: 1, column: 6, max: 2, icon: COBWEB, name: { en-US: "Numbing Ring", pt-BR: "Anel Dormente", es-ES: "Anillo Adormecedor" }, modifiers: [{ ability: frost_nova, param: slow-duration, add: 0.5 }] }
+    chill_seconds: { branch: winter, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Lingering Cold", pt-BR: "Frio que Fica", es-ES: "Frío que Queda" }, modifiers: [{ ability: passive, param: chill-seconds, add: 1 }] }
+    nova_cooldown: { branch: winter, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Quick Nova", pt-BR: "Nova Rápida", es-ES: "Nova Rápida" }, modifiers: [{ ability: frost_nova, param: cooldown, add: -1 }] }
+    freeze_seconds: { branch: winter, tier: 2, column: 5, max: 2, icon: POWDER_SNOW_BUCKET, name: { en-US: "Deep Freeze", pt-BR: "Congelamento Profundo", es-ES: "Congelación Profunda" }, modifiers: [{ ability: passive, param: freeze-seconds, add: 0.25 }] }
+    winter_radius: { branch: winter, tier: 2, column: 7, max: 2, icon: WHITE_WOOL, name: { en-US: "Wide Blizzard", pt-BR: "Nevasca Larga", es-ES: "Ventisca Amplia" }, modifiers: [{ ability: eternal_winter, param: radius, add: 1 }] }
+    nova_damage_2: { branch: winter, tier: 3, column: 2, max: 2, requires: [nova_damage], icon: BLUE_ICE, name: { en-US: "Absolute Zero", pt-BR: "Zero Absoluto", es-ES: "Cero Absoluto" }, modifiers: [{ ability: frost_nova, param: damage, add: 0.5 }] }
+    winter_duration: { branch: winter, tier: 3, column: 4, max: 2, icon: SNOW, name: { en-US: "Long Winter", pt-BR: "Inverno Longo", es-ES: "Invierno Largo" }, modifiers: [{ ability: eternal_winter, param: duration, add: 2 }] }
+    winter_shatter: { branch: winter, tier: 3, column: 6, max: 2, icon: GLASS_PANE, name: { en-US: "Brittle", pt-BR: "Quebradiço", es-ES: "Quebradizo" }, modifiers: [{ ability: eternal_winter, param: shatter, add: 0.15 }] }
+    winter_cooldown: { branch: winter, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Endless Snow", pt-BR: "Neve sem Fim", es-ES: "Nieve sin Fin" }, modifiers: [{ ability: eternal_winter, param: cooldown, add: -10 }] }
+    nova_windup: { branch: winter, tier: 4, column: 5, max: 2, icon: FEATHER, name: { en-US: "Sudden Frost", pt-BR: "Geada Repentina", es-ES: "Escarcha Repentina" }, modifiers: [{ ability: frost_nova, param: windup-ticks, add: -2 }] }
+    ice_heart: { branch: winter, tier: 5, column: 4, group: keystone, cost: 3, icon: HEART_OF_THE_SEA, name: { en-US: "Ice Heart", pt-BR: "Coração de Gelo", es-ES: "Corazón de Hielo" } }
+    cleave_damage: { branch: glacier, tier: 1, column: 2, max: 3, icon: IRON_AXE, name: { en-US: "Glacier Edge", pt-BR: "Fio de Geleira", es-ES: "Filo de Glaciar" }, modifiers: [{ ability: frost_cleave, param: damage, add: 0.5 }] }
+    cleave_range: { branch: glacier, tier: 1, column: 4, max: 2, icon: STICK, name: { en-US: "Long Haft", pt-BR: "Cabo Longo", es-ES: "Mango Largo" }, modifiers: [{ ability: frost_cleave, param: range, add: 0.5 }] }
+    cleave_degrees: { branch: glacier, tier: 1, column: 6, max: 2, icon: ICE, name: { en-US: "Wide Swing", pt-BR: "Golpe Largo", es-ES: "Golpe Amplio" }, modifiers: [{ ability: frost_cleave, param: degrees, add: 20 }] }
+    axe_damage: { branch: glacier, tier: 2, column: 1, max: 2, icon: DIAMOND_AXE, name: { en-US: "Heavy Axe", pt-BR: "Machado Pesado", es-ES: "Hacha Pesada" }, modifiers: [{ ability: passive, param: axe-damage, add: 0.5 }] }
+    prison_damage: { branch: glacier, tier: 2, column: 3, max: 2, icon: PACKED_ICE, name: { en-US: "Hard Ice", pt-BR: "Gelo Duro", es-ES: "Hielo Duro" }, modifiers: [{ ability: glacial_prison, param: damage, add: 1 }] }
+    prison_range: { branch: glacier, tier: 2, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Far Prison", pt-BR: "Prisão Distante", es-ES: "Prisión Lejana" }, modifiers: [{ ability: glacial_prison, param: range, add: 3 }] }
+    cleave_cooldown: { branch: glacier, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Swift Swing", pt-BR: "Golpe Rápido", es-ES: "Golpe Rápido" }, modifiers: [{ ability: frost_cleave, param: cooldown, add: -0.5 }] }
+    axe_damage_2: { branch: glacier, tier: 3, column: 2, max: 2, requires: [axe_damage], icon: NETHERITE_AXE, name: { en-US: "Glacier Axe", pt-BR: "Machado de Geleira", es-ES: "Hacha de Glaciar" }, modifiers: [{ ability: passive, param: axe-damage, add: 0.5 }] }
+    prison_stun: { branch: glacier, tier: 3, column: 4, max: 2, icon: BLUE_ICE, name: { en-US: "Thick Prison", pt-BR: "Prisão Grossa", es-ES: "Prisión Gruesa" }, modifiers: [{ ability: glacial_prison, param: stun, add: 0.25 }] }
+    prison_cooldown: { branch: glacier, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Quick Prison", pt-BR: "Prisão Rápida", es-ES: "Prisión Rápida" }, modifiers: [{ ability: glacial_prison, param: cooldown, add: -1 }] }
+    shatter_damage: { branch: glacier, tier: 4, column: 3, max: 2, icon: PRISMARINE_SHARD, name: { en-US: "Sharp Shards", pt-BR: "Cacos Afiados", es-ES: "Esquirlas Afiladas" }, modifiers: [{ ability: glacial_prison, param: shatter-damage, add: 1 }] }
+    cleave_chill: { branch: glacier, tier: 4, column: 5, max: 2, icon: SNOWBALL, name: { en-US: "Frostbite", pt-BR: "Queimadura de Frio", es-ES: "Quemadura de Frío" }, modifiers: [{ ability: frost_cleave, param: chill, add: 1 }] }
+    shatter: { branch: glacier, tier: 5, column: 4, group: keystone, cost: 3, icon: GLASS, name: { en-US: "Shatter", pt-BR: "Estilhaçar", es-ES: "Estallar" } }
+    health: { branch: permafrost, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Thick Blood", pt-BR: "Sangue Grosso", es-ES: "Sangre Espesa" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: permafrost, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Ice Plate", pt-BR: "Placa de Gelo", es-ES: "Placa de Hielo" }, modifiers: [{ stat: armor, add: 1 }] }
+    wall_duration: { branch: permafrost, tier: 1, column: 6, max: 2, icon: PACKED_ICE, name: { en-US: "Lasting Wall", pt-BR: "Muralha Duradoura", es-ES: "Muralla Duradera" }, modifiers: [{ ability: ice_wall, param: duration, add: 1 }] }
+    fire_resist: { branch: permafrost, tier: 2, column: 1, max: 2, icon: MAGMA_CREAM, name: { en-US: "Cold Core", pt-BR: "Núcleo Frio", es-ES: "Núcleo Frío" }, modifiers: [{ ability: passive, param: fire-weakness, add: -0.15 }] }
+    wall_width: { branch: permafrost, tier: 2, column: 3, max: 2, icon: ICE, name: { en-US: "Wide Wall", pt-BR: "Muralha Larga", es-ES: "Muralla Ancha" }, modifiers: [{ ability: ice_wall, param: width, add: 2 }] }
+    wall_cooldown: { branch: permafrost, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Wall", pt-BR: "Muralha Rápida", es-ES: "Muralla Rápida" }, modifiers: [{ ability: ice_wall, param: cooldown, add: -2 }] }
+    tenacity: { branch: permafrost, tier: 2, column: 7, max: 2, icon: OBSIDIAN, name: { en-US: "Unmoving", pt-BR: "Imóvel", es-ES: "Inmóvil" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    health_2: { branch: permafrost, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Glacial Body", pt-BR: "Corpo Glacial", es-ES: "Cuerpo Glacial" }, modifiers: [{ stat: max-health, add: 1 }] }
+    wall_push: { branch: permafrost, tier: 3, column: 4, max: 2, icon: PISTON, name: { en-US: "Repelling Ice", pt-BR: "Gelo que Empurra", es-ES: "Hielo que Empuja" }, modifiers: [{ ability: ice_wall, param: push, add: 0.2 }] }
+    armor_2: { branch: permafrost, tier: 3, column: 6, max: 2, requires: [armor], icon: DIAMOND_CHESTPLATE, name: { en-US: "Permafrost Plate", pt-BR: "Placa de Permafrost", es-ES: "Placa de Permafrost" }, modifiers: [{ stat: armor, add: 1 }] }
+    cooldowns: { branch: permafrost, tier: 4, column: 3, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Seasons", pt-BR: "Estações", es-ES: "Estaciones" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    wall_height: { branch: permafrost, tier: 4, column: 5, max: 2, icon: BLUE_ICE, name: { en-US: "Tall Wall", pt-BR: "Muralha Alta", es-ES: "Muralla Alta" }, modifiers: [{ ability: ice_wall, param: height, add: 1 }] }
+    living_glacier: { branch: permafrost, tier: 5, column: 4, group: keystone, cost: 3, icon: SNOW_BLOCK, name: { en-US: "Living Glacier", pt-BR: "Geleira Viva", es-ES: "Glaciar Vivo" } }

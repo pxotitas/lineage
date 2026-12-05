@@ -473,6 +473,35 @@ classes:
           description: "Allies who step on your sound words are healed instead."
         act_four:
           description: "Switching Acts has no cooldown."
+  frostborn:
+    name: "Frostborn"
+    summary: "<gray>Born on the frozen peaks. A glacier axe, Chill and walls of ice."
+    abilities:
+      frost_cleave:
+        name: "Frost Cleave"
+      glacial_prison:
+        name: "Glacial Prison"
+      frost_nova:
+        name: "Frost Nova"
+      ice_wall:
+        name: "Ice Wall"
+      eternal_winter:
+        name: "Eternal Winter"
+    shout:
+      eternal_winter: "<aqua><bold>Winter never ends."
+      kill: "<aqua>Frozen solid."
+    tree:
+      branches:
+        winter: "Winter"
+        glacier: "Glacier"
+        permafrost: "Permafrost"
+      nodes:
+        ice_heart:
+          description: "Freezing an enemy gives you Absorption for 10s."
+        shatter:
+          description: "Glacial Prison's ice bursts in a 3 block radius and chills whoever is near."
+        living_glacier:
+          description: "Ice Wall lasts twice as long and chills whoever touches it."
   gold_experience:
     name: "Gold Experience (Giorno)"
     summary: "<gray>Gives life to anything. Hit what it creates and the damage comes back to you."
@@ -1395,6 +1424,17 @@ params:
   hits: "hits"
   ally-heal: "ally heal"
   launch: "launch"
+  axe-damage: "axe damage"
+  chill-seconds: "Chill lasts (s)"
+  chill-stacks: "Chill to freeze"
+  freeze-seconds: "freeze (s)"
+  degrees: "angle"
+  chill: "Chill per hit"
+  shatter-radius: "shatter radius"
+  shatter-damage: "shatter damage"
+  distance: "distance"
+  push: "push"
+  shatter: "shatter bonus"
   kill-heal: "heal on kill"
   projectile: "projectile damage taken"
   reflect: "reflected damage"
@@ -1412,7 +1452,6 @@ params:
   recoil: "kick (blocks)"
   second-delay-ticks: "second blast delay (ticks)"
   fuse: "fuse (s)"
-  distance: "distance (blocks)"
   reload: "reload"
   arc: "arc (degrees)"
   aim: "aim (s)"
