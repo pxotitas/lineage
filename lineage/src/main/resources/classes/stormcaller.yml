@@ -1,0 +1,54 @@
+# Stormcaller. Lightning Rod: lightning damage reduced by lightning-resist, Speed I in storms, rod hits add rod-damage. Abilities store Charge (max-charge); the next rod hit spends it. Water damage +25%. Cooldowns are seconds.
+abilities:
+  passive: { rod-damage: 2.0, max-charge: 3, charge-seconds: 8.0, charge-damage: 2.0, jump-range: 5.0, jump-damage: 3.0, lightning-resist: 0.8, water-weakness: 0.25 }
+  lightning_lance: { cooldown: 6.0, windup-ticks: 5, range: 16.0, width: 0.5, damage: 6.0, chain-range: 5.0, chain-targets: 2, chain-damage: 3.0 }
+  thunderclap: { cooldown: 12.0, windup-ticks: 6, radius: 4.0, damage: 5.0, push: 1.0, wet-stun: 0.4 }
+  tailwind: { cooldown: 20.0, radius: 6.0, duration: 6.0, gust: 1.2 }
+  lightning_leap: { cooldown: 14.0, range: 8.0, damage: 3.0 }
+  eye_of_the_storm: { cooldown: 100.0, duration: 10.0, interval: 1.0, search: 10.0, radius: 1.5, mark-ticks: 10, damage: 6.0 }
+
+stats: [{ stat: max-health, add: -2 }]
+
+tree:
+  branches: [lightning, thunder, wind]
+  branch-icons: { lightning: LIGHTNING_ROD, thunder: COPPER_BLOCK, wind: FEATHER }
+  nodes:
+    lance_damage: { branch: lightning, tier: 1, column: 2, max: 3, icon: BLAZE_ROD, name: { en-US: "High Voltage", pt-BR: "Alta Voltagem", es-ES: "Alto Voltaje" }, modifiers: [{ ability: lightning_lance, param: damage, add: 0.5 }] }
+    lance_range: { branch: lightning, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Long Bolt", pt-BR: "Raio Longo", es-ES: "Rayo Largo" }, modifiers: [{ ability: lightning_lance, param: range, add: 4 }] }
+    lance_width: { branch: lightning, tier: 1, column: 6, max: 2, icon: END_ROD, name: { en-US: "Wide Lance", pt-BR: "Lança Larga", es-ES: "Lanza Ancha" }, modifiers: [{ ability: lightning_lance, param: width, add: 0.25 }] }
+    rod_damage: { branch: lightning, tier: 2, column: 1, max: 2, icon: LIGHTNING_ROD, name: { en-US: "Heavy Rod", pt-BR: "Vara Pesada", es-ES: "Vara Pesada" }, modifiers: [{ ability: passive, param: rod-damage, add: 0.5 }] }
+    charge_damage: { branch: lightning, tier: 2, column: 3, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Stored Power", pt-BR: "Força Guardada", es-ES: "Fuerza Guardada" }, modifiers: [{ ability: passive, param: charge-damage, add: 0.5 }] }
+    lance_cooldown: { branch: lightning, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Lance", pt-BR: "Lança Rápida", es-ES: "Lanza Rápida" }, modifiers: [{ ability: lightning_lance, param: cooldown, add: -0.5 }] }
+    charge_seconds: { branch: lightning, tier: 2, column: 7, max: 2, icon: COPPER_INGOT, name: { en-US: "Capacitor", pt-BR: "Capacitor", es-ES: "Condensador" }, modifiers: [{ ability: passive, param: charge-seconds, add: 3 }] }
+    lance_damage_2: { branch: lightning, tier: 3, column: 2, max: 2, requires: [lance_damage], icon: BLAZE_POWDER, name: { en-US: "Overload", pt-BR: "Sobrecarga", es-ES: "Sobrecarga" }, modifiers: [{ ability: lightning_lance, param: damage, add: 0.5 }] }
+    jump_damage: { branch: lightning, tier: 3, column: 4, max: 2, icon: PRISMARINE_CRYSTALS, name: { en-US: "Arc", pt-BR: "Arco Elétrico", es-ES: "Arco Eléctrico" }, modifiers: [{ ability: passive, param: jump-damage, add: 1 }] }
+    jump_range: { branch: lightning, tier: 3, column: 6, max: 2, icon: LEAD, name: { en-US: "Long Arc", pt-BR: "Arco Longo", es-ES: "Arco Largo" }, modifiers: [{ ability: passive, param: jump-range, add: 2 }] }
+    lance_windup: { branch: lightning, tier: 4, column: 3, max: 2, icon: FEATHER, name: { en-US: "Quick Spark", pt-BR: "Faísca Rápida", es-ES: "Chispa Rápida" }, modifiers: [{ ability: lightning_lance, param: windup-ticks, add: -2 }] }
+    chain_damage: { branch: lightning, tier: 4, column: 5, max: 2, icon: COPPER_BLOCK, name: { en-US: "Live Wire", pt-BR: "Fio Desencapado", es-ES: "Cable Pelado" }, modifiers: [{ ability: lightning_lance, param: chain-damage, add: 1 }] }
+    chain: { branch: lightning, tier: 5, column: 4, group: keystone, cost: 3, icon: IRON_CHAIN, name: { en-US: "Chain", pt-BR: "Corrente", es-ES: "Cadena" } }
+    clap_damage: { branch: thunder, tier: 1, column: 2, max: 3, icon: COPPER_BLOCK, name: { en-US: "Loud Thunder", pt-BR: "Trovão Alto", es-ES: "Trueno Fuerte" }, modifiers: [{ ability: thunderclap, param: damage, add: 0.5 }] }
+    clap_radius: { branch: thunder, tier: 1, column: 4, max: 2, icon: NOTE_BLOCK, name: { en-US: "Wide Shock", pt-BR: "Choque Largo", es-ES: "Choque Amplio" }, modifiers: [{ ability: thunderclap, param: radius, add: 0.5 }] }
+    clap_push: { branch: thunder, tier: 1, column: 6, max: 2, icon: PISTON, name: { en-US: "Shockwave", pt-BR: "Onda de Choque", es-ES: "Onda de Choque" }, modifiers: [{ ability: thunderclap, param: push, add: 0.2 }] }
+    leap_range: { branch: thunder, tier: 2, column: 1, max: 2, icon: ENDER_PEARL, name: { en-US: "Long Leap", pt-BR: "Salto Longo", es-ES: "Salto Largo" }, modifiers: [{ ability: lightning_leap, param: range, add: 2 }] }
+    leap_damage: { branch: thunder, tier: 2, column: 3, max: 2, icon: BLAZE_ROD, name: { en-US: "Burning Path", pt-BR: "Caminho Queimado", es-ES: "Camino Quemado" }, modifiers: [{ ability: lightning_leap, param: damage, add: 1 }] }
+    clap_cooldown: { branch: thunder, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Clap", pt-BR: "Trovão Rápido", es-ES: "Trueno Rápido" }, modifiers: [{ ability: thunderclap, param: cooldown, add: -1 }] }
+    wet_stun: { branch: thunder, tier: 2, column: 7, max: 2, icon: WATER_BUCKET, name: { en-US: "Conductor", pt-BR: "Condutor", es-ES: "Conductor" }, modifiers: [{ ability: thunderclap, param: wet-stun, add: 0.2 }] }
+    clap_damage_2: { branch: thunder, tier: 3, column: 2, max: 2, requires: [clap_damage], icon: WAXED_COPPER_BLOCK, name: { en-US: "Deafening", pt-BR: "Ensurdecedor", es-ES: "Ensordecedor" }, modifiers: [{ ability: thunderclap, param: damage, add: 0.5 }] }
+    leap_cooldown: { branch: thunder, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Quick Leap", pt-BR: "Salto Rápido", es-ES: "Salto Rápido" }, modifiers: [{ ability: lightning_leap, param: cooldown, add: -1 }] }
+    storm_damage: { branch: thunder, tier: 3, column: 6, max: 2, icon: TRIDENT, name: { en-US: "Heavy Bolts", pt-BR: "Raios Pesados", es-ES: "Rayos Pesados" }, modifiers: [{ ability: eye_of_the_storm, param: damage, add: 1 }] }
+    storm_duration: { branch: thunder, tier: 4, column: 3, max: 2, icon: CLOCK, name: { en-US: "Long Storm", pt-BR: "Tempestade Longa", es-ES: "Tormenta Larga" }, modifiers: [{ ability: eye_of_the_storm, param: duration, add: 2 }] }
+    storm_cooldown: { branch: thunder, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Storm Season", pt-BR: "Temporada de Tempestade", es-ES: "Temporada de Tormentas" }, modifiers: [{ ability: eye_of_the_storm, param: cooldown, add: -10 }] }
+    supercharge: { branch: thunder, tier: 5, column: 4, group: keystone, cost: 3, icon: BEACON, name: { en-US: "Supercharge", pt-BR: "Supercarga", es-ES: "Supercarga" } }
+    wind_duration: { branch: wind, tier: 1, column: 2, max: 3, icon: FEATHER, name: { en-US: "Long Wind", pt-BR: "Vento Longo", es-ES: "Viento Largo" }, modifiers: [{ ability: tailwind, param: duration, add: 1 }] }
+    wind_radius: { branch: wind, tier: 1, column: 4, max: 2, icon: WHITE_WOOL, name: { en-US: "Wide Wind", pt-BR: "Vento Largo", es-ES: "Viento Amplio" }, modifiers: [{ ability: tailwind, param: radius, add: 1 }] }
+    wind_cooldown: { branch: wind, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Trade Winds", pt-BR: "Ventos Alísios", es-ES: "Vientos Alisios" }, modifiers: [{ ability: tailwind, param: cooldown, add: -1 }] }
+    health: { branch: wind, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Hardy", pt-BR: "Resistente", es-ES: "Resistente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    speed: { branch: wind, tier: 2, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Windswept", pt-BR: "Varrida pelo Vento", es-ES: "Barrida por el Viento" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    gust: { branch: wind, tier: 2, column: 5, max: 2, icon: WIND_CHARGE, name: { en-US: "Strong Gust", pt-BR: "Rajada Forte", es-ES: "Ráfaga Fuerte" }, modifiers: [{ ability: tailwind, param: gust, add: 0.3 }] }
+    cooldowns: { branch: wind, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Weather Sense", pt-BR: "Faro pro Tempo", es-ES: "Olfato del Tiempo" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    health_2: { branch: wind, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Storm Born", pt-BR: "Nascida da Tempestade", es-ES: "Nacida de la Tormenta" }, modifiers: [{ stat: max-health, add: 1 }] }
+    lightning_resist: { branch: wind, tier: 3, column: 4, max: 2, icon: COPPER_INGOT, name: { en-US: "Grounded", pt-BR: "Aterrada", es-ES: "Conectada a Tierra" }, modifiers: [{ ability: passive, param: lightning-resist, add: 0.1 }] }
+    water_resist: { branch: wind, tier: 3, column: 6, max: 2, icon: TURTLE_HELMET, name: { en-US: "Insulated", pt-BR: "Isolada", es-ES: "Aislada" }, modifiers: [{ ability: passive, param: water-weakness, add: -0.1 }] }
+    speed_2: { branch: wind, tier: 4, column: 3, max: 2, requires: [speed], icon: RABBIT_FOOT, name: { en-US: "Gale Runner", pt-BR: "Corredora do Vendaval", es-ES: "Corredora del Vendaval" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    storm_search: { branch: wind, tier: 4, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Wide Storm", pt-BR: "Tempestade Larga", es-ES: "Tormenta Amplia" }, modifiers: [{ ability: eye_of_the_storm, param: search, add: 2 }] }
+    hurricane: { branch: wind, tier: 5, column: 4, group: keystone, cost: 3, icon: BREEZE_ROD, name: { en-US: "Hurricane", pt-BR: "Furacão", es-ES: "Huracán" } }

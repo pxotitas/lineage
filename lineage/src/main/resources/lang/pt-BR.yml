@@ -1272,6 +1272,35 @@ classes:
           description: "Os Stingy Eyes batem bem mais forte e atravessam mais alvos."
         undead_army:
           description: "Servos ergue três zumbis a mais, que duram mais."
+  stormcaller:
+    name: "Stormcaller"
+    summary: "<gray>Xamã das colinas com vento. Guarda raios e solta pelo cajado."
+    abilities:
+      lightning_lance:
+        name: "Lança Elétrica"
+      thunderclap:
+        name: "Trovão"
+      tailwind:
+        name: "Vento de Cauda"
+      lightning_leap:
+        name: "Salto de Relâmpago"
+      eye_of_the_storm:
+        name: "Olho da Tempestade"
+    shout:
+      eye_of_the_storm: "<yellow><bold>A tempestade responde!"
+      kill: "<yellow>Aterrado."
+    tree:
+      branches:
+        lightning: "Relâmpago"
+        thunder: "Trovão"
+        wind: "Vento"
+      nodes:
+        chain:
+          description: "A Lança Elétrica pula pra dois inimigos perto de cada um que ela acertar."
+        supercharge:
+          description: "A Carga máxima vira 5 e cada Carga dá +5% de velocidade."
+        hurricane:
+          description: "O Vento de Cauda também empurra os inimigos pra longe de você e dá Slow Falling aos aliados."
   the_hand:
     name: "The Hand (Okuyasu)"
     summary: "<gray>Uma mão direita que apaga o espaço: puxa inimigos, pula pra frente, ZA HANDO."
@@ -1634,6 +1663,19 @@ params:
   adrenaline-level: "força da adrenalina"
   grapple: "gancho"
   reduction: "redução de dano"
+  rod-damage: "dano da vara"
+  max-charge: "Carga máxima"
+  charge-seconds: "duração da Carga (s)"
+  charge-damage: "dano por Carga"
+  jump-range: "alcance do pulo"
+  jump-damage: "dano do pulo"
+  lightning-resist: "resistência a raio"
+  water-weakness: "fraqueza na água"
+  chain-targets: "alvos da corrente"
+  chain-damage: "dano da corrente"
+  wet-stun: "atordoar molhado (s)"
+  gust: "rajada"
+  mark-ticks: "marca (ticks)"
   armor-pierce: "armadura ignorada"
   unstable: "lentidão da instabilidade (s)"
   resolve-cooldown: "recarga da determinação (s)"
