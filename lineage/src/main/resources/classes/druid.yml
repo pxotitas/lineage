@@ -1,0 +1,54 @@
+# Druid. Forest Keeper: crops nearby grow faster, bees never attack, Regeneration in flower forests, hoe hits add staff-damage and may slow. Weakness I in the Nether. Cooldowns are seconds.
+abilities:
+  passive: { staff-damage: 3.0, slow-chance: 0.25, slow-seconds: 1.5, roots-bonus: 0.2, grow-radius: 6, grow-tries: 4 }
+  thorns: { cooldown: 6.0, length: 8, width: 1.5, windup-ticks: 8, damage: 4.0, slow: 0.3, slow-duration: 1.5 }
+  roots: { cooldown: 16.0, range: 16, radius: 4.0, windup-ticks: 12, root: 1.5 }
+  bloom: { cooldown: 18.0, radius: 6.0, heal: 6.0, thorns-damage: 3.0 }
+  wild_shape: { cooldown: 24.0, duration: 8.0, armor: 4.0, melee-bonus: 0.3, bear-heal: 1.0 }
+  ancient_grove: { cooldown: 100.0, radius: 8.0, windup-ticks: 20, duration: 8.0, damage: 1.0, slow: 0.3, final-root: 2.0 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [thorns, roots, bloom]
+  branch-icons: { thorns: SWEET_BERRIES, roots: MANGROVE_ROOTS, bloom: FLOWERING_AZALEA }
+  nodes:
+    thorns_damage: { branch: thorns, tier: 1, column: 2, max: 3, icon: SWEET_BERRIES, name: { en-US: "Sharper Thorns", pt-BR: "Espinhos Afiados", es-ES: "Espinas Afiladas" }, modifiers: [{ ability: thorns, param: damage, add: 0.5 }] }
+    thorns_length: { branch: thorns, tier: 1, column: 4, max: 2, icon: BAMBOO, name: { en-US: "Long Row", pt-BR: "Fileira Longa", es-ES: "Hilera Larga" }, modifiers: [{ ability: thorns, param: length, add: 2 }] }
+    thorns_slow: { branch: thorns, tier: 1, column: 6, max: 2, icon: COBWEB, name: { en-US: "Snagging", pt-BR: "Enroscar", es-ES: "Enganchar" }, modifiers: [{ ability: thorns, param: slow-duration, add: 0.5 }] }
+    staff_damage: { branch: thorns, tier: 2, column: 1, max: 2, icon: STONE_HOE, name: { en-US: "Heavy Staff", pt-BR: "Cajado Pesado", es-ES: "Bastón Pesado" }, modifiers: [{ ability: passive, param: staff-damage, add: 1 }] }
+    thorns_width: { branch: thorns, tier: 2, column: 3, max: 2, icon: DEAD_BUSH, name: { en-US: "Thicket", pt-BR: "Matagal", es-ES: "Matorral" }, modifiers: [{ ability: thorns, param: width, add: 0.5 }] }
+    thorns_cooldown: { branch: thorns, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Fast Growth", pt-BR: "Crescimento Rápido", es-ES: "Crecimiento Rápido" }, modifiers: [{ ability: thorns, param: cooldown, add: -0.5 }] }
+    slow_chance: { branch: thorns, tier: 2, column: 7, max: 2, icon: VINE, name: { en-US: "Grasping Staff", pt-BR: "Cajado que Agarra", es-ES: "Bastón que Agarra" }, modifiers: [{ ability: passive, param: slow-chance, add: 0.1 }] }
+    thorns_damage_2: { branch: thorns, tier: 3, column: 2, max: 2, requires: [thorns_damage], icon: CACTUS, name: { en-US: "Cactus Spines", pt-BR: "Espinhos de Cacto", es-ES: "Púas de Cactus" }, modifiers: [{ ability: thorns, param: damage, add: 0.5 }] }
+    thorns_windup: { branch: thorns, tier: 3, column: 4, max: 2, icon: BONE_MEAL, name: { en-US: "Sudden Sprout", pt-BR: "Broto Repentino", es-ES: "Brote Repentino" }, modifiers: [{ ability: thorns, param: windup-ticks, add: -2 }] }
+    bloom_thorns: { branch: thorns, tier: 3, column: 6, max: 2, icon: ROSE_BUSH, name: { en-US: "Bitter Petals", pt-BR: "Pétalas Amargas", es-ES: "Pétalos Amargos" }, modifiers: [{ ability: bloom, param: thorns-damage, add: 1 }] }
+    grove_damage: { branch: thorns, tier: 4, column: 3, max: 2, icon: OAK_SAPLING, name: { en-US: "Hungry Grove", pt-BR: "Bosque Faminto", es-ES: "Bosque Hambriento" }, modifiers: [{ ability: ancient_grove, param: damage, add: 0.5 }] }
+    grove_slow: { branch: thorns, tier: 4, column: 5, max: 2, icon: POWDER_SNOW_BUCKET, name: { en-US: "Thick Undergrowth", pt-BR: "Mato Fechado", es-ES: "Maleza Espesa" }, modifiers: [{ ability: ancient_grove, param: slow, add: 0.1 }] }
+    rose_thorns: { branch: thorns, tier: 5, column: 4, group: keystone, cost: 3, icon: ROSE_BUSH, name: { en-US: "Rose with Thorns", pt-BR: "Rosa com Espinhos", es-ES: "Rosa con Espinas" } }
+    roots_duration: { branch: roots, tier: 1, column: 2, max: 3, icon: MANGROVE_ROOTS, name: { en-US: "Strong Roots", pt-BR: "Raízes Fortes", es-ES: "Raíces Fuertes" }, modifiers: [{ ability: roots, param: root, add: 0.2 }] }
+    roots_radius: { branch: roots, tier: 1, column: 4, max: 2, icon: MUDDY_MANGROVE_ROOTS, name: { en-US: "Spreading Roots", pt-BR: "Raízes que se Espalham", es-ES: "Raíces que se Extienden" }, modifiers: [{ ability: roots, param: radius, add: 0.5 }] }
+    roots_range: { branch: roots, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Reach", pt-BR: "Longo Alcance", es-ES: "Largo Alcance" }, modifiers: [{ ability: roots, param: range, add: 4 }] }
+    health: { branch: roots, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Bark Skin", pt-BR: "Pele de Casca", es-ES: "Piel de Corteza" }, modifiers: [{ stat: max-health, add: 1 }] }
+    roots_windup: { branch: roots, tier: 2, column: 3, max: 2, icon: HANGING_ROOTS, name: { en-US: "Quick Grip", pt-BR: "Agarrão Rápido", es-ES: "Agarre Rápido" }, modifiers: [{ ability: roots, param: windup-ticks, add: -2 }] }
+    roots_cooldown: { branch: roots, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Regrowth", pt-BR: "Rebrota", es-ES: "Rebrote" }, modifiers: [{ ability: roots, param: cooldown, add: -1 }] }
+    tenacity: { branch: roots, tier: 2, column: 7, max: 2, icon: OBSIDIAN, name: { en-US: "Rooted Self", pt-BR: "Enraizada", es-ES: "Enraizada" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    roots_duration_2: { branch: roots, tier: 3, column: 2, max: 2, requires: [roots_duration], icon: OAK_LOG, name: { en-US: "Ancient Roots", pt-BR: "Raízes Antigas", es-ES: "Raíces Antiguas" }, modifiers: [{ ability: roots, param: root, add: 0.2 }] }
+    armor: { branch: roots, tier: 3, column: 4, max: 2, icon: OAK_PLANKS, name: { en-US: "Wooden Ward", pt-BR: "Proteção de Madeira", es-ES: "Protección de Madera" }, modifiers: [{ stat: armor, add: 1 }] }
+    cooldowns: { branch: roots, tier: 3, column: 6, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Seasons", pt-BR: "Estações", es-ES: "Estaciones" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    final_root: { branch: roots, tier: 4, column: 3, max: 2, icon: DARK_OAK_LOG, name: { en-US: "Grove's Grip", pt-BR: "Abraço do Bosque", es-ES: "Abrazo del Bosque" }, modifiers: [{ ability: ancient_grove, param: final-root, add: 0.5 }] }
+    grove_cooldown: { branch: roots, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Old Forest", pt-BR: "Floresta Antiga", es-ES: "Bosque Antiguo" }, modifiers: [{ ability: ancient_grove, param: cooldown, add: -10 }] }
+    deep_roots: { branch: roots, tier: 5, column: 4, group: keystone, cost: 3, icon: ROOTED_DIRT, name: { en-US: "Deep Roots", pt-BR: "Raízes Profundas", es-ES: "Raíces Profundas" } }
+    bloom_heal: { branch: bloom, tier: 1, column: 2, max: 3, icon: POPPY, name: { en-US: "Full Bloom", pt-BR: "Florada Plena", es-ES: "Floración Plena" }, modifiers: [{ ability: bloom, param: heal, add: 1 }] }
+    bloom_radius: { branch: bloom, tier: 1, column: 4, max: 2, icon: DANDELION, name: { en-US: "Wide Bloom", pt-BR: "Florada Larga", es-ES: "Floración Amplia" }, modifiers: [{ ability: bloom, param: radius, add: 1 }] }
+    bloom_cooldown: { branch: bloom, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Bloom", pt-BR: "Florada Rápida", es-ES: "Floración Rápida" }, modifiers: [{ ability: bloom, param: cooldown, add: -1 }] }
+    bear_duration: { branch: bloom, tier: 2, column: 1, max: 2, icon: BROWN_WOOL, name: { en-US: "Long Hibernation", pt-BR: "Hibernação Longa", es-ES: "Hibernación Larga" }, modifiers: [{ ability: wild_shape, param: duration, add: 1 }] }
+    bear_armor: { branch: bloom, tier: 2, column: 3, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Thick Fur", pt-BR: "Pelo Grosso", es-ES: "Pelaje Grueso" }, modifiers: [{ ability: wild_shape, param: armor, add: 1 }] }
+    bear_melee: { branch: bloom, tier: 2, column: 5, max: 2, icon: IRON_SWORD, name: { en-US: "Heavy Paws", pt-BR: "Patas Pesadas", es-ES: "Zarpas Pesadas" }, modifiers: [{ ability: wild_shape, param: melee-bonus, add: 0.1 }] }
+    health_2: { branch: bloom, tier: 2, column: 7, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Sap", pt-BR: "Seiva", es-ES: "Savia" }, modifiers: [{ stat: max-health, add: 1 }] }
+    bloom_heal_2: { branch: bloom, tier: 3, column: 2, max: 2, requires: [bloom_heal], icon: PEONY, name: { en-US: "Spring", pt-BR: "Primavera", es-ES: "Primavera" }, modifiers: [{ ability: bloom, param: heal, add: 1 }] }
+    bear_cooldown: { branch: bloom, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Wild Again", pt-BR: "Selvagem de Novo", es-ES: "Salvaje Otra Vez" }, modifiers: [{ ability: wild_shape, param: cooldown, add: -2 }] }
+    speed: { branch: bloom, tier: 3, column: 6, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Forest Paths", pt-BR: "Trilhas da Floresta", es-ES: "Senderos del Bosque" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    bear_heal: { branch: bloom, tier: 4, column: 3, max: 2, icon: HONEY_BOTTLE, name: { en-US: "Honey Paws", pt-BR: "Patas de Mel", es-ES: "Zarpas de Miel" }, modifiers: [{ ability: wild_shape, param: bear-heal, add: 0.5 }] }
+    grove_radius: { branch: bloom, tier: 4, column: 5, max: 2, icon: AZALEA, name: { en-US: "Wide Grove", pt-BR: "Bosque Largo", es-ES: "Bosque Amplio" }, modifiers: [{ ability: ancient_grove, param: radius, add: 1 }] }
+    ancient_bear: { branch: bloom, tier: 5, column: 4, group: keystone, cost: 3, icon: POLAR_BEAR_SPAWN_EGG, name: { en-US: "Ancient Bear", pt-BR: "Urso Ancião", es-ES: "Oso Anciano" } }
