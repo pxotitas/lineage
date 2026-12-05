@@ -40,8 +40,8 @@ Cada classe com 3 primárias, utilitária, ultimate e passiva, árvore de 35–4
 |---|---|---|---|
 | A | Lâmina e pólvora | Samurai, Ranger, Gunslinger, Beastmaster | ✅ pronto |
 | B | Natureza | Druid, Apiarist, Jungle Shaman, Sporeling | ✅ pronto |
-| C | Frio, água e tempestade | Frostborn, Iceologer, Mariner, Stormcaller | ✅ código (falta testar no jogo) |
-| D | Nether | Infernal Smith, Magmaborn, Warped Seer, Necromancer | — |
+| C | Frio, água e tempestade | Frostborn, Iceologer, Mariner, Stormcaller | ✅ pronto |
+| D | Nether | Infernal Smith, Magmaborn, Warped Seer, Necromancer | fichas pra aprovar |
 | E | Escuro e cavernas | Deepdelver, Sculk Warden, Pale Guardian, Arachno | — |
 | F | Místicos | Bog Witch, Nomad, Bard, Herobrine | — |
 
