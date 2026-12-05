@@ -128,6 +128,37 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  beastmaster:
+    name: "Beastmaster"
+    summary: "<gray>Una domadora de la sabana. Saltos, una manada de lobos, látigo y su propio caballo."
+    abilities:
+      beast_leap:
+        name: "Salto de la Fiera"
+      call_herd:
+        name: "Llamar a la Manada"
+      whip:
+        name: "Látigo"
+      whistle:
+        name: "Silbido"
+      stampede:
+        name: "Estampida"
+    shout:
+      stampede: "<gold><bold>¡Arrásenlos!"
+      kill: "<gold>La manada come bien esta noche."
+    wolf: "Lobo"
+    horse: "Caballo de <player>"
+    tree:
+      branches:
+        mount: "Montura"
+        herd: "Manada"
+        wild: "Salvaje"
+      nodes:
+        war_horse:
+          description: "Tu caballo también patea a quien golpeas cerca."
+        wolfpack:
+          description: "Un lobo más, y sus mordidas te curan."
+        savanna_queen:
+          description: "Si el objetivo del Salto de la Fiera muere en 3s, su recarga se reinicia."
   c_moon:
     name: "C-Moon (Pucci)"
     summary: "<gray>Pone la gravedad del revés. Domínalo en una noche de luna nueva y evoluciona."
@@ -1156,6 +1187,19 @@ params:
   silence: "silencio (s)"
   count: "cantidad"
   level: "nivel"
+  foot-penalty: "penalización a pie"
+  mounted-reduction: "reducción montada"
+  war-horse-damage: "patada del Caballo de Guerra"
+  command-radius: "radio de mando"
+  prey: "marca de presa (s)"
+  bite-heal: "curación por mordida"
+  spur-radius: "radio de espuela"
+  spur: "espuela (s)"
+  respawn: "regreso del caballo (s)"
+  length: "longitud (bloques)"
+  width: "anchura (bloques)"
+  windup: "preparación (s)"
+  run-ticks: "carrera (ticks)"
   fall: "daño de caída recibido"
   fist: "daño a mano vacía"
   explosion: "daño de explosión recibido"
@@ -1235,7 +1279,6 @@ params:
   spin: "giro (s)"
   golden-stun: "aturdimiento dorado (s)"
   health: "vida"
-  respawn: "regreso (s)"
   aging: "envejecimiento (s)"
   breath: "aliento"
   breath-regen: "recuperación de aliento"
@@ -1313,7 +1356,6 @@ params:
   resistance: "nivel de resistencia"
   adrenaline: "umbral de adrenalina"
   adrenaline-level: "fuerza de la adrenalina"
-  length: "longitud"
   grapple: "gancho"
   reduction: "reducción de daño"
   armor-pierce: "armadura ignorada"
