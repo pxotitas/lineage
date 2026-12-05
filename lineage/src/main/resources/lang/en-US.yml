@@ -128,6 +128,35 @@ classes:
     tree:
       branches:
         basics: "Basics"
+  apiarist:
+    name: "Apiarist"
+    summary: "<gray>Hive keeper. Stingers, bee swarms and royal jelly."
+    abilities:
+      stinger:
+        name: "Stinger"
+      swarm:
+        name: "Swarm"
+      royal_jelly:
+        name: "Royal Jelly"
+      hive_mind:
+        name: "Hive Mind"
+      furious_hive:
+        name: "Furious Hive"
+    shout:
+      furious_hive: "<gold><bold>The hive is angry!"
+      kill: "<gold>Buzz off."
+    tree:
+      branches:
+        sting: "Stinger"
+        swarm: "Swarm"
+        honey: "Honey"
+      nodes:
+        eternal_swarm:
+          description: "Swarm bees don't leave while your marked target is alive."
+        sweet_cure:
+          description: "Royal Jelly also heals 4 health at once."
+        queen:
+          description: "The Furious Hive follows you instead of staying put."
   beastmaster:
     name: "Beastmaster"
     summary: "<gray>A savanna tamer. Leaps, a wolf herd, a whip and her own horse."
@@ -1216,6 +1245,20 @@ params:
   silence: "silence (s)"
   count: "count"
   level: "level"
+  honey-heal: "honey heal"
+  fire-weakness: "fire weakness"
+  leash: "bee range"
+  shots: "stingers"
+  gap-ticks: "gap (ticks)"
+  range-ticks: "flight (ticks)"
+  stacks: "stacks to poison"
+  poison: "poison (s)"
+  bees: "bees"
+  sting: "bee damage"
+  regen: "regeneration (s)"
+  sticky: "stuck (s)"
+  cure: "instant heal"
+  bonus: "damage bonus"
   foot-penalty: "penalty on foot"
   mounted-reduction: "reduction while riding"
   war-horse-damage: "War Horse kick"
@@ -1298,7 +1341,6 @@ params:
   reflect: "reflected damage"
   lifesteal: "reflect lifesteal"
   delayed: "delayed damage"
-  poison: "poison (s)"
   poison-level: "poison level"
   window: "window (s)"
   rewind: "rewind every (s)"
@@ -1370,7 +1412,6 @@ params:
   bullets: "bullets"
   ambush-bonus: "ambush bonus"
   duel-break: "duel break distance"
-  bonus: "duel bonus"
   penalty: "duel penalty"
   combo-hits: "hits for a bleed"
   combo-window: "combo window (s)"
