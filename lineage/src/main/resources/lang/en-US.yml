@@ -644,6 +644,36 @@ classes:
           description: "Every few seconds, the next hit you take is halved."
         run_speed:
           description: "NIGERUNDAYO gives one more level of Speed."
+  jungle_shaman:
+    name: "Jungle Shaman"
+    summary: "<gray>Spirit caller of the jungle. Poison darts, totems, mist and vines."
+    abilities:
+      poison_dart:
+        name: "Poison Dart"
+      spirit_totem:
+        name: "Spirit Totem"
+      jungle_mist:
+        name: "Jungle Mist"
+      vine_swing:
+        name: "Vine Swing"
+      jaguar_spirit:
+        name: "Jaguar Spirit"
+    shout:
+      jaguar_spirit: "<green><bold>The jaguar hunts!"
+      kill: "<green>The jungle takes you."
+      parrot: "<yellow>Squawk! Enemy nearby!"
+    tree:
+      branches:
+        venom: "Venom"
+        spirits: "Spirits"
+        canopy: "Canopy"
+      nodes:
+        curare:
+          description: "Poison from your darts also slows."
+        ancestral_totem:
+          description: "You can keep two Spirit Totems up at once."
+        canopy_queen:
+          description: "Vine Swing has two charges."
   killer_queen:
     name: "Killer Queen (Kira)"
     summary: "<gray>Turn anything into a bomb. A predator who just wants a quiet life."
@@ -1373,6 +1403,14 @@ params:
   chain-range: "chain range"
   speed-level: "speed level"
   undead-stun: "undead stun (s)"
+  bolt-poison: "bolt poison (s)"
+  explosion-weakness: "explosion weakness"
+  parrot-range: "parrot range"
+  burst: "burst damage"
+  curare-slow: "Curare slow"
+  jaguar-cooldown: "jaguar dart cooldown (s)"
+  power: "swing power"
+  fall-grace: "fall grace (s)"
   blast-bonus: "explosion bonus"
   max-distance: "max bomb distance"
   doppio-speed: "Doppio speed"

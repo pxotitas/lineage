@@ -1,0 +1,54 @@
+# Jungle Shaman. Child of the Jungle: crossbow bolts poison, Jump Boost in jungles, no fall damage on leaves, shoulder parrot warns of enemies. Explosions hurt 50% more. Cooldowns are seconds.
+abilities:
+  passive: { bolt-poison: 3.0, explosion-weakness: 0.5, parrot-range: 10.0 }
+  poison_dart: { cooldown: 5.0, speed: 2.6, range-ticks: 14, damage: 3.0, burst: 4.0, poison: 3.0, curare-slow: 0.25, jaguar-cooldown: 0.5 }
+  spirit_totem: { cooldown: 25.0, duration: 10.0, radius: 5.0, heal: 1.0 }
+  jungle_mist: { cooldown: 20.0, duration: 6.0, radius: 5.0 }
+  vine_swing: { cooldown: 12.0, power: 1.8, lift: 0.55, fall-grace: 4.0 }
+  jaguar_spirit: { cooldown: 90.0, duration: 8.0 }
+
+stats: []
+
+tree:
+  branches: [venom, spirits, canopy]
+  branch-icons: { venom: SPIDER_EYE, spirits: CARVED_PUMPKIN, canopy: VINE }
+  nodes:
+    dart_damage: { branch: venom, tier: 1, column: 2, max: 3, icon: ARROW, name: { en-US: "Sharp Darts", pt-BR: "Dardos Afiados", es-ES: "Dardos Afilados" }, modifiers: [{ ability: poison_dart, param: damage, add: 0.4 }] }
+    dart_burst: { branch: venom, tier: 1, column: 4, max: 2, icon: SLIME_BALL, name: { en-US: "Bursting Venom", pt-BR: "Veneno Explosivo", es-ES: "Veneno Explosivo" }, modifiers: [{ ability: poison_dart, param: burst, add: 1 }] }
+    dart_poison: { branch: venom, tier: 1, column: 6, max: 2, icon: SPIDER_EYE, name: { en-US: "Strong Venom", pt-BR: "Veneno Forte", es-ES: "Veneno Fuerte" }, modifiers: [{ ability: poison_dart, param: poison, add: 1 }] }
+    bolt_poison: { branch: venom, tier: 2, column: 1, max: 2, icon: CROSSBOW, name: { en-US: "Dipped Bolts", pt-BR: "Virotes Molhados", es-ES: "Virotes Mojados" }, modifiers: [{ ability: passive, param: bolt-poison, add: 1 }] }
+    dart_speed: { branch: venom, tier: 2, column: 3, max: 2, icon: FEATHER, name: { en-US: "Strong Breath", pt-BR: "Sopro Forte", es-ES: "Soplo Fuerte" }, modifiers: [{ ability: poison_dart, param: speed, add: 0.4 }] }
+    dart_cooldown: { branch: venom, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Reload", pt-BR: "Recarga Rápida", es-ES: "Recarga Rápida" }, modifiers: [{ ability: poison_dart, param: cooldown, add: -0.5 }] }
+    dart_range: { branch: venom, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Long Blowgun", pt-BR: "Zarabatana Longa", es-ES: "Cerbatana Larga" }, modifiers: [{ ability: poison_dart, param: range-ticks, add: 4 }] }
+    dart_damage_2: { branch: venom, tier: 3, column: 2, max: 2, requires: [dart_damage], icon: FERMENTED_SPIDER_EYE, name: { en-US: "Frog Venom", pt-BR: "Veneno de Sapo", es-ES: "Veneno de Rana" }, modifiers: [{ ability: poison_dart, param: damage, add: 0.4 }] }
+    dart_burst_2: { branch: venom, tier: 3, column: 4, max: 2, requires: [dart_burst], icon: POISONOUS_POTATO, name: { en-US: "Rot", pt-BR: "Podridão", es-ES: "Podredumbre" }, modifiers: [{ ability: poison_dart, param: burst, add: 1 }] }
+    curare_slow: { branch: venom, tier: 3, column: 6, max: 2, icon: COBWEB, name: { en-US: "Numbing Venom", pt-BR: "Veneno Dormente", es-ES: "Veneno Adormecedor" }, modifiers: [{ ability: poison_dart, param: curare-slow, add: 0.1 }] }
+    mist_duration: { branch: venom, tier: 4, column: 3, max: 2, icon: LILY_PAD, name: { en-US: "Thick Mist", pt-BR: "Névoa Densa", es-ES: "Niebla Densa" }, modifiers: [{ ability: jungle_mist, param: duration, add: 1 }] }
+    mist_radius: { branch: venom, tier: 4, column: 5, max: 2, icon: FERN, name: { en-US: "Wide Mist", pt-BR: "Névoa Larga", es-ES: "Niebla Amplia" }, modifiers: [{ ability: jungle_mist, param: radius, add: 1 }] }
+    curare: { branch: venom, tier: 5, column: 4, group: keystone, cost: 3, icon: TIPPED_ARROW, name: { en-US: "Curare", pt-BR: "Curare", es-ES: "Curare" } }
+    totem_heal: { branch: spirits, tier: 1, column: 2, max: 3, icon: CARVED_PUMPKIN, name: { en-US: "Healing Spirits", pt-BR: "Espíritos Curandeiros", es-ES: "Espíritus Sanadores" }, modifiers: [{ ability: spirit_totem, param: heal, add: 0.25 }] }
+    totem_radius: { branch: spirits, tier: 1, column: 4, max: 2, icon: JUNGLE_LOG, name: { en-US: "Tall Totem", pt-BR: "Totem Alto", es-ES: "Tótem Alto" }, modifiers: [{ ability: spirit_totem, param: radius, add: 1 }] }
+    totem_duration: { branch: spirits, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Lasting Totem", pt-BR: "Totem Duradouro", es-ES: "Tótem Duradero" }, modifiers: [{ ability: spirit_totem, param: duration, add: 2 }] }
+    health: { branch: spirits, tier: 2, column: 1, max: 2, icon: APPLE, name: { en-US: "Jungle Blood", pt-BR: "Sangue da Selva", es-ES: "Sangre de la Selva" }, modifiers: [{ stat: max-health, add: 1 }] }
+    totem_cooldown: { branch: spirits, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Ancestor Calls", pt-BR: "Chamado Ancestral", es-ES: "Llamada Ancestral" }, modifiers: [{ ability: spirit_totem, param: cooldown, add: -2 }] }
+    mist_cooldown: { branch: spirits, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Rising Mist", pt-BR: "Névoa que Sobe", es-ES: "Niebla que Sube" }, modifiers: [{ ability: jungle_mist, param: cooldown, add: -1 }] }
+    armor: { branch: spirits, tier: 2, column: 7, max: 2, icon: JUNGLE_PLANKS, name: { en-US: "Bark Mask", pt-BR: "Máscara de Casca", es-ES: "Máscara de Corteza" }, modifiers: [{ stat: armor, add: 1 }] }
+    totem_heal_2: { branch: spirits, tier: 3, column: 2, max: 2, requires: [totem_heal], icon: GLISTERING_MELON_SLICE, name: { en-US: "Ancestor Blessing", pt-BR: "Bênção Ancestral", es-ES: "Bendición Ancestral" }, modifiers: [{ ability: spirit_totem, param: heal, add: 0.25 }] }
+    health_2: { branch: spirits, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Shaman's Body", pt-BR: "Corpo de Xamã", es-ES: "Cuerpo de Chamán" }, modifiers: [{ stat: max-health, add: 1 }] }
+    cooldowns: { branch: spirits, tier: 3, column: 6, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Rituals", pt-BR: "Rituais", es-ES: "Rituales" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    explosion_resist: { branch: spirits, tier: 4, column: 3, max: 2, icon: TNT, name: { en-US: "Thick Hide", pt-BR: "Couro Grosso", es-ES: "Cuero Grueso" }, modifiers: [{ ability: passive, param: explosion-weakness, add: -0.15 }] }
+    jaguar_cooldown: { branch: spirits, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Restless Spirit", pt-BR: "Espírito Inquieto", es-ES: "Espíritu Inquieto" }, modifiers: [{ ability: jaguar_spirit, param: cooldown, add: -10 }] }
+    ancestral_totem: { branch: spirits, tier: 5, column: 4, group: keystone, cost: 3, icon: TOTEM_OF_UNDYING, name: { en-US: "Ancestral Totem", pt-BR: "Totem Ancestral", es-ES: "Tótem Ancestral" } }
+    swing_power: { branch: canopy, tier: 1, column: 2, max: 3, icon: VINE, name: { en-US: "Long Swing", pt-BR: "Balanço Longo", es-ES: "Balanceo Largo" }, modifiers: [{ ability: vine_swing, param: power, add: 0.15 }] }
+    swing_lift: { branch: canopy, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "High Swing", pt-BR: "Balanço Alto", es-ES: "Balanceo Alto" }, modifiers: [{ ability: vine_swing, param: lift, add: 0.1 }] }
+    swing_cooldown: { branch: canopy, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Agile", pt-BR: "Ágil", es-ES: "Ágil" }, modifiers: [{ ability: vine_swing, param: cooldown, add: -1 }] }
+    speed: { branch: canopy, tier: 2, column: 1, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Light Steps", pt-BR: "Passos Leves", es-ES: "Pasos Ligeros" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    jaguar_duration: { branch: canopy, tier: 2, column: 3, max: 2, icon: OCELOT_SPAWN_EGG, name: { en-US: "Long Hunt", pt-BR: "Caçada Longa", es-ES: "Caza Larga" }, modifiers: [{ ability: jaguar_spirit, param: duration, add: 1 }] }
+    parrot_range: { branch: canopy, tier: 2, column: 5, max: 2, icon: PARROT_SPAWN_EGG, name: { en-US: "Sharp Parrot", pt-BR: "Papagaio Atento", es-ES: "Loro Atento" }, modifiers: [{ ability: passive, param: parrot-range, add: 4 }] }
+    speed_2: { branch: canopy, tier: 2, column: 7, max: 2, icon: RABBIT_FOOT, name: { en-US: "Canopy Runner", pt-BR: "Corredora da Copa", es-ES: "Corredora de la Copa" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    swing_power_2: { branch: canopy, tier: 3, column: 2, max: 2, requires: [swing_power], icon: LEAD, name: { en-US: "Strong Vines", pt-BR: "Cipós Fortes", es-ES: "Lianas Fuertes" }, modifiers: [{ ability: vine_swing, param: power, add: 0.15 }] }
+    jaguar_darts: { branch: canopy, tier: 3, column: 4, max: 2, icon: ARROW, name: { en-US: "Frenzy", pt-BR: "Frenesi", es-ES: "Frenesí" }, modifiers: [{ ability: poison_dart, param: jaguar-cooldown, add: -0.1 }] }
+    fall_grace: { branch: canopy, tier: 3, column: 6, max: 2, icon: HAY_BLOCK, name: { en-US: "Soft Landing", pt-BR: "Pouso Suave", es-ES: "Aterrizaje Suave" }, modifiers: [{ ability: vine_swing, param: fall-grace, add: 1 }] }
+    jaguar_duration_2: { branch: canopy, tier: 4, column: 3, max: 2, requires: [jaguar_duration], icon: COCOA_BEANS, name: { en-US: "Spirit Bond", pt-BR: "Laço Espiritual", es-ES: "Lazo Espiritual" }, modifiers: [{ ability: jaguar_spirit, param: duration, add: 1 }] }
+    health_3: { branch: canopy, tier: 4, column: 5, max: 2, icon: MELON_SLICE, name: { en-US: "Fruit Diet", pt-BR: "Dieta de Frutas", es-ES: "Dieta de Frutas" }, modifiers: [{ stat: max-health, add: 1 }] }
+    canopy_queen: { branch: canopy, tier: 5, column: 4, group: keystone, cost: 3, icon: JUNGLE_LEAVES, name: { en-US: "Canopy Queen", pt-BR: "Rainha da Copa", es-ES: "Reina de la Copa" } }

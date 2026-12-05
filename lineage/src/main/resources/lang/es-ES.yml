@@ -644,6 +644,36 @@ classes:
           description: "Cada pocos segundos, el siguiente golpe que recibes hace la mitad de daño."
         run_speed:
           description: "NIGERUNDAYO da un nivel más de Velocidad."
+  jungle_shaman:
+    name: "Jungle Shaman"
+    summary: "<gray>Chamana de los espíritus de la selva. Dardos venenosos, tótems, niebla y lianas."
+    abilities:
+      poison_dart:
+        name: "Dardo Venenoso"
+      spirit_totem:
+        name: "Tótem Espiritual"
+      jungle_mist:
+        name: "Niebla de la Selva"
+      vine_swing:
+        name: "Balanceo en Liana"
+      jaguar_spirit:
+        name: "Espíritu del Jaguar"
+    shout:
+      jaguar_spirit: "<green><bold>¡El jaguar caza!"
+      kill: "<green>La selva te lleva."
+      parrot: "<yellow>¡Cruac! ¡Enemigo cerca!"
+    tree:
+      branches:
+        venom: "Veneno"
+        spirits: "Espíritus"
+        canopy: "Copa"
+      nodes:
+        curare:
+          description: "El veneno de tus dardos también ralentiza."
+        ancestral_totem:
+          description: "Puedes tener dos Tótems Espirituales a la vez."
+        canopy_queen:
+          description: "El Balanceo en Liana tiene dos cargas."
   killer_queen:
     name: "Killer Queen (Kira)"
     summary: "<gray>Convierte cualquier cosa en bomba. Un depredador que solo quiere una vida tranquila."
@@ -1373,6 +1403,14 @@ params:
   chain-range: "alcance del salto"
   speed-level: "nivel de velocidad"
   undead-stun: "aturdimiento a no muertos (s)"
+  bolt-poison: "veneno del virote (s)"
+  explosion-weakness: "debilidad a explosiones"
+  parrot-range: "alcance del loro"
+  burst: "daño de detonación"
+  curare-slow: "lentitud del Curare"
+  jaguar-cooldown: "recarga del dardo en jaguar (s)"
+  power: "fuerza del balanceo"
+  fall-grace: "sin daño de caída (s)"
   blast-bonus: "bonus de explosión"
   max-distance: "distancia máxima de la bomba"
   doppio-speed: "velocidad de Doppio"
