@@ -14,7 +14,7 @@
 ## Moveset
 | Slot | Habilidade | CD | Efeito | Telegraph | Contrajogo |
 |---|---|---|---|---|---|
-| 1 | Estouro | ~12s | Montada: investida de 12 blocos que atropela (dano + lança pra cima). A pé: investida curta | Poeira na frente | Sair da linha |
+| 1 | Salto da Fera | 9s | Pula em quem você mira (até 10 blocos) e arranha ao cair. Todos os seus animais num raio de 15 blocos passam a atacar esse alvo | Rugido e poeira na decolagem | Sair de baixo |
 | 2 | Chamar a Manada | ~28s | Três lobos lutam por 20s | — | Matar os lobos |
 | 3 | Chicote | ~8s | Cone curto de 5 blocos: dano + SLOW, e seus animais perto ganham Speed | — | Distância |
 | Utilitária | Assobio | ~25s | Chama seu cavalo da savana (o mesmo sistema de montaria do Gyro) | — | — |
@@ -30,7 +30,7 @@
 - **Montaria:** velocidade, vida e pulo do cavalo.
 - **Manada:** lobos (quantidade, vida, dano).
 - **Selvagem:** chicote, estouro.
-- **Keystones:** "Cavalo de Guerra" (o cavalo também ataca quem você acerta), "Alcateia" (+1 lobo e eles curam você ao morder) e "Rainha da Savana" (Estouro sem recarga enquanto atropela alguém).
+- **Keystones:** "Cavalo de Guerra" (o cavalo também ataca quem você acerta), "Alcateia" (+1 lobo e eles curam você ao morder) e "Rainha da Savana" (se o alvo do Salto da Fera morrer em 3s, a recarga zera).
 
 ## Modelos e VFX
 | Peça | Tipo | Origem |

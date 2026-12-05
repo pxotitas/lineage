@@ -14,7 +14,7 @@
 ## Moveset
 | Slot | Habilidade | CD | Efeito | Telegraph | Contrajogo |
 |---|---|---|---|---|---|
-| 1 | Volley | ~10s | Leque de 5 flechas na frente | — | Distância e cobertura |
+| 1 | Flecha Gancho | 9s | Atira uma flecha com corda. Num bloco: puxa você até lá (até 20 blocos). Num inimigo: dano, puxa ele 3 blocos na sua direção e dá SLOW | Corda visível no ar | Desviar da flecha |
 | 2 | Armadilha de Urso | ~14s | Joga uma armadilha no chão: quem pisa fica preso (ROOT 2s) e leva dano | Armadilha visível no chão | Desviar dela |
 | 3 | Tiro Marcado | ~8s | Flecha carregada que atravessa e marca o alvo: brilha e leva +15% de dano seu por 6s | — | Se esconder |
 | Utilitária | Chamar a Matilha | ~30s | Dois lobos lutam por 20s | — | Matar os lobos |
