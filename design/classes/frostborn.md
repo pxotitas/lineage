@@ -36,7 +36,7 @@ Fogo e lava causam 50% a mais.
 - **Inverno:** Nova Congelante, duração do Frio, ultimate.
 - **Geleira:** Corte Glacial, Prisão Glacial, dano do machado.
 - **Permafrost:** Muralha de Gelo, armadura, vida, resistência ao fogo.
-- **Keystones:** "Coração de Gelo" (congelar um inimigo te dá 2 de absorção), "Estilhaçar" (o gelo da Prisão Glacial explode em raio 3 e dá 1 Frio em quem estiver perto) e "Geleira Viva" (a Muralha de Gelo dura o dobro e quem encosta nela ganha 1 Frio).
+- **Keystones:** "Coração de Gelo" (congelar um inimigo te dá Absorção por 10s), "Estilhaçar" (o gelo da Prisão Glacial explode em raio 3 e dá 1 Frio em quem estiver perto) e "Geleira Viva" (a Muralha de Gelo dura o dobro e quem encosta nela ganha 1 Frio).
 
 ## Modelos e VFX
 | Peça | Tipo | Origem |

@@ -473,6 +473,35 @@ classes:
           description: "Los aliados que pisan tus palabras sonoras se curan en su lugar."
         act_four:
           description: "Cambiar de Acto no tiene recarga."
+  frostborn:
+    name: "Frostborn"
+    summary: "<gray>Nacida en los picos helados. Hacha de glaciar, Frío y murallas de hielo."
+    abilities:
+      frost_cleave:
+        name: "Corte Glacial"
+      glacial_prison:
+        name: "Prisión Glacial"
+      frost_nova:
+        name: "Nova Helada"
+      ice_wall:
+        name: "Muralla de Hielo"
+      eternal_winter:
+        name: "Invierno Eterno"
+    shout:
+      eternal_winter: "<aqua><bold>El invierno no termina."
+      kill: "<aqua>Congelado."
+    tree:
+      branches:
+        winter: "Invierno"
+        glacier: "Glaciar"
+        permafrost: "Permafrost"
+      nodes:
+        ice_heart:
+          description: "Congelar a un enemigo te da Absorción por 10s."
+        shatter:
+          description: "El hielo de la Prisión Glacial estalla en un radio de 3 y da Frío a quien esté cerca."
+        living_glacier:
+          description: "La Muralla de Hielo dura el doble y quien la toca recibe Frío."
   gold_experience:
     name: "Gold Experience (Giorno)"
     summary: "<gray>Da vida a cualquier cosa. Golpea lo que crea y el daño vuelve a ti."
@@ -1395,6 +1424,17 @@ params:
   hits: "golpes"
   ally-heal: "curación a aliados"
   launch: "lanzamiento"
+  axe-damage: "daño del hacha"
+  chill-seconds: "duración del Frío (s)"
+  chill-stacks: "Frío para congelar"
+  freeze-seconds: "congelado (s)"
+  degrees: "ángulo"
+  chill: "Frío por golpe"
+  shatter-radius: "radio del estallido"
+  shatter-damage: "daño del estallido"
+  distance: "distancia"
+  push: "empuje"
+  shatter: "bonus de estallar"
   kill-heal: "curación al matar"
   projectile: "daño de proyectil recibido"
   reflect: "daño reflejado"
@@ -1412,7 +1452,6 @@ params:
   recoil: "retroceso (bloques)"
   second-delay-ticks: "retraso del segundo disparo (ticks)"
   fuse: "mecha (s)"
-  distance: "distancia (bloques)"
   reload: "recarga"
   arc: "arco (grados)"
   aim: "puntería (s)"
