@@ -24,6 +24,8 @@ Esta branch refaz tudo a partir do que ficou registrado. **Regra nova: commit + 
 | F5 | Ferramentas de modelo (bbmodel.py, humanoid.py, import_svm.py) e stands | ✅ 18 skins dos Stands aplicadas e prévias conferidas |
 | F6 | Weather Report, Catch the Rainbow, C-Moon → Made in Heaven, Giorno → Giorno Requiem | ✅ 6 classes, Flecha do Stand (receita no config.yml), 13 testes passando |
 | F7 | Lineage Bosses: Kars, DIO, Kira, Diavolo, Pucci, Funny Valentine | ✅ compila, spawn natural por bioma/horário, `/lboss spawn` pra teste |
+| F8 | Revisão geral | ✅ chave YAML booleana, time stop ao sair/descarregar, autosave, céu do Pucci, nomes formatados dos bosses |
+| F9 | Release | ✅ v2.0.0 (pré-release), `main` = Lineage 2, Lineage 1 na branch `lineage-1` |
 
 ## Próximos bosses
 Personagens que já têm modelo ou equipamento pronto, pra um próximo lote:
