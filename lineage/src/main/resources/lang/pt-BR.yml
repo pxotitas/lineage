@@ -737,6 +737,37 @@ classes:
           description: "O Limpar as Mãos dá Resistência II."
         outbreak_capsules:
           description: "O Surto Viral abre duas cápsulas a mais."
+  ranger:
+    name: "Ranger"
+    summary: "<gray>Uma caçadora dos bosques. Flechas com corda, armadilhas, marcas e uma matilha de lobos."
+    abilities:
+      grapple_arrow:
+        name: "Flecha Gancho"
+      bear_trap:
+        name: "Armadilha de Urso"
+      marked_shot:
+        name: "Tiro Marcado"
+      call_pack:
+        name: "Chamar a Matilha"
+      arrow_rain:
+        name: "Chuva de Flechas"
+    shout:
+      arrow_rain: "<green><bold>Cubram o céu."
+      kill: "<green>Mais um troféu."
+    wolf: "Lobo"
+    alpha: "Alfa"
+    tree:
+      branches:
+        bow: "Arco"
+        pack: "Matilha"
+        hunt: "Caça"
+      nodes:
+        hawk_eye:
+          description: "O Tiro Marcado também faz brilhar todo inimigo perto do primeiro alvo."
+        alpha:
+          description: "Um lobo fica com você o tempo todo e volta depois de morrer."
+        trapper:
+          description: "Até 3 Armadilhas de Urso no chão ao mesmo tempo."
   ringo:
     name: "Ringo Roadagain"
     summary: "<gray>Um duelista de revólver que volta o tempo em seis segundos."
@@ -1203,11 +1234,19 @@ params:
   charges: "cargas"
   spread: "espalhamento"
   capsules: "cápsulas"
+  save-chance: "chance de poupar flecha"
+  alpha-respawn: "volta do Alfa (s)"
+  trapper-max: "armadilhas com Armadilheira"
+  windup-ticks: "preparo (ticks)"
+  mark: "marca (s)"
+  mark-bonus: "bônus da marca"
+  hawk-radius: "raio do Olho de Falcão"
+  wolf-damage: "dano dos lobos"
+  wolf-health: "vida dos lobos"
   bullets: "balas"
   reload: "recarga (s)"
   ambush-bonus: "bônus da emboscada"
   duel-break: "distância que quebra o duelo"
-  windup-ticks: "tempo de mira (ticks)"
   bonus: "bônus do duelo"
   penalty: "penalidade do duelo"
   combo-hits: "golpes pro sangramento"
