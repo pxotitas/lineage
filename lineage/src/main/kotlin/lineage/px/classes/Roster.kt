@@ -12,6 +12,7 @@ import lineage.px.classes.jungle_shaman.JungleShamanClass
 import lineage.px.classes.sporeling.SporelingClass
 import lineage.px.classes.frostborn.FrostbornClass
 import lineage.px.classes.iceologer.IceologerClass
+import lineage.px.classes.mariner.MarinerClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gold_experience.GoldExperienceClass
 import lineage.px.classes.gold_experience_requiem.GoldExperienceRequiemClass
@@ -79,5 +80,6 @@ object Roster {
         SporelingClass(),
         FrostbornClass(),
         IceologerClass(),
+        MarinerClass(),
     )
 }

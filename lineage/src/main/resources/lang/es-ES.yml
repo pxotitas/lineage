@@ -874,6 +874,35 @@ classes:
           description: "Los objetivos brillantes (como los que halló el Detector de Vida) reciben daño extra de ti."
         special_count:
           description: "El Special lanza un ankh más."
+  mariner:
+    name: "Mariner"
+    summary: "<gray>Criada por las mareas. Arpón, corrientes, olas y riptide."
+    abilities:
+      harpoon:
+        name: "Arpón"
+      whirlpool:
+        name: "Remolino"
+      tidal_wave:
+        name: "Ola"
+      riptide_surge:
+        name: "Corriente"
+      tsunami:
+        name: "Maremoto"
+    shout:
+      tsunami: "<blue><bold>¡El mar sube!"
+      kill: "<blue>Perdido en el mar."
+    tree:
+      branches:
+        trident: "Tridente"
+        tide: "Marea"
+        abyss: "Abismo"
+      nodes:
+        anchor:
+          description: "El Arpón te lleva hasta el objetivo en vez de traerlo."
+        sea_salt:
+          description: "La Ola cura 3 de vida a los aliados que atraviesa."
+        neptune:
+          description: "La Corriente tiene dos cargas y no recibes daño de caída después."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Lluvia que solo aplasta lo que Jodio elige. Los aliados siguen secos."
@@ -1537,6 +1566,12 @@ params:
   cross-length: "largo de la cruz"
   cross-damage: "daño de la cruz"
   homing: "persecución"
+  trident-damage: "daño del tridente"
+  loyalty-bonus: "lealtad extra"
+  travel-ticks: "recorrido (ticks)"
+  salt-heal: "curación de Sal Marina"
+  spin-ticks: "giro (ticks)"
+  flood: "inundado (s)"
   heavy: "peso (s)"
   flow: "empuje de la riada"
   virus-damage: "daño del virus"
