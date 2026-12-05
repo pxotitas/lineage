@@ -1,0 +1,22 @@
+# Lineage Bosses
+
+A companion plugin (`bosses-2.0.0.jar`) that needs Lineage. Each boss is a Mannequin with the character's skin, plus its Stand model when BetterModel is installed.
+
+| Boss | Where and when | Special reward |
+|---|---|---|
+| [Kars](../design/bosses/kars.md) | Windswept hills, meadows, groves, snowy slopes · night | — |
+| [DIO](../design/bosses/dio.md) | Desert · night | — |
+| [Yoshikage Kira](../design/bosses/kira.md) | Plains, sunflower plains, meadows, savannas · any time | — |
+| [Diavolo](../design/bosses/diavolo.md) | Badlands · any time | — |
+| [Enrico Pucci](../design/bosses/pucci.md) | Stony peaks · any time | Stand Arrow |
+| [Funny Valentine](../design/bosses/valentine.md) | Plains, sunflower plains · day | Saint's Corpse part |
+
+## How a fight works
+
+- Every few minutes each boss rolls to spawn near a survival player who is in its biome at the right time.
+- Big attacks are marked on the ground (circle, line or cone) before they land. Step out of the mark.
+- Bosses change phase at set health thresholds and gain new moves.
+- When it dies, XP is split by each player's share of the damage. Each loot roll goes to one player, weighted by damage. The special reward goes to whoever did the most. Below 5% of the damage you get nothing.
+- Leave a boss alone and it heals to full, then leaves.
+
+Upcoming bosses are listed in the [roadmap](../design/ROADMAP.md).

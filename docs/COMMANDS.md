@@ -1,37 +1,34 @@
-# Commands and controls
+# Commands and permissions
 
-## Player commands
+## Players: `/lineage` (alias `/lin`)
 
-| Command | Purpose |
+| Command | What it does |
 |---|---|
-| `/class`, `/classes` | Open the lineage picker or the active lineage profile. |
-| `/lineage lang <en|ptbr|es>` | Save the preferred interface language. |
-| `/class-ptbr`, `/classes-ptbr`, `/lineage-ptbr` | Set Brazilian Portuguese and open the lineage screen. |
-| `/class-es`, `/classes-es`, `/lineage-es` | Set Spanish and open the lineage screen. |
-| `/skills`, `/skilltree` | Open the active lineage skill tree. |
-| `/skills-ptbr`, `/skilltree-ptbr` | Set Portuguese and open the skill tree. |
-| `/skills-es`, `/skilltree-es` | Set Spanish and open the skill tree. |
+| `/lineage` | Opens the main menu. |
+| `/lineage select <id>` | Picks a lineage. Each lineage keeps its own level, XP and tree when you switch away and back. |
+| `/lineage tree` | Opens the skill tree of your current lineage. |
+| `/lineage binds` | Opens the bind menu. |
+| `/lineage lang <en-US\|pt-BR\|es-ES\|auto>` | Sets your language. `auto` follows your Minecraft client language. |
+| `/lineage reset` | Refunds every skill tree point. |
 
-Localized aliases change and save the player's language preference. Ordinary commands use the saved preference.
+Made in Heaven and Gold Experience Requiem are locked until you evolve into them in game.
 
-## Administrator commands
+## Admins: `/lineage debug` (`lineage.admin`, op by default)
 
-All `/lineageadmin` commands require `lineage.admin` (operators by default).
-
-| Command | Purpose |
+| Subcommand | What it does |
 |---|---|
-| `/lineageadmin set <player> <class>` | Change a player's primary lineage. |
-| `/lineageadmin reset <player>` | Clear the active lineage and reopen the picker. |
-| `/lineageadmin rebirth <player>` | Give a Rebirth Star. |
-| `/lineageadmin xp <player> <amount>` | Grant lineage XP. |
-| `/lineageadmin reload` | Reload class content and report the number of loaded lineages. |
-| `/lineageadmin level <player> <1-60>` | Set the active lineage level and clear its current XP remainder. |
-| `/lineageadmin respec <player>` | Refund skill ranks by clearing them. |
-| `/lineageadmin cooldowns <player>` | Reset active-lineage ability cooldowns. |
-| `/lineageadmin relocate <class>` | Forget and rediscover a lineage homeland. |
+| `level <n>` | Sets your level. |
+| `xp <n>` | Gives XP. |
+| `class <id>` | Switches to any lineage, unlocking it if needed. |
+| `unlock <id>` / `lock <id>` | Adds or removes an unlock: `love_train`, `made_in_heaven`, `giorno_requiem`, `corpse_chosen`. |
+| `cooldowns` | Clears your cooldowns. |
+| `points` | Shows the tree points you have left. |
+| `corpse [part\|all\|reset]` | Gives you a Saint's Corpse part, all of them, or resets who owns them. |
 
-## Ability binds
+## Bosses: `/lboss` (`lineage.bosses.admin`, op by default)
 
-The default bind is defined per ability in its JSON file. Supported bind values are `F`, `SHIFT_F`, `SHIFT_LMB`, `SHIFT_RMB`, `DOUBLE_SNEAK` and `NONE`. Players can customize binds in the profile menu. Left-click cycles a bind; right-click restores its default.
-
-The binds/settings menu also controls empty-hand casting and cooldown HUD display. Empty-hand casting only applies to lineages/abilities that permit it. Minecraft does not send a right-click-in-air interaction when both hands are empty, so the implementation provides the documented alternate bind for that case.
+| Subcommand | What it does |
+|---|---|
+| `spawn <id>` | Spawns a boss next to you, for testing. |
+| `list` | Lists the bosses that are alive. |
+| `kill` | Removes every boss. |
