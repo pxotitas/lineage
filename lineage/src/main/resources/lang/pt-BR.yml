@@ -1058,6 +1058,35 @@ classes:
           description: "Você não rasteja mais fora do cavalo."
         slow_dancer_bond:
           description: "O Slow Dancer fica mais rápido e resistente, e você bate mais forte montado."
+  sporeling:
+    name: "Sporeling"
+    summary: "<gray>Uma colônia de cogumelos que anda. Esporos, micélio e anéis de fadas."
+    abilities:
+      puffball:
+        name: "Bufa-de-Lobo"
+      spore_cloud:
+        name: "Nuvem de Esporos"
+      mycelium_patch:
+        name: "Tapete de Micélio"
+      shroom_launch:
+        name: "Salto de Cogumelo"
+      fairy_ring:
+        name: "Anel de Fadas"
+    shout:
+      fairy_ring: "<red><bold>Entra no anel..."
+      kill: "<red>Virou adubo."
+    tree:
+      branches:
+        spores: "Esporos"
+        mycelium: "Micélio"
+        mushroom: "Cogumelo"
+      nodes:
+        parasitic_spores:
+          description: "Você cura 30% do dano que seus esporos causam."
+        mycelial_network:
+          description: "O Tapete de Micélio anda com você."
+        giant_mushroom:
+          description: "O Salto de Cogumelo deixa um cogumelo-trampolim por 6s que lança aliados."
   star_platinum:
     name: "Star Platinum (Jotaro)"
     summary: "<gray>Preciso, forte e rápido. Para o tempo por pouco e se move no tempo parado dos outros."
@@ -1472,6 +1501,21 @@ params:
   regrow: "recrescer unha (s)"
   mounted-bonus: "dano montado"
   crawl: "lentidão fora do cavalo"
+  poison-chance: "chance de veneno"
+  poison-taken: "veneno recebido"
+  hunger: "fome extra"
+  parasite: "roubo de vida dos esporos"
+  meal-cooldown: "recarga da refeição (s)"
+  meal-food: "comida da refeição"
+  throw: "força do arremesso"
+  flight-ticks: "voo (ticks)"
+  patch: "mancha de esporos (s)"
+  patch-damage: "dano da mancha"
+  nausea: "náusea (s)"
+  air-time: "tempo no ar (s)"
+  trampoline: "trampolim (s)"
+  bounce: "impulso"
+  caps: "cogumelos"
   resistance: "nível de resistência"
   adrenaline: "limite da adrenalina"
   adrenaline-level: "força da adrenalina"
@@ -1484,7 +1528,6 @@ params:
   storm-damage: "dano na tempestade"
   chain: "alvos em cadeia"
   frogs: "sapos"
-  nausea: "náusea (s)"
   slow-fall: "queda lenta"
   snail: "caracol (s)"
   night-regen-level: "nível de regeneração noturna"

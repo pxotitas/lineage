@@ -1058,6 +1058,35 @@ classes:
           description: "You no longer crawl off the horse."
         slow_dancer_bond:
           description: "Slow Dancer is faster and tougher, and you hit harder while riding."
+  sporeling:
+    name: "Sporeling"
+    summary: "<gray>A walking mushroom colony. Spores, mycelium and fairy rings."
+    abilities:
+      puffball:
+        name: "Puffball"
+      spore_cloud:
+        name: "Spore Cloud"
+      mycelium_patch:
+        name: "Mycelium Patch"
+      shroom_launch:
+        name: "Shroom Launch"
+      fairy_ring:
+        name: "Fairy Ring"
+    shout:
+      fairy_ring: "<red><bold>Step inside the ring..."
+      kill: "<red>Compost."
+    tree:
+      branches:
+        spores: "Spores"
+        mycelium: "Mycelium"
+        mushroom: "Mushroom"
+      nodes:
+        parasitic_spores:
+          description: "You heal 30% of the damage your spores deal."
+        mycelial_network:
+          description: "Mycelium Patch moves with you."
+        giant_mushroom:
+          description: "Shroom Launch leaves a bouncy mushroom for 6s that launches allies."
   star_platinum:
     name: "Star Platinum (Jotaro)"
     summary: "<gray>Precise, strong and fast. A short time stop, and it moves in anyone else's."
@@ -1472,6 +1501,21 @@ params:
   regrow: "nail regrow (s)"
   mounted-bonus: "damage while riding"
   crawl: "slow off the horse"
+  poison-chance: "poison chance"
+  poison-taken: "poison taken"
+  hunger: "extra hunger"
+  parasite: "spore lifesteal"
+  meal-cooldown: "meal cooldown (s)"
+  meal-food: "meal food"
+  throw: "throw strength"
+  flight-ticks: "flight (ticks)"
+  patch: "spore patch (s)"
+  patch-damage: "patch damage"
+  nausea: "nausea (s)"
+  air-time: "air time (s)"
+  trampoline: "trampoline (s)"
+  bounce: "bounce"
+  caps: "mushrooms"
   resistance: "resistance level"
   adrenaline: "adrenaline threshold"
   adrenaline-level: "adrenaline strength"
@@ -1484,7 +1528,6 @@ params:
   storm-damage: "storm damage"
   chain: "chain targets"
   frogs: "frogs"
-  nausea: "nausea (s)"
   slow-fall: "slow fall"
   snail: "snail (s)"
   night-regen-level: "night regen level"
