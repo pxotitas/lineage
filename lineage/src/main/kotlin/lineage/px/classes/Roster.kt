@@ -1,5 +1,6 @@
 package lineage.px.classes
 
+import lineage.px.classes.beastmaster.BeastmasterClass
 import lineage.px.classes.c_moon.CMoonClass
 import lineage.px.classes.crazy_diamond.CrazyDiamondClass
 import lineage.px.classes.d4c.D4cClass
@@ -65,5 +66,6 @@ object Roster {
         SamuraiClass(),
         RangerClass(),
         GunslingerClass(),
+        BeastmasterClass(),
     )
 }

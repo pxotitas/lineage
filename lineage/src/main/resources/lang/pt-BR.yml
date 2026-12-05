@@ -128,6 +128,37 @@ classes:
     tree:
       branches:
         basics: "Básico"
+  beastmaster:
+    name: "Beastmaster"
+    summary: "<gray>Uma domadora da savana. Saltos, uma manada de lobos, chicote e o próprio cavalo."
+    abilities:
+      beast_leap:
+        name: "Salto da Fera"
+      call_herd:
+        name: "Chamar a Manada"
+      whip:
+        name: "Chicote"
+      whistle:
+        name: "Assobio"
+      stampede:
+        name: "Estouro da Manada"
+    shout:
+      stampede: "<gold><bold>Passem por cima!"
+      kill: "<gold>A manada come bem hoje."
+    wolf: "Lobo"
+    horse: "Cavalo de <player>"
+    tree:
+      branches:
+        mount: "Montaria"
+        herd: "Manada"
+        wild: "Selvagem"
+      nodes:
+        war_horse:
+          description: "Seu cavalo também dá coice em quem você acerta por perto."
+        wolfpack:
+          description: "Um lobo a mais, e as mordidas deles curam você."
+        savanna_queen:
+          description: "Se o alvo do Salto da Fera morrer em 3s, a recarga zera."
   c_moon:
     name: "C-Moon (Pucci)"
     summary: "<gray>Vira a gravidade do avesso. Domine-o numa noite de lua nova e ele evolui."
@@ -1156,6 +1187,19 @@ params:
   silence: "silêncio (s)"
   count: "quantidade"
   level: "nível"
+  foot-penalty: "penalidade a pé"
+  mounted-reduction: "redução montada"
+  war-horse-damage: "coice do Cavalo de Guerra"
+  command-radius: "raio de comando"
+  prey: "marca da presa (s)"
+  bite-heal: "cura por mordida"
+  spur-radius: "raio da espora"
+  spur: "espora (s)"
+  respawn: "volta do cavalo (s)"
+  length: "comprimento (blocos)"
+  width: "largura (blocos)"
+  windup: "preparo (s)"
+  run-ticks: "corrida (ticks)"
   fall: "dano de queda recebido"
   fist: "dano da mão vazia"
   explosion: "dano de explosão recebido"
@@ -1235,7 +1279,6 @@ params:
   spin: "giro (s)"
   golden-stun: "atordoamento dourado (s)"
   health: "vida"
-  respawn: "volta (s)"
   aging: "envelhecimento (s)"
   breath: "fôlego"
   breath-regen: "recuperação de fôlego"
@@ -1313,7 +1356,6 @@ params:
   resistance: "nível de resistência"
   adrenaline: "limite da adrenalina"
   adrenaline-level: "força da adrenalina"
-  length: "comprimento"
   grapple: "gancho"
   reduction: "redução de dano"
   armor-pierce: "armadura ignorada"

@@ -128,6 +128,37 @@ classes:
     tree:
       branches:
         basics: "Basics"
+  beastmaster:
+    name: "Beastmaster"
+    summary: "<gray>A savanna tamer. Leaps, a wolf herd, a whip and her own horse."
+    abilities:
+      beast_leap:
+        name: "Beast Leap"
+      call_herd:
+        name: "Call the Herd"
+      whip:
+        name: "Whip"
+      whistle:
+        name: "Whistle"
+      stampede:
+        name: "Stampede"
+    shout:
+      stampede: "<gold><bold>Run them down!"
+      kill: "<gold>The herd eats well tonight."
+    wolf: "Wolf"
+    horse: "<player>'s Horse"
+    tree:
+      branches:
+        mount: "Mount"
+        herd: "Herd"
+        wild: "Wild"
+      nodes:
+        war_horse:
+          description: "Your horse also kicks whoever you hit nearby."
+        wolfpack:
+          description: "One more wolf, and their bites heal you."
+        savanna_queen:
+          description: "If the Beast Leap's target dies within 3s, its cooldown resets."
   c_moon:
     name: "C-Moon (Pucci)"
     summary: "<gray>Turns gravity inside out. Master it under a new moon and it evolves."
@@ -1156,6 +1187,19 @@ params:
   silence: "silence (s)"
   count: "count"
   level: "level"
+  foot-penalty: "penalty on foot"
+  mounted-reduction: "reduction while riding"
+  war-horse-damage: "War Horse kick"
+  command-radius: "command radius"
+  prey: "prey mark (s)"
+  bite-heal: "heal per bite"
+  spur-radius: "spur radius"
+  spur: "spur (s)"
+  respawn: "horse respawn (s)"
+  length: "length (blocks)"
+  width: "width (blocks)"
+  windup: "windup (s)"
+  run-ticks: "run (ticks)"
   fall: "fall damage taken"
   fist: "empty hand damage"
   explosion: "explosion damage taken"
@@ -1235,7 +1279,6 @@ params:
   spin: "spin (s)"
   golden-stun: "golden stun (s)"
   health: "health"
-  respawn: "respawn (s)"
   aging: "aging (s)"
   breath: "breath"
   breath-regen: "breath regen"
@@ -1313,7 +1356,6 @@ params:
   resistance: "resistance level"
   adrenaline: "adrenaline threshold"
   adrenaline-level: "adrenaline strength"
-  length: "length"
   grapple: "grapple"
   reduction: "damage reduction"
   armor-pierce: "armour ignored"

@@ -1,0 +1,54 @@
+# Beastmaster. Tamer: wild horses tame on the first touch, mounted-reduction less damage taken while riding; foot-penalty less melee damage on foot. Cooldowns are seconds.
+abilities:
+  passive: { foot-penalty: 0.1, mounted-reduction: 0.15, war-horse-damage: 2.0 }
+  beast_leap: { cooldown: 9.0, range: 10, damage: 5.0, command-radius: 15, prey: 3.0 }
+  call_herd: { cooldown: 28.0, count: 3, lifetime: 20, wolf-damage: 3.0, wolf-health: 20, bite-heal: 1.0 }
+  whip: { cooldown: 8.0, range: 5.0, arc: 60, damage: 4.0, slow: 0.3, slow-duration: 1.5, spur-radius: 15, spur: 4.0 }
+  whistle: { cooldown: 25.0, speed: 0.33, jump: 0.9, health: 34, respawn: 45 }
+  stampede: { cooldown: 90.0, length: 20, width: 3.0, windup: 1.0, run-ticks: 20, damage: 8.0, launch: 0.9 }
+
+stats: [{ stat: max-health, add: 2 }]
+
+tree:
+  branches: [mount, herd, wild]
+  branch-icons: { mount: SADDLE, herd: BONE, wild: LEAD }
+  nodes:
+    horse_speed: { branch: mount, tier: 1, column: 2, max: 3, icon: SUGAR, name: { en-US: "Swift Steed", pt-BR: "Corcel Veloz", es-ES: "Corcel Veloz" }, modifiers: [{ ability: whistle, param: speed, add: 0.01 }] }
+    horse_health: { branch: mount, tier: 1, column: 4, max: 2, icon: HAY_BLOCK, name: { en-US: "Sturdy Steed", pt-BR: "Corcel Robusto", es-ES: "Corcel Robusto" }, modifiers: [{ ability: whistle, param: health, add: 4 }] }
+    horse_jump: { branch: mount, tier: 1, column: 6, max: 2, icon: RABBIT_FOOT, name: { en-US: "High Jumper", pt-BR: "Saltador", es-ES: "Saltador" }, modifiers: [{ ability: whistle, param: jump, add: 0.05 }] }
+    mounted_reduction: { branch: mount, tier: 2, column: 1, max: 2, icon: IRON_HORSE_ARMOR, name: { en-US: "Saddle Guard", pt-BR: "Sela Protegida", es-ES: "Silla Protegida" }, modifiers: [{ ability: passive, param: mounted-reduction, add: 0.05 }] }
+    horse_respawn: { branch: mount, tier: 2, column: 3, max: 2, icon: GOLDEN_CARROT, name: { en-US: "Quick Recovery", pt-BR: "Recuperação Rápida", es-ES: "Recuperación Rápida" }, modifiers: [{ ability: whistle, param: respawn, add: -8 }] }
+    whistle_cooldown: { branch: mount, tier: 2, column: 5, max: 2, icon: GOAT_HORN, name: { en-US: "Sharp Whistle", pt-BR: "Assobio Agudo", es-ES: "Silbido Agudo" }, modifiers: [{ ability: whistle, param: cooldown, add: -4 }] }
+    health: { branch: mount, tier: 2, column: 7, max: 2, icon: APPLE, name: { en-US: "Rider's Grit", pt-BR: "Garra de Amazona", es-ES: "Temple de Jinete" }, modifiers: [{ stat: max-health, add: 1 }] }
+    horse_speed_2: { branch: mount, tier: 3, column: 2, max: 2, requires: [horse_speed], icon: GOLDEN_HORSE_ARMOR, name: { en-US: "Windrunner", pt-BR: "Corre-Vento", es-ES: "Corre-Viento" }, modifiers: [{ ability: whistle, param: speed, add: 0.01 }] }
+    war_damage: { branch: mount, tier: 3, column: 4, max: 2, icon: IRON_INGOT, name: { en-US: "Iron Shoes", pt-BR: "Ferraduras de Ferro", es-ES: "Herraduras de Hierro" }, modifiers: [{ ability: passive, param: war-horse-damage, add: 0.5 }] }
+    knockback: { branch: mount, tier: 3, column: 6, max: 2, icon: ANVIL, name: { en-US: "Firm Saddle", pt-BR: "Sela Firme", es-ES: "Silla Firme" }, modifiers: [{ stat: knockback-resistance, add: 0.1 }] }
+    foot_penalty: { branch: mount, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "On Foot Too", pt-BR: "A Pé Também", es-ES: "A Pie También" }, modifiers: [{ ability: passive, param: foot-penalty, add: -0.05 }] }
+    horse_health_2: { branch: mount, tier: 4, column: 5, max: 2, requires: [horse_health], icon: DIAMOND_HORSE_ARMOR, name: { en-US: "Barding", pt-BR: "Armadura de Cavalo", es-ES: "Barda" }, modifiers: [{ ability: whistle, param: health, add: 6 }] }
+    war_horse: { branch: mount, tier: 5, column: 4, group: keystone, cost: 3, icon: SADDLE, name: { en-US: "War Horse", pt-BR: "Cavalo de Guerra", es-ES: "Caballo de Guerra" } }
+    wolf_damage: { branch: herd, tier: 1, column: 2, max: 3, icon: BONE, name: { en-US: "Sharp Fangs", pt-BR: "Presas Afiadas", es-ES: "Colmillos Afilados" }, modifiers: [{ ability: call_herd, param: wolf-damage, add: 0.5 }] }
+    wolf_health: { branch: herd, tier: 1, column: 4, max: 2, icon: COOKED_BEEF, name: { en-US: "Well Fed", pt-BR: "Bem Alimentados", es-ES: "Bien Alimentados" }, modifiers: [{ ability: call_herd, param: wolf-health, add: 4 }] }
+    wolf_lifetime: { branch: herd, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Loyal", pt-BR: "Leais", es-ES: "Leales" }, modifiers: [{ ability: call_herd, param: lifetime, add: 4 }] }
+    herd_cooldown: { branch: herd, tier: 2, column: 1, max: 2, icon: GOAT_HORN, name: { en-US: "Quick Call", pt-BR: "Chamado Rápido", es-ES: "Llamada Rápida" }, modifiers: [{ ability: call_herd, param: cooldown, add: -3 }] }
+    armor: { branch: herd, tier: 2, column: 3, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Hide Armor", pt-BR: "Armadura de Couro", es-ES: "Armadura de Cuero" }, modifiers: [{ stat: armor, add: 1 }] }
+    bite_heal: { branch: herd, tier: 2, column: 5, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Shared Hunt", pt-BR: "Caça Dividida", es-ES: "Caza Compartida" }, modifiers: [{ ability: call_herd, param: bite-heal, add: 0.5 }] }
+    health_2: { branch: herd, tier: 2, column: 7, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Wild Blood", pt-BR: "Sangue Selvagem", es-ES: "Sangre Salvaje" }, modifiers: [{ stat: max-health, add: 1 }] }
+    wolf_damage_2: { branch: herd, tier: 3, column: 2, max: 2, requires: [wolf_damage], icon: WOLF_ARMOR, name: { en-US: "Pack Hunter", pt-BR: "Caçador em Bando", es-ES: "Cazador en Manada" }, modifiers: [{ ability: call_herd, param: wolf-damage, add: 0.5 }] }
+    command_radius: { branch: herd, tier: 3, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Command", pt-BR: "Comando Distante", es-ES: "Orden Lejana" }, modifiers: [{ ability: beast_leap, param: command-radius, add: 5 }] }
+    tenacity: { branch: herd, tier: 3, column: 6, max: 2, icon: OBSIDIAN, name: { en-US: "Untamed", pt-BR: "Indomável", es-ES: "Indomable" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    wolf_health_2: { branch: herd, tier: 4, column: 3, max: 2, requires: [wolf_health], icon: RABBIT_STEW, name: { en-US: "Big Wolves", pt-BR: "Lobos Grandes", es-ES: "Lobos Grandes" }, modifiers: [{ ability: call_herd, param: wolf-health, add: 4 }] }
+    cooldowns: { branch: herd, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Instinct", pt-BR: "Instinto", es-ES: "Instinto" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    wolfpack: { branch: herd, tier: 5, column: 4, group: keystone, cost: 3, icon: WOLF_SPAWN_EGG, name: { en-US: "Wolfpack", pt-BR: "Alcateia", es-ES: "Jauría" } }
+    leap_damage: { branch: wild, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Sharp Claws", pt-BR: "Garras Afiadas", es-ES: "Garras Afiladas" }, modifiers: [{ ability: beast_leap, param: damage, add: 0.75 }] }
+    leap_range: { branch: wild, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Long Leap", pt-BR: "Salto Longo", es-ES: "Salto Largo" }, modifiers: [{ ability: beast_leap, param: range, add: 2 }] }
+    leap_cooldown: { branch: wild, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Restless", pt-BR: "Inquieta", es-ES: "Inquieta" }, modifiers: [{ ability: beast_leap, param: cooldown, add: -1 }] }
+    whip_damage: { branch: wild, tier: 2, column: 1, max: 2, icon: LEAD, name: { en-US: "Leather Lash", pt-BR: "Chicote de Couro", es-ES: "Látigo de Cuero" }, modifiers: [{ ability: whip, param: damage, add: 0.75 }] }
+    whip_slow: { branch: wild, tier: 2, column: 3, max: 2, icon: COBWEB, name: { en-US: "Stinging Lash", pt-BR: "Chicotada Ardida", es-ES: "Latigazo Ardiente" }, modifiers: [{ ability: whip, param: slow-duration, add: 0.5 }] }
+    whip_range: { branch: wild, tier: 2, column: 5, max: 2, icon: STRING, name: { en-US: "Long Lash", pt-BR: "Chicote Longo", es-ES: "Látigo Largo" }, modifiers: [{ ability: whip, param: range, add: 1 }] }
+    speed: { branch: wild, tier: 2, column: 7, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Savanna Stride", pt-BR: "Passada da Savana", es-ES: "Zancada de Sabana" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    leap_damage_2: { branch: wild, tier: 3, column: 2, max: 2, requires: [leap_damage], icon: DIAMOND_SWORD, name: { en-US: "Mauling", pt-BR: "Dilacerar", es-ES: "Desgarrar" }, modifiers: [{ ability: beast_leap, param: damage, add: 0.75 }] }
+    whip_cooldown: { branch: wild, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Quick Wrist", pt-BR: "Pulso Rápido", es-ES: "Muñeca Rápida" }, modifiers: [{ ability: whip, param: cooldown, add: -1 }] }
+    stampede_damage: { branch: wild, tier: 3, column: 6, max: 2, icon: HAY_BLOCK, name: { en-US: "Heavy Hooves", pt-BR: "Cascos Pesados", es-ES: "Cascos Pesados" }, modifiers: [{ ability: stampede, param: damage, add: 1.5 }] }
+    stampede_width: { branch: wild, tier: 4, column: 3, max: 2, icon: SAND, name: { en-US: "Wide Herd", pt-BR: "Manada Larga", es-ES: "Manada Ancha" }, modifiers: [{ ability: stampede, param: width, add: 1 }] }
+    stampede_cooldown: { branch: wild, tier: 4, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Endless Plains", pt-BR: "Planícies sem Fim", es-ES: "Llanuras sin Fin" }, modifiers: [{ ability: stampede, param: cooldown, add: -8 }] }
+    savanna_queen: { branch: wild, tier: 5, column: 4, group: keystone, cost: 3, icon: GOLDEN_HELMET, name: { en-US: "Savanna Queen", pt-BR: "Rainha da Savana", es-ES: "Reina de la Sabana" } }
