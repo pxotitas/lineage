@@ -874,6 +874,35 @@ classes:
           description: "Glowing targets (like the ones the Life Detector found) take extra damage from you."
         special_count:
           description: "The Special throws one more ankh."
+  mariner:
+    name: "Mariner"
+    summary: "<gray>Raised by the tides. Harpoon, currents, waves and riptides."
+    abilities:
+      harpoon:
+        name: "Harpoon"
+      whirlpool:
+        name: "Whirlpool"
+      tidal_wave:
+        name: "Tidal Wave"
+      riptide_surge:
+        name: "Riptide Surge"
+      tsunami:
+        name: "Tsunami"
+    shout:
+      tsunami: "<blue><bold>The sea rises!"
+      kill: "<blue>Lost at sea."
+    tree:
+      branches:
+        trident: "Trident"
+        tide: "Tide"
+        abyss: "Abyss"
+      nodes:
+        anchor:
+          description: "Harpoon pulls you to the target instead of pulling it."
+        sea_salt:
+          description: "Tidal Wave heals allies it passes through by 3 health."
+        neptune:
+          description: "Riptide Surge has two charges and you take no fall damage after it."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Rain that crushes only what Jodio chooses. Allies stay dry."
@@ -1537,6 +1566,12 @@ params:
   cross-length: "cross length"
   cross-damage: "cross damage"
   homing: "homing"
+  trident-damage: "trident damage"
+  loyalty-bonus: "extra loyalty"
+  travel-ticks: "travel (ticks)"
+  salt-heal: "Sea Salt heal"
+  spin-ticks: "spin (ticks)"
+  flood: "flood (s)"
   heavy: "heavy (s)"
   flow: "flood push"
   virus-damage: "virus damage"

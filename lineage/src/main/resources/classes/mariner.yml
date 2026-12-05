@@ -1,0 +1,54 @@
+# Mariner. Child of the Tide: Water Breathing and Dolphin's Grace in water, loyal tridents return faster, trident hits add trident-damage. Weakness I in dry biomes and the Nether. Cooldowns are seconds.
+abilities:
+  passive: { trident-damage: 2.0, loyalty-bonus: 2 }
+  harpoon: { cooldown: 6.0, speed: 2.4, range: 18.0, damage: 5.0, pull: 0.9 }
+  whirlpool: { cooldown: 18.0, radius: 5.0, duration: 3.0, pull: 0.25, damage: 1.5 }
+  tidal_wave: { cooldown: 14.0, length: 8.0, width: 5.0, windup-ticks: 8, travel-ticks: 10, damage: 5.0, push: 1.4, salt-heal: 3.0 }
+  riptide_surge: { cooldown: 10.0, power: 1.6, lift: 0.3, spin-ticks: 14, damage: 4.0 }
+  tsunami: { cooldown: 100.0, range: 20.0, radius: 7.0, windup-ticks: 20, damage: 8.0, launch: 1.1, flood: 8.0, slow: 0.3 }
+
+stats: []
+
+tree:
+  branches: [trident, tide, abyss]
+  branch-icons: { trident: TRIDENT, tide: HEART_OF_THE_SEA, abyss: PRISMARINE }
+  nodes:
+    harpoon_damage: { branch: trident, tier: 1, column: 2, max: 3, icon: TRIDENT, name: { en-US: "Barbed Harpoon", pt-BR: "Arpão Farpado", es-ES: "Arpón Dentado" }, modifiers: [{ ability: harpoon, param: damage, add: 0.5 }] }
+    harpoon_range: { branch: trident, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Long Line", pt-BR: "Linha Longa", es-ES: "Línea Larga" }, modifiers: [{ ability: harpoon, param: range, add: 4 }] }
+    harpoon_pull: { branch: trident, tier: 1, column: 6, max: 2, icon: LEAD, name: { en-US: "Strong Reel", pt-BR: "Puxão Forte", es-ES: "Tirón Fuerte" }, modifiers: [{ ability: harpoon, param: pull, add: 0.2 }] }
+    trident_damage: { branch: trident, tier: 2, column: 1, max: 2, icon: PRISMARINE_SHARD, name: { en-US: "Sharp Prongs", pt-BR: "Pontas Afiadas", es-ES: "Puntas Afiladas" }, modifiers: [{ ability: passive, param: trident-damage, add: 0.5 }] }
+    surge_power: { branch: trident, tier: 2, column: 3, max: 2, icon: FEATHER, name: { en-US: "Strong Current", pt-BR: "Corrente Forte", es-ES: "Corriente Fuerte" }, modifiers: [{ ability: riptide_surge, param: power, add: 0.2 }] }
+    harpoon_cooldown: { branch: trident, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Throw", pt-BR: "Arremesso Rápido", es-ES: "Lanzamiento Rápido" }, modifiers: [{ ability: harpoon, param: cooldown, add: -0.5 }] }
+    surge_damage: { branch: trident, tier: 2, column: 7, max: 2, icon: IRON_SWORD, name: { en-US: "Cutting Spin", pt-BR: "Giro Cortante", es-ES: "Giro Cortante" }, modifiers: [{ ability: riptide_surge, param: damage, add: 1 }] }
+    harpoon_damage_2: { branch: trident, tier: 3, column: 2, max: 2, requires: [harpoon_damage], icon: NAUTILUS_SHELL, name: { en-US: "Deep Hook", pt-BR: "Gancho Fundo", es-ES: "Gancho Profundo" }, modifiers: [{ ability: harpoon, param: damage, add: 0.5 }] }
+    surge_cooldown: { branch: trident, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Riding the Tide", pt-BR: "Pegando Onda", es-ES: "Montando la Ola" }, modifiers: [{ ability: riptide_surge, param: cooldown, add: -1 }] }
+    harpoon_speed: { branch: trident, tier: 3, column: 6, max: 2, icon: ARROW, name: { en-US: "Fast Harpoon", pt-BR: "Arpão Rápido", es-ES: "Arpón Rápido" }, modifiers: [{ ability: harpoon, param: speed, add: 0.4 }] }
+    loyalty: { branch: trident, tier: 4, column: 3, max: 2, icon: ENCHANTED_BOOK, name: { en-US: "Loyal Tridents", pt-BR: "Tridentes Leais", es-ES: "Tridentes Leales" }, modifiers: [{ ability: passive, param: loyalty-bonus, add: 1 }] }
+    trident_damage_2: { branch: trident, tier: 4, column: 5, max: 2, requires: [trident_damage], icon: NAUTILUS_SHELL, name: { en-US: "Sea King's Prongs", pt-BR: "Pontas do Rei do Mar", es-ES: "Puntas del Rey del Mar" }, modifiers: [{ ability: passive, param: trident-damage, add: 0.5 }] }
+    anchor: { branch: trident, tier: 5, column: 4, group: keystone, cost: 3, icon: ANVIL, name: { en-US: "Anchor", pt-BR: "Âncora", es-ES: "Ancla" } }
+    wave_damage: { branch: tide, tier: 1, column: 2, max: 3, icon: WATER_BUCKET, name: { en-US: "Heavy Wave", pt-BR: "Onda Pesada", es-ES: "Ola Pesada" }, modifiers: [{ ability: tidal_wave, param: damage, add: 0.5 }] }
+    wave_push: { branch: tide, tier: 1, column: 4, max: 2, icon: PISTON, name: { en-US: "Breaking Wave", pt-BR: "Onda que Quebra", es-ES: "Ola que Rompe" }, modifiers: [{ ability: tidal_wave, param: push, add: 0.2 }] }
+    wave_length: { branch: tide, tier: 1, column: 6, max: 2, icon: STICK, name: { en-US: "Long Wave", pt-BR: "Onda Longa", es-ES: "Ola Larga" }, modifiers: [{ ability: tidal_wave, param: length, add: 2 }] }
+    whirl_radius: { branch: tide, tier: 2, column: 1, max: 2, icon: HEART_OF_THE_SEA, name: { en-US: "Wide Whirl", pt-BR: "Redemoinho Largo", es-ES: "Remolino Amplio" }, modifiers: [{ ability: whirlpool, param: radius, add: 1 }] }
+    whirl_pull: { branch: tide, tier: 2, column: 3, max: 2, icon: LEAD, name: { en-US: "Strong Current", pt-BR: "Correnteza Forte", es-ES: "Corriente Fuerte" }, modifiers: [{ ability: whirlpool, param: pull, add: 0.05 }] }
+    wave_cooldown: { branch: tide, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Next Wave", pt-BR: "Próxima Onda", es-ES: "Próxima Ola" }, modifiers: [{ ability: tidal_wave, param: cooldown, add: -1 }] }
+    whirl_duration: { branch: tide, tier: 2, column: 7, max: 2, icon: CONDUIT, name: { en-US: "Long Whirl", pt-BR: "Redemoinho Longo", es-ES: "Remolino Largo" }, modifiers: [{ ability: whirlpool, param: duration, add: 1 }] }
+    wave_damage_2: { branch: tide, tier: 3, column: 2, max: 2, requires: [wave_damage], icon: PRISMARINE_CRYSTALS, name: { en-US: "Crashing Wave", pt-BR: "Onda que Desaba", es-ES: "Ola que Derrumba" }, modifiers: [{ ability: tidal_wave, param: damage, add: 0.5 }] }
+    whirl_damage: { branch: tide, tier: 3, column: 4, max: 2, icon: PUFFERFISH, name: { en-US: "Stinging Current", pt-BR: "Corrente que Arde", es-ES: "Corriente que Pica" }, modifiers: [{ ability: whirlpool, param: damage, add: 0.5 }] }
+    whirl_cooldown: { branch: tide, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Endless Current", pt-BR: "Corrente sem Fim", es-ES: "Corriente sin Fin" }, modifiers: [{ ability: whirlpool, param: cooldown, add: -2 }] }
+    wave_width: { branch: tide, tier: 4, column: 3, max: 2, icon: KELP, name: { en-US: "Wide Wave", pt-BR: "Onda Larga", es-ES: "Ola Ancha" }, modifiers: [{ ability: tidal_wave, param: width, add: 1 }] }
+    salt_heal: { branch: tide, tier: 4, column: 5, max: 2, icon: SUGAR, name: { en-US: "Brine", pt-BR: "Salmoura", es-ES: "Salmuera" }, modifiers: [{ ability: tidal_wave, param: salt-heal, add: 1 }] }
+    sea_salt: { branch: tide, tier: 5, column: 4, group: keystone, cost: 3, icon: WHITE_DYE, name: { en-US: "Sea Salt", pt-BR: "Sal Marinho", es-ES: "Sal Marina" } }
+    health: { branch: abyss, tier: 1, column: 2, max: 3, icon: COD, name: { en-US: "Fisher's Body", pt-BR: "Corpo de Pescadora", es-ES: "Cuerpo de Pescadora" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: abyss, tier: 1, column: 4, max: 2, icon: TURTLE_HELMET, name: { en-US: "Shell", pt-BR: "Casco", es-ES: "Caparazón" }, modifiers: [{ stat: armor, add: 1 }] }
+    tsunami_damage: { branch: abyss, tier: 1, column: 6, max: 2, icon: PRISMARINE, name: { en-US: "Heavy Sea", pt-BR: "Mar Pesado", es-ES: "Mar Pesado" }, modifiers: [{ ability: tsunami, param: damage, add: 1 }] }
+    tsunami_radius: { branch: abyss, tier: 2, column: 1, max: 2, icon: DARK_PRISMARINE, name: { en-US: "Wide Tsunami", pt-BR: "Maremoto Largo", es-ES: "Maremoto Amplio" }, modifiers: [{ ability: tsunami, param: radius, add: 1 }] }
+    speed: { branch: abyss, tier: 2, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Sea Legs", pt-BR: "Pernas do Mar", es-ES: "Piernas de Mar" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    tsunami_flood: { branch: abyss, tier: 2, column: 5, max: 2, icon: WATER_BUCKET, name: { en-US: "Long Flood", pt-BR: "Enchente Longa", es-ES: "Inundación Larga" }, modifiers: [{ ability: tsunami, param: flood, add: 2 }] }
+    cooldowns: { branch: abyss, tier: 2, column: 7, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Tides", pt-BR: "Marés", es-ES: "Mareas" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    health_2: { branch: abyss, tier: 3, column: 2, max: 2, requires: [health], icon: SALMON, name: { en-US: "Ocean Heart", pt-BR: "Coração do Oceano", es-ES: "Corazón del Océano" }, modifiers: [{ stat: max-health, add: 1 }] }
+    tsunami_launch: { branch: abyss, tier: 3, column: 4, max: 2, icon: SLIME_BALL, name: { en-US: "High Tide", pt-BR: "Maré Alta", es-ES: "Marea Alta" }, modifiers: [{ ability: tsunami, param: launch, add: 0.2 }] }
+    tsunami_cooldown: { branch: abyss, tier: 3, column: 6, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Storm Season", pt-BR: "Temporada de Tempestade", es-ES: "Temporada de Tormentas" }, modifiers: [{ ability: tsunami, param: cooldown, add: -10 }] }
+    tenacity: { branch: abyss, tier: 4, column: 3, max: 2, icon: OBSIDIAN, name: { en-US: "Deep Roots", pt-BR: "Raízes Fundas", es-ES: "Raíces Profundas" }, modifiers: [{ stat: tenacity, add: 0.1 }] }
+    tsunami_slow: { branch: abyss, tier: 4, column: 5, max: 2, icon: COBWEB, name: { en-US: "Heavy Water", pt-BR: "Água Pesada", es-ES: "Agua Pesada" }, modifiers: [{ ability: tsunami, param: slow, add: 0.1 }] }
+    neptune: { branch: abyss, tier: 5, column: 4, group: keystone, cost: 3, icon: TRIDENT, name: { en-US: "Neptune's Daughter", pt-BR: "Filha de Netuno", es-ES: "Hija de Neptuno" } }
