@@ -25,7 +25,7 @@ class NaturalSpawner(private val ctx: BossContext, private val manager: BossMana
             if (Random.nextDouble() > entry.chance) continue
             val boss = manager.spawn(def, around(player.location, settings.minDistance, settings.maxDistance)) ?: continue
             boss.nearby(200.0).forEach {
-                ctx.lang.send(it, "bosses.spawned", "boss" to ctx.lang.plain(it, "bosses.${def.id}.name"), "player" to player.name)
+                ctx.lang.send(it, "bosses.spawned", "boss" to ctx.lang.text(it, "bosses.${def.id}.name"), "player" to player.name)
             }
         }
     }

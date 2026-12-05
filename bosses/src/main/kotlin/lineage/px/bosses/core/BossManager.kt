@@ -76,7 +76,7 @@ class BossManager(private val ctx: BossContext, val defs: Map<String, BossDef>) 
         event.drops.clear()
         event.droppedExp = 0
         boss.def.onDeath(boss)
-        boss.nearby(Boss.BAR_RANGE * 2).forEach { ctx.lang.send(it, "bosses.defeated", "boss" to ctx.lang.plain(it, "bosses.${boss.def.id}.name")) }
+        boss.nearby(Boss.BAR_RANGE * 2).forEach { ctx.lang.send(it, "bosses.defeated", "boss" to ctx.lang.text(it, "bosses.${boss.def.id}.name")) }
         rewards.give(boss)
         remove(boss)
     }
