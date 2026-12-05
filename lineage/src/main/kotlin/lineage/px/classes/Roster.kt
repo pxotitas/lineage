@@ -14,6 +14,7 @@ import lineage.px.classes.frostborn.FrostbornClass
 import lineage.px.classes.iceologer.IceologerClass
 import lineage.px.classes.mariner.MarinerClass
 import lineage.px.classes.stormcaller.StormcallerClass
+import lineage.px.classes.infernal_smith.InfernalSmithClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gold_experience.GoldExperienceClass
 import lineage.px.classes.gold_experience_requiem.GoldExperienceRequiemClass
@@ -83,5 +84,6 @@ object Roster {
         IceologerClass(),
         MarinerClass(),
         StormcallerClass(),
+        InfernalSmithClass(),
     )
 }

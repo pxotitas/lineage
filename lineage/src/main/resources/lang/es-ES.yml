@@ -702,6 +702,35 @@ classes:
           description: "Los Colmillos salen en tres hileras abiertas en abanico."
         vex_queen:
           description: "Los Vexes vienen de a cuatro y cada golpe suyo te cura 1 de vida."
+  infernal_smith:
+    name: "Infernal Smith"
+    summary: "<gray>Herrera del bosque carmesí. Cada golpe calienta su forja."
+    abilities:
+      hammer:
+        name: "Martillazo"
+      forge_burst:
+        name: "Explosión de la Forja"
+      anvil:
+        name: "Yunque"
+      molten_armor:
+        name: "Armadura Fundida"
+      bastion_forge:
+        name: "Forja del Bastión"
+    shout:
+      bastion_forge: "<gold><bold>¡La forja está encendida!"
+      kill: "<gold>Aplastado."
+    tree:
+      branches:
+        forge: "Forja"
+        anvil: "Yunque"
+        bastion: "Bastión"
+      nodes:
+        tempered_steel:
+          description: "Con la forja encendida también tienes Resistencia I."
+        double_anvil:
+          description: "Un segundo yunque cae en el mismo sitio 1s después."
+        living_ember:
+          description: "La Explosión de la Forja deja el suelo en brasas 3s, quemando a quien lo pise."
   jungle_shaman:
     name: "Jungle Shaman"
     summary: "<gray>Chamana de los espíritus de la selva. Dardos venenosos, tótems, niebla y lianas."
@@ -1568,6 +1597,19 @@ params:
   queen-heal: "curación por golpe"
   interval: "intervalo (s)"
   search: "radio de búsqueda"
+  axe-heat: "Calor por golpe"
+  ability-heat: "Calor por habilidad"
+  forge-seconds: "duración de la forja (s)"
+  forge-bonus: "bonus de la forja"
+  forge-burn: "quemadura de la forja (s)"
+  water-damage: "daño del agua"
+  dent: "Abollado (s)"
+  dent-bonus: "bonus de Abollado"
+  shield-break: "escudo desactivado (s)"
+  ember-seconds: "duración de las brasas (s)"
+  ember-damage: "daño de las brasas"
+  leap: "salto"
+  thorns: "daño de quemadura"
   bolt-poison: "veneno del virote (s)"
   explosion-weakness: "debilidad a explosiones"
   parrot-range: "alcance del loro"

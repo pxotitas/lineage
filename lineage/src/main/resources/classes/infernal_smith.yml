@@ -1,0 +1,54 @@
+# Infernal Smith. Daughter of the Bastion: permanent Fire Resistance, piglins neutral. Axe hits add axe-heat, abilities add ability-heat; at 100 Heat the forge lights for forge-seconds (forge-bonus damage, burning hits). Water and rain deal water-damage every 2s. Cooldowns are seconds.
+abilities:
+  passive: { axe-damage: 1.0, axe-heat: 10, ability-heat: 20, forge-seconds: 6.0, forge-bonus: 0.25, forge-burn: 3.0, water-damage: 1.0 }
+  hammer: { cooldown: 5.0, windup-ticks: 6, range: 3.0, degrees: 70.0, damage: 6.0, dent: 4.0, dent-bonus: 0.1, shield-break: 2.0 }
+  forge_burst: { cooldown: 16.0, windup-ticks: 8, radius: 4.0, damage: 5.0, burn: 3.0, lift: 0.6, ember-seconds: 3.0, ember-damage: 1.0 }
+  anvil: { cooldown: 20.0, radius: 3.0, leap: 0.7, damage: 8.0, stun: 0.6 }
+  molten_armor: { cooldown: 22.0, duration: 6.0, burn: 3.0, thorns: 2.0 }
+  bastion_forge: { cooldown: 100.0, duration: 10.0, radius: 6.0, burn: 3.0 }
+
+stats: [{ stat: armor, add: 2 }]
+
+tree:
+  branches: [forge, anvil, bastion]
+  branch-icons: { forge: BLAST_FURNACE, anvil: ANVIL, bastion: POLISHED_BLACKSTONE_BRICKS }
+  nodes:
+    hammer_damage: { branch: forge, tier: 1, column: 2, max: 3, icon: IRON_AXE, name: { en-US: "Heavy Hammer", pt-BR: "Martelo Pesado", es-ES: "Martillo Pesado" }, modifiers: [{ ability: hammer, param: damage, add: 0.5 }] }
+    axe_damage: { branch: forge, tier: 1, column: 4, max: 2, icon: GOLDEN_AXE, name: { en-US: "Sharp Edge", pt-BR: "Fio Afiado", es-ES: "Filo Afilado" }, modifiers: [{ ability: passive, param: axe-damage, add: 0.5 }] }
+    axe_heat: { branch: forge, tier: 1, column: 6, max: 2, icon: BLAZE_POWDER, name: { en-US: "Hot Strikes", pt-BR: "Golpes Quentes", es-ES: "Golpes Calientes" }, modifiers: [{ ability: passive, param: axe-heat, add: 2 }] }
+    dent_bonus: { branch: forge, tier: 2, column: 1, max: 2, icon: IRON_INGOT, name: { en-US: "Deep Dent", pt-BR: "Amassado Fundo", es-ES: "Abolladura Honda" }, modifiers: [{ ability: hammer, param: dent-bonus, add: 0.05 }] }
+    forge_seconds: { branch: forge, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Long Burn", pt-BR: "Queima Longa", es-ES: "Quema Larga" }, modifiers: [{ ability: passive, param: forge-seconds, add: 1 }] }
+    hammer_cooldown: { branch: forge, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Quick Hammer", pt-BR: "Martelo Rápido", es-ES: "Martillo Rápido" }, modifiers: [{ ability: hammer, param: cooldown, add: -0.5 }] }
+    ability_heat: { branch: forge, tier: 2, column: 7, max: 2, icon: MAGMA_CREAM, name: { en-US: "Stoked", pt-BR: "Atiçada", es-ES: "Avivada" }, modifiers: [{ ability: passive, param: ability-heat, add: 5 }] }
+    hammer_damage_2: { branch: forge, tier: 3, column: 2, max: 2, requires: [hammer_damage], icon: DIAMOND_AXE, name: { en-US: "Crushing Blow", pt-BR: "Golpe Esmagador", es-ES: "Golpe Aplastante" }, modifiers: [{ ability: hammer, param: damage, add: 0.5 }] }
+    dent_seconds: { branch: forge, tier: 3, column: 4, max: 2, icon: RAW_IRON, name: { en-US: "Lasting Dent", pt-BR: "Amassado Duradouro", es-ES: "Abolladura Duradera" }, modifiers: [{ ability: hammer, param: dent, add: 1 }] }
+    shield_break: { branch: forge, tier: 3, column: 6, max: 2, icon: SHIELD, name: { en-US: "Shield Breaker", pt-BR: "Quebra-Escudo", es-ES: "Rompeescudos" }, modifiers: [{ ability: hammer, param: shield-break, add: 1 }] }
+    forge_bonus: { branch: forge, tier: 4, column: 3, max: 2, icon: FIRE_CHARGE, name: { en-US: "White Hot", pt-BR: "Incandescente", es-ES: "Al Rojo Blanco" }, modifiers: [{ ability: passive, param: forge-bonus, add: 0.05 }] }
+    hammer_range: { branch: forge, tier: 4, column: 5, max: 2, icon: NETHERITE_AXE, name: { en-US: "Long Swing", pt-BR: "Golpe Largo", es-ES: "Golpe Largo" }, modifiers: [{ ability: hammer, param: range, add: 0.5 }] }
+    tempered_steel: { branch: forge, tier: 5, column: 4, group: keystone, cost: 3, icon: NETHERITE_INGOT, name: { en-US: "Tempered Steel", pt-BR: "Aço Temperado", es-ES: "Acero Templado" } }
+    anvil_damage: { branch: anvil, tier: 1, column: 2, max: 3, icon: ANVIL, name: { en-US: "Heavy Anvil", pt-BR: "Bigorna Pesada", es-ES: "Yunque Pesado" }, modifiers: [{ ability: anvil, param: damage, add: 0.5 }] }
+    anvil_radius: { branch: anvil, tier: 1, column: 4, max: 2, icon: CHIPPED_ANVIL, name: { en-US: "Wide Impact", pt-BR: "Impacto Largo", es-ES: "Impacto Amplio" }, modifiers: [{ ability: anvil, param: radius, add: 0.5 }] }
+    anvil_stun: { branch: anvil, tier: 1, column: 6, max: 2, icon: IRON_BLOCK, name: { en-US: "Ringing Blow", pt-BR: "Golpe Ressoante", es-ES: "Golpe Resonante" }, modifiers: [{ ability: anvil, param: stun, add: 0.2 }] }
+    burst_damage: { branch: anvil, tier: 2, column: 1, max: 2, icon: FIRE_CHARGE, name: { en-US: "Bigger Burst", pt-BR: "Explosão Maior", es-ES: "Explosión Mayor" }, modifiers: [{ ability: forge_burst, param: damage, add: 0.5 }] }
+    burst_radius: { branch: anvil, tier: 2, column: 3, max: 2, icon: BLAST_FURNACE, name: { en-US: "Wide Burst", pt-BR: "Explosão Larga", es-ES: "Explosión Amplia" }, modifiers: [{ ability: forge_burst, param: radius, add: 0.5 }] }
+    anvil_cooldown: { branch: anvil, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Anvil", pt-BR: "Bigorna Rápida", es-ES: "Yunque Rápido" }, modifiers: [{ ability: anvil, param: cooldown, add: -1 }] }
+    burst_burn: { branch: anvil, tier: 2, column: 7, max: 2, icon: BLAZE_POWDER, name: { en-US: "Clinging Fire", pt-BR: "Fogo Grudento", es-ES: "Fuego Pegajoso" }, modifiers: [{ ability: forge_burst, param: burn, add: 1 }] }
+    anvil_damage_2: { branch: anvil, tier: 3, column: 2, max: 2, requires: [anvil_damage], icon: DAMAGED_ANVIL, name: { en-US: "Crushing Anvil", pt-BR: "Bigorna Esmagadora", es-ES: "Yunque Aplastante" }, modifiers: [{ ability: anvil, param: damage, add: 0.5 }] }
+    anvil_leap: { branch: anvil, tier: 3, column: 4, max: 2, icon: RABBIT_FOOT, name: { en-US: "Long Leap", pt-BR: "Salto Longo", es-ES: "Salto Largo" }, modifiers: [{ ability: anvil, param: leap, add: 0.2 }] }
+    burst_cooldown: { branch: anvil, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Quick Burst", pt-BR: "Explosão Rápida", es-ES: "Explosión Rápida" }, modifiers: [{ ability: forge_burst, param: cooldown, add: -1 }] }
+    burst_lift: { branch: anvil, tier: 4, column: 3, max: 2, icon: PISTON, name: { en-US: "Updraft", pt-BR: "Corrente Quente", es-ES: "Corriente Caliente" }, modifiers: [{ ability: forge_burst, param: lift, add: 0.15 }] }
+    burst_windup: { branch: anvil, tier: 4, column: 5, max: 2, icon: FLINT_AND_STEEL, name: { en-US: "Quick Spark", pt-BR: "Faísca Rápida", es-ES: "Chispa Rápida" }, modifiers: [{ ability: forge_burst, param: windup-ticks, add: -2 }] }
+    double_anvil: { branch: anvil, tier: 5, column: 4, group: keystone, cost: 3, icon: SMITHING_TABLE, name: { en-US: "Double Anvil", pt-BR: "Bigorna Dupla", es-ES: "Yunque Doble" } }
+    health: { branch: bastion, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Sturdy", pt-BR: "Robusta", es-ES: "Robusta" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: bastion, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Plated", pt-BR: "Blindada", es-ES: "Blindada" }, modifiers: [{ stat: armor, add: 1 }] }
+    molten_duration: { branch: bastion, tier: 1, column: 6, max: 2, icon: LAVA_BUCKET, name: { en-US: "Long Melt", pt-BR: "Derretida Longa", es-ES: "Fundida Larga" }, modifiers: [{ ability: molten_armor, param: duration, add: 1 }] }
+    molten_thorns: { branch: bastion, tier: 2, column: 1, max: 2, icon: MAGMA_BLOCK, name: { en-US: "Searing Plates", pt-BR: "Placas Ardentes", es-ES: "Placas Ardientes" }, modifiers: [{ ability: molten_armor, param: thorns, add: 0.5 }] }
+    bastion_radius: { branch: bastion, tier: 2, column: 3, max: 2, icon: POLISHED_BLACKSTONE, name: { en-US: "Wide Forge", pt-BR: "Forja Larga", es-ES: "Forja Amplia" }, modifiers: [{ ability: bastion_forge, param: radius, add: 1 }] }
+    molten_cooldown: { branch: bastion, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Melt", pt-BR: "Derretida Rápida", es-ES: "Fundida Rápida" }, modifiers: [{ ability: molten_armor, param: cooldown, add: -1 }] }
+    bastion_duration: { branch: bastion, tier: 2, column: 7, max: 2, icon: BLACKSTONE, name: { en-US: "Long Forge", pt-BR: "Forja Longa", es-ES: "Forja Larga" }, modifiers: [{ ability: bastion_forge, param: duration, add: 2 }] }
+    health_2: { branch: bastion, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Bastion Born", pt-BR: "Nascida no Bastião", es-ES: "Nacida en el Bastión" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: bastion, tier: 3, column: 4, max: 2, requires: [armor], icon: NETHERITE_CHESTPLATE, name: { en-US: "Netherite Plates", pt-BR: "Placas de Netherite", es-ES: "Placas de Netherita" }, modifiers: [{ stat: armor, add: 1 }] }
+    water_resist: { branch: bastion, tier: 3, column: 6, max: 2, icon: TURTLE_HELMET, name: { en-US: "Quenched", pt-BR: "Temperada na Água", es-ES: "Templada en Agua" }, modifiers: [{ ability: passive, param: water-damage, add: -0.25 }] }
+    bastion_cooldown: { branch: bastion, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Eternal Forge", pt-BR: "Forja Eterna", es-ES: "Forja Eterna" }, modifiers: [{ ability: bastion_forge, param: cooldown, add: -10 }] }
+    cooldowns: { branch: bastion, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Steady Hands", pt-BR: "Mãos Firmes", es-ES: "Manos Firmes" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    living_ember: { branch: bastion, tier: 5, column: 4, group: keystone, cost: 3, icon: CAMPFIRE, name: { en-US: "Living Ember", pt-BR: "Brasa Viva", es-ES: "Brasa Viva" } }
