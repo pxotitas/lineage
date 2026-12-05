@@ -1,0 +1,54 @@
+# Magmaborn. Magma Blood: immune to fire and lava, Strength I in the Nether, magma cream hits add cream-damage. Abilities leave Magma Pools (particles): enemies on them burn for pool-burn, she gets Speed I. In water: Slowness II and extra air-loss per second. Cooldowns are seconds.
+abilities:
+  passive: { cream-damage: 4.0, pool-burn: 3.0, air-loss: 10 }
+  magma_spit: { cooldown: 5.0, speed: 1.1, gravity: 0.05, radius: 2.0, damage: 5.0, burn: 2.0, pool-seconds: 3.0 }
+  eruption: { cooldown: 12.0, range: 16.0, radius: 2.5, windup: 0.6, damage: 6.0, burn: 3.0, lift: 0.9, fissure-gap: 6 }
+  magma_shell: { cooldown: 22.0, duration: 6.0, absorption: 4.0, burn: 3.0, reflect: 0.3 }
+  bounce: { cooldown: 8.0, windup-ticks: 4, leap: 1.0, height: 1.0, radius: 3.0, damage: 5.0, burn: 3.0, pool-seconds: 3.0, heart-cooldown: 2.0, cubs: 2, cub-seconds: 8.0 }
+  volcano_heart: { cooldown: 100.0, duration: 10.0, scale: 0.5, health: 6.0, interval: 1.0, pool-radius: 2.0, pool-seconds: 3.0 }
+
+stats: [{ stat: max-health, add: 2 }, { stat: movement-speed, add: -3 }]
+
+tree:
+  branches: [eruption, basalt, cube]
+  branch-icons: { eruption: MAGMA_BLOCK, basalt: BASALT, cube: MAGMA_CREAM }
+  nodes:
+    spit_damage: { branch: eruption, tier: 1, column: 2, max: 3, icon: FIRE_CHARGE, name: { en-US: "Hot Spit", pt-BR: "Cuspe Quente", es-ES: "Escupitajo Caliente" }, modifiers: [{ ability: magma_spit, param: damage, add: 0.5 }] }
+    spit_radius: { branch: eruption, tier: 1, column: 4, max: 2, icon: MAGMA_BLOCK, name: { en-US: "Wide Splash", pt-BR: "Respingo Largo", es-ES: "Salpicadura Amplia" }, modifiers: [{ ability: magma_spit, param: radius, add: 0.5 }] }
+    spit_speed: { branch: eruption, tier: 1, column: 6, max: 2, icon: BLAZE_ROD, name: { en-US: "Hard Throw", pt-BR: "Arremesso Forte", es-ES: "Lanzamiento Fuerte" }, modifiers: [{ ability: magma_spit, param: speed, add: 0.2 }] }
+    eruption_damage: { branch: eruption, tier: 2, column: 1, max: 2, icon: LAVA_BUCKET, name: { en-US: "Big Geyser", pt-BR: "Gêiser Grande", es-ES: "Géiser Grande" }, modifiers: [{ ability: eruption, param: damage, add: 0.5 }] }
+    eruption_radius: { branch: eruption, tier: 2, column: 3, max: 2, icon: CAMPFIRE, name: { en-US: "Wide Geyser", pt-BR: "Gêiser Largo", es-ES: "Géiser Amplio" }, modifiers: [{ ability: eruption, param: radius, add: 0.5 }] }
+    spit_cooldown: { branch: eruption, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Spit", pt-BR: "Cuspe Rápido", es-ES: "Escupitajo Rápido" }, modifiers: [{ ability: magma_spit, param: cooldown, add: -0.5 }] }
+    eruption_range: { branch: eruption, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Far Geyser", pt-BR: "Gêiser Distante", es-ES: "Géiser Lejano" }, modifiers: [{ ability: eruption, param: range, add: 4 }] }
+    spit_damage_2: { branch: eruption, tier: 3, column: 2, max: 2, requires: [spit_damage], icon: BLAZE_POWDER, name: { en-US: "Molten Spit", pt-BR: "Cuspe Derretido", es-ES: "Escupitajo Fundido" }, modifiers: [{ ability: magma_spit, param: damage, add: 0.5 }] }
+    eruption_cooldown: { branch: eruption, tier: 3, column: 4, max: 2, icon: COMPASS, name: { en-US: "Restless Ground", pt-BR: "Chão Inquieto", es-ES: "Suelo Inquieto" }, modifiers: [{ ability: eruption, param: cooldown, add: -1 }] }
+    eruption_lift: { branch: eruption, tier: 3, column: 6, max: 2, icon: PISTON, name: { en-US: "Upheaval", pt-BR: "Levante", es-ES: "Levantamiento" }, modifiers: [{ ability: eruption, param: lift, add: 0.2 }] }
+    eruption_windup: { branch: eruption, tier: 4, column: 3, max: 2, icon: FLINT_AND_STEEL, name: { en-US: "Quick Boil", pt-BR: "Fervura Rápida", es-ES: "Hervor Rápido" }, modifiers: [{ ability: eruption, param: windup, add: -0.15 }] }
+    eruption_burn: { branch: eruption, tier: 4, column: 5, max: 2, icon: SOUL_CAMPFIRE, name: { en-US: "Searing Geyser", pt-BR: "Gêiser Escaldante", es-ES: "Géiser Abrasador" }, modifiers: [{ ability: eruption, param: burn, add: 1 }] }
+    fissure: { branch: eruption, tier: 5, column: 4, group: keystone, cost: 3, icon: CRYING_OBSIDIAN, name: { en-US: "Fissure", pt-BR: "Fissura", es-ES: "Fisura" } }
+    health: { branch: basalt, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Thick Skin", pt-BR: "Pele Grossa", es-ES: "Piel Gruesa" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: basalt, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Stony", pt-BR: "Pedregosa", es-ES: "Pedregosa" }, modifiers: [{ stat: armor, add: 1 }] }
+    shell_duration: { branch: basalt, tier: 1, column: 6, max: 2, icon: BASALT, name: { en-US: "Long Shell", pt-BR: "Casca Longa", es-ES: "Caparazón Largo" }, modifiers: [{ ability: magma_shell, param: duration, add: 1 }] }
+    shell_absorption: { branch: basalt, tier: 2, column: 1, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Thick Shell", pt-BR: "Casca Grossa", es-ES: "Caparazón Grueso" }, modifiers: [{ ability: magma_shell, param: absorption, add: 4 }] }
+    shell_burn: { branch: basalt, tier: 2, column: 3, max: 2, icon: MAGMA_BLOCK, name: { en-US: "Scalding Skin", pt-BR: "Pele Escaldante", es-ES: "Piel Abrasadora" }, modifiers: [{ ability: magma_shell, param: burn, add: 1 }] }
+    shell_cooldown: { branch: basalt, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Shell", pt-BR: "Casca Rápida", es-ES: "Caparazón Rápido" }, modifiers: [{ ability: magma_shell, param: cooldown, add: -1 }] }
+    cream_damage: { branch: basalt, tier: 2, column: 7, max: 2, icon: MAGMA_CREAM, name: { en-US: "Hard Core", pt-BR: "Núcleo Duro", es-ES: "Núcleo Duro" }, modifiers: [{ ability: passive, param: cream-damage, add: 0.5 }] }
+    health_2: { branch: basalt, tier: 3, column: 2, max: 2, requires: [health], icon: ENCHANTED_GOLDEN_APPLE, name: { en-US: "Volcanic Blood", pt-BR: "Sangue Vulcânico", es-ES: "Sangre Volcánica" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: basalt, tier: 3, column: 4, max: 2, requires: [armor], icon: POLISHED_BASALT, name: { en-US: "Basalt Plates", pt-BR: "Placas de Basalto", es-ES: "Placas de Basalto" }, modifiers: [{ stat: armor, add: 1 }] }
+    air: { branch: basalt, tier: 3, column: 6, max: 2, icon: TURTLE_HELMET, name: { en-US: "Deep Breath", pt-BR: "Fôlego", es-ES: "Aliento" }, modifiers: [{ ability: passive, param: air-loss, add: -4 }] }
+    pool_burn: { branch: basalt, tier: 4, column: 3, max: 2, icon: FIRE_CORAL, name: { en-US: "Hot Pools", pt-BR: "Poças Quentes", es-ES: "Charcos Calientes" }, modifiers: [{ ability: passive, param: pool-burn, add: 1 }] }
+    cooldowns: { branch: basalt, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Slow Cooling", pt-BR: "Resfriamento Lento", es-ES: "Enfriamiento Lento" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    living_basalt: { branch: basalt, tier: 5, column: 4, group: keystone, cost: 3, icon: SMOOTH_BASALT, name: { en-US: "Living Basalt", pt-BR: "Basalto Vivo", es-ES: "Basalto Vivo" } }
+    bounce_damage: { branch: cube, tier: 1, column: 2, max: 3, icon: SLIME_BALL, name: { en-US: "Heavy Landing", pt-BR: "Queda Pesada", es-ES: "Caída Pesada" }, modifiers: [{ ability: bounce, param: damage, add: 0.5 }] }
+    bounce_radius: { branch: cube, tier: 1, column: 4, max: 2, icon: MAGMA_CREAM, name: { en-US: "Wide Landing", pt-BR: "Queda Larga", es-ES: "Caída Amplia" }, modifiers: [{ ability: bounce, param: radius, add: 0.5 }] }
+    bounce_leap: { branch: cube, tier: 1, column: 6, max: 2, icon: RABBIT_FOOT, name: { en-US: "Long Bounce", pt-BR: "Quique Longo", es-ES: "Rebote Largo" }, modifiers: [{ ability: bounce, param: leap, add: 0.2 }] }
+    bounce_cooldown: { branch: cube, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Quick Bounce", pt-BR: "Quique Rápido", es-ES: "Rebote Rápido" }, modifiers: [{ ability: bounce, param: cooldown, add: -1 }] }
+    speed: { branch: cube, tier: 2, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Springy", pt-BR: "Elástica", es-ES: "Elástica" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    pool_seconds: { branch: cube, tier: 2, column: 5, max: 2, icon: LAVA_BUCKET, name: { en-US: "Lasting Pools", pt-BR: "Poças Duradouras", es-ES: "Charcos Duraderos" }, modifiers: [{ ability: bounce, param: pool-seconds, add: 1 }] }
+    heart_duration: { branch: cube, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Long Eruption", pt-BR: "Erupção Longa", es-ES: "Erupción Larga" }, modifiers: [{ ability: volcano_heart, param: duration, add: 2 }] }
+    bounce_damage_2: { branch: cube, tier: 3, column: 2, max: 2, requires: [bounce_damage], icon: MAGMA_BLOCK, name: { en-US: "Crushing Landing", pt-BR: "Queda Esmagadora", es-ES: "Caída Aplastante" }, modifiers: [{ ability: bounce, param: damage, add: 0.5 }] }
+    heart_health: { branch: cube, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Burning Heart", pt-BR: "Coração Ardente", es-ES: "Corazón Ardiente" }, modifiers: [{ ability: volcano_heart, param: health, add: 2 }] }
+    heart_scale: { branch: cube, tier: 3, column: 6, max: 2, icon: MAGMA_BLOCK, name: { en-US: "Colossal", pt-BR: "Colossal", es-ES: "Colosal" }, modifiers: [{ ability: volcano_heart, param: scale, add: 0.15 }] }
+    heart_cooldown: { branch: cube, tier: 4, column: 3, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Active Volcano", pt-BR: "Vulcão Ativo", es-ES: "Volcán Activo" }, modifiers: [{ ability: volcano_heart, param: cooldown, add: -10 }] }
+    heart_pools: { branch: cube, tier: 4, column: 5, max: 2, icon: FIRE_CHARGE, name: { en-US: "Wide Pools", pt-BR: "Poças Largas", es-ES: "Charcos Amplios" }, modifiers: [{ ability: volcano_heart, param: pool-radius, add: 0.5 }] }
+    cubs: { branch: cube, tier: 5, column: 4, group: keystone, cost: 3, icon: SPAWNER, name: { en-US: "Cubs", pt-BR: "Filhotes", es-ES: "Crías" } }

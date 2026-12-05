@@ -903,6 +903,35 @@ classes:
           description: "Los objetivos brillantes (como los que halló el Detector de Vida) reciben daño extra de ti."
         special_count:
           description: "El Special lanza un ankh más."
+  magmaborn:
+    name: "Magmaborn"
+    summary: "<gray>Nacida en los deltas de basalto. Deja magma donde cae."
+    abilities:
+      magma_spit:
+        name: "Escupitajo de Magma"
+      eruption:
+        name: "Erupción"
+      magma_shell:
+        name: "Caparazón de Magma"
+      bounce:
+        name: "Rebote"
+      volcano_heart:
+        name: "Corazón del Volcán"
+    shout:
+      volcano_heart: "<red><bold>¡El volcán despierta!"
+      kill: "<red>Fundido."
+    tree:
+      branches:
+        eruption: "Erupción"
+        basalt: "Basalto"
+        cube: "Cubo"
+      nodes:
+        fissure:
+          description: "La Erupción lanza 3 géiseres en línea, uno tras otro."
+        living_basalt:
+          description: "El Caparazón de Magma devuelve el 30% del daño cuerpo a cuerpo que recibes."
+        cubs:
+          description: "Al caer del Rebote, 2 cubos de magma pequeños luchan a tu lado 8s."
   mariner:
     name: "Mariner"
     summary: "<gray>Criada por las mareas. Arpón, corrientes, olas y riptide."
@@ -1637,6 +1666,16 @@ params:
   cross-length: "largo de la cruz"
   cross-damage: "daño de la cruz"
   homing: "persecución"
+  cream-damage: "daño de la crema de magma"
+  pool-burn: "quemadura del charco (s)"
+  air-loss: "pérdida extra de aire"
+  gravity: "gravedad"
+  pool-seconds: "duración del charco (s)"
+  fissure-gap: "intervalo de la fisura (ticks)"
+  heart-cooldown: "recarga en Corazón del Volcán (s)"
+  cubs: "crías"
+  cub-seconds: "duración de las crías (s)"
+  pool-radius: "radio del charco"
   trident-damage: "daño del tridente"
   loyalty-bonus: "lealtad extra"
   travel-ticks: "recorrido (ticks)"

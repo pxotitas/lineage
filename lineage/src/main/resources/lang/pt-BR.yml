@@ -903,6 +903,35 @@ classes:
           description: "Alvos brilhando (como os achados pelo Detector de Vida) levam dano extra de você."
         special_count:
           description: "O Special lança um ankh a mais."
+  magmaborn:
+    name: "Magmaborn"
+    summary: "<gray>Nascida nos deltas de basalto. Deixa magma onde cai."
+    abilities:
+      magma_spit:
+        name: "Cuspe de Magma"
+      eruption:
+        name: "Erupção"
+      magma_shell:
+        name: "Casca de Magma"
+      bounce:
+        name: "Quique"
+      volcano_heart:
+        name: "Coração do Vulcão"
+    shout:
+      volcano_heart: "<red><bold>O vulcão acordou!"
+      kill: "<red>Derretido."
+    tree:
+      branches:
+        eruption: "Erupção"
+        basalt: "Basalto"
+        cube: "Cubo"
+      nodes:
+        fissure:
+          description: "A Erupção solta 3 gêiseres em linha, um depois do outro."
+        living_basalt:
+          description: "A Casca de Magma devolve 30% do dano corpo a corpo que você leva."
+        cubs:
+          description: "Ao cair do Quique, 2 cubos de magma pequenos lutam do seu lado por 8s."
   mariner:
     name: "Mariner"
     summary: "<gray>Criada pelas marés. Arpão, correntes, ondas e riptide."
@@ -1637,6 +1666,16 @@ params:
   cross-length: "tamanho da cruz"
   cross-damage: "dano da cruz"
   homing: "perseguição"
+  cream-damage: "dano do creme de magma"
+  pool-burn: "queimadura da poça (s)"
+  air-loss: "perda extra de ar"
+  gravity: "gravidade"
+  pool-seconds: "duração da poça (s)"
+  fissure-gap: "intervalo da fissura (ticks)"
+  heart-cooldown: "recarga no Coração do Vulcão (s)"
+  cubs: "filhotes"
+  cub-seconds: "duração dos filhotes (s)"
+  pool-radius: "raio da poça"
   trident-damage: "dano do tridente"
   loyalty-bonus: "lealdade extra"
   travel-ticks: "percurso (ticks)"

@@ -903,6 +903,35 @@ classes:
           description: "Glowing targets (like the ones the Life Detector found) take extra damage from you."
         special_count:
           description: "The Special throws one more ankh."
+  magmaborn:
+    name: "Magmaborn"
+    summary: "<gray>Born from the basalt deltas. Leaves magma wherever she lands."
+    abilities:
+      magma_spit:
+        name: "Magma Spit"
+      eruption:
+        name: "Eruption"
+      magma_shell:
+        name: "Magma Shell"
+      bounce:
+        name: "Bounce"
+      volcano_heart:
+        name: "Volcano Heart"
+    shout:
+      volcano_heart: "<red><bold>The volcano wakes!"
+      kill: "<red>Melted."
+    tree:
+      branches:
+        eruption: "Eruption"
+        basalt: "Basalt"
+        cube: "Cube"
+      nodes:
+        fissure:
+          description: "Eruption fires three geysers in a line, one after another."
+        living_basalt:
+          description: "Magma Shell returns 30% of the melee damage you take."
+        cubs:
+          description: "Landing from Bounce releases 2 small magma cubes that fight for you for 8s."
   mariner:
     name: "Mariner"
     summary: "<gray>Raised by the tides. Harpoon, currents, waves and riptides."
@@ -1637,6 +1666,16 @@ params:
   cross-length: "cross length"
   cross-damage: "cross damage"
   homing: "homing"
+  cream-damage: "magma cream damage"
+  pool-burn: "pool burn (s)"
+  air-loss: "extra air loss"
+  gravity: "gravity"
+  pool-seconds: "pool lasts (s)"
+  fissure-gap: "fissure gap (ticks)"
+  heart-cooldown: "cooldown in Volcano Heart (s)"
+  cubs: "cubs"
+  cub-seconds: "cubs last (s)"
+  pool-radius: "pool radius"
   trident-damage: "trident damage"
   loyalty-bonus: "extra loyalty"
   travel-ticks: "travel (ticks)"
