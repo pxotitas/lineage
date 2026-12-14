@@ -10,6 +10,10 @@ A companion plugin (`bosses-2.0.0.jar`) that needs Lineage. Each boss is a Manne
 | [Diavolo](../design/bosses/diavolo.md) | Badlands · any time | — |
 | [Enrico Pucci](../design/bosses/pucci.md) | Stony peaks · any time | Stand Arrow |
 | [Funny Valentine](../design/bosses/valentine.md) | Plains, sunflower plains · day | Saint's Corpse part |
+| [Ringo Roadagain](../design/bosses/ringo.md) | Badlands, savanna plateaus · day | Saint's Corpse part |
+| [Diego Brando](../design/bosses/diego.md) | Jungles, savannas · any time | Saint's Corpse part |
+| [Pannacotta Fugo](../design/bosses/fugo.md) | Swamps, mangroves · any time | Stand Arrow |
+| [Weather Report](../design/bosses/weather_report.md) | Peaks, snowy slopes, windswept hills · rain or storm | Rebirth Star |
 
 ## How a fight works
 
@@ -19,4 +23,4 @@ A companion plugin (`bosses-2.0.0.jar`) that needs Lineage. Each boss is a Manne
 - When it dies, XP is split by each player's share of the damage. Each loot roll goes to one player, weighted by damage. The special reward goes to whoever did the most. Below 5% of the damage you get nothing.
 - Leave a boss alone and it heals to full, then leaves.
 
-Upcoming bosses are listed in the [roadmap](../design/ROADMAP.md).
+The roadmap is in [design/ROADMAP.md](../design/ROADMAP.md).
