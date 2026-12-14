@@ -1,0 +1,54 @@
+# Bard. Notes and songs build Rhythm (max 4, gone after rhythm-seconds): each point makes songs rhythm-bonus bigger and longer. Luck II, iron golems are kin. Cooldowns are seconds.
+abilities:
+  passive: { rhythm-bonus: 0.08, rhythm-seconds: 8.0 }
+  sharp_note: { cooldown: 5.0, range: 16.0, speed: 1.5, damage: 5.0, solo-bonus: 0.5 }
+  war_hymn: { cooldown: 22.0, radius: 8.0, duration: 6.0 }
+  dissonance: { cooldown: 14.0, radius: 8.0, duration: 4.0, silence: 1.5 }
+  lullaby: { cooldown: 20.0, radius: 8.0, duration: 3.0, regen: 4.0, slow: 0.5 }
+  symphony: { cooldown: 100.0, radius: 10.0, duration: 10.0, damage: 2.0, slow: 0.3 }
+
+stats: [{ stat: max-health, add: -2 }]
+
+tree:
+  branches: [melody, harmony, discord]
+  branch-icons: { melody: NOTE_BLOCK, harmony: GOAT_HORN, discord: JUKEBOX }
+  nodes:
+    note_damage: { branch: melody, tier: 1, column: 2, max: 3, icon: NOTE_BLOCK, name: { en-US: "Sharp Notes", pt-BR: "Notas Afiadas", es-ES: "Notas Afiladas" }, modifiers: [{ ability: sharp_note, param: damage, add: 0.5 }] }
+    note_range: { branch: melody, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Carrying Voice", pt-BR: "Voz Projetada", es-ES: "Voz Proyectada" }, modifiers: [{ ability: sharp_note, param: range, add: 2 }] }
+    note_cooldown: { branch: melody, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Fingers", pt-BR: "Dedos Rápidos", es-ES: "Dedos Rápidos" }, modifiers: [{ ability: sharp_note, param: cooldown, add: -0.5 }] }
+    rhythm_bonus: { branch: melody, tier: 2, column: 1, max: 3, icon: JUKEBOX, name: { en-US: "Steady Beat", pt-BR: "Batida Firme", es-ES: "Ritmo Firme" }, modifiers: [{ ability: passive, param: rhythm-bonus, add: 0.01 }] }
+    rhythm_seconds: { branch: melody, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Long Beat", pt-BR: "Batida Longa", es-ES: "Ritmo Largo" }, modifiers: [{ ability: passive, param: rhythm-seconds, add: 1 }] }
+    note_speed: { branch: melody, tier: 2, column: 5, max: 2, icon: FEATHER, name: { en-US: "Fast Notes", pt-BR: "Notas Rápidas", es-ES: "Notas Rápidas" }, modifiers: [{ ability: sharp_note, param: speed, add: 0.1 }] }
+    note_damage_2: { branch: melody, tier: 2, column: 7, max: 2, requires: [note_damage], icon: AMETHYST_SHARD, name: { en-US: "Piercing Pitch", pt-BR: "Tom Penetrante", es-ES: "Tono Penetrante" }, modifiers: [{ ability: sharp_note, param: damage, add: 0.5 }] }
+    attack: { branch: melody, tier: 3, column: 2, max: 2, icon: STICK, name: { en-US: "Baton", pt-BR: "Batuta", es-ES: "Batuta" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    speed: { branch: melody, tier: 3, column: 4, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Dancing Feet", pt-BR: "Pés de Dança", es-ES: "Pies de Baile" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    health: { branch: melody, tier: 3, column: 6, max: 2, icon: APPLE, name: { en-US: "Hearty Voice", pt-BR: "Voz Forte", es-ES: "Voz Fuerte" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: melody, tier: 4, column: 3, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Stage Costume", pt-BR: "Traje de Palco", es-ES: "Traje de Escenario" }, modifiers: [{ stat: armor, add: 1 }] }
+    cooldowns: { branch: melody, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Perfect Pitch", pt-BR: "Ouvido Absoluto", es-ES: "Oído Absoluto" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    solo: { branch: melody, tier: 5, column: 4, group: keystone, cost: 3, icon: GOAT_HORN, name: { en-US: "Solo", pt-BR: "Solo", es-ES: "Solo" } }
+    hymn_radius: { branch: harmony, tier: 1, column: 2, max: 3, icon: GOAT_HORN, name: { en-US: "Loud Hymn", pt-BR: "Hino Alto", es-ES: "Himno Fuerte" }, modifiers: [{ ability: war_hymn, param: radius, add: 0.5 }] }
+    hymn_duration: { branch: harmony, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Long Hymn", pt-BR: "Hino Longo", es-ES: "Himno Largo" }, modifiers: [{ ability: war_hymn, param: duration, add: 1 }] }
+    hymn_cooldown: { branch: harmony, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Quick Hymn", pt-BR: "Hino Rápido", es-ES: "Himno Rápido" }, modifiers: [{ ability: war_hymn, param: cooldown, add: -1 }] }
+    lullaby_regen: { branch: harmony, tier: 2, column: 1, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Soothing Song", pt-BR: "Canção Calmante", es-ES: "Canción Calmante" }, modifiers: [{ ability: lullaby, param: regen, add: 1 }] }
+    lullaby_radius: { branch: harmony, tier: 2, column: 3, max: 2, icon: HONEY_BOTTLE, name: { en-US: "Wide Cradle", pt-BR: "Berço Largo", es-ES: "Cuna Amplia" }, modifiers: [{ ability: lullaby, param: radius, add: 0.5 }] }
+    lullaby_duration: { branch: harmony, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Deep Sleep", pt-BR: "Sono Profundo", es-ES: "Sueño Profundo" }, modifiers: [{ ability: lullaby, param: duration, add: 0.5 }] }
+    lullaby_cooldown: { branch: harmony, tier: 2, column: 7, max: 2, icon: BEACON, name: { en-US: "Quick Cradle", pt-BR: "Berço Rápido", es-ES: "Cuna Rápida" }, modifiers: [{ ability: lullaby, param: cooldown, add: -1 }] }
+    lullaby_slow: { branch: harmony, tier: 3, column: 2, max: 2, icon: SOUL_SAND, name: { en-US: "Heavy Eyelids", pt-BR: "Pálpebras Pesadas", es-ES: "Párpados Pesados" }, modifiers: [{ ability: lullaby, param: slow, add: 0.05 }] }
+    health_2: { branch: harmony, tier: 3, column: 4, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Warm Voice", pt-BR: "Voz Calorosa", es-ES: "Voz Cálida" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: harmony, tier: 3, column: 6, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Padded Coat", pt-BR: "Casaco Acolchoado", es-ES: "Abrigo Acolchado" }, modifiers: [{ stat: armor, add: 1 }] }
+    speed_2: { branch: harmony, tier: 4, column: 3, max: 2, icon: RABBIT_FOOT, name: { en-US: "Troubadour", pt-BR: "Trovador", es-ES: "Trovador" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns_2: { branch: harmony, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Long Tour", pt-BR: "Turnê Longa", es-ES: "Gira Larga" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    band: { branch: harmony, tier: 5, column: 4, group: keystone, cost: 3, icon: NOTE_BLOCK, name: { en-US: "The Band", pt-BR: "A Banda", es-ES: "La Banda" } }
+    diss_radius: { branch: discord, tier: 1, column: 2, max: 3, icon: JUKEBOX, name: { en-US: "Wide Clash", pt-BR: "Choque Largo", es-ES: "Choque Amplio" }, modifiers: [{ ability: dissonance, param: radius, add: 0.5 }] }
+    diss_duration: { branch: discord, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Lingering Chord", pt-BR: "Acorde Persistente", es-ES: "Acorde Persistente" }, modifiers: [{ ability: dissonance, param: duration, add: 1 }] }
+    diss_silence: { branch: discord, tier: 1, column: 6, max: 2, icon: ECHO_SHARD, name: { en-US: "Sour Note", pt-BR: "Nota Azeda", es-ES: "Nota Agria" }, modifiers: [{ ability: dissonance, param: silence, add: 0.2 }] }
+    diss_cooldown: { branch: discord, tier: 2, column: 1, max: 2, icon: COMPASS, name: { en-US: "Quick Clash", pt-BR: "Choque Rápido", es-ES: "Choque Rápido" }, modifiers: [{ ability: dissonance, param: cooldown, add: -1 }] }
+    symphony_radius: { branch: discord, tier: 2, column: 3, max: 2, icon: NOTE_BLOCK, name: { en-US: "Big Stage", pt-BR: "Palco Grande", es-ES: "Escenario Grande" }, modifiers: [{ ability: symphony, param: radius, add: 0.5 }] }
+    symphony_duration: { branch: discord, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Long Set", pt-BR: "Show Longo", es-ES: "Show Largo" }, modifiers: [{ ability: symphony, param: duration, add: 1 }] }
+    symphony_damage: { branch: discord, tier: 2, column: 7, max: 2, icon: BLAZE_POWDER, name: { en-US: "Loud Finale", pt-BR: "Final Barulhento", es-ES: "Final Ruidoso" }, modifiers: [{ ability: symphony, param: damage, add: 0.5 }] }
+    symphony_cooldown: { branch: discord, tier: 3, column: 2, max: 2, icon: BEACON, name: { en-US: "Encore Ready", pt-BR: "Bis Pronto", es-ES: "Bis Listo" }, modifiers: [{ ability: symphony, param: cooldown, add: -10 }] }
+    symphony_slow: { branch: discord, tier: 3, column: 4, max: 2, icon: SOUL_SAND, name: { en-US: "Heavy Beat", pt-BR: "Batida Pesada", es-ES: "Ritmo Pesado" }, modifiers: [{ ability: symphony, param: slow, add: 0.05 }] }
+    note_damage_3: { branch: discord, tier: 3, column: 6, max: 2, icon: NOTE_BLOCK, name: { en-US: "Tritone", pt-BR: "Trítono", es-ES: "Tritono" }, modifiers: [{ ability: sharp_note, param: damage, add: 0.5 }] }
+    health_3: { branch: discord, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Stage Presence", pt-BR: "Presença de Palco", es-ES: "Presencia de Escenario" }, modifiers: [{ stat: max-health, add: 1 }] }
+    cooldowns_3: { branch: discord, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Never Out of Tune", pt-BR: "Sempre Afinado", es-ES: "Siempre Afinado" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    encore: { branch: discord, tier: 5, column: 4, group: keystone, cost: 3, icon: MUSIC_DISC_CAT, name: { en-US: "Encore", pt-BR: "Bis", es-ES: "Bis" } }

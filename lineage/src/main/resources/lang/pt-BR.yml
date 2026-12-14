@@ -186,6 +186,35 @@ classes:
           description: "O Tiro de Teia num alvo com 3 ou mais de Peçonha vira um casulo que atordoa por 1.5s."
         spider_queen:
           description: "Aranhas comuns a até 12 blocos atacam quem você acertar."
+  bard:
+    name: "Bard"
+    summary: "<gray>Segura o ritmo e dobra a luta pra música."
+    abilities:
+      sharp_note:
+        name: "Nota Afiada"
+      war_hymn:
+        name: "Hino de Guerra"
+      dissonance:
+        name: "Dissonância"
+      lullaby:
+        name: "Cantiga de Ninar"
+      symphony:
+        name: "Sinfonia"
+    shout:
+      symphony: "<light_purple><bold>Do começo!"
+      kill: "<light_purple>Fim."
+    tree:
+      branches:
+        melody: "Melodia"
+        harmony: "Harmonia"
+        discord: "Dissonância"
+      nodes:
+        solo:
+          description: "Sem aliado a 10 blocos, a Nota Afiada causa 50% a mais e o Ritmo vai até 6."
+        band:
+          description: "O Hino de Guerra também dá Resistance I e Regeneration I aos aliados."
+        encore:
+          description: "Depois de tocar uma música, ela repete 3s depois com metade da força."
   beastmaster:
     name: "Beastmaster"
     summary: "<gray>Uma domadora da savana. Saltos, uma manada de lobos, chicote e o próprio cavalo."
@@ -1739,6 +1768,9 @@ params:
   lift: "altura do salto"
   spiders: "aranhas das cavernas"
   queen-range: "alcance da Rainha"
+  rhythm-bonus: "bônus das músicas por Ritmo"
+  rhythm-seconds: "duração do Ritmo (s)"
+  solo-bonus: "bônus de dano do Solo"
   foot-penalty: "penalidade a pé"
   mounted-reduction: "redução montada"
   war-horse-damage: "coice do Cavalo de Guerra"

@@ -186,6 +186,35 @@ classes:
           description: "El Disparo de Tela sobre un objetivo con 3 o más de Veneno aturde 1.5s."
         spider_queen:
           description: "Las arañas comunes a 12 bloques atacan a quien golpees."
+  bard:
+    name: "Bard"
+    summary: "<gray>Mantiene el ritmo y dobla la pelea a la música."
+    abilities:
+      sharp_note:
+        name: "Nota Afilada"
+      war_hymn:
+        name: "Himno de Guerra"
+      dissonance:
+        name: "Disonancia"
+      lullaby:
+        name: "Canción de Cuna"
+      symphony:
+        name: "Sinfonía"
+    shout:
+      symphony: "<light_purple><bold>¡Desde el principio!"
+      kill: "<light_purple>Fin."
+    tree:
+      branches:
+        melody: "Melodía"
+        harmony: "Armonía"
+        discord: "Disonancia"
+      nodes:
+        solo:
+          description: "Sin aliados a 10 bloques, la Nota Afilada causa 50% más y el Ritmo llega a 6."
+        band:
+          description: "El Himno de Guerra también da Resistencia I y Regeneración I a los aliados."
+        encore:
+          description: "Después de tocar una canción, se repite 3s después con la mitad de fuerza."
   beastmaster:
     name: "Beastmaster"
     summary: "<gray>Una domadora de la sabana. Saltos, una manada de lobos, látigo y su propio caballo."
@@ -1739,6 +1768,9 @@ params:
   lift: "altura del salto"
   spiders: "arañas de cueva"
   queen-range: "alcance de la Reina"
+  rhythm-bonus: "bonus de canciones por Ritmo"
+  rhythm-seconds: "duración del Ritmo (s)"
+  solo-bonus: "bonus de daño del Solo"
   foot-penalty: "penalización a pie"
   mounted-reduction: "reducción montada"
   war-horse-damage: "patada del Caballo de Guerra"

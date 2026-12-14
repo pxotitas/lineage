@@ -186,6 +186,35 @@ classes:
           description: "Web Shot on a target with 3 or more Venom becomes a 1.5s stun cocoon."
         spider_queen:
           description: "Ordinary spiders within 12 blocks attack whoever you hit."
+  bard:
+    name: "Bard"
+    summary: "<gray>Keeps the beat and bends the fight to the song."
+    abilities:
+      sharp_note:
+        name: "Sharp Note"
+      war_hymn:
+        name: "War Hymn"
+      dissonance:
+        name: "Dissonance"
+      lullaby:
+        name: "Lullaby"
+      symphony:
+        name: "Symphony"
+    shout:
+      symphony: "<light_purple><bold>Take it from the top!"
+      kill: "<light_purple>Fin."
+    tree:
+      branches:
+        melody: "Melody"
+        harmony: "Harmony"
+        discord: "Discord"
+      nodes:
+        solo:
+          description: "With no ally within 10 blocks, Sharp Note deals 50% more and Rhythm goes up to 6."
+        band:
+          description: "War Hymn also gives allies Resistance I and Regeneration I."
+        encore:
+          description: "After you play a song, it repeats 3s later at half strength."
   beastmaster:
     name: "Beastmaster"
     summary: "<gray>A savanna tamer. Leaps, a wolf herd, a whip and her own horse."
@@ -1739,6 +1768,9 @@ params:
   lift: "leap height"
   spiders: "cave spiders"
   queen-range: "Queen range"
+  rhythm-bonus: "song bonus per Rhythm"
+  rhythm-seconds: "Rhythm lasts (s)"
+  solo-bonus: "Solo damage bonus"
   foot-penalty: "penalty on foot"
   mounted-reduction: "reduction while riding"
   war-horse-damage: "War Horse kick"
