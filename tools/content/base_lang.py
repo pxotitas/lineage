@@ -99,8 +99,6 @@ PARAMS = {"cooldown": ("cooldown (s)", "recarga (s)", "recarga (s)"), "damage": 
  "finisher-knockback": ("final push", "empurrão final", "empuje final"), "strength": ("strength", "força", "fuerza"), "burn": ("burn (s)", "queimadura (s)", "quemadura (s)"),
  "stun": ("stun (s)", "atordoamento (s)", "aturdimiento (s)"), "root": ("root (s)", "enraizar (s)", "enraizar (s)"), "slow": ("slow", "lentidão", "lentitud"),
  "silence": ("silence (s)", "silêncio (s)", "silencio (s)"), "count": ("count", "quantidade", "cantidad"), "level": ("level", "nível", "nivel")}
-TRAINING = [("Training", "Treino", "Entrenamiento"), ("<gray>A jab and a roll. Learn the binds here.", "<gray>Um jab e um rolamento. Aprenda os atalhos aqui.", "<gray>Un jab y una voltereta. Aprende los atajos aquí."),
- ("Jab", "Jab", "Jab"), ("Roll", "Rolamento", "Voltereta"), ("Basics", "Básico", "Básico")]
 
 for i, locale in enumerate(["en-US", "pt-BR", "es-ES"]):
     tree = {}
@@ -120,9 +118,7 @@ for i, locale in enumerate(["en-US", "pt-BR", "es-ES"]):
         return out
     lines = dump(tree)
     lines += ["stats:"] + [f"  {k}: {q(v[i])}" for k, v in STATS.items()]
-    lines += ["classes:", "  training:", f"    name: {q(TRAINING[0][i])}", f"    summary: {q(TRAINING[1][i])}", "    abilities:",
-              f"      jab:", f"        name: {q(TRAINING[2][i])}", f"      roll:", f"        name: {q(TRAINING[3][i])}",
-              "    tree:", "      branches:", f"        basics: {q(TRAINING[4][i])}"]
+    lines += ["classes:"]
     lines += ["params:"] + [f"  {k}: {q(v[i])}" for k, v in PARAMS.items()]
     open(f"{ROOT}/{locale}.yml", "w").write("\n".join(lines) + "\n")
 print("ok")

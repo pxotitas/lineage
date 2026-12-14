@@ -14,14 +14,10 @@ class ClassSwitcher(
     fun switch(player: Player, id: String): Result {
         val next = registry[id] ?: return Result.UNKNOWN
         next.requiresUnlock?.let { if (it !in data[player].unlocks) return Result.LOCKED }
-        val paid = classes.current(player)?.let { it.id != FREE && it.id != id } ?: false
+        val paid = classes.current(player)?.let { it.id != id } ?: false
         if (paid && !star.has(player)) return Result.NEEDS_STAR
         if (!classes.select(player, id)) return Result.LOCKED
         if (paid) star.consume(player)
         return Result.DONE
-    }
-
-    private companion object {
-        const val FREE = "training"
     }
 }

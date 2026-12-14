@@ -8,7 +8,7 @@ class ClassMenu(viewer: Player, private val kit: MenuKit) : Menu(viewer, 6, kit.
     override fun draw() {
         val m = kit.messages
         val entry = kit.data[viewer]
-        kit.registry.all.filter { it.id != "training" || entry.lineageId == null }.sortedBy { m.className(viewer, it.id) }.take(45).forEachIndexed { index, lineage ->
+        kit.registry.all.sortedBy { m.className(viewer, it.id) }.take(45).forEachIndexed { index, lineage ->
             val locked = lineage.requiresUnlock?.let { it !in entry.unlocks } ?: false
             val current = entry.lineageId == lineage.id
             val snapshot = entry.snapshots[lineage.id]

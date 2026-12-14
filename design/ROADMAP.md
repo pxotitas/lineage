@@ -63,7 +63,7 @@ Cada classe com 3 primárias, utilitária, ultimate e passiva, árvore de 35–4
 - **Weather Report**: só com chuva ou tempestade; dropa a Estrela de Rebirth.
 - Avdol, Anasui, Jolyne e Okuyasu ficaram de fora.
 
-**Estrela de Rebirth:** trocar de linhagem passa a gastar 1 estrela (de ou pra Training é grátis, e o progresso de cada classe continua salvo). `/lineage debug star` dá uma pra teste.
+**Estrela de Rebirth:** a primeira escolha de linhagem é grátis; trocar depois gasta 1 estrela (o progresso de cada classe continua salvo). `/lineage debug star` dá uma pra teste.
 
 ## Sistemas
 - **Status:** STUN, ROOT, GRAB, TIME_STOP, SLOW (magnitude), SILENCE, ANTI_HEAL, HEAVY (sem pular, puxado pro chão), SNAIL (sem pular, sem atacar). Retornos decrescentes pra jogadores, tenacidade reduz.

@@ -11,7 +11,7 @@ Lineage 2 is a JoJo-inspired RPG layer for vanilla+ Paper servers. Each player p
 
 ## What's in it
 
-- **27 lineages**, from Part 1 to JoJolion, using the characters' real names: The World, Star Platinum, King Crimson, Killer Queen, Gyro, Tusk, Diego (Scary Monsters and Another World), Crazy Diamond, D4C, Stone Mask, C-Moon, Made in Heaven, Gold Experience, Gold Experience Requiem, Weather Report, Catch the Rainbow, Hamon, Magician's Red, Echoes, November Rain, Purple Haze, Ringo, Soft & Wet, Stone Free and The Hand. A Training class teaches the controls.
+- **27 lineages**, from Part 1 to JoJolion, using the characters' real names: The World, Star Platinum, King Crimson, Killer Queen, Gyro, Tusk, Diego (Scary Monsters and Another World), Crazy Diamond, D4C, Stone Mask, C-Moon, Made in Heaven, Gold Experience, Gold Experience Requiem, Weather Report, Catch the Rainbow, Hamon, Magician's Red, Echoes, November Rain, Purple Haze, Ringo, Soft & Wet, Stone Free and The Hand.
 - **Stands on screen.** Stands are 3D models that follow you and step forward to attack. This needs BetterModel; without it, abilities still work with vanilla visuals.
 - **Six abilities per lineage**: three primaries, a utility, an ultimate and a passive. You cast them with F, Shift + F and Q, or with keys 1–6 in combat mode. Every key can be rebound in a menu.
 - **Skill trees** with 35–45 nodes in three branches, tier gates and keystones.

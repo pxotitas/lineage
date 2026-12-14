@@ -51,7 +51,7 @@ class ClassContentTest {
 
     @Test
     fun `tree nodes have names in every locale`() {
-        roster.filter { it.id != "training" }.forEach { lineage ->
+        roster.forEach { lineage ->
             TreeDef.parse(yaml("classes/${lineage.id}.yml"), mutableListOf()).nodes.values.forEach { node ->
                 Messages.LOCALES.forEach { locale -> assertTrue(node.names[locale]?.isNotBlank() == true, "${lineage.id}.${node.id} $locale") }
             }
@@ -105,8 +105,8 @@ class ClassContentTest {
     }
 
     @Test
-    fun `non-training trees are full size`() {
-        roster.filter { it.id != "training" }.forEach { lineage ->
+    fun `trees are full size`() {
+        roster.forEach { lineage ->
             val size = TreeDef.parse(yaml("classes/${lineage.id}.yml"), mutableListOf()).nodes.size
             assertTrue(size in 35..45, "${lineage.id} has $size nodes")
         }

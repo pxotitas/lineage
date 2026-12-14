@@ -117,17 +117,6 @@ stats:
   hunt: "hunt XP"
   cooldown-reduction: "% cooldown reduction"
 classes:
-  training:
-    name: "Training"
-    summary: "<gray>A jab and a roll. Learn the binds here."
-    abilities:
-      jab:
-        name: "Jab"
-      roll:
-        name: "Roll"
-    tree:
-      branches:
-        basics: "Basics"
   apiarist:
     name: "Apiarist"
     summary: "<gray>Hive keeper. Stingers, bee swarms and royal jelly."

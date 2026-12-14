@@ -117,17 +117,6 @@ stats:
   hunt: "XP de caza"
   cooldown-reduction: "% reducción de recarga"
 classes:
-  training:
-    name: "Entrenamiento"
-    summary: "<gray>Un jab y una voltereta. Aprende los atajos aquí."
-    abilities:
-      jab:
-        name: "Jab"
-      roll:
-        name: "Voltereta"
-    tree:
-      branches:
-        basics: "Básico"
   apiarist:
     name: "Apiarist"
     summary: "<gray>Guardiana de la colmena. Aguijones, enjambres y jalea real."

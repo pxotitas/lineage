@@ -49,14 +49,12 @@ import lineage.px.classes.the_hand.TheHandClass
 import lineage.px.classes.spin.SpinClass
 import lineage.px.classes.star_platinum.StarPlatinumClass
 import lineage.px.classes.stone_mask.StoneMaskClass
-import lineage.px.classes.training.TrainingClass
 import lineage.px.classes.world.WorldClass
 import lineage.px.core.lineage.LineageClass
 
 // Every playable lineage. Adding a class means adding it here plus classes/<id>.yml and its lang keys.
 object Roster {
     fun create(): List<LineageClass> = listOf(
-        TrainingClass(),
         WorldClass(),
         StarPlatinumClass(),
         KingCrimsonClass(),

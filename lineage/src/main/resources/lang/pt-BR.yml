@@ -117,17 +117,6 @@ stats:
   hunt: "XP de caça"
   cooldown-reduction: "% redução de recarga"
 classes:
-  training:
-    name: "Treino"
-    summary: "<gray>Um jab e um rolamento. Aprenda os atalhos aqui."
-    abilities:
-      jab:
-        name: "Jab"
-      roll:
-        name: "Rolamento"
-    tree:
-      branches:
-        basics: "Básico"
   apiarist:
     name: "Apiarist"
     summary: "<gray>Guardiã da colmeia. Ferrões, enxames e geleia real."
