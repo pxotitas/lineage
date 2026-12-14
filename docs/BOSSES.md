@@ -24,3 +24,7 @@ A companion plugin (`bosses-2.0.0.jar`) that needs Lineage. Each boss is a Manne
 - Leave a boss alone and it heals to full, then leaves.
 
 The roadmap is in [design/ROADMAP.md](../design/ROADMAP.md).
+
+## Skins
+
+The skins live in the `resourcepack/` folder at the repo root (`assets/lineage/textures/entity/boss/<id>.png`) and every boss in `bosses.yml` points at one through `patch: "lineage:entity/boss/<id>"`. Zip the contents of `resourcepack/` (with `pack.mcmeta` at the zip root) and serve it as the server resource pack, otherwise the bosses show up with the default skin. To use a signed Mojang skin instead, fill `value` and `signature` for that boss. Credits are in `NOTICE.md`.

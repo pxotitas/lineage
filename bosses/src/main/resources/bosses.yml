@@ -20,7 +20,7 @@ bosses:
     chance: 0.04
     time: night
     biomes: [windswept_hills, windswept_gravelly_hills, windswept_forest, meadow, grove, snowy_slopes]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/kars" }
     loot:
       - { item: DIAMOND, amount: 4, chance: 1.0 }
       - { item: EMERALD, amount: 8, chance: 0.6 }
@@ -33,7 +33,7 @@ bosses:
     chance: 0.04
     time: night
     biomes: [desert]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/dio" }
     loot:
       - { item: GOLD_BLOCK, amount: 3, chance: 1.0 }
       - { item: DIAMOND, amount: 4, chance: 0.8 }
@@ -46,7 +46,7 @@ bosses:
     chance: 0.04
     time: any
     biomes: [plains, sunflower_plains, meadow, savanna]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/kira" }
     loot:
       - { item: TNT, amount: 6, chance: 1.0 }
       - { item: DIAMOND, amount: 3, chance: 0.8 }
@@ -59,7 +59,7 @@ bosses:
     chance: 0.04
     time: any
     biomes: [badlands, eroded_badlands, wooded_badlands]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/diavolo" }
     loot:
       - { item: DIAMOND, amount: 5, chance: 1.0 }
       - { item: REDSTONE_BLOCK, amount: 4, chance: 0.7 }
@@ -72,7 +72,7 @@ bosses:
     chance: 0.03
     time: any
     biomes: [stony_peaks]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/pucci" }
     loot:
       - { item: DIAMOND, amount: 6, chance: 1.0 }
       - { item: ENDER_PEARL, amount: 8, chance: 0.7 }
@@ -84,7 +84,7 @@ bosses:
     chance: 0.04
     time: day
     biomes: [plains, sunflower_plains]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/valentine" }
     loot:
       - { item: GOLD_INGOT, amount: 12, chance: 1.0 }
       - { item: DIAMOND, amount: 4, chance: 0.8 }
@@ -97,7 +97,7 @@ bosses:
     chance: 0.04
     time: day
     biomes: [badlands, eroded_badlands, wooded_badlands, savanna_plateau, windswept_savanna]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/ringo" }
     loot:
       - { item: GOLD_INGOT, amount: 10, chance: 1.0 }
       - { item: DIAMOND, amount: 4, chance: 0.8 }
@@ -110,7 +110,7 @@ bosses:
     chance: 0.04
     time: any
     biomes: [jungle, bamboo_jungle, sparse_jungle, savanna, savanna_plateau]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/diego" }
     loot:
       - { item: DIAMOND, amount: 4, chance: 1.0 }
       - { item: LEATHER, amount: 12, chance: 0.8 }
@@ -123,7 +123,7 @@ bosses:
     chance: 0.04
     time: any
     biomes: [swamp, mangrove_swamp]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/fugo" }
     loot:
       - { item: DIAMOND, amount: 3, chance: 1.0 }
       - { item: SPIDER_EYE, amount: 8, chance: 0.8 }
@@ -136,7 +136,7 @@ bosses:
     chance: 0.04
     time: rain
     biomes: [jagged_peaks, frozen_peaks, snowy_slopes, windswept_hills]
-    skin: { value: "", signature: "", patch: "" }
+    skin: { value: "", signature: "", patch: "lineage:entity/boss/weather_report" }
     loot:
       - { item: DIAMOND, amount: 5, chance: 1.0 }
       - { item: LIGHTNING_ROD, amount: 4, chance: 0.8 }

@@ -21,3 +21,15 @@ the tools in `tools/models`.
 
 JoJo's Bizarre Adventure and its characters belong to Hirohiko Araki. This is a fan project, not affiliated with or
 endorsed by the rights holders.
+
+## Boss skins
+
+The textures in `resourcepack/assets/lineage/textures/entity/boss` are fan-made skins from minecraftskins.com, used as
+the boss skins. Credit goes to their authors:
+
+- Kars, DIO, Diavolo, Enrico Pucci, Funny Valentine and Yoshikage Kira: **evercloud** (the "; JJBA" set)
+- Pannacotta Fugo: **Keplerrr**
+- Ringo Roadagain (skin 13122846), Diego Brando (skin 22182425) and Weather Report (skin 19458069): authors not yet
+  identified, so these are credited by their minecraftskins.com ids until the names are confirmed
+
+Each skin belongs to its author, and a request from an author to remove or replace one will be honored.

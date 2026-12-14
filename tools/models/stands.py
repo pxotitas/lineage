@@ -209,5 +209,18 @@ def weather_report():
     ])
 
 
+def mandom():
+    cream, brass, navy, red = "#e9dcc0", "#c9a23c", "#2a2f4a", "#c0453b"
+    head = plain(cream, band(brass, 0.0, 0.3, "north east south west up"), eyes("#ffffff", 0.5, navy), mouth(navy, 0.8, 2))
+    clock = ["01110", "10001", "10111", "10001", "01110"]
+    body = plain(cream, stamp(clock, navy, "north", cy=0.4), band(brass, 0.8, 1.0))
+    return Spec("stand_mandom", head, body, plain(cream, band(brass, 0.0, 0.25)), plain(navy, band(brass, 0.0, 0.15)),
+                hands=plain(brass), size=0.55, slim=True, extras=[
+                    ("head", "crown", (-1, 32, -3), (1, 35, 3), plain(brass)),
+                    ("head", "dial", (-2.5, 25, -4.4), (2.5, 30, -4), plain(cream, stamp(["010", "111", "010"], red, "north"))),
+                    ("arm_left", "watch", (3.5, 10.5, -2.5), (6.5, 13.5, 2.5), plain(brass, stamp(["11", "11"], navy, "up"))),
+                ])
+
+
 ALL = [the_world, star_platinum, king_crimson, killer_queen, crazy_diamond, d4c, echoes, magicians_red, purple_haze,
-       soft_and_wet, soft_and_wet_go_beyond, the_hand, stone_free, gold_experience, gold_experience_requiem, c_moon, made_in_heaven, weather_report]
+       soft_and_wet, soft_and_wet_go_beyond, the_hand, stone_free, gold_experience, gold_experience_requiem, c_moon, made_in_heaven, weather_report, mandom]
