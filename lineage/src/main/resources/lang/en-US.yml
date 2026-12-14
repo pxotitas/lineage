@@ -789,6 +789,35 @@ classes:
           description: "Every few seconds, the next hit you take is halved."
         run_speed:
           description: "NIGERUNDAYO gives one more level of Speed."
+  herobrine:
+    name: "Herobrine"
+    summary: "<gray>A white-eyed presence. You never see him arrive."
+    abilities:
+      white_gaze:
+        name: "White Gaze"
+      apparition:
+        name: "Apparition"
+      punishment:
+        name: "Punishment"
+      vanish:
+        name: "Vanish"
+      eternal_night:
+        name: "Eternal Night"
+    shout:
+      eternal_night: "<white><bold>Night is forever."
+      kill: "<gray>Gone."
+    tree:
+      branches:
+        haunting: "Haunting"
+        shadow: "Shadow"
+        storm: "Storm"
+      nodes:
+        fear_debt:
+          description: "When a Haunted target dies, Apparition is ready again and you heal 3."
+        double_bolt:
+          description: "Punishment strikes each target twice."
+        no_shadow:
+          description: "Vanish lasts up to 8s or until you attack, and its cooldown becomes 24s."
   iceologer:
     name: "Iceologer"
     summary: "<gray>Illager mage of the snowy taiga. Fangs, falling ice, blizzards and vexes."
@@ -1915,6 +1944,17 @@ params:
   chain-range: "chain range"
   speed-level: "speed level"
   undead-stun: "undead stun (s)"
+  haunt-bonus: "Haunted damage bonus"
+  dark-light: "dark light level"
+  sun-damage: "extra damage in sun"
+  haunt: "Haunt (s)"
+  behind: "distance behind target"
+  ambush-seconds: "ambush window (s)"
+  ambush-bonus: "ambush damage bonus"
+  debt-heal: "Fear's Debt heal"
+  targets: "targets"
+  shadow-seconds: "No Shadow invisible (s)"
+  shadow-cooldown: "No Shadow cooldown (s)"
   bolt-slow: "bolt slow (s)"
   fan-angle: "fan angle"
   follow: "follow (s)"
@@ -2021,7 +2061,6 @@ params:
   wolf-damage: "wolf damage"
   wolf-health: "wolf health"
   bullets: "bullets"
-  ambush-bonus: "ambush bonus"
   duel-break: "duel break distance"
   penalty: "duel penalty"
   combo-hits: "hits for a bleed"
@@ -2034,7 +2073,6 @@ params:
   return-ticks: "return delay (ticks)"
   hanami-heal: "Hanami heal"
   focus: "critical window (s)"
-  targets: "targets"
   final-damage: "last cut damage"
   heard-bonus: "Heard damage bonus"
   heard-seconds: "Heard lasts (s)"

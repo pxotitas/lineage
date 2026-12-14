@@ -789,6 +789,35 @@ classes:
           description: "A cada poucos segundos, o próximo golpe que você leva causa metade do dano."
         run_speed:
           description: "O NIGERUNDAYO dá um nível a mais de Velocidade."
+  herobrine:
+    name: "Herobrine"
+    summary: "<gray>Uma presença de olhos brancos. Ninguém o vê chegar."
+    abilities:
+      white_gaze:
+        name: "Olhar Branco"
+      apparition:
+        name: "Aparição"
+      punishment:
+        name: "Castigo"
+      vanish:
+        name: "Desaparecer"
+      eternal_night:
+        name: "Noite Eterna"
+    shout:
+      eternal_night: "<white><bold>A noite é eterna."
+      kill: "<gray>Sumiu."
+    tree:
+      branches:
+        haunting: "Assombração"
+        shadow: "Sombra"
+        storm: "Tempestade"
+      nodes:
+        fear_debt:
+          description: "Quando um alvo Assombrado morre, a Aparição fica pronta e você cura 3."
+        double_bolt:
+          description: "O Castigo atinge cada alvo duas vezes."
+        no_shadow:
+          description: "O Desaparecer dura até 8s ou até você atacar, e a recarga vira 24s."
   iceologer:
     name: "Iceologer"
     summary: "<gray>Maga illager da taiga nevada. Presas, gelo caindo, nevascas e vexes."
@@ -1915,6 +1944,17 @@ params:
   chain-range: "alcance do salto"
   speed-level: "nível de velocidade"
   undead-stun: "atordoamento em mortos-vivos (s)"
+  haunt-bonus: "bônus de dano em Assombrado"
+  dark-light: "nível de luz escuro"
+  sun-damage: "dano extra no sol"
+  haunt: "Assombrar (s)"
+  behind: "distância atrás do alvo"
+  ambush-seconds: "janela da emboscada (s)"
+  ambush-bonus: "bônus de dano da emboscada"
+  debt-heal: "cura da Dívida de Medo"
+  targets: "alvos"
+  shadow-seconds: "invisível do Sem Sombra (s)"
+  shadow-cooldown: "recarga do Sem Sombra (s)"
   bolt-slow: "lentidão do virote (s)"
   fan-angle: "abertura do leque"
   follow: "perseguição (s)"
@@ -2021,7 +2061,6 @@ params:
   wolf-damage: "dano dos lobos"
   wolf-health: "vida dos lobos"
   bullets: "balas"
-  ambush-bonus: "bônus da emboscada"
   duel-break: "distância que quebra o duelo"
   penalty: "penalidade do duelo"
   combo-hits: "golpes pro sangramento"
@@ -2034,7 +2073,6 @@ params:
   return-ticks: "atraso da volta (ticks)"
   hanami-heal: "cura do Hanami"
   focus: "janela do crítico (s)"
-  targets: "alvos"
   final-damage: "dano do último corte"
   heard-bonus: "bônus de dano em Ouvidos"
   heard-seconds: "duração do Ouvido (s)"

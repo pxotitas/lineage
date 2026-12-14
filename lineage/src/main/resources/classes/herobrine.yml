@@ -1,0 +1,54 @@
+# Herobrine (secret, unlocked by Lineage Bosses). Whoever his gaze or the Eternal Night touches is Haunted: only he sees them and they take haunt-bonus more from him. Speed I where the light is dark-light or less, sun-damage more damage in direct sun. Cooldowns are seconds.
+abilities:
+  passive: { haunt-bonus: 0.15, dark-light: 7.0, sun-damage: 0.2 }
+  white_gaze: { cooldown: 5.0, range: 12.0, width: 0.4, damage: 6.0, haunt: 8.0 }
+  apparition: { cooldown: 14.0, range: 18.0, behind: 1.6, ambush-seconds: 3.0, ambush-bonus: 0.4, debt-heal: 3.0 }
+  punishment: { cooldown: 20.0, range: 20.0, targets: 3, windup-ticks: 16, damage: 8.0 }
+  vanish: { cooldown: 18.0, seconds: 4.0, shadow-seconds: 8.0, shadow-cooldown: 24.0 }
+  eternal_night: { cooldown: 100.0, radius: 24.0, duration: 12.0 }
+
+stats: [{ stat: movement-speed, add: 0 }]
+
+tree:
+  branches: [haunting, shadow, storm]
+  branch-icons: { haunting: ENDER_EYE, shadow: WITHER_SKELETON_SKULL, storm: LIGHTNING_ROD }
+  nodes:
+    gaze_damage: { branch: haunting, tier: 1, column: 2, max: 3, icon: ENDER_EYE, name: { en-US: "White Eyes", pt-BR: "Olhos Brancos", es-ES: "Ojos Blancos" }, modifiers: [{ ability: white_gaze, param: damage, add: 0.5 }] }
+    gaze_range: { branch: haunting, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Stare", pt-BR: "Olhar Distante", es-ES: "Mirada Lejana" }, modifiers: [{ ability: white_gaze, param: range, add: 1 }] }
+    gaze_cooldown: { branch: haunting, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Stare", pt-BR: "Olhar Rápido", es-ES: "Mirada Rápida" }, modifiers: [{ ability: white_gaze, param: cooldown, add: -0.5 }] }
+    haunt_bonus: { branch: haunting, tier: 2, column: 1, max: 3, icon: SOUL_LANTERN, name: { en-US: "Dread", pt-BR: "Pavor", es-ES: "Pavor" }, modifiers: [{ ability: passive, param: haunt-bonus, add: 0.02 }] }
+    haunt_seconds: { branch: haunting, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Long Dread", pt-BR: "Pavor Longo", es-ES: "Pavor Largo" }, modifiers: [{ ability: white_gaze, param: haunt, add: 1 }] }
+    night_duration: { branch: haunting, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Long Night", pt-BR: "Noite Longa", es-ES: "Noche Larga" }, modifiers: [{ ability: eternal_night, param: duration, add: 1 }] }
+    night_radius: { branch: haunting, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Wide Night", pt-BR: "Noite Larga", es-ES: "Noche Amplia" }, modifiers: [{ ability: eternal_night, param: radius, add: 2 }] }
+    night_cooldown: { branch: haunting, tier: 3, column: 2, max: 2, icon: BEACON, name: { en-US: "Short Day", pt-BR: "Dia Curto", es-ES: "Día Corto" }, modifiers: [{ ability: eternal_night, param: cooldown, add: -10 }] }
+    gaze_width: { branch: haunting, tier: 3, column: 4, max: 2, icon: TARGET, name: { en-US: "Wide Eyes", pt-BR: "Olhos Largos", es-ES: "Ojos Anchos" }, modifiers: [{ ability: white_gaze, param: width, add: 0.1 }] }
+    gaze_damage_2: { branch: haunting, tier: 3, column: 6, max: 2, requires: [gaze_damage], icon: ENDER_PEARL, name: { en-US: "Burning Gaze", pt-BR: "Olhar Ardente", es-ES: "Mirada Ardiente" }, modifiers: [{ ability: white_gaze, param: damage, add: 0.5 }] }
+    attack: { branch: haunting, tier: 4, column: 3, max: 2, icon: NETHERITE_SWORD, name: { en-US: "Unseen Blade", pt-BR: "Lâmina Invisível", es-ES: "Hoja Invisible" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    cooldowns: { branch: haunting, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Patient Dread", pt-BR: "Pavor Paciente", es-ES: "Pavor Paciente" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    fear_debt: { branch: haunting, tier: 5, column: 4, group: keystone, cost: 3, icon: SOUL_TORCH, name: { en-US: "Fear's Debt", pt-BR: "Dívida de Medo", es-ES: "Deuda de Miedo" } }
+    appar_range: { branch: shadow, tier: 1, column: 2, max: 3, icon: SPYGLASS, name: { en-US: "Far Step", pt-BR: "Passo Distante", es-ES: "Paso Lejano" }, modifiers: [{ ability: apparition, param: range, add: 2 }] }
+    appar_cooldown: { branch: shadow, tier: 1, column: 4, max: 3, icon: CLOCK, name: { en-US: "Quick Step", pt-BR: "Passo Rápido", es-ES: "Paso Rápido" }, modifiers: [{ ability: apparition, param: cooldown, add: -1 }] }
+    ambush_bonus: { branch: shadow, tier: 1, column: 6, max: 3, icon: IRON_SWORD, name: { en-US: "Backstab", pt-BR: "Facada nas Costas", es-ES: "Puñalada Trapera" }, modifiers: [{ ability: apparition, param: ambush-bonus, add: 0.05 }] }
+    ambush_seconds: { branch: shadow, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Patient Blade", pt-BR: "Lâmina Paciente", es-ES: "Hoja Paciente" }, modifiers: [{ ability: apparition, param: ambush-seconds, add: 0.5 }] }
+    vanish_seconds: { branch: shadow, tier: 2, column: 3, max: 2, icon: FEATHER, name: { en-US: "Long Fade", pt-BR: "Sumiço Longo", es-ES: "Desvanecer Largo" }, modifiers: [{ ability: vanish, param: seconds, add: 0.5 }] }
+    vanish_cooldown: { branch: shadow, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Quick Fade", pt-BR: "Sumiço Rápido", es-ES: "Desvanecer Rápido" }, modifiers: [{ ability: vanish, param: cooldown, add: -1 }] }
+    speed: { branch: shadow, tier: 2, column: 7, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Night Stalker", pt-BR: "Caçador da Noite", es-ES: "Cazador Nocturno" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    speed_2: { branch: shadow, tier: 3, column: 2, max: 2, requires: [speed], icon: RABBIT_FOOT, name: { en-US: "Silent Step", pt-BR: "Passo Silencioso", es-ES: "Paso Silencioso" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    sun_resist: { branch: shadow, tier: 3, column: 4, max: 3, icon: LEATHER_HELMET, name: { en-US: "Dark Hood", pt-BR: "Capuz Escuro", es-ES: "Capucha Oscura" }, modifiers: [{ ability: passive, param: sun-damage, add: -0.04 }] }
+    health: { branch: shadow, tier: 3, column: 6, max: 2, icon: APPLE, name: { en-US: "Cold Blood", pt-BR: "Sangue Frio", es-ES: "Sangre Fría" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: shadow, tier: 4, column: 3, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Shadow Cloak", pt-BR: "Manto de Sombra", es-ES: "Manto de Sombra" }, modifiers: [{ stat: armor, add: 1 }] }
+    cooldowns_2: { branch: shadow, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Nothing Seen", pt-BR: "Nada Visto", es-ES: "Nada Visto" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    no_shadow: { branch: shadow, tier: 5, column: 4, group: keystone, cost: 3, icon: WITHER_SKELETON_SKULL, name: { en-US: "No Shadow", pt-BR: "Sem Sombra", es-ES: "Sin Sombra" } }
+    punish_damage: { branch: storm, tier: 1, column: 2, max: 3, icon: LIGHTNING_ROD, name: { en-US: "Charged Sky", pt-BR: "Céu Carregado", es-ES: "Cielo Cargado" }, modifiers: [{ ability: punishment, param: damage, add: 0.5 }] }
+    punish_targets: { branch: storm, tier: 1, column: 4, max: 2, icon: ENDER_EYE, name: { en-US: "Many Bolts", pt-BR: "Muitos Raios", es-ES: "Muchos Rayos" }, modifiers: [{ ability: punishment, param: targets, add: 1 }] }
+    punish_range: { branch: storm, tier: 1, column: 6, max: 2, icon: SPYGLASS, name: { en-US: "Far Sky", pt-BR: "Céu Distante", es-ES: "Cielo Lejano" }, modifiers: [{ ability: punishment, param: range, add: 2 }] }
+    punish_cooldown: { branch: storm, tier: 2, column: 1, max: 2, icon: CLOCK, name: { en-US: "Quick Storm", pt-BR: "Tempestade Rápida", es-ES: "Tormenta Rápida" }, modifiers: [{ ability: punishment, param: cooldown, add: -1 }] }
+    punish_windup: { branch: storm, tier: 2, column: 3, max: 2, icon: FEATHER, name: { en-US: "Fast Sky", pt-BR: "Céu Rápido", es-ES: "Cielo Rápido" }, modifiers: [{ ability: punishment, param: windup-ticks, add: -2 }] }
+    punish_damage_2: { branch: storm, tier: 2, column: 5, max: 2, requires: [punish_damage], icon: COPPER_INGOT, name: { en-US: "Thunder Wrath", pt-BR: "Ira do Trovão", es-ES: "Ira del Trueno" }, modifiers: [{ ability: punishment, param: damage, add: 0.5 }] }
+    night_cooldown_2: { branch: storm, tier: 2, column: 7, max: 2, icon: BEACON, name: { en-US: "Endless Dark", pt-BR: "Escuro Sem Fim", es-ES: "Oscuridad Sin Fin" }, modifiers: [{ ability: eternal_night, param: cooldown, add: -5 }] }
+    health_2: { branch: storm, tier: 3, column: 2, max: 2, icon: APPLE, name: { en-US: "Storm Born", pt-BR: "Nascido na Tempestade", es-ES: "Nacido en la Tormenta" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: storm, tier: 3, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Static Hide", pt-BR: "Pele Estática", es-ES: "Piel Estática" }, modifiers: [{ stat: armor, add: 1 }] }
+    haunt_bonus_2: { branch: storm, tier: 3, column: 6, max: 2, requires: [haunt_bonus], icon: SOUL_LANTERN, name: { en-US: "Haunting Thunder", pt-BR: "Trovão Assombrado", es-ES: "Trueno Embrujado" }, modifiers: [{ ability: passive, param: haunt-bonus, add: 0.02 }] }
+    vanish_cooldown_2: { branch: storm, tier: 4, column: 3, max: 2, requires: [vanish_cooldown], icon: COMPASS, name: { en-US: "Quiet Storm", pt-BR: "Tempestade Quieta", es-ES: "Tormenta Quieta" }, modifiers: [{ ability: vanish, param: cooldown, add: -1 }] }
+    cooldowns_3: { branch: storm, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Sky Breaker", pt-BR: "Quebra-Céu", es-ES: "Rompe Cielos" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    double_bolt: { branch: storm, tier: 5, column: 4, group: keystone, cost: 3, icon: LIGHTNING_ROD, name: { en-US: "Double Bolt", pt-BR: "Raio Duplo", es-ES: "Rayo Doble" } }

@@ -789,6 +789,35 @@ classes:
           description: "Cada pocos segundos, el siguiente golpe que recibes hace la mitad de daño."
         run_speed:
           description: "NIGERUNDAYO da un nivel más de Velocidad."
+  herobrine:
+    name: "Herobrine"
+    summary: "<gray>Una presencia de ojos blancos. Nadie lo ve llegar."
+    abilities:
+      white_gaze:
+        name: "Mirada Blanca"
+      apparition:
+        name: "Aparición"
+      punishment:
+        name: "Castigo"
+      vanish:
+        name: "Desaparecer"
+      eternal_night:
+        name: "Noche Eterna"
+    shout:
+      eternal_night: "<white><bold>La noche es eterna."
+      kill: "<gray>Desaparecido."
+    tree:
+      branches:
+        haunting: "Acecho"
+        shadow: "Sombra"
+        storm: "Tormenta"
+      nodes:
+        fear_debt:
+          description: "Cuando muere un objetivo Embrujado, la Aparición queda lista y te curas 3."
+        double_bolt:
+          description: "El Castigo golpea a cada objetivo dos veces."
+        no_shadow:
+          description: "Desaparecer dura hasta 8s o hasta que ataques, y la recarga pasa a 24s."
   iceologer:
     name: "Iceologer"
     summary: "<gray>Maga illager de la taiga nevada. Colmillos, hielo que cae, ventiscas y vexes."
@@ -1915,6 +1944,17 @@ params:
   chain-range: "alcance del salto"
   speed-level: "nivel de velocidad"
   undead-stun: "aturdimiento a no muertos (s)"
+  haunt-bonus: "bonus de daño en Embrujado"
+  dark-light: "nivel de luz oscuro"
+  sun-damage: "daño extra al sol"
+  haunt: "Acecho (s)"
+  behind: "distancia detrás del objetivo"
+  ambush-seconds: "ventana de emboscada (s)"
+  ambush-bonus: "bonus de daño de emboscada"
+  debt-heal: "curación de Deuda de Miedo"
+  targets: "objetivos"
+  shadow-seconds: "invisible de Sin Sombra (s)"
+  shadow-cooldown: "recarga de Sin Sombra (s)"
   bolt-slow: "lentitud del virote (s)"
   fan-angle: "apertura del abanico"
   follow: "persecución (s)"
@@ -2021,7 +2061,6 @@ params:
   wolf-damage: "daño de los lobos"
   wolf-health: "vida de los lobos"
   bullets: "balas"
-  ambush-bonus: "bonus de emboscada"
   duel-break: "distancia que rompe el duelo"
   penalty: "penalización del duelo"
   combo-hits: "golpes para el sangrado"
@@ -2034,7 +2073,6 @@ params:
   return-ticks: "retraso de vuelta (ticks)"
   hanami-heal: "curación de Hanami"
   focus: "ventana del crítico (s)"
-  targets: "objetivos"
   final-damage: "daño del último corte"
   heard-bonus: "bonus de daño en Oídos"
   heard-seconds: "duración del Oído (s)"

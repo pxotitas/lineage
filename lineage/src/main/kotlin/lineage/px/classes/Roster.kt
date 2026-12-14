@@ -24,6 +24,7 @@ import lineage.px.classes.pale_watcher.PaleWatcherClass
 import lineage.px.classes.arachno.ArachnoClass
 import lineage.px.classes.bog_witch.BogWitchClass
 import lineage.px.classes.bard.BardClass
+import lineage.px.classes.herobrine.HerobrineClass
 import lineage.px.classes.nomad.NomadClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gold_experience.GoldExperienceClass
@@ -105,5 +106,6 @@ object Roster {
         BogWitchClass(),
         NomadClass(),
         BardClass(),
+        HerobrineClass(),
     )
 }
