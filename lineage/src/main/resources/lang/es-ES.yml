@@ -323,6 +323,35 @@ classes:
           description: "El Cambio Paralelo cura mucho más y puedes mantener otra copia."
         my_country:
           description: "Love Train dura mucho más y devuelve más desgracia."
+  deepdelver:
+    name: "Deepdelver"
+    summary: "<gray>Minera nacida bajo la piedra. Cada golpe de pico agrieta más a sus enemigos."
+    abilities:
+      pick_strike:
+        name: "Picotazo"
+      tremor:
+        name: "Temblor"
+      cave_in:
+        name: "Derrumbe"
+      seismic_sense:
+        name: "Sentido Sísmico"
+      mountain_heart:
+        name: "Corazón de la Montaña"
+    shout:
+      mountain_heart: "<gray><bold>¡La montaña despierta!"
+      kill: "<gray>Enterrado."
+    tree:
+      branches:
+        pick: "Pico"
+        quake: "Terremoto"
+        depth: "Profundidad"
+      nodes:
+        shatter:
+          description: "El Temblor que gasta 3 Grietas lanza astillas a quien esté a 3 bloques del objetivo."
+        fault_line:
+          description: "El Temblor también abre el suelo en una línea de 8 bloques."
+        deep_echo:
+          description: "Los enemigos revelados por el Sentido Sísmico reciben 1 Grieta y sufren +10% de daño tuyo mientras brillan."
   diego_brando_au:
     name: "Diego Brando (Otro Mundo)"
     summary: "<gray>Un jinete con The World: detiene el tiempo, lanza cuchillos y caza jugadores."
@@ -1602,6 +1631,23 @@ params:
   grace: "protección (s)"
   max-copies: "copias"
   heal: "curación"
+  pick-damage: "daño del pico"
+  underground-bonus: "bonus de daño subterráneo"
+  crack-hit: "Grietas por golpe"
+  crack-seconds: "duración de las Grietas (s)"
+  max-cracks: "Grietas máximas"
+  windup-ticks: "preparación (ticks)"
+  degrees: "ángulo"
+  cracks: "Grietas"
+  crack-damage: "daño por Grieta"
+  full-stun: "aturdido con Grietas llenas (s)"
+  shard-radius: "radio de las astillas"
+  shard-damage: "daño de las astillas"
+  fault-length: "longitud de la falla"
+  fault-damage: "daño de la falla"
+  seconds: "brillo (s)"
+  echo-bonus: "bonus de daño del eco"
+  quake-scale: "fuerza del terremoto final"
   stopped-bonus: "daño en el tiempo detenido"
   primal-damage: "daño primitivo"
   max-raptors: "raptores máximos"
@@ -1617,7 +1663,6 @@ params:
   roots-bonus: "bonus de Raíces Profundas"
   grow-radius: "radio de crecimiento"
   grow-tries: "intentos de crecimiento"
-  windup-ticks: "preparación (ticks)"
   slow-duration: "lentitud (s)"
   thorns-damage: "daño de espinas"
   armor: "armadura"
@@ -1631,7 +1676,6 @@ params:
   chill-seconds: "duración del Frío (s)"
   chill-stacks: "Frío para congelar"
   freeze-seconds: "congelado (s)"
-  degrees: "ángulo"
   chill: "Frío por golpe"
   shatter-radius: "radio del estallido"
   shatter-damage: "daño del estallido"
@@ -1744,7 +1788,6 @@ params:
   soul-range: "alcance de las Almas"
   max-souls: "Almas máximas"
   heal-weakness: "reducción de curación"
-  shard-damage: "daño de la astilla"
   weakness: "Debilidad (s)"
   self-scale: "explosión sin siervo"
   base: "esqueletos"

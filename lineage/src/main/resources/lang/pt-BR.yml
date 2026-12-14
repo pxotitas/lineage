@@ -323,6 +323,35 @@ classes:
           description: "A Cópia Paralela cura bem mais e você pode manter outra cópia."
         my_country:
           description: "O Love Train dura bem mais e devolve mais infortúnio."
+  deepdelver:
+    name: "Deepdelver"
+    summary: "<gray>Mineira nascida debaixo da pedra. Cada golpe de picareta racha mais os inimigos."
+    abilities:
+      pick_strike:
+        name: "Picaretada"
+      tremor:
+        name: "Tremor"
+      cave_in:
+        name: "Desabamento"
+      seismic_sense:
+        name: "Sentido Sísmico"
+      mountain_heart:
+        name: "Coração da Montanha"
+    shout:
+      mountain_heart: "<gray><bold>A montanha acordou!"
+      kill: "<gray>Soterrado."
+    tree:
+      branches:
+        pick: "Picareta"
+        quake: "Terremoto"
+        depth: "Fundura"
+      nodes:
+        shatter:
+          description: "O Tremor que gasta 3 Rachaduras solta estilhaços em quem estiver a até 3 blocos do alvo."
+        fault_line:
+          description: "O Tremor também abre uma fenda em linha de 8 blocos à frente."
+        deep_echo:
+          description: "Inimigos revelados pelo Sentido Sísmico ganham 1 Rachadura e levam +10% de dano seu enquanto brilham."
   diego_brando_au:
     name: "Diego Brando (Outro Mundo)"
     summary: "<gray>Um jóquei com o The World: para o tempo, joga facas e caça jogadores."
@@ -1602,6 +1631,23 @@ params:
   grace: "proteção (s)"
   max-copies: "cópias"
   heal: "cura"
+  pick-damage: "dano da picareta"
+  underground-bonus: "bônus de dano subterrâneo"
+  crack-hit: "Rachaduras por golpe"
+  crack-seconds: "duração das Rachaduras (s)"
+  max-cracks: "Rachaduras máximas"
+  windup-ticks: "preparo (ticks)"
+  degrees: "ângulo"
+  cracks: "Rachaduras"
+  crack-damage: "dano por Rachadura"
+  full-stun: "atordoado com Rachaduras cheias (s)"
+  shard-radius: "raio dos estilhaços"
+  shard-damage: "dano dos estilhaços"
+  fault-length: "comprimento da fenda"
+  fault-damage: "dano da fenda"
+  seconds: "brilho (s)"
+  echo-bonus: "bônus de dano do eco"
+  quake-scale: "força do terremoto final"
   stopped-bonus: "dano no tempo parado"
   primal-damage: "dano primitivo"
   max-raptors: "raptors máximos"
@@ -1617,7 +1663,6 @@ params:
   roots-bonus: "bônus das Raízes Profundas"
   grow-radius: "raio de crescimento"
   grow-tries: "tentativas de crescimento"
-  windup-ticks: "preparo (ticks)"
   slow-duration: "lentidão (s)"
   thorns-damage: "dano dos espinhos"
   armor: "armadura"
@@ -1631,7 +1676,6 @@ params:
   chill-seconds: "duração do Frio (s)"
   chill-stacks: "Frio pra congelar"
   freeze-seconds: "congelado (s)"
-  degrees: "ângulo"
   chill: "Frio por golpe"
   shatter-radius: "raio do estilhaço"
   shatter-damage: "dano do estilhaço"
@@ -1744,7 +1788,6 @@ params:
   soul-range: "alcance das Almas"
   max-souls: "Almas máximas"
   heal-weakness: "redução de cura"
-  shard-damage: "dano do estilhaço"
   weakness: "Weakness (s)"
   self-scale: "explosão sem servo"
   base: "esqueletos"

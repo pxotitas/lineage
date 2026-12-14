@@ -1,0 +1,54 @@
+# Deepdelver. Child of Stone: Night Vision and Haste I underground, underground-bonus damage there, Weakness I in direct sun. Pick hits add pick-damage and Cracks (max-cracks, crack-seconds); Tremor spends them. Cooldowns are seconds.
+abilities:
+  passive: { pick-damage: 2.0, underground-bonus: 0.15, crack-hit: 1, crack-seconds: 6.0, max-cracks: 3 }
+  pick_strike: { cooldown: 5.0, windup-ticks: 5, range: 3.0, degrees: 60.0, damage: 6.0, cracks: 2 }
+  tremor: { cooldown: 16.0, windup-ticks: 8, radius: 4.0, damage: 5.0, lift: 0.6, stun: 0.5, crack-damage: 2.0, full-stun: 1.2, shard-radius: 3.0, shard-damage: 3.0, fault-length: 8.0, fault-damage: 4.0 }
+  cave_in: { cooldown: 20.0, range: 14.0, radius: 3.0, windup-ticks: 12, damage: 9.0, slow: 2.0, cracks: 1 }
+  seismic_sense: { cooldown: 18.0, radius: 24.0, seconds: 5.0, speed: 4.0, echo-bonus: 0.1 }
+  mountain_heart: { cooldown: 100.0, duration: 10.0, radius: 6.0, quake-scale: 1.0 }
+
+stats: [{ stat: armor, add: 2 }, { stat: movement-speed, add: -3 }]
+
+tree:
+  branches: [pick, quake, depth]
+  branch-icons: { pick: IRON_PICKAXE, quake: POINTED_DRIPSTONE, depth: DEEPSLATE }
+  nodes:
+    pick_damage: { branch: pick, tier: 1, column: 2, max: 3, icon: IRON_PICKAXE, name: { en-US: "Heavy Pick", pt-BR: "Picareta Pesada", es-ES: "Pico Pesado" }, modifiers: [{ ability: pick_strike, param: damage, add: 0.5 }] }
+    pick_range: { branch: pick, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Long Swing", pt-BR: "Golpe Longo", es-ES: "Golpe Largo" }, modifiers: [{ ability: pick_strike, param: range, add: 0.3 }] }
+    pick_angle: { branch: pick, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Wide Swing", pt-BR: "Golpe Largo de Lado", es-ES: "Golpe Ancho" }, modifiers: [{ ability: pick_strike, param: degrees, add: 10 }] }
+    pick_edge: { branch: pick, tier: 2, column: 1, max: 2, icon: GOLDEN_PICKAXE, name: { en-US: "Sharp Tip", pt-BR: "Ponta Afiada", es-ES: "Punta Afilada" }, modifiers: [{ ability: passive, param: pick-damage, add: 0.5 }] }
+    crack_seconds: { branch: pick, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Deep Cracks", pt-BR: "Rachaduras Fundas", es-ES: "Grietas Hondas" }, modifiers: [{ ability: passive, param: crack-seconds, add: 1 }] }
+    pick_cooldown: { branch: pick, tier: 2, column: 5, max: 2, icon: RECOVERY_COMPASS, name: { en-US: "Quick Pick", pt-BR: "Picareta Rápida", es-ES: "Pico Rápido" }, modifiers: [{ ability: pick_strike, param: cooldown, add: -0.5 }] }
+    pick_cracks: { branch: pick, tier: 2, column: 7, max: 2, icon: COBBLESTONE, name: { en-US: "Splitting Blow", pt-BR: "Golpe Rachante", es-ES: "Golpe Rajante" }, modifiers: [{ ability: pick_strike, param: cracks, add: 1 }] }
+    pick_damage_2: { branch: pick, tier: 3, column: 2, max: 2, requires: [pick_damage], icon: DIAMOND_PICKAXE, name: { en-US: "Crushing Pick", pt-BR: "Picareta Esmagadora", es-ES: "Pico Aplastante" }, modifiers: [{ ability: pick_strike, param: damage, add: 0.5 }] }
+    underground_bonus: { branch: pick, tier: 3, column: 4, max: 2, icon: DEEPSLATE, name: { en-US: "Cave Dweller", pt-BR: "Moradora da Caverna", es-ES: "Morador de Cueva" }, modifiers: [{ ability: passive, param: underground-bonus, add: 0.03 }] }
+    pick_windup: { branch: pick, tier: 3, column: 6, max: 2, icon: FLINT, name: { en-US: "Quick Swing", pt-BR: "Golpe Rápido", es-ES: "Golpe Rápido" }, modifiers: [{ ability: pick_strike, param: windup-ticks, add: -1 }] }
+    pick_edge_2: { branch: pick, tier: 4, column: 3, max: 2, requires: [pick_edge], icon: NETHERITE_PICKAXE, name: { en-US: "Netherite Tip", pt-BR: "Ponta de Netherite", es-ES: "Punta de Netherita" }, modifiers: [{ ability: passive, param: pick-damage, add: 0.5 }] }
+    cooldowns: { branch: pick, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Steady Hands", pt-BR: "Mãos Firmes", es-ES: "Manos Firmes" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    shatter: { branch: pick, tier: 5, column: 4, group: keystone, cost: 3, icon: CRACKED_DEEPSLATE_BRICKS, name: { en-US: "Shatter", pt-BR: "Estilhaçar", es-ES: "Estallar" } }
+    tremor_damage: { branch: quake, tier: 1, column: 2, max: 3, icon: DRIPSTONE_BLOCK, name: { en-US: "Rumbling", pt-BR: "Estrondo", es-ES: "Estruendo" }, modifiers: [{ ability: tremor, param: damage, add: 0.5 }] }
+    tremor_radius: { branch: quake, tier: 1, column: 4, max: 2, icon: TNT, name: { en-US: "Wide Quake", pt-BR: "Terremoto Largo", es-ES: "Terremoto Amplio" }, modifiers: [{ ability: tremor, param: radius, add: 0.5 }] }
+    tremor_stun: { branch: quake, tier: 1, column: 6, max: 2, icon: ANVIL, name: { en-US: "Staggering", pt-BR: "Cambaleante", es-ES: "Tambaleante" }, modifiers: [{ ability: tremor, param: stun, add: 0.1 }] }
+    crack_damage: { branch: quake, tier: 2, column: 1, max: 2, icon: CRACKED_STONE_BRICKS, name: { en-US: "Fault Damage", pt-BR: "Dano de Falha", es-ES: "Daño de Falla" }, modifiers: [{ ability: tremor, param: crack-damage, add: 0.5 }] }
+    full_stun: { branch: quake, tier: 2, column: 3, max: 2, icon: IRON_BLOCK, name: { en-US: "Rattled", pt-BR: "Abalada", es-ES: "Sacudida" }, modifiers: [{ ability: tremor, param: full-stun, add: 0.2 }] }
+    tremor_cooldown: { branch: quake, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Tremor", pt-BR: "Tremor Rápido", es-ES: "Temblor Rápido" }, modifiers: [{ ability: tremor, param: cooldown, add: -1 }] }
+    cave_damage: { branch: quake, tier: 2, column: 7, max: 2, icon: POINTED_DRIPSTONE, name: { en-US: "Heavy Rocks", pt-BR: "Pedras Pesadas", es-ES: "Rocas Pesadas" }, modifiers: [{ ability: cave_in, param: damage, add: 0.5 }] }
+    cave_radius: { branch: quake, tier: 3, column: 2, max: 2, icon: STONE, name: { en-US: "Wide Cave-In", pt-BR: "Desabamento Largo", es-ES: "Derrumbe Amplio" }, modifiers: [{ ability: cave_in, param: radius, add: 0.5 }] }
+    cave_slow: { branch: quake, tier: 3, column: 4, max: 2, icon: COBWEB, name: { en-US: "Buried", pt-BR: "Soterrada", es-ES: "Enterrada" }, modifiers: [{ ability: cave_in, param: slow, add: 0.5 }] }
+    cave_cooldown: { branch: quake, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Quick Cave-In", pt-BR: "Desabamento Rápido", es-ES: "Derrumbe Rápido" }, modifiers: [{ ability: cave_in, param: cooldown, add: -1 }] }
+    tremor_damage_2: { branch: quake, tier: 4, column: 3, max: 2, requires: [tremor_damage], icon: MOSSY_COBBLESTONE, name: { en-US: "Aftershock", pt-BR: "Réplica", es-ES: "Réplica" }, modifiers: [{ ability: tremor, param: damage, add: 0.5 }] }
+    cave_range: { branch: quake, tier: 4, column: 5, max: 2, icon: ECHO_SHARD, name: { en-US: "Far Cave-In", pt-BR: "Desabamento Distante", es-ES: "Derrumbe Lejano" }, modifiers: [{ ability: cave_in, param: range, add: 2 }] }
+    fault_line: { branch: quake, tier: 5, column: 4, group: keystone, cost: 3, icon: CRACKED_STONE_BRICKS, name: { en-US: "Fault Line", pt-BR: "Falha Geológica", es-ES: "Falla Geológica" } }
+    health: { branch: depth, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Stout", pt-BR: "Parruda", es-ES: "Robusta" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: depth, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Stone Skin", pt-BR: "Pele de Pedra", es-ES: "Piel de Piedra" }, modifiers: [{ stat: armor, add: 1 }] }
+    sense_radius: { branch: depth, tier: 1, column: 6, max: 2, icon: SCULK_SENSOR, name: { en-US: "Wide Sense", pt-BR: "Sentido Largo", es-ES: "Sentido Amplio" }, modifiers: [{ ability: seismic_sense, param: radius, add: 3 }] }
+    sense_seconds: { branch: depth, tier: 2, column: 1, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Lasting Glow", pt-BR: "Brilho Duradouro", es-ES: "Brillo Duradero" }, modifiers: [{ ability: seismic_sense, param: seconds, add: 1 }] }
+    sense_cooldown: { branch: depth, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Quick Sense", pt-BR: "Sentido Rápido", es-ES: "Sentido Rápido" }, modifiers: [{ ability: seismic_sense, param: cooldown, add: -1 }] }
+    heart_duration: { branch: depth, tier: 2, column: 5, max: 2, icon: RAW_IRON, name: { en-US: "Long Mountain", pt-BR: "Montanha Longa", es-ES: "Montaña Larga" }, modifiers: [{ ability: mountain_heart, param: duration, add: 2 }] }
+    heart_cooldown: { branch: depth, tier: 2, column: 7, max: 2, icon: BEACON, name: { en-US: "Old Mountain", pt-BR: "Montanha Antiga", es-ES: "Montaña Antigua" }, modifiers: [{ ability: mountain_heart, param: cooldown, add: -10 }] }
+    health_2: { branch: depth, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Mountain Blood", pt-BR: "Sangue da Montanha", es-ES: "Sangre de Montaña" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: depth, tier: 3, column: 4, max: 2, requires: [armor], icon: NETHERITE_CHESTPLATE, name: { en-US: "Bedrock Skin", pt-BR: "Pele de Bedrock", es-ES: "Piel de Lecho" }, modifiers: [{ stat: armor, add: 1 }] }
+    heart_scale: { branch: depth, tier: 3, column: 6, max: 2, icon: TNT, name: { en-US: "Final Quake", pt-BR: "Terremoto Final", es-ES: "Terremoto Final" }, modifiers: [{ ability: mountain_heart, param: quake-scale, add: 0.2 }] }
+    speed: { branch: depth, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Tunnel Rat", pt-BR: "Rata de Túnel", es-ES: "Rata de Túnel" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    heart_radius: { branch: depth, tier: 4, column: 5, max: 2, icon: STONE, name: { en-US: "Wide Mountain", pt-BR: "Montanha Larga", es-ES: "Montaña Ancha" }, modifiers: [{ ability: mountain_heart, param: radius, add: 1 }] }
+    deep_echo: { branch: depth, tier: 5, column: 4, group: keystone, cost: 3, icon: SCULK_SHRIEKER, name: { en-US: "Deep Echo", pt-BR: "Eco Profundo", es-ES: "Eco Profundo" } }

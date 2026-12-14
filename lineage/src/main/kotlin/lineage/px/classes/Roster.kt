@@ -18,6 +18,7 @@ import lineage.px.classes.infernal_smith.InfernalSmithClass
 import lineage.px.classes.magmaborn.MagmabornClass
 import lineage.px.classes.warped_seer.WarpedSeerClass
 import lineage.px.classes.necromancer.NecromancerClass
+import lineage.px.classes.deepdelver.DeepdelverClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gold_experience.GoldExperienceClass
 import lineage.px.classes.gold_experience_requiem.GoldExperienceRequiemClass
@@ -91,5 +92,6 @@ object Roster {
         MagmabornClass(),
         WarpedSeerClass(),
         NecromancerClass(),
+        DeepdelverClass(),
     )
 }

@@ -323,6 +323,35 @@ classes:
           description: "Parallel Swap heals much more and you can keep another copy."
         my_country:
           description: "Love Train lasts much longer and sends back more misfortune."
+  deepdelver:
+    name: "Deepdelver"
+    summary: "<gray>Miner born under the stone. Every pick blow cracks her enemies a little more."
+    abilities:
+      pick_strike:
+        name: "Pick Strike"
+      tremor:
+        name: "Tremor"
+      cave_in:
+        name: "Cave-In"
+      seismic_sense:
+        name: "Seismic Sense"
+      mountain_heart:
+        name: "Heart of the Mountain"
+    shout:
+      mountain_heart: "<gray><bold>The mountain wakes!"
+      kill: "<gray>Buried."
+    tree:
+      branches:
+        pick: "Pick"
+        quake: "Quake"
+        depth: "Depth"
+      nodes:
+        shatter:
+          description: "A Tremor that spends 3 Cracks sends shards into enemies within 3 blocks of the target."
+        fault_line:
+          description: "Tremor also splits the ground in an 8 block line ahead."
+        deep_echo:
+          description: "Enemies revealed by Seismic Sense get a Crack and take 10% more damage from you while they glow."
   diego_brando_au:
     name: "Diego Brando (Another World)"
     summary: "<gray>A jockey with The World: stops time, throws knives, hunts players."
@@ -1602,6 +1631,23 @@ params:
   grace: "grace (s)"
   max-copies: "copies"
   heal: "heal"
+  pick-damage: "pick damage"
+  underground-bonus: "underground damage bonus"
+  crack-hit: "Cracks per pick hit"
+  crack-seconds: "Cracks last (s)"
+  max-cracks: "max Cracks"
+  windup-ticks: "windup (ticks)"
+  degrees: "angle"
+  cracks: "Cracks"
+  crack-damage: "damage per Crack"
+  full-stun: "stun at full Cracks (s)"
+  shard-radius: "shard radius"
+  shard-damage: "shard damage"
+  fault-length: "fault length"
+  fault-damage: "fault damage"
+  seconds: "glow (s)"
+  echo-bonus: "echo damage bonus"
+  quake-scale: "final quake power"
   stopped-bonus: "damage in stopped time"
   primal-damage: "primal damage"
   max-raptors: "max raptors"
@@ -1617,7 +1663,6 @@ params:
   roots-bonus: "Deep Roots bonus"
   grow-radius: "growth radius"
   grow-tries: "growth tries"
-  windup-ticks: "windup (ticks)"
   slow-duration: "slow (s)"
   thorns-damage: "thorn damage"
   armor: "armour"
@@ -1631,7 +1676,6 @@ params:
   chill-seconds: "Chill lasts (s)"
   chill-stacks: "Chill to freeze"
   freeze-seconds: "freeze (s)"
-  degrees: "angle"
   chill: "Chill per hit"
   shatter-radius: "shatter radius"
   shatter-damage: "shatter damage"
@@ -1744,7 +1788,6 @@ params:
   soul-range: "Soul range"
   max-souls: "max Souls"
   heal-weakness: "healing penalty"
-  shard-damage: "shard damage"
   weakness: "Weakness (s)"
   self-scale: "blast without servant"
   base: "skeletons"
