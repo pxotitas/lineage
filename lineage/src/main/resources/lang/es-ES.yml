@@ -1183,6 +1183,35 @@ classes:
           description: "Una vez cada 30s, el Iai Counter se activa solo cuando te golpean."
         hanami:
           description: "La Tormenta de Pétalos te cura un poco por cada enemigo golpeado."
+  sculk_warden:
+    name: "Sculk Warden"
+    summary: "<gray>Oyente del deep dark. El sculk la reconoce como suya."
+    abilities:
+      echo_blade:
+        name: "Hoja del Eco"
+      sonic_shriek:
+        name: "Grito Sónico"
+      sculk_grasp:
+        name: "Zarpa de Sculk"
+      echolocate:
+        name: "Ecolocalizar"
+      awakening:
+        name: "Despertar"
+    shout:
+      awakening: "<dark_aqua><bold>¡El deep dark despierta!"
+      kill: "<dark_aqua>Silenciado."
+    tree:
+      branches:
+        shriek: "Grito"
+        sculk: "Sculk"
+        listen: "Escucha"
+      nodes:
+        reverberation:
+          description: "El Grito Sónico resuena en la misma línea 1s después con la mitad de daño."
+        catalyst:
+          description: "Cuando algo muere a 8 bloques, te curas 3 y tus recargas bajan 2s."
+        shadow:
+          description: "Agachada en la oscuridad te vuelves invisible."
   soft_and_wet:
     name: "Soft & Wet (Gappy)"
     summary: "<gray>Burbujas lentas que roban fricción, vista o sonido. Go Beyond no se ve venir."
@@ -1826,6 +1855,14 @@ params:
   focus: "ventana del crítico (s)"
   targets: "objetivos"
   final-damage: "daño del último corte"
+  heard-bonus: "bonus de daño en Oídos"
+  heard-seconds: "duración del Oído (s)"
+  listen-range: "alcance de escucha"
+  catalyst-range: "alcance del Catalizador"
+  catalyst-heal: "curación del Catalizador"
+  catalyst-seconds: "recorte de recarga del Catalizador (s)"
+  darkness: "Oscuridad (s)"
+  awaken-cooldown: "recarga en Despertar (s)"
   water-speed: "velocidad bajo el agua"
   plunder-heal: "curación por robo"
   bubbles: "burbujas"

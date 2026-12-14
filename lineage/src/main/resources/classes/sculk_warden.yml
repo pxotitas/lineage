@@ -1,0 +1,54 @@
+# Sculk Warden. Child of Sculk: never sets off sensors, immune to Darkness, Slowness I in direct sun. Enemies within listen-range who run or fight become Heard for heard-seconds and take heard-bonus more damage from her. Cooldowns are seconds.
+abilities:
+  passive: { heard-bonus: 0.2, heard-seconds: 4.0, listen-range: 16.0, catalyst-range: 8.0, catalyst-heal: 3.0, catalyst-seconds: 2.0 }
+  echo_blade: { cooldown: 5.0, range: 3.5, degrees: 100.0, damage: 6.0, darkness: 2.0 }
+  sonic_shriek: { cooldown: 14.0, windup-ticks: 20, range: 16.0, width: 0.8, damage: 9.0, push: 1.0, awaken-cooldown: 4.0 }
+  sculk_grasp: { cooldown: 18.0, windup-ticks: 8, radius: 6.0, damage: 3.0, pull: 1.0, weakness: 3.0 }
+  echolocate: { cooldown: 20.0, radius: 20.0, seconds: 6.0, speed: 4.0 }
+  awakening: { cooldown: 100.0, duration: 10.0, scale: 0.3, armor: 4.0 }
+
+stats: [{ stat: armor, add: 1 }]
+
+tree:
+  branches: [shriek, sculk, listen]
+  branch-icons: { shriek: ECHO_SHARD, sculk: SCULK, listen: SCULK_SENSOR }
+  nodes:
+    shriek_damage: { branch: shriek, tier: 1, column: 2, max: 3, icon: ECHO_SHARD, name: { en-US: "Booming", pt-BR: "Estrondoso", es-ES: "Atronador" }, modifiers: [{ ability: sonic_shriek, param: damage, add: 0.5 }] }
+    shriek_range: { branch: shriek, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Boom", pt-BR: "Estrondo Longo", es-ES: "Estruendo Largo" }, modifiers: [{ ability: sonic_shriek, param: range, add: 2 }] }
+    shriek_width: { branch: shriek, tier: 1, column: 6, max: 2, icon: SCULK_VEIN, name: { en-US: "Wide Boom", pt-BR: "Estrondo Largo", es-ES: "Estruendo Ancho" }, modifiers: [{ ability: sonic_shriek, param: width, add: 0.2 }] }
+    blade_damage: { branch: shriek, tier: 2, column: 1, max: 2, icon: IRON_SWORD, name: { en-US: "Echoing Edge", pt-BR: "Fio Ressoante", es-ES: "Filo Resonante" }, modifiers: [{ ability: echo_blade, param: damage, add: 0.5 }] }
+    blade_range: { branch: shriek, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Long Blade", pt-BR: "Lâmina Longa", es-ES: "Hoja Larga" }, modifiers: [{ ability: echo_blade, param: range, add: 0.3 }] }
+    shriek_cooldown: { branch: shriek, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Shriek", pt-BR: "Grito Rápido", es-ES: "Grito Rápido" }, modifiers: [{ ability: sonic_shriek, param: cooldown, add: -1 }] }
+    blade_darkness: { branch: shriek, tier: 2, column: 7, max: 2, icon: INK_SAC, name: { en-US: "Deafening Edge", pt-BR: "Fio Ensurdecedor", es-ES: "Filo Ensordecedor" }, modifiers: [{ ability: echo_blade, param: darkness, add: 1 }] }
+    shriek_damage_2: { branch: shriek, tier: 3, column: 2, max: 2, requires: [shriek_damage], icon: ECHO_SHARD, name: { en-US: "Thunderous", pt-BR: "Trovejante", es-ES: "Atronador Mayor" }, modifiers: [{ ability: sonic_shriek, param: damage, add: 0.5 }] }
+    shriek_charge: { branch: shriek, tier: 3, column: 4, max: 2, icon: FEATHER, name: { en-US: "Quick Charge", pt-BR: "Carga Rápida", es-ES: "Carga Rápida" }, modifiers: [{ ability: sonic_shriek, param: windup-ticks, add: -2 }] }
+    blade_angle: { branch: shriek, tier: 3, column: 6, max: 2, icon: DIAMOND_SWORD, name: { en-US: "Wide Arc", pt-BR: "Arco Largo", es-ES: "Arco Amplio" }, modifiers: [{ ability: echo_blade, param: degrees, add: 15 }] }
+    shriek_push: { branch: shriek, tier: 4, column: 3, max: 2, icon: PISTON, name: { en-US: "Shockwave", pt-BR: "Onda de Choque", es-ES: "Onda de Choque" }, modifiers: [{ ability: sonic_shriek, param: push, add: 0.2 }] }
+    cooldowns: { branch: shriek, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Steady Pulse", pt-BR: "Pulso Firme", es-ES: "Pulso Firme" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    reverberation: { branch: shriek, tier: 5, column: 4, group: keystone, cost: 3, icon: RECOVERY_COMPASS, name: { en-US: "Reverberation", pt-BR: "Reverberação", es-ES: "Reverberación" } }
+    health: { branch: sculk, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Sculk Body", pt-BR: "Corpo de Sculk", es-ES: "Cuerpo de Sculk" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: sculk, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Sculk Hide", pt-BR: "Pele de Sculk", es-ES: "Piel de Sculk" }, modifiers: [{ stat: armor, add: 1 }] }
+    grasp_damage: { branch: sculk, tier: 1, column: 6, max: 2, icon: SCULK_CATALYST, name: { en-US: "Hungry Sculk", pt-BR: "Sculk Faminto", es-ES: "Sculk Hambriento" }, modifiers: [{ ability: sculk_grasp, param: damage, add: 0.5 }] }
+    grasp_radius: { branch: sculk, tier: 2, column: 1, max: 2, icon: SCULK, name: { en-US: "Wide Grasp", pt-BR: "Garra Larga", es-ES: "Zarpa Amplia" }, modifiers: [{ ability: sculk_grasp, param: radius, add: 0.5 }] }
+    grasp_weakness: { branch: sculk, tier: 2, column: 3, max: 2, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Draining Grasp", pt-BR: "Garra Drenante", es-ES: "Zarpa Drenante" }, modifiers: [{ ability: sculk_grasp, param: weakness, add: 1 }] }
+    grasp_cooldown: { branch: sculk, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Grasp", pt-BR: "Garra Rápida", es-ES: "Zarpa Rápida" }, modifiers: [{ ability: sculk_grasp, param: cooldown, add: -1 }] }
+    health_2: { branch: sculk, tier: 2, column: 7, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Warden Body", pt-BR: "Corpo de Warden", es-ES: "Cuerpo de Warden" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: sculk, tier: 3, column: 2, max: 2, requires: [armor], icon: NETHERITE_CHESTPLATE, name: { en-US: "Ancient City", pt-BR: "Cidade Antiga", es-ES: "Ciudad Antigua" }, modifiers: [{ stat: armor, add: 1 }] }
+    grasp_pull: { branch: sculk, tier: 3, column: 4, max: 2, icon: LEAD, name: { en-US: "Tight Grasp", pt-BR: "Garra Apertada", es-ES: "Zarpa Apretada" }, modifiers: [{ ability: sculk_grasp, param: pull, add: 0.2 }] }
+    awaken_duration: { branch: sculk, tier: 3, column: 6, max: 2, icon: CLOCK, name: { en-US: "Long Awakening", pt-BR: "Despertar Longo", es-ES: "Despertar Largo" }, modifiers: [{ ability: awakening, param: duration, add: 2 }] }
+    awaken_cooldown: { branch: sculk, tier: 4, column: 3, max: 2, icon: BEACON, name: { en-US: "Light Sleeper", pt-BR: "Sono Leve", es-ES: "Sueño Ligero" }, modifiers: [{ ability: awakening, param: cooldown, add: -10 }] }
+    speed: { branch: sculk, tier: 4, column: 5, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Silent Step", pt-BR: "Passo Silencioso", es-ES: "Paso Silencioso" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    catalyst: { branch: sculk, tier: 5, column: 4, group: keystone, cost: 3, icon: SCULK_CATALYST, name: { en-US: "Catalyst", pt-BR: "Catalisador", es-ES: "Catalizador" } }
+    heard_bonus: { branch: listen, tier: 1, column: 2, max: 3, icon: SCULK_SENSOR, name: { en-US: "Keen Ears", pt-BR: "Ouvidos Atentos", es-ES: "Oídos Atentos" }, modifiers: [{ ability: passive, param: heard-bonus, add: 0.03 }] }
+    heard_seconds: { branch: listen, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Lingering Echo", pt-BR: "Eco Persistente", es-ES: "Eco Persistente" }, modifiers: [{ ability: passive, param: heard-seconds, add: 1 }] }
+    listen_range: { branch: listen, tier: 1, column: 6, max: 2, icon: CALIBRATED_SCULK_SENSOR, name: { en-US: "Wide Ears", pt-BR: "Ouvidos Largos", es-ES: "Oídos Amplios" }, modifiers: [{ ability: passive, param: listen-range, add: 3 }] }
+    echo_radius: { branch: listen, tier: 2, column: 1, max: 2, icon: SPYGLASS, name: { en-US: "Wide Pulse", pt-BR: "Pulso Largo", es-ES: "Pulso Amplio" }, modifiers: [{ ability: echolocate, param: radius, add: 3 }] }
+    echo_seconds: { branch: listen, tier: 2, column: 3, max: 2, icon: GLOWSTONE_DUST, name: { en-US: "Long Pulse", pt-BR: "Pulso Longo", es-ES: "Pulso Largo Duradero" }, modifiers: [{ ability: echolocate, param: seconds, add: 1 }] }
+    echo_cooldown: { branch: listen, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Quick Pulse", pt-BR: "Pulso Rápido", es-ES: "Pulso Rápido" }, modifiers: [{ ability: echolocate, param: cooldown, add: -2 }] }
+    step: { branch: listen, tier: 2, column: 7, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Light Feet", pt-BR: "Pés Leves", es-ES: "Pies Ligeros" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    step_2: { branch: listen, tier: 3, column: 2, max: 2, requires: [step], icon: RABBIT_FOOT, name: { en-US: "Phantom Step", pt-BR: "Passo Fantasma", es-ES: "Paso Fantasma" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    awaken_scale: { branch: listen, tier: 3, column: 4, max: 2, icon: SCULK_SHRIEKER, name: { en-US: "Towering", pt-BR: "Imponente", es-ES: "Imponente" }, modifiers: [{ ability: awakening, param: scale, add: 0.1 }] }
+    awaken_armor: { branch: listen, tier: 3, column: 6, max: 2, icon: IRON_BLOCK, name: { en-US: "Armoured Awakening", pt-BR: "Despertar Blindado", es-ES: "Despertar Blindado" }, modifiers: [{ ability: awakening, param: armor, add: 2 }] }
+    echo_speed: { branch: listen, tier: 4, column: 3, max: 2, icon: FEATHER, name: { en-US: "Hunter's Rush", pt-BR: "Corrida da Caçadora", es-ES: "Carrera de Cazadora" }, modifiers: [{ ability: echolocate, param: speed, add: 2 }] }
+    blade_cooldown: { branch: listen, tier: 4, column: 5, max: 2, icon: CLOCK, name: { en-US: "Quick Blade", pt-BR: "Lâmina Rápida", es-ES: "Hoja Rápida" }, modifiers: [{ ability: echo_blade, param: cooldown, add: -0.5 }] }
+    shadow: { branch: listen, tier: 5, column: 4, group: keystone, cost: 3, icon: BLACK_DYE, name: { en-US: "Shadow", pt-BR: "Sombra", es-ES: "Sombra" } }

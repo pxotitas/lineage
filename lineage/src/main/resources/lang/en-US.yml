@@ -1183,6 +1183,35 @@ classes:
           description: "Once every 30s, the Iai Counter fires by itself when you are hit."
         hanami:
           description: "Petal Storm heals you a little for each enemy it hits."
+  sculk_warden:
+    name: "Sculk Warden"
+    summary: "<gray>Listener of the deep dark. The sculk knows her as one of its own."
+    abilities:
+      echo_blade:
+        name: "Echo Blade"
+      sonic_shriek:
+        name: "Sonic Shriek"
+      sculk_grasp:
+        name: "Sculk Grasp"
+      echolocate:
+        name: "Echolocate"
+      awakening:
+        name: "Awakening"
+    shout:
+      awakening: "<dark_aqua><bold>The deep dark wakes!"
+      kill: "<dark_aqua>Silenced."
+    tree:
+      branches:
+        shriek: "Shriek"
+        sculk: "Sculk"
+        listen: "Listening"
+      nodes:
+        reverberation:
+          description: "Sonic Shriek echoes along the same line 1s later for half damage."
+        catalyst:
+          description: "When something dies within 8 blocks you heal 3 and your cooldowns drop 2s."
+        shadow:
+          description: "Sneaking in the dark makes you invisible."
   soft_and_wet:
     name: "Soft & Wet (Gappy)"
     summary: "<gray>Slow bubbles that steal friction, sight or sound. Go Beyond can't be seen coming."
@@ -1826,6 +1855,14 @@ params:
   focus: "critical window (s)"
   targets: "targets"
   final-damage: "last cut damage"
+  heard-bonus: "Heard damage bonus"
+  heard-seconds: "Heard lasts (s)"
+  listen-range: "listening range"
+  catalyst-range: "Catalyst range"
+  catalyst-heal: "Catalyst heal"
+  catalyst-seconds: "Catalyst cooldown cut (s)"
+  darkness: "Darkness (s)"
+  awaken-cooldown: "cooldown while Awake (s)"
   water-speed: "speed under water"
   plunder-heal: "heal per theft"
   bubbles: "bubbles"
