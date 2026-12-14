@@ -41,9 +41,9 @@ Cada classe com 3 primárias, utilitária, ultimate e passiva, árvore de 35–4
 | A | Lâmina e pólvora | Samurai, Ranger, Gunslinger, Beastmaster | ✅ pronto |
 | B | Natureza | Druid, Apiarist, Jungle Shaman, Sporeling | ✅ pronto |
 | C | Frio, água e tempestade | Frostborn, Iceologer, Mariner, Stormcaller | ✅ pronto |
-| D | Nether | Infernal Smith, Magmaborn, Warped Seer, Necromancer | ✅ código (falta testar no jogo) |
-| E | Escuro e cavernas | Deepdelver, Sculk Warden, Pale Guardian, Arachno | ✅ código (falta testar no jogo) |
-| F | Místicos | Bog Witch, Nomad, Bard, Herobrine | ✅ código (falta testar no jogo) |
+| D | Nether | Infernal Smith, Magmaborn, Warped Seer, Necromancer | ✅ pronto |
+| E | Escuro e cavernas | Deepdelver, Sculk Warden, Pale Guardian, Arachno | ✅ pronto |
+| F | Místicos | Bog Witch, Nomad, Bard, Herobrine | ✅ pronto |
 
 ### Passos por lote
 1. Fichas em `design/classes/<id>.md`, que a Chloe aprova antes do código.
