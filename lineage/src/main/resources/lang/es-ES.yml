@@ -157,6 +157,35 @@ classes:
           description: "La Jalea Real también cura 4 de vida al instante."
         queen:
           description: "La Colmena Furiosa te sigue en vez de quedarse quieta."
+  arachno:
+    name: "Arachno"
+    summary: "<gray>Trepa, atrapa, envenena. Las arañas la llaman reina."
+    abilities:
+      bite:
+        name: "Mordisco"
+      web_shot:
+        name: "Disparo de Tela"
+      web_field:
+        name: "Campo de Tela"
+      pounce:
+        name: "Salto"
+      brood:
+        name: "Camada"
+    shout:
+      brood: "<dark_green><bold>¡Eclosionen!"
+      kill: "<dark_green>Alimentada."
+    tree:
+      branches:
+        fangs: "Colmillos"
+        silk: "Seda"
+        huntress: "Cazadora"
+      nodes:
+        necrotic_bite:
+          description: "Causas 30% más de daño a objetivos con Veneno."
+        cocoon:
+          description: "El Disparo de Tela sobre un objetivo con 3 o más de Veneno aturde 1.5s."
+        spider_queen:
+          description: "Las arañas comunes a 12 bloques atacan a quien golpees."
   beastmaster:
     name: "Beastmaster"
     summary: "<gray>Una domadora de la sabana. Saltos, una manada de lobos, látigo y su propio caballo."
@@ -1637,6 +1666,21 @@ params:
   sticky: "pegado (s)"
   cure: "curación instantánea"
   bonus: "bonus de daño"
+  venom-seconds: "duración del Veneno (s)"
+  venom-max: "stacks para paralizar"
+  paralysis-seconds: "parálisis (s)"
+  venom-damage: "daño por stack por segundo"
+  fang-bonus: "bonus de daño de espada"
+  climb-speed: "velocidad de escalada"
+  distance: "distancia del salto"
+  pounce: "velocidad del salto"
+  venom: "stacks de Veneno"
+  necrotic-bonus: "bonus de daño Necrótico"
+  cocoon-seconds: "aturdimiento del Capullo (s)"
+  power: "fuerza del salto"
+  lift: "altura del salto"
+  spiders: "arañas de cueva"
+  queen-range: "alcance de la Reina"
   foot-penalty: "penalización a pie"
   mounted-reduction: "reducción montada"
   war-horse-damage: "patada del Caballo de Guerra"
@@ -1656,7 +1700,6 @@ params:
   unlock-level: "nivel de evolución"
   unlock-height: "altura de evolución"
   float: "tiempo flotando (s)"
-  lift: "impulso"
   slam: "caída forzada"
   inside-out: "daño del revés"
   deflect: "desvío"
@@ -1737,7 +1780,6 @@ params:
   chill: "Frío por golpe"
   shatter-radius: "radio del estallido"
   shatter-damage: "daño del estallido"
-  distance: "distancia"
   push: "empuje"
   shatter: "bonus de estallar"
   kill-heal: "curación al matar"
@@ -1805,7 +1847,6 @@ params:
   burst: "daño de detonación"
   curare-slow: "lentitud del Curare"
   jaguar-cooldown: "recarga del dardo en jaguar (s)"
-  power: "fuerza del balanceo"
   fall-grace: "sin daño de caída (s)"
   blast-bonus: "bonus de explosión"
   max-distance: "distancia máxima de la bomba"

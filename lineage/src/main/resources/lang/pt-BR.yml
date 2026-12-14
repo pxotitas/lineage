@@ -157,6 +157,35 @@ classes:
           description: "A Geleia Real também cura 4 de vida na hora."
         queen:
           description: "A Colmeia Furiosa acompanha você em vez de ficar parada."
+  arachno:
+    name: "Arachno"
+    summary: "<gray>Escala, prende, envenena. As aranhas a chamam de rainha."
+    abilities:
+      bite:
+        name: "Mordida"
+      web_shot:
+        name: "Tiro de Teia"
+      web_field:
+        name: "Campo de Teia"
+      pounce:
+        name: "Bote"
+      brood:
+        name: "Ninhada"
+    shout:
+      brood: "<dark_green><bold>Eclodam!"
+      kill: "<dark_green>Alimentada."
+    tree:
+      branches:
+        fangs: "Presas"
+        silk: "Seda"
+        huntress: "Caçadora"
+      nodes:
+        necrotic_bite:
+          description: "Você causa 30% a mais de dano em alvos com Peçonha."
+        cocoon:
+          description: "O Tiro de Teia num alvo com 3 ou mais de Peçonha vira um casulo que atordoa por 1.5s."
+        spider_queen:
+          description: "Aranhas comuns a até 12 blocos atacam quem você acertar."
   beastmaster:
     name: "Beastmaster"
     summary: "<gray>Uma domadora da savana. Saltos, uma manada de lobos, chicote e o próprio cavalo."
@@ -1637,6 +1666,21 @@ params:
   sticky: "grudado (s)"
   cure: "cura na hora"
   bonus: "bônus de dano"
+  venom-seconds: "duração da Peçonha (s)"
+  venom-max: "stacks pra paralisar"
+  paralysis-seconds: "paralisia (s)"
+  venom-damage: "dano por stack por segundo"
+  fang-bonus: "bônus de dano da espada"
+  climb-speed: "velocidade de escalada"
+  distance: "distância do bote"
+  pounce: "velocidade do bote"
+  venom: "stacks de Peçonha"
+  necrotic-bonus: "bônus de dano Necrótico"
+  cocoon-seconds: "stun do Casulo (s)"
+  power: "força do salto"
+  lift: "altura do salto"
+  spiders: "aranhas das cavernas"
+  queen-range: "alcance da Rainha"
   foot-penalty: "penalidade a pé"
   mounted-reduction: "redução montada"
   war-horse-damage: "coice do Cavalo de Guerra"
@@ -1656,7 +1700,6 @@ params:
   unlock-level: "nível da evolução"
   unlock-height: "altura da evolução"
   float: "tempo flutuando (s)"
-  lift: "impulso"
   slam: "queda forçada"
   inside-out: "dano do avesso"
   deflect: "desvio"
@@ -1737,7 +1780,6 @@ params:
   chill: "Frio por golpe"
   shatter-radius: "raio do estilhaço"
   shatter-damage: "dano do estilhaço"
-  distance: "distância"
   push: "empurrão"
   shatter: "bônus de estilhaçar"
   kill-heal: "cura ao matar"
@@ -1805,7 +1847,6 @@ params:
   burst: "dano da detonação"
   curare-slow: "lentidão do Curare"
   jaguar-cooldown: "recarga do dardo na onça (s)"
-  power: "força do balanço"
   fall-grace: "sem dano de queda (s)"
   blast-bonus: "bônus de explosão"
   max-distance: "distância máxima da bomba"

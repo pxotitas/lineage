@@ -1,0 +1,54 @@
+# Arachno. Bites and webs stack Venom (max venom-max, gone after venom-seconds), each stack hurts venom-damage per second; at the maximum the target is paralysed. Climbs walls, spiders are kin, immune to poison. Cooldowns are seconds.
+abilities:
+  passive: { venom-seconds: 6.0, venom-max: 5, paralysis-seconds: 1.0, venom-damage: 1.0, fang-bonus: 1.5, climb-speed: 0.22 }
+  bite: { cooldown: 5.0, distance: 3.0, pounce: 0.9, venom: 2, damage: 6.0, necrotic-bonus: 0.3 }
+  web_shot: { cooldown: 12.0, range: 20.0, root: 2.0, cocoon-seconds: 1.5 }
+  web_field: { cooldown: 18.0, radius: 5.0, duration: 6.0, slow: 0.6 }
+  pounce: { cooldown: 10.0, power: 1.5, lift: 0.55, radius: 2.0, damage: 5.0 }
+  brood: { cooldown: 100.0, duration: 12.0, spiders: 4, queen-range: 12.0 }
+
+stats: [{ stat: movement-speed, add: 0 }]
+
+tree:
+  branches: [fangs, silk, huntress]
+  branch-icons: { fangs: SPIDER_EYE, silk: STRING, huntress: COBWEB }
+  nodes:
+    bite_damage: { branch: fangs, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Sharp Fangs", pt-BR: "Presas Afiadas", es-ES: "Colmillos Afilados" }, modifiers: [{ ability: bite, param: damage, add: 0.5 }] }
+    bite_distance: { branch: fangs, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Long Pounce", pt-BR: "Bote Longo", es-ES: "Salto Largo" }, modifiers: [{ ability: bite, param: distance, add: 0.3 }] }
+    bite_cooldown: { branch: fangs, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Bite", pt-BR: "Mordida Rápida", es-ES: "Mordisco Rápido" }, modifiers: [{ ability: bite, param: cooldown, add: -0.5 }] }
+    venom_damage: { branch: fangs, tier: 2, column: 1, max: 3, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Potent Venom", pt-BR: "Peçonha Potente", es-ES: "Veneno Potente" }, modifiers: [{ ability: passive, param: venom-damage, add: 0.1 }] }
+    venom_seconds: { branch: fangs, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Lasting Venom", pt-BR: "Peçonha Duradoura", es-ES: "Veneno Duradero" }, modifiers: [{ ability: passive, param: venom-seconds, add: 1 }] }
+    fang_bonus: { branch: fangs, tier: 2, column: 5, max: 2, icon: DIAMOND_SWORD, name: { en-US: "Fang Edge", pt-BR: "Fio da Presa", es-ES: "Filo del Colmillo" }, modifiers: [{ ability: passive, param: fang-bonus, add: 0.5 }] }
+    bite_damage_2: { branch: fangs, tier: 2, column: 7, max: 2, requires: [bite_damage], icon: NETHERITE_SWORD, name: { en-US: "Deep Bite", pt-BR: "Mordida Funda", es-ES: "Mordisco Hondo" }, modifiers: [{ ability: bite, param: damage, add: 0.5 }] }
+    paralysis: { branch: fangs, tier: 3, column: 2, max: 2, icon: SLIME_BALL, name: { en-US: "Numbing Toxin", pt-BR: "Toxina Anestésica", es-ES: "Toxina Adormecedora" }, modifiers: [{ ability: passive, param: paralysis-seconds, add: 0.2 }] }
+    pounce_damage: { branch: fangs, tier: 3, column: 4, max: 2, icon: RABBIT_FOOT, name: { en-US: "Hunting Leap", pt-BR: "Salto de Caça", es-ES: "Salto de Caza" }, modifiers: [{ ability: pounce, param: damage, add: 0.5 }] }
+    pounce_radius: { branch: fangs, tier: 3, column: 6, max: 2, icon: COMPASS, name: { en-US: "Wide Landing", pt-BR: "Pouso Largo", es-ES: "Aterrizaje Amplio" }, modifiers: [{ ability: pounce, param: radius, add: 0.3 }] }
+    attack: { branch: fangs, tier: 4, column: 3, max: 2, icon: IRON_AXE, name: { en-US: "Predator", pt-BR: "Predadora", es-ES: "Depredadora" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    cooldowns: { branch: fangs, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Patient Hunter", pt-BR: "Caçadora Paciente", es-ES: "Cazadora Paciente" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    necrotic_bite: { branch: fangs, tier: 5, column: 4, group: keystone, cost: 3, icon: SPIDER_EYE, name: { en-US: "Necrotic Bite", pt-BR: "Mordida Necrótica", es-ES: "Mordisco Necrótico" } }
+    web_range: { branch: silk, tier: 1, column: 2, max: 3, icon: SPYGLASS, name: { en-US: "Long Thread", pt-BR: "Fio Longo", es-ES: "Hilo Largo" }, modifiers: [{ ability: web_shot, param: range, add: 2 }] }
+    web_root: { branch: silk, tier: 1, column: 4, max: 3, icon: STRING, name: { en-US: "Thick Silk", pt-BR: "Seda Grossa", es-ES: "Seda Gruesa" }, modifiers: [{ ability: web_shot, param: root, add: 0.3 }] }
+    web_cooldown: { branch: silk, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Spinner", pt-BR: "Fiandeira Rápida", es-ES: "Hilandera Rápida" }, modifiers: [{ ability: web_shot, param: cooldown, add: -1 }] }
+    field_radius: { branch: silk, tier: 2, column: 1, max: 2, icon: COBWEB, name: { en-US: "Wide Nest", pt-BR: "Ninho Largo", es-ES: "Nido Amplio" }, modifiers: [{ ability: web_field, param: radius, add: 0.5 }] }
+    field_duration: { branch: silk, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Lasting Nest", pt-BR: "Ninho Duradouro", es-ES: "Nido Duradero" }, modifiers: [{ ability: web_field, param: duration, add: 1 }] }
+    field_slow: { branch: silk, tier: 2, column: 5, max: 2, icon: SLIME_BLOCK, name: { en-US: "Sticky Nest", pt-BR: "Ninho Pegajoso", es-ES: "Nido Pegajoso" }, modifiers: [{ ability: web_field, param: slow, add: 0.05 }] }
+    field_cooldown: { branch: silk, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Quick Nest", pt-BR: "Ninho Rápido", es-ES: "Nido Rápido" }, modifiers: [{ ability: web_field, param: cooldown, add: -1 }] }
+    health: { branch: silk, tier: 3, column: 2, max: 3, icon: APPLE, name: { en-US: "Silk Cocoon", pt-BR: "Casulo de Seda", es-ES: "Capullo de Seda" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: silk, tier: 3, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Chitin", pt-BR: "Quitina", es-ES: "Quitina" }, modifiers: [{ stat: armor, add: 1 }] }
+    web_root_2: { branch: silk, tier: 3, column: 6, max: 2, requires: [web_root], icon: LEAD, name: { en-US: "Binding Silk", pt-BR: "Seda Atadora", es-ES: "Seda Atadora" }, modifiers: [{ ability: web_shot, param: root, add: 0.3 }] }
+    health_2: { branch: silk, tier: 4, column: 3, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Thick Chitin", pt-BR: "Quitina Grossa", es-ES: "Quitina Gruesa" }, modifiers: [{ stat: max-health, add: 1 }] }
+    climb: { branch: silk, tier: 4, column: 5, max: 2, icon: LADDER, name: { en-US: "Wall Runner", pt-BR: "Corredora de Paredes", es-ES: "Corredora de Paredes" }, modifiers: [{ ability: passive, param: climb-speed, add: 0.04 }] }
+    cocoon: { branch: silk, tier: 5, column: 4, group: keystone, cost: 3, icon: WHITE_WOOL, name: { en-US: "Cocoon", pt-BR: "Casulo", es-ES: "Capullo" } }
+    pounce_power: { branch: huntress, tier: 1, column: 2, max: 3, icon: FEATHER, name: { en-US: "Far Leap", pt-BR: "Bote Distante", es-ES: "Salto Lejano" }, modifiers: [{ ability: pounce, param: power, add: 0.1 }] }
+    pounce_cooldown: { branch: huntress, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Quick Leap", pt-BR: "Bote Rápido", es-ES: "Salto Rápido" }, modifiers: [{ ability: pounce, param: cooldown, add: -1 }] }
+    speed: { branch: huntress, tier: 1, column: 6, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Eight Legs", pt-BR: "Oito Patas", es-ES: "Ocho Patas" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    speed_2: { branch: huntress, tier: 2, column: 1, max: 2, requires: [speed], icon: RABBIT_FOOT, name: { en-US: "Skitter", pt-BR: "Corrida Veloz", es-ES: "Correteo" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    brood_duration: { branch: huntress, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Long Brood", pt-BR: "Ninhada Longa", es-ES: "Camada Larga" }, modifiers: [{ ability: brood, param: duration, add: 1 }] }
+    brood_spiders: { branch: huntress, tier: 2, column: 5, max: 2, icon: SPAWNER, name: { en-US: "Bigger Brood", pt-BR: "Ninhada Maior", es-ES: "Camada Mayor" }, modifiers: [{ ability: brood, param: spiders, add: 1 }] }
+    brood_cooldown: { branch: huntress, tier: 2, column: 7, max: 2, icon: BEACON, name: { en-US: "Fertile", pt-BR: "Fértil", es-ES: "Fértil" }, modifiers: [{ ability: brood, param: cooldown, add: -10 }] }
+    venom_max: { branch: huntress, tier: 3, column: 2, max: 2, icon: ENDER_EYE, name: { en-US: "Quick Toxin", pt-BR: "Toxina Rápida", es-ES: "Toxina Rápida" }, modifiers: [{ ability: passive, param: paralysis-seconds, add: 0.2 }] }
+    web_cooldown_2: { branch: huntress, tier: 3, column: 4, max: 2, requires: [web_cooldown], icon: COMPASS, name: { en-US: "Silk Hunter", pt-BR: "Caçadora de Seda", es-ES: "Cazadora de Seda" }, modifiers: [{ ability: web_shot, param: cooldown, add: -1 }] }
+    bite_damage_3: { branch: huntress, tier: 3, column: 6, max: 2, icon: IRON_SWORD, name: { en-US: "Ambush", pt-BR: "Emboscada", es-ES: "Emboscada" }, modifiers: [{ ability: bite, param: damage, add: 0.5 }] }
+    health_3: { branch: huntress, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Hardy", pt-BR: "Resistente", es-ES: "Resistente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    cooldowns_2: { branch: huntress, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Tireless", pt-BR: "Incansável", es-ES: "Incansable" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    spider_queen: { branch: huntress, tier: 5, column: 4, group: keystone, cost: 3, icon: SPIDER_SPAWN_EGG, name: { en-US: "Spider Queen", pt-BR: "Rainha Aranha", es-ES: "Reina Araña" } }

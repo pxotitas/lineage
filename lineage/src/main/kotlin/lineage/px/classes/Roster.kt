@@ -21,6 +21,7 @@ import lineage.px.classes.necromancer.NecromancerClass
 import lineage.px.classes.deepdelver.DeepdelverClass
 import lineage.px.classes.sculk_warden.SculkWardenClass
 import lineage.px.classes.pale_watcher.PaleWatcherClass
+import lineage.px.classes.arachno.ArachnoClass
 import lineage.px.classes.echoes.EchoesClass
 import lineage.px.classes.gold_experience.GoldExperienceClass
 import lineage.px.classes.gold_experience_requiem.GoldExperienceRequiemClass
@@ -97,5 +98,6 @@ object Roster {
         DeepdelverClass(),
         SculkWardenClass(),
         PaleWatcherClass(),
+        ArachnoClass(),
     )
 }

@@ -157,6 +157,35 @@ classes:
           description: "Royal Jelly also heals 4 health at once."
         queen:
           description: "The Furious Hive follows you instead of staying put."
+  arachno:
+    name: "Arachno"
+    summary: "<gray>Climbs, binds, poisons. The spiders call her queen."
+    abilities:
+      bite:
+        name: "Bite"
+      web_shot:
+        name: "Web Shot"
+      web_field:
+        name: "Web Field"
+      pounce:
+        name: "Pounce"
+      brood:
+        name: "Brood"
+    shout:
+      brood: "<dark_green><bold>Hatch!"
+      kill: "<dark_green>Fed."
+    tree:
+      branches:
+        fangs: "Fangs"
+        silk: "Silk"
+        huntress: "Huntress"
+      nodes:
+        necrotic_bite:
+          description: "You deal 30% more damage to targets carrying Venom."
+        cocoon:
+          description: "Web Shot on a target with 3 or more Venom becomes a 1.5s stun cocoon."
+        spider_queen:
+          description: "Ordinary spiders within 12 blocks attack whoever you hit."
   beastmaster:
     name: "Beastmaster"
     summary: "<gray>A savanna tamer. Leaps, a wolf herd, a whip and her own horse."
@@ -1637,6 +1666,21 @@ params:
   sticky: "stuck (s)"
   cure: "instant heal"
   bonus: "damage bonus"
+  venom-seconds: "Venom lasts (s)"
+  venom-max: "stacks to paralyse"
+  paralysis-seconds: "paralysis (s)"
+  venom-damage: "damage per stack per second"
+  fang-bonus: "sword damage bonus"
+  climb-speed: "climb speed"
+  distance: "pounce distance"
+  pounce: "pounce speed"
+  venom: "Venom stacks"
+  necrotic-bonus: "Necrotic damage bonus"
+  cocoon-seconds: "Cocoon stun (s)"
+  power: "leap power"
+  lift: "leap height"
+  spiders: "cave spiders"
+  queen-range: "Queen range"
   foot-penalty: "penalty on foot"
   mounted-reduction: "reduction while riding"
   war-horse-damage: "War Horse kick"
@@ -1656,7 +1700,6 @@ params:
   unlock-level: "evolution level"
   unlock-height: "evolution height"
   float: "float time (s)"
-  lift: "lift"
   slam: "slam"
   inside-out: "inside out damage"
   deflect: "deflect"
@@ -1737,7 +1780,6 @@ params:
   chill: "Chill per hit"
   shatter-radius: "shatter radius"
   shatter-damage: "shatter damage"
-  distance: "distance"
   push: "push"
   shatter: "shatter bonus"
   kill-heal: "heal on kill"
@@ -1805,7 +1847,6 @@ params:
   burst: "burst damage"
   curare-slow: "Curare slow"
   jaguar-cooldown: "jaguar dart cooldown (s)"
-  power: "swing power"
   fall-grace: "fall grace (s)"
   blast-bonus: "explosion bonus"
   max-distance: "max bomb distance"
