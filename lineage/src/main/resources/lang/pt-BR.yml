@@ -217,6 +217,35 @@ classes:
           description: "Um lobo a mais, e as mordidas deles curam você."
         savanna_queen:
           description: "Se o alvo do Salto da Fera morrer em 3s, a recarga zera."
+  bog_witch:
+    name: "Bog Witch"
+    summary: "<gray>Empilha maldições até a presa desmoronar."
+    abilities:
+      mud_wand:
+        name: "Varinha de Lodo"
+      volatile_brew:
+        name: "Poção Volátil"
+      toad_hex:
+        name: "Feitiço do Sapo"
+      elixir:
+        name: "Elixir"
+      swamp_cauldron:
+        name: "Caldeirão do Pântano"
+    shout:
+      swamp_cauldron: "<dark_green><bold>Borbulha, borbulha!"
+      kill: "<dark_green>Amaldiçoado."
+    tree:
+      branches:
+        mud: "Lodo"
+        brews: "Poções"
+        curse: "Maldição"
+      nodes:
+        deep_rot:
+          description: "O Podre dura o dobro e cada tique te cura 0.5."
+        contagious_toad:
+          description: "Quando o Sapo acaba, ele pula pro inimigo mais perto num raio de 6 por 1s."
+        thick_broth:
+          description: "No Caldeirão, as bolhas te curam 2 e os aliados dentro ganham Regeneration II."
   c_moon:
     name: "C-Moon (Pucci)"
     summary: "<gray>Vira a gravidade do avesso. Domine-o numa noite de lua nova e ele evolui."
@@ -1694,6 +1723,14 @@ params:
   width: "largura (blocos)"
   windup: "preparo (s)"
   run-ticks: "corrida (ticks)"
+  hex-bonus: "bônus de dano em Amaldiçoado"
+  hex-heal: "cura por golpe em Amaldiçoado"
+  curse-seconds: "duração da maldição (s)"
+  rot-damage: "dano do Podre por segundo"
+  potion-bonus: "bônus de duração das poções"
+  reduction: "dano reduzido"
+  toad: "Sapo (s)"
+  heal: "cura"
   fall: "dano de queda recebido"
   fist: "dano da mão vazia"
   explosion: "dano de explosão recebido"
@@ -1731,7 +1768,6 @@ params:
   misfortune: "infortúnio devolvido"
   grace: "proteção (s)"
   max-copies: "cópias"
-  heal: "cura"
   pick-damage: "dano da picareta"
   underground-bonus: "bônus de dano subterrâneo"
   crack-hit: "Rachaduras por golpe"
@@ -1970,7 +2006,6 @@ params:
   adrenaline: "limite da adrenalina"
   adrenaline-level: "força da adrenalina"
   grapple: "gancho"
-  reduction: "redução de dano"
   rod-damage: "dano da vara"
   max-charge: "Carga máxima"
   charge-seconds: "duração da Carga (s)"

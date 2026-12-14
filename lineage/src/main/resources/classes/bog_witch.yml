@@ -1,0 +1,54 @@
+# Bog Witch. Each spell leaves its own curse (Rot, Weak, Toad) for curse-seconds. Two curses make the target Cursed: hex-bonus more damage from her and each hit heals hex-heal. Potions she drinks last potion-bonus longer. Cooldowns are seconds.
+abilities:
+  passive: { hex-bonus: 0.15, hex-heal: 1.0, curse-seconds: 6.0, rot-damage: 1.0, potion-bonus: 0.5 }
+  mud_wand: { cooldown: 5.0, range: 14.0, speed: 1.4, damage: 5.0, slow: 1.0 }
+  volatile_brew: { cooldown: 12.0, radius: 3.0, damage: 5.0, reduction: 0.2 }
+  toad_hex: { cooldown: 18.0, range: 16.0, toad: 2.0, slow: 0.7 }
+  elixir: { cooldown: 20.0, heal: 6.0, radius: 4.0, speed: 3.0 }
+  swamp_cauldron: { cooldown: 100.0, range: 16.0, radius: 7.0, duration: 10.0, damage: 5.0, hex-heal: 2.0 }
+
+stats: [{ stat: max-health, add: -2 }]
+
+tree:
+  branches: [mud, brews, curse]
+  branch-icons: { mud: MUD, brews: BREWING_STAND, curse: FERMENTED_SPIDER_EYE }
+  nodes:
+    wand_damage: { branch: mud, tier: 1, column: 2, max: 3, icon: STICK, name: { en-US: "Heavy Mud", pt-BR: "Lodo Pesado", es-ES: "Lodo Pesado" }, modifiers: [{ ability: mud_wand, param: damage, add: 0.5 }] }
+    wand_range: { branch: mud, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Long Throw", pt-BR: "Arremesso Longo", es-ES: "Lanzamiento Largo" }, modifiers: [{ ability: mud_wand, param: range, add: 2 }] }
+    wand_cooldown: { branch: mud, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Wand", pt-BR: "Varinha Rápida", es-ES: "Varita Rápida" }, modifiers: [{ ability: mud_wand, param: cooldown, add: -0.5 }] }
+    rot_damage: { branch: mud, tier: 2, column: 1, max: 3, icon: SPORE_BLOSSOM, name: { en-US: "Rotting Mud", pt-BR: "Lodo Podre", es-ES: "Lodo Podrido" }, modifiers: [{ ability: passive, param: rot-damage, add: 0.1 }] }
+    curse_seconds: { branch: mud, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Lasting Curse", pt-BR: "Maldição Duradoura", es-ES: "Maldición Duradera" }, modifiers: [{ ability: passive, param: curse-seconds, add: 1 }] }
+    wand_slow: { branch: mud, tier: 2, column: 5, max: 2, icon: SLIME_BALL, name: { en-US: "Sticky Mud", pt-BR: "Lodo Pegajoso", es-ES: "Lodo Pegajoso" }, modifiers: [{ ability: mud_wand, param: slow, add: 0.5 }] }
+    wand_damage_2: { branch: mud, tier: 2, column: 7, max: 2, requires: [wand_damage], icon: BLAZE_ROD, name: { en-US: "Bog Bolt", pt-BR: "Raio do Brejo", es-ES: "Rayo del Pantano" }, modifiers: [{ ability: mud_wand, param: damage, add: 0.5 }] }
+    hex_bonus: { branch: mud, tier: 3, column: 2, max: 2, icon: ENDER_EYE, name: { en-US: "Evil Eye", pt-BR: "Mau-Olhado", es-ES: "Mal de Ojo" }, modifiers: [{ ability: passive, param: hex-bonus, add: 0.03 }] }
+    hex_heal: { branch: mud, tier: 3, column: 4, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Hungry Hex", pt-BR: "Praga Faminta", es-ES: "Plaga Hambrienta" }, modifiers: [{ ability: passive, param: hex-heal, add: 0.2 }] }
+    attack: { branch: mud, tier: 3, column: 6, max: 2, icon: WOODEN_SWORD, name: { en-US: "Witch's Rap", pt-BR: "Pancada de Bruxa", es-ES: "Golpe de Bruja" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    speed: { branch: mud, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Swamp Walker", pt-BR: "Andarilha do Brejo", es-ES: "Caminante del Pantano" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: mud, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Steady Hand", pt-BR: "Mão Firme", es-ES: "Mano Firme" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    deep_rot: { branch: mud, tier: 5, column: 4, group: keystone, cost: 3, icon: SPORE_BLOSSOM, name: { en-US: "Deep Rot", pt-BR: "Podridão Funda", es-ES: "Podredumbre Honda" } }
+    brew_damage: { branch: brews, tier: 1, column: 2, max: 3, icon: SPLASH_POTION, name: { en-US: "Volatile Mix", pt-BR: "Mistura Volátil", es-ES: "Mezcla Volátil" }, modifiers: [{ ability: volatile_brew, param: damage, add: 0.5 }] }
+    brew_radius: { branch: brews, tier: 1, column: 4, max: 2, icon: BREWING_STAND, name: { en-US: "Wide Splash", pt-BR: "Respingo Largo", es-ES: "Salpicadura Amplia" }, modifiers: [{ ability: volatile_brew, param: radius, add: 0.3 }] }
+    brew_cooldown: { branch: brews, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Brew", pt-BR: "Poção Rápida", es-ES: "Poción Rápida" }, modifiers: [{ ability: volatile_brew, param: cooldown, add: -1 }] }
+    brew_reduction: { branch: brews, tier: 2, column: 1, max: 3, icon: FERMENTED_SPIDER_EYE, name: { en-US: "Sapping Brew", pt-BR: "Poção Sugadora", es-ES: "Poción Succionadora" }, modifiers: [{ ability: volatile_brew, param: reduction, add: 0.03 }] }
+    elixir_heal: { branch: brews, tier: 2, column: 3, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Rich Elixir", pt-BR: "Elixir Rico", es-ES: "Elixir Rico" }, modifiers: [{ ability: elixir, param: heal, add: 1 }] }
+    elixir_radius: { branch: brews, tier: 2, column: 5, max: 2, icon: HONEY_BOTTLE, name: { en-US: "Shared Swig", pt-BR: "Gole Dividido", es-ES: "Trago Compartido" }, modifiers: [{ ability: elixir, param: radius, add: 1 }] }
+    elixir_cooldown: { branch: brews, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Quick Swig", pt-BR: "Gole Rápido", es-ES: "Trago Rápido" }, modifiers: [{ ability: elixir, param: cooldown, add: -2 }] }
+    potion_bonus: { branch: brews, tier: 3, column: 2, max: 2, icon: POTION, name: { en-US: "Long Draughts", pt-BR: "Goles Longos", es-ES: "Tragos Largos" }, modifiers: [{ ability: passive, param: potion-bonus, add: 0.1 }] }
+    health: { branch: brews, tier: 3, column: 4, max: 2, icon: APPLE, name: { en-US: "Witch's Meal", pt-BR: "Refeição de Bruxa", es-ES: "Comida de Bruja" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: brews, tier: 3, column: 6, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Patched Cloak", pt-BR: "Capa Remendada", es-ES: "Capa Remendada" }, modifiers: [{ stat: armor, add: 1 }] }
+    elixir_speed: { branch: brews, tier: 4, column: 3, max: 2, icon: SUGAR, name: { en-US: "Quick Draught", pt-BR: "Gole Ligeiro", es-ES: "Trago Ligero" }, modifiers: [{ ability: elixir, param: speed, add: 1 }] }
+    health_2: { branch: brews, tier: 4, column: 5, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Hearty Brew", pt-BR: "Caldo Forte", es-ES: "Caldo Fuerte" }, modifiers: [{ stat: max-health, add: 1 }] }
+    thick_broth: { branch: brews, tier: 5, column: 4, group: keystone, cost: 3, icon: CAULDRON, name: { en-US: "Thick Broth", pt-BR: "Caldo Grosso", es-ES: "Caldo Espeso" } }
+    toad_seconds: { branch: curse, tier: 1, column: 2, max: 3, icon: LILY_PAD, name: { en-US: "Long Croak", pt-BR: "Coaxar Longo", es-ES: "Croar Largo" }, modifiers: [{ ability: toad_hex, param: toad, add: 0.2 }] }
+    toad_range: { branch: curse, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Hex", pt-BR: "Praga Distante", es-ES: "Plaga Lejana" }, modifiers: [{ ability: toad_hex, param: range, add: 2 }] }
+    toad_cooldown: { branch: curse, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Hex", pt-BR: "Feitiço Rápido", es-ES: "Hechizo Rápido" }, modifiers: [{ ability: toad_hex, param: cooldown, add: -1 }] }
+    toad_slow: { branch: curse, tier: 2, column: 1, max: 2, icon: SLIME_BLOCK, name: { en-US: "Heavy Toad", pt-BR: "Sapo Pesado", es-ES: "Sapo Pesado" }, modifiers: [{ ability: toad_hex, param: slow, add: 0.05 }] }
+    cauldron_radius: { branch: curse, tier: 2, column: 3, max: 2, icon: CAULDRON, name: { en-US: "Wide Cauldron", pt-BR: "Caldeirão Largo", es-ES: "Caldero Amplio" }, modifiers: [{ ability: swamp_cauldron, param: radius, add: 0.5 }] }
+    cauldron_duration: { branch: curse, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Long Boil", pt-BR: "Fervura Longa", es-ES: "Hervor Largo" }, modifiers: [{ ability: swamp_cauldron, param: duration, add: 1 }] }
+    cauldron_damage: { branch: curse, tier: 2, column: 7, max: 2, icon: MAGMA_CREAM, name: { en-US: "Bursting Bubbles", pt-BR: "Bolhas Explosivas", es-ES: "Burbujas Explosivas" }, modifiers: [{ ability: swamp_cauldron, param: damage, add: 0.5 }] }
+    cauldron_cooldown: { branch: curse, tier: 3, column: 2, max: 2, icon: BEACON, name: { en-US: "Hot Cauldron", pt-BR: "Caldeirão Quente", es-ES: "Caldero Caliente" }, modifiers: [{ ability: swamp_cauldron, param: cooldown, add: -10 }] }
+    cauldron_heal: { branch: curse, tier: 3, column: 4, max: 2, icon: GLISTERING_MELON_SLICE, name: { en-US: "Feeding Pot", pt-BR: "Panela Faminta", es-ES: "Olla Hambrienta" }, modifiers: [{ ability: swamp_cauldron, param: hex-heal, add: 0.5 }] }
+    hex_bonus_2: { branch: curse, tier: 3, column: 6, max: 2, requires: [hex_bonus], icon: ENDER_EYE, name: { en-US: "Dark Eye", pt-BR: "Olho Sombrio", es-ES: "Ojo Oscuro" }, modifiers: [{ ability: passive, param: hex-bonus, add: 0.03 }] }
+    health_3: { branch: curse, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Cursed Vitality", pt-BR: "Vitalidade Maldita", es-ES: "Vitalidad Maldita" }, modifiers: [{ stat: max-health, add: 1 }] }
+    cooldowns_2: { branch: curse, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Old Magic", pt-BR: "Magia Antiga", es-ES: "Magia Antigua" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    contagious_toad: { branch: curse, tier: 5, column: 4, group: keystone, cost: 3, icon: FROG_SPAWN_EGG, name: { en-US: "Contagious Toad", pt-BR: "Sapo Contagioso", es-ES: "Sapo Contagioso" } }

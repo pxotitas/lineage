@@ -217,6 +217,35 @@ classes:
           description: "Un lobo más, y sus mordidas te curan."
         savanna_queen:
           description: "Si el objetivo del Salto de la Fiera muere en 3s, su recarga se reinicia."
+  bog_witch:
+    name: "Bog Witch"
+    summary: "<gray>Apila maldiciones hasta que la presa se desmorona."
+    abilities:
+      mud_wand:
+        name: "Varita de Lodo"
+      volatile_brew:
+        name: "Poción Volátil"
+      toad_hex:
+        name: "Hechizo del Sapo"
+      elixir:
+        name: "Elixir"
+      swamp_cauldron:
+        name: "Caldero del Pantano"
+    shout:
+      swamp_cauldron: "<dark_green><bold>¡Burbujea, burbujea!"
+      kill: "<dark_green>Maldito."
+    tree:
+      branches:
+        mud: "Lodo"
+        brews: "Pociones"
+        curse: "Maldición"
+      nodes:
+        deep_rot:
+          description: "La Podredumbre dura el doble y cada tic te cura 0.5."
+        contagious_toad:
+          description: "Cuando termina el Sapo, salta al enemigo más cercano en 6 bloques por 1s."
+        thick_broth:
+          description: "En el Caldero, las burbujas te curan 2 y los aliados dentro reciben Regeneración II."
   c_moon:
     name: "C-Moon (Pucci)"
     summary: "<gray>Pone la gravedad del revés. Domínalo en una noche de luna nueva y evoluciona."
@@ -1694,6 +1723,14 @@ params:
   width: "anchura (bloques)"
   windup: "preparación (s)"
   run-ticks: "carrera (ticks)"
+  hex-bonus: "bonus de daño en Maldito"
+  hex-heal: "curación por golpe en Maldito"
+  curse-seconds: "duración de la maldición (s)"
+  rot-damage: "daño de la Podredumbre por segundo"
+  potion-bonus: "bonus de duración de pociones"
+  reduction: "daño reducido"
+  toad: "Sapo (s)"
+  heal: "curación"
   fall: "daño de caída recibido"
   fist: "daño a mano vacía"
   explosion: "daño de explosión recibido"
@@ -1731,7 +1768,6 @@ params:
   misfortune: "desgracia devuelta"
   grace: "protección (s)"
   max-copies: "copias"
-  heal: "curación"
   pick-damage: "daño del pico"
   underground-bonus: "bonus de daño subterráneo"
   crack-hit: "Grietas por golpe"
@@ -1970,7 +2006,6 @@ params:
   adrenaline: "umbral de adrenalina"
   adrenaline-level: "fuerza de la adrenalina"
   grapple: "gancho"
-  reduction: "reducción de daño"
   rod-damage: "daño de la vara"
   max-charge: "Carga máxima"
   charge-seconds: "duración de la Carga (s)"

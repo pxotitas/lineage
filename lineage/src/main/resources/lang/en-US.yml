@@ -217,6 +217,35 @@ classes:
           description: "One more wolf, and their bites heal you."
         savanna_queen:
           description: "If the Beast Leap's target dies within 3s, its cooldown resets."
+  bog_witch:
+    name: "Bog Witch"
+    summary: "<gray>Stacks curses until the prey falls apart."
+    abilities:
+      mud_wand:
+        name: "Mud Wand"
+      volatile_brew:
+        name: "Volatile Brew"
+      toad_hex:
+        name: "Toad Hex"
+      elixir:
+        name: "Elixir"
+      swamp_cauldron:
+        name: "Swamp Cauldron"
+    shout:
+      swamp_cauldron: "<dark_green><bold>Bubble, bubble!"
+      kill: "<dark_green>Cursed."
+    tree:
+      branches:
+        mud: "Mud"
+        brews: "Brews"
+        curse: "Curse"
+      nodes:
+        deep_rot:
+          description: "Rot lasts twice as long and each tick heals you 0.5."
+        contagious_toad:
+          description: "When Toad ends, it hops to the nearest enemy within 6 blocks for 1s."
+        thick_broth:
+          description: "In the Cauldron, bubbles heal you 2 and allies inside get Regeneration II."
   c_moon:
     name: "C-Moon (Pucci)"
     summary: "<gray>Turns gravity inside out. Master it under a new moon and it evolves."
@@ -1694,6 +1723,14 @@ params:
   width: "width (blocks)"
   windup: "windup (s)"
   run-ticks: "run (ticks)"
+  hex-bonus: "Cursed damage bonus"
+  hex-heal: "heal per hit on Cursed"
+  curse-seconds: "curse duration (s)"
+  rot-damage: "Rot damage per second"
+  potion-bonus: "potion duration bonus"
+  reduction: "damage reduced"
+  toad: "Toad (s)"
+  heal: "heal"
   fall: "fall damage taken"
   fist: "empty hand damage"
   explosion: "explosion damage taken"
@@ -1731,7 +1768,6 @@ params:
   misfortune: "misfortune returned"
   grace: "grace (s)"
   max-copies: "copies"
-  heal: "heal"
   pick-damage: "pick damage"
   underground-bonus: "underground damage bonus"
   crack-hit: "Cracks per pick hit"
@@ -1970,7 +2006,6 @@ params:
   adrenaline: "adrenaline threshold"
   adrenaline-level: "adrenaline strength"
   grapple: "grapple"
-  reduction: "damage reduction"
   rod-damage: "rod damage"
   max-charge: "max Charge"
   charge-seconds: "Charge lasts (s)"
