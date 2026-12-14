@@ -1,5 +1,6 @@
 package lineage.px.core.menu
 
+import lineage.px.core.lineage.ClassSwitcher
 import org.bukkit.Sound
 import org.bukkit.entity.Player
 
@@ -22,10 +23,14 @@ class ClassMenu(viewer: Player, private val kit: MenuKit) : Menu(viewer, 6, kit.
             }
             set(index, Items.icon(lineage.icon, m.text(viewer, "menu.classes.name", "class" to m.className(viewer, lineage.id)), lore, glow = current)) {
                 if (current || locked) return@set
-                if (kit.classes.select(viewer, lineage.id)) {
-                    viewer.playSound(viewer.location, Sound.BLOCK_BEACON_ACTIVATE, 0.6f, 1.4f)
-                    m.send(viewer, "command.selected", "class" to m.className(viewer, lineage.id))
-                    viewer.closeInventory()
+                when (kit.switcher.switch(viewer, lineage.id)) {
+                    ClassSwitcher.Result.DONE -> {
+                        viewer.playSound(viewer.location, Sound.BLOCK_BEACON_ACTIVATE, 0.6f, 1.4f)
+                        m.send(viewer, "command.selected", "class" to m.className(viewer, lineage.id))
+                        viewer.closeInventory()
+                    }
+                    ClassSwitcher.Result.NEEDS_STAR -> m.send(viewer, "command.needs-star")
+                    else -> Unit
                 }
             }
         }

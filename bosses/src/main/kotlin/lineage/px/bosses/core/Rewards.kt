@@ -31,6 +31,10 @@ class Rewards(private val ctx: BossContext) {
     private fun special(boss: Boss, top: Player) {
         when (boss.def.special) {
             "corpse_part" -> if (ctx.api.awardCorpsePart(top)) ctx.lang.send(top, "bosses.reward.corpse")
+            "rebirth_star" -> ctx.api.item("rebirth_star", top)?.let {
+                give(top, it)
+                ctx.lang.send(top, "bosses.reward.star")
+            }
             "stand_arrow" -> ctx.api.item("stand_arrow", top)?.let {
                 give(top, it)
                 ctx.lang.send(top, "bosses.reward.arrow")

@@ -2,6 +2,7 @@ package lineage.px.core.command
 
 import io.papermc.paper.command.brigadier.BasicCommand
 import io.papermc.paper.command.brigadier.CommandSourceStack
+import lineage.px.core.lineage.ClassSwitcher
 import lineage.px.core.locale.Messages
 import lineage.px.core.menu.BindMenu
 import lineage.px.core.menu.ClassMenu
@@ -25,8 +26,11 @@ class LineageCommand(private val kit: MenuKit, private val debug: DebugCommand) 
             "select" -> {
                 val id = args.getOrNull(1) ?: return ClassMenu(player, kit).open()
                 val lineage = kit.registry[id] ?: return m.send(player, "command.unknown-class", "class" to id)
-                if (kit.classes.select(player, lineage.id)) m.send(player, "command.selected", "class" to m.className(player, lineage.id))
-                else m.send(player, "command.locked", "class" to m.className(player, lineage.id))
+                when (kit.switcher.switch(player, lineage.id)) {
+                    ClassSwitcher.Result.DONE -> m.send(player, "command.selected", "class" to m.className(player, lineage.id))
+                    ClassSwitcher.Result.NEEDS_STAR -> m.send(player, "command.needs-star")
+                    else -> m.send(player, "command.locked", "class" to m.className(player, lineage.id))
+                }
             }
             "tree" -> kit.classes.current(player)?.let { TreeMenu(player, kit, it.id, 0).open() } ?: m.send(player, "command.no-class")
             "binds" -> BindMenu(player, kit).open()

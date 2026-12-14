@@ -31,6 +31,8 @@ import lineage.px.core.lineage.ClassHookListener
 import lineage.px.core.lineage.ClassParams
 import lineage.px.core.lineage.ClassRegistry
 import lineage.px.core.lineage.ClassService
+import lineage.px.core.lineage.ClassSwitcher
+import lineage.px.core.lineage.RebirthStar
 import lineage.px.core.lineage.ParamStore
 import lineage.px.core.locale.Messages
 import lineage.px.core.menu.MenuKit
@@ -84,6 +86,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
     private lateinit var xpRules: XpRules
     private lateinit var data: PlayerDataStore
     private lateinit var classService: ClassService
+    private lateinit var rebirthStar: RebirthStar
     private lateinit var progression: Progression
     private lateinit var services: Services
     private lateinit var registry: ClassRegistry
@@ -138,8 +141,11 @@ class LineagePlugin : JavaPlugin(), LineageApi {
         AbilityHud(this, classService, cooldowns, messages, listOf(combatTag))
         StatusEnforcer(this, status)
 
-        val menus = MenuKit(messages, data, registry, classService, tree, combat, progression::needed)
+        rebirthStar = RebirthStar(messages)
+        val switcher = ClassSwitcher(classService, registry, data, rebirthStar)
+        val menus = MenuKit(messages, data, registry, classService, switcher, tree, combat, progression::needed)
         val debug = DebugCommand(data, registry, classService, tree, progression, cooldowns)
+        debug.extra["star"] = { player, _ -> player.inventory.addItem(rebirthStar.make(player)) }
         debug.extra["corpse"] = { player, args ->
             when (val arg = args.firstOrNull()) {
                 "reset" -> corpse.registry.reset()
@@ -224,6 +230,7 @@ class LineagePlugin : JavaPlugin(), LineageApi {
     override fun excludeFromXp(entity: Entity) = FarmGuard.mark(entity)
 
     override fun item(id: String, player: Player?): ItemStack? = when (id) {
+        "rebirth_star" -> rebirthStar.make(player)
         "stand_arrow" -> registry.all.filterIsInstance<GoldExperienceRequiemClass>().firstOrNull()?.arrow?.make(player)
         else -> null
     }

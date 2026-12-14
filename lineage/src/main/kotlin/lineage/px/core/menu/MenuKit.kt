@@ -4,6 +4,7 @@ import lineage.px.core.binds.CombatMode
 import lineage.px.core.data.PlayerDataStore
 import lineage.px.core.lineage.ClassRegistry
 import lineage.px.core.lineage.ClassService
+import lineage.px.core.lineage.ClassSwitcher
 import lineage.px.core.locale.Messages
 import lineage.px.core.tree.TreeService
 
@@ -13,6 +14,7 @@ class MenuKit(
     val data: PlayerDataStore,
     val registry: ClassRegistry,
     val classes: ClassService,
+    val switcher: ClassSwitcher,
     val tree: TreeService,
     val combat: CombatMode,
     val needed: (Int) -> Int,

@@ -6,6 +6,7 @@ bosses:
     xp: "<green>+<xp> XP <gray>(<share>% of the damage)"
     corpse: "<gold>You received a part of the Saint's Corpse!"
     arrow: "<gold>You received a Stand Arrow!"
+    star: "<gold>You received a Rebirth Star!"
   kars:
     name: "<white>Kars"
     title: "Ultimate Form"

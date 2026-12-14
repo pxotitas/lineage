@@ -6,6 +6,7 @@ bosses:
     xp: "<green>+<xp> XP <gray>(<share>% del daño)"
     corpse: "<gold>¡Recibiste una parte del Cadáver del Santo!"
     arrow: "<gold>¡Recibiste una Flecha del Stand!"
+    star: "<gold>¡Recibiste una Estrella de Rebirth!"
   kars:
     name: "<white>Kars"
     title: "Forma Suprema"
