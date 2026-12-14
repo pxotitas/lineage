@@ -38,6 +38,7 @@ class NaturalSpawner(private val ctx: BossContext, private val manager: BossMana
         return when (entry.time) {
             "night" -> night
             "day" -> !night
+            "rain" -> player.world.hasStorm()
             else -> true
         }
     }

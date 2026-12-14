@@ -15,7 +15,7 @@ abstract class BossDef(val id: String) {
     open val melee: Double = 6.0
     open val meleeCooldown: Int = 20
 
-    // The reward only the top damage dealer gets: "corpse_part", "stand_arrow", or null.
+    // The reward only the top damage dealer gets: "corpse_part", "stand_arrow", "rebirth_star", or null.
     open val special: String? = null
 
     abstract fun moves(): List<Move>

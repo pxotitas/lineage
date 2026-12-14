@@ -22,6 +22,34 @@ bosses:
       muda: "<yellow>DIO: <gray>MUDA MUDA MUDA!"
       za_warudo: "<yellow>DIO: <gold>ZA WARUDO!"
       road_roller: "<yellow>DIO: <gold>ROAD ROLLER DA!"
+  ringo:
+    name: "<yellow>Ringo Roadagain"
+    title: "Mandom"
+    shout:
+      spawn: "<yellow>Ringo: <gray>Draw, if you have the guts."
+      mandom: "<yellow>Ringo: <gold>Mandom!"
+  diego:
+    name: "<green>Diego Brando"
+    title: "The World"
+    raptor: "<green>Raptor"
+    shout:
+      spawn: "<green>Diego: <gray>Let me show you how a real predator hunts."
+      brood: "<green>Diego: <gray>Come, my little ones!"
+      dinosaur: "<green>Diego: <red>Scary Monsters!"
+  fugo:
+    name: "<dark_purple>Pannacotta Fugo"
+    title: "Purple Haze"
+    virus: "<dark_purple>Virus: <charges>"
+    shout:
+      spawn: "<dark_purple>Fugo: <gray>Stay away from my virus."
+      contagion: "<dark_purple>Fugo: <dark_purple>Spread, Purple Haze!"
+      outbreak: "<dark_purple>Fugo: <dark_purple>Purple Haze... Distortion!"
+  weather_report:
+    name: "<white>Weather Report"
+    title: "Weather Report"
+    shout:
+      spawn: "<white>Weather Report: <gray>The sky is on my side."
+      heavy_weather: "<white>Weather Report: <aqua>Heavy Weather!"
   kira:
     name: "<light_purple>Yoshikage Kira"
     title: "Killer Queen"

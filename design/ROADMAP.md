@@ -56,13 +56,14 @@ Cada classe com 3 primárias, utilitária, ultimate e passiva, árvore de 35–4
 - Herobrine continua secreto (`requiresUnlock`).
 - Nada que quebre ou coloque blocos no mundo (anti-grief), como no resto do 2.0.
 
-## Próximos bosses
-Personagens que já têm modelo ou equipamento pronto, pra um próximo lote:
-- **Ringo Roadagain** (Mandom): volta 6 segundos no tempo; duelo de pistola na planície.
-- **Diego Brando** (Scary Monsters / The World AU): vira dinossauro e invoca raptores; usa `stand_the_world`.
-- **Pannacotta Fugo** (Purple Haze): nuvem de vírus; usa `stand_purple_haze`.
-- **Weather Report** (Wes) como chefe: usa `stand_weather_report`.
-- Outros com Stand já modelado: Avdol (Magician's Red), Anasui/Jolyne (Stone Free), Okuyasu (The Hand).
+## Bosses do segundo lote (✅ prontos)
+- **Ringo Roadagain** (Mandom): duelo de revólver e volta no tempo; dropa parte do Cadáver do Santo.
+- **Diego Brando**: predador de selva, raptores e forma de dinossauro; dropa parte do Cadáver do Santo.
+- **Pannacotta Fugo** (Purple Haze): nuvens e cargas de vírus; dropa a Flecha do Stand (Requiem).
+- **Weather Report**: só com chuva ou tempestade; dropa a Estrela de Rebirth.
+- Avdol, Anasui, Jolyne e Okuyasu ficaram de fora.
+
+**Estrela de Rebirth:** trocar de linhagem passa a gastar 1 estrela (de ou pra Training é grátis, e o progresso de cada classe continua salvo). `/lineage debug star` dá uma pra teste.
 
 ## Sistemas
 - **Status:** STUN, ROOT, GRAB, TIME_STOP, SLOW (magnitude), SILENCE, ANTI_HEAL, HEAVY (sem pular, puxado pro chão), SNAIL (sem pular, sem atacar). Retornos decrescentes pra jogadores, tenacidade reduz.

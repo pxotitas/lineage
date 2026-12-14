@@ -90,3 +90,55 @@ bosses:
       - { item: DIAMOND, amount: 4, chance: 0.8 }
       - { item: SADDLE, amount: 1, chance: 0.5 }
       - { item: NETHERITE_SCRAP, amount: 1, chance: 0.15 }
+  ringo:
+    enabled: true
+    health: 420
+    xp: 2400
+    chance: 0.04
+    time: day
+    biomes: [badlands, eroded_badlands, wooded_badlands, savanna_plateau, windswept_savanna]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: GOLD_INGOT, amount: 10, chance: 1.0 }
+      - { item: DIAMOND, amount: 4, chance: 0.8 }
+      - { item: ARROW, amount: 32, chance: 0.6 }
+      - { item: NETHERITE_SCRAP, amount: 1, chance: 0.15 }
+  diego:
+    enabled: true
+    health: 460
+    xp: 2600
+    chance: 0.04
+    time: any
+    biomes: [jungle, bamboo_jungle, sparse_jungle, savanna, savanna_plateau]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: DIAMOND, amount: 4, chance: 1.0 }
+      - { item: LEATHER, amount: 12, chance: 0.8 }
+      - { item: GOLDEN_APPLE, amount: 2, chance: 0.5 }
+      - { item: NETHERITE_SCRAP, amount: 1, chance: 0.15 }
+  fugo:
+    enabled: true
+    health: 400
+    xp: 2200
+    chance: 0.04
+    time: any
+    biomes: [swamp, mangrove_swamp]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: DIAMOND, amount: 3, chance: 1.0 }
+      - { item: SPIDER_EYE, amount: 8, chance: 0.8 }
+      - { item: FERMENTED_SPIDER_EYE, amount: 4, chance: 0.6 }
+      - { item: NETHERITE_SCRAP, amount: 1, chance: 0.1 }
+  weather_report:
+    enabled: true
+    health: 480
+    xp: 2800
+    chance: 0.04
+    time: rain
+    biomes: [jagged_peaks, frozen_peaks, snowy_slopes, windswept_hills]
+    skin: { value: "", signature: "", patch: "" }
+    loot:
+      - { item: DIAMOND, amount: 5, chance: 1.0 }
+      - { item: LIGHTNING_ROD, amount: 4, chance: 0.8 }
+      - { item: PRISMARINE_CRYSTALS, amount: 8, chance: 0.6 }
+      - { item: NETHERITE_SCRAP, amount: 2, chance: 0.2 }
