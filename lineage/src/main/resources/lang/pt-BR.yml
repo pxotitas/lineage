@@ -1048,6 +1048,35 @@ classes:
           description: "A Tempestade de Novembro te segue em vez de ficar onde você usou."
         mechanism:
           description: "A Chuva Pesada pode ser posta duas vezes antes da recarga começar."
+  pale_watcher:
+    name: "Pale Guardian"
+    summary: "<gray>Se move quando ninguém olha. Firme quando alguém olha."
+    abilities:
+      pale_cut:
+        name: "Corte Pálido"
+      watching_eye:
+        name: "Olho Vigilante"
+      root_snare:
+        name: "Laço de Raízes"
+      creaking_form:
+        name: "Forma de Creaking"
+      creaking_heart:
+        name: "Coração Rangente"
+    shout:
+      creaking_heart: "<white><bold>O coração bate."
+      kill: "<gray>Quieto."
+    tree:
+      branches:
+        hunt: "Caça"
+        bark: "Casca"
+        vigil: "Vigília"
+      nodes:
+        piercing_gaze:
+          description: "O alvo Marcado leva 25% a mais de dano seu."
+        hold:
+          description: "Marcar um alvo também o prende por 1.5s."
+        unblinking:
+          description: "Quando o alvo Marcado morre, a marca passa pro inimigo mais próximo."
   purple_haze:
     name: "Purple Haze (Fugo)"
     summary: "<gray>O vírus mais letal do jogo, letal até pro Fugo. Morre na luz do sol."
@@ -1824,6 +1853,16 @@ params:
   risen-seconds: "duração dos erguidos (s)"
   heavy: "peso (s)"
   flow: "empurrão da enxurrada"
+  loose-bonus: "bônus de dano Solta"
+  firm-reduction: "redução de dano Firme"
+  watch-range: "alcance da vigia"
+  dash: "velocidade da investida"
+  refund: "devolução de recarga (s)"
+  mark-bonus: "bônus de dano da Marca"
+  mark-flat: "dano fixo da Marca"
+  hold-seconds: "prisão do Prender (s)"
+  exit-ticks: "Speed na saída (ticks)"
+  creakings: "creakings"
   virus-damage: "dano do vírus"
   max-charges: "cargas máximas"
   dark-bonus: "bônus no escuro"
@@ -1835,7 +1874,6 @@ params:
   alpha-respawn: "volta do Alfa (s)"
   trapper-max: "armadilhas com Armadilheira"
   mark: "marca (s)"
-  mark-bonus: "bônus da marca"
   hawk-radius: "raio do Olho de Falcão"
   wolf-damage: "dano dos lobos"
   wolf-health: "vida dos lobos"

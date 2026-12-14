@@ -1048,6 +1048,35 @@ classes:
           description: "November Storm follows you instead of staying where you cast it."
         mechanism:
           description: "Heavy Rain can be placed twice before its cooldown starts."
+  pale_watcher:
+    name: "Pale Guardian"
+    summary: "<gray>Moves when no one looks. Holds when someone does."
+    abilities:
+      pale_cut:
+        name: "Pale Cut"
+      watching_eye:
+        name: "Watching Eye"
+      root_snare:
+        name: "Root Snare"
+      creaking_form:
+        name: "Creaking Form"
+      creaking_heart:
+        name: "Creaking Heart"
+    shout:
+      creaking_heart: "<white><bold>The heart beats."
+      kill: "<gray>Still."
+    tree:
+      branches:
+        hunt: "Hunt"
+        bark: "Bark"
+        vigil: "Vigil"
+      nodes:
+        piercing_gaze:
+          description: "The Marked target takes 25% more damage from you."
+        hold:
+          description: "Marking a target also roots it for 1.5s."
+        unblinking:
+          description: "When the Marked target dies, the mark passes to the nearest enemy."
   purple_haze:
     name: "Purple Haze (Fugo)"
     summary: "<gray>The deadliest virus in the game, deadly to Fugo too. Dies in sunlight."
@@ -1824,6 +1853,16 @@ params:
   risen-seconds: "risen last (s)"
   heavy: "heavy (s)"
   flow: "flood push"
+  loose-bonus: "Loose damage bonus"
+  firm-reduction: "Firm damage reduction"
+  watch-range: "watch range"
+  dash: "dash speed"
+  refund: "cooldown refund (s)"
+  mark-bonus: "Mark damage bonus"
+  mark-flat: "Mark flat damage"
+  hold-seconds: "Hold root (s)"
+  exit-ticks: "exit Speed (ticks)"
+  creakings: "creakings"
   virus-damage: "virus damage"
   max-charges: "max charges"
   dark-bonus: "dark bonus"
@@ -1835,7 +1874,6 @@ params:
   alpha-respawn: "Alpha return (s)"
   trapper-max: "traps with Trapper"
   mark: "mark (s)"
-  mark-bonus: "mark bonus"
   hawk-radius: "Hawk Eye radius"
   wolf-damage: "wolf damage"
   wolf-health: "wolf health"

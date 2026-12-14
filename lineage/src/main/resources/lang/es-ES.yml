@@ -1048,6 +1048,35 @@ classes:
           description: "La Tormenta de Noviembre te sigue en vez de quedarse donde la usaste."
         mechanism:
           description: "La Lluvia Pesada se puede colocar dos veces antes de que empiece la recarga."
+  pale_watcher:
+    name: "Pale Guardian"
+    summary: "<gray>Se mueve cuando nadie mira. Firme cuando alguien mira."
+    abilities:
+      pale_cut:
+        name: "Corte Pálido"
+      watching_eye:
+        name: "Ojo Vigilante"
+      root_snare:
+        name: "Lazo de Raíces"
+      creaking_form:
+        name: "Forma de Creaking"
+      creaking_heart:
+        name: "Corazón Crujiente"
+    shout:
+      creaking_heart: "<white><bold>El corazón late."
+      kill: "<gray>Quieto."
+    tree:
+      branches:
+        hunt: "Caza"
+        bark: "Corteza"
+        vigil: "Vigilia"
+      nodes:
+        piercing_gaze:
+          description: "El objetivo Marcado recibe 25% más de daño tuyo."
+        hold:
+          description: "Marcar un objetivo también lo inmoviliza 1.5s."
+        unblinking:
+          description: "Cuando muere el objetivo Marcado, la marca pasa al enemigo más cercano."
   purple_haze:
     name: "Purple Haze (Fugo)"
     summary: "<gray>El virus más letal del juego, letal incluso para Fugo. Muere bajo el sol."
@@ -1824,6 +1853,16 @@ params:
   risen-seconds: "duración de los alzados (s)"
   heavy: "peso (s)"
   flow: "empuje de la riada"
+  loose-bonus: "bonus de daño Suelta"
+  firm-reduction: "reducción de daño Firme"
+  watch-range: "alcance de vigía"
+  dash: "velocidad de embestida"
+  refund: "devolución de recarga (s)"
+  mark-bonus: "bonus de daño de la Marca"
+  mark-flat: "daño fijo de la Marca"
+  hold-seconds: "inmovilización de Atar (s)"
+  exit-ticks: "Speed al salir (ticks)"
+  creakings: "creakings"
   virus-damage: "daño del virus"
   max-charges: "cargas máximas"
   dark-bonus: "bonus en la oscuridad"
@@ -1835,7 +1874,6 @@ params:
   alpha-respawn: "regreso del Alfa (s)"
   trapper-max: "trampas con Trampera"
   mark: "marca (s)"
-  mark-bonus: "bonus de la marca"
   hawk-radius: "radio del Ojo de Halcón"
   wolf-damage: "daño de los lobos"
   wolf-health: "vida de los lobos"

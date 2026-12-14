@@ -1,0 +1,54 @@
+# Pale Guardian. Loose when nobody within watch-range looks at her (Speed I, bonus damage), Firm when watched (less damage taken). Strength I at night, Weakness I in daylight outdoors. Cooldowns are seconds.
+abilities:
+  passive: { loose-bonus: 0.15, firm-reduction: 0.2, watch-range: 24.0 }
+  pale_cut: { cooldown: 5.0, distance: 3.0, dash: 1.1, damage: 6.0, refund: 2.0 }
+  watching_eye: { cooldown: 12.0, range: 20.0, seconds: 8.0, mark-bonus: 0.25, mark-flat: 2.0, hold-seconds: 1.5 }
+  root_snare: { cooldown: 16.0, range: 16.0, windup-ticks: 8, root: 2.0, damage: 3.0 }
+  creaking_form: { cooldown: 24.0, seconds: 4.0, exit-ticks: 40 }
+  creaking_heart: { cooldown: 100.0, duration: 10.0, radius: 8.0, creakings: 2 }
+
+stats: [{ stat: max-health, add: 0 }]
+
+tree:
+  branches: [hunt, bark, vigil]
+  branch-icons: { hunt: BOW, bark: PALE_OAK_LOG, vigil: ENDER_EYE }
+  nodes:
+    cut_damage: { branch: hunt, tier: 1, column: 2, max: 3, icon: IRON_SWORD, name: { en-US: "Sharp Wood", pt-BR: "Madeira Afiada", es-ES: "Madera Afilada" }, modifiers: [{ ability: pale_cut, param: damage, add: 0.5 }] }
+    cut_distance: { branch: hunt, tier: 1, column: 4, max: 2, icon: FEATHER, name: { en-US: "Long Dash", pt-BR: "Investida Longa", es-ES: "Embestida Larga" }, modifiers: [{ ability: pale_cut, param: distance, add: 0.5 }] }
+    cut_cooldown: { branch: hunt, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Cut", pt-BR: "Corte Rápido", es-ES: "Corte Rápido" }, modifiers: [{ ability: pale_cut, param: cooldown, add: -0.5 }] }
+    cut_refund: { branch: hunt, tier: 2, column: 1, max: 2, icon: SHEARS, name: { en-US: "Hungry Edge", pt-BR: "Fio Faminto", es-ES: "Filo Hambriento" }, modifiers: [{ ability: pale_cut, param: refund, add: 0.5 }] }
+    eye_seconds: { branch: hunt, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Long Watch", pt-BR: "Olhar Longo", es-ES: "Mirada Larga" }, modifiers: [{ ability: watching_eye, param: seconds, add: 1 }] }
+    eye_range: { branch: hunt, tier: 2, column: 5, max: 2, icon: SPYGLASS, name: { en-US: "Far Eye", pt-BR: "Olho Distante", es-ES: "Ojo Lejano" }, modifiers: [{ ability: watching_eye, param: range, add: 2 }] }
+    eye_cooldown: { branch: hunt, tier: 2, column: 7, max: 2, icon: COMPASS, name: { en-US: "Quick Eye", pt-BR: "Olho Rápido", es-ES: "Ojo Rápido" }, modifiers: [{ ability: watching_eye, param: cooldown, add: -1 }] }
+    cut_damage_2: { branch: hunt, tier: 3, column: 2, max: 2, requires: [cut_damage], icon: DIAMOND_SWORD, name: { en-US: "Pale Edge", pt-BR: "Fio Pálido", es-ES: "Filo Pálido" }, modifiers: [{ ability: pale_cut, param: damage, add: 0.5 }] }
+    mark_flat: { branch: hunt, tier: 3, column: 4, max: 2, icon: TARGET, name: { en-US: "Marked Prey", pt-BR: "Presa Marcada", es-ES: "Presa Marcada" }, modifiers: [{ ability: watching_eye, param: mark-flat, add: 0.5 }] }
+    loose_bonus: { branch: hunt, tier: 3, column: 6, max: 2, icon: RABBIT_FOOT, name: { en-US: "Loose Limbs", pt-BR: "Membros Soltos", es-ES: "Miembros Sueltos" }, modifiers: [{ ability: passive, param: loose-bonus, add: 0.03 }] }
+    speed: { branch: hunt, tier: 4, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Silent Step", pt-BR: "Passo Silencioso", es-ES: "Paso Silencioso" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    cooldowns: { branch: hunt, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Steady Watch", pt-BR: "Vigia Firme", es-ES: "Vigía Firme" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    piercing_gaze: { branch: hunt, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "Piercing Gaze", pt-BR: "Olhar Penetrante", es-ES: "Mirada Penetrante" } }
+    health: { branch: bark, tier: 1, column: 2, max: 3, icon: APPLE, name: { en-US: "Hard Bark", pt-BR: "Casca Dura", es-ES: "Corteza Dura" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor: { branch: bark, tier: 1, column: 4, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Resin Skin", pt-BR: "Pele de Resina", es-ES: "Piel de Resina" }, modifiers: [{ stat: armor, add: 1 }] }
+    firm_reduction: { branch: bark, tier: 1, column: 6, max: 2, icon: SHIELD, name: { en-US: "Firm Stance", pt-BR: "Postura Firme", es-ES: "Postura Firme" }, modifiers: [{ ability: passive, param: firm-reduction, add: 0.03 }] }
+    root_damage: { branch: bark, tier: 2, column: 1, max: 2, icon: VINE, name: { en-US: "Biting Roots", pt-BR: "Raízes Mordentes", es-ES: "Raíces Mordientes" }, modifiers: [{ ability: root_snare, param: damage, add: 0.5 }] }
+    root_seconds: { branch: bark, tier: 2, column: 3, max: 2, icon: CLOCK, name: { en-US: "Deep Roots", pt-BR: "Raízes Fundas", es-ES: "Raíces Profundas" }, modifiers: [{ ability: root_snare, param: root, add: 0.3 }] }
+    root_cooldown: { branch: bark, tier: 2, column: 5, max: 2, icon: COMPASS, name: { en-US: "Quick Roots", pt-BR: "Raízes Rápidas", es-ES: "Raíces Rápidas" }, modifiers: [{ ability: root_snare, param: cooldown, add: -1 }] }
+    root_range: { branch: bark, tier: 2, column: 7, max: 2, icon: SPYGLASS, name: { en-US: "Far Roots", pt-BR: "Raízes Distantes", es-ES: "Raíces Lejanas" }, modifiers: [{ ability: root_snare, param: range, add: 2 }] }
+    health_2: { branch: bark, tier: 3, column: 2, max: 2, requires: [health], icon: GOLDEN_APPLE, name: { en-US: "Heartwood", pt-BR: "Cerne", es-ES: "Duramen" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: bark, tier: 3, column: 4, max: 2, requires: [armor], icon: NETHERITE_CHESTPLATE, name: { en-US: "Petrified", pt-BR: "Petrificada", es-ES: "Petrificada" }, modifiers: [{ stat: armor, add: 1 }] }
+    form_seconds: { branch: bark, tier: 3, column: 6, max: 2, icon: PALE_OAK_SAPLING, name: { en-US: "Long Stillness", pt-BR: "Quietude Longa", es-ES: "Quietud Larga" }, modifiers: [{ ability: creaking_form, param: seconds, add: 0.5 }] }
+    form_cooldown: { branch: bark, tier: 4, column: 3, max: 2, icon: CLOCK, name: { en-US: "Short Stillness", pt-BR: "Quietude Curta", es-ES: "Quietud Corta" }, modifiers: [{ ability: creaking_form, param: cooldown, add: -2 }] }
+    speed_2: { branch: bark, tier: 4, column: 5, max: 2, icon: RABBIT_FOOT, name: { en-US: "Creeping", pt-BR: "Rastejante", es-ES: "Reptante" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    hold: { branch: bark, tier: 5, column: 4, group: keystone, cost: 3, icon: LEAD, name: { en-US: "Hold", pt-BR: "Prender", es-ES: "Atar" } }
+    watch_range: { branch: vigil, tier: 1, column: 2, max: 3, icon: SPYGLASS, name: { en-US: "Wide Sight", pt-BR: "Visão Ampla", es-ES: "Vista Amplia" }, modifiers: [{ ability: passive, param: watch-range, add: 4 }] }
+    eye_bonus: { branch: vigil, tier: 1, column: 4, max: 3, icon: ENDER_EYE, name: { en-US: "Hateful Eye", pt-BR: "Olho Odioso", es-ES: "Ojo Odioso" }, modifiers: [{ ability: watching_eye, param: mark-bonus, add: 0.03 }] }
+    heart_duration: { branch: vigil, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Long Heartbeat", pt-BR: "Batida Longa", es-ES: "Latido Largo" }, modifiers: [{ ability: creaking_heart, param: duration, add: 1 }] }
+    heart_radius: { branch: vigil, tier: 2, column: 1, max: 2, icon: SCULK_SENSOR, name: { en-US: "Wide Heart", pt-BR: "Coração Largo", es-ES: "Corazón Amplio" }, modifiers: [{ ability: creaking_heart, param: radius, add: 0.5 }] }
+    heart_cooldown: { branch: vigil, tier: 2, column: 3, max: 2, icon: BEACON, name: { en-US: "Light Sleeper", pt-BR: "Sono Leve", es-ES: "Sueño Ligero" }, modifiers: [{ ability: creaking_heart, param: cooldown, add: -10 }] }
+    heart_creakings: { branch: vigil, tier: 2, column: 5, max: 2, icon: PALE_OAK_LOG, name: { en-US: "Third Creaking", pt-BR: "Terceiro Creaking", es-ES: "Tercer Creaking" }, modifiers: [{ ability: creaking_heart, param: creakings, add: 1 }] }
+    loose_2: { branch: vigil, tier: 2, column: 7, max: 2, requires: [loose_bonus], icon: FEATHER, name: { en-US: "Unseen Edge", pt-BR: "Fio Invisível", es-ES: "Filo Invisible" }, modifiers: [{ ability: passive, param: loose-bonus, add: 0.03 }] }
+    eye_seconds_2: { branch: vigil, tier: 3, column: 2, max: 2, requires: [eye_seconds], icon: CLOCK, name: { en-US: "Patient Watch", pt-BR: "Vigília Paciente", es-ES: "Vigilia Paciente" }, modifiers: [{ ability: watching_eye, param: seconds, add: 1 }] }
+    speed_3: { branch: vigil, tier: 3, column: 4, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Night Stride", pt-BR: "Passada Noturna", es-ES: "Zancada Nocturna" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    damage: { branch: vigil, tier: 3, column: 6, max: 2, icon: IRON_SWORD, name: { en-US: "Night Hunter", pt-BR: "Caçadora Noturna", es-ES: "Cazadora Nocturna" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    health_3: { branch: vigil, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Watcher's Bark", pt-BR: "Casca da Vigia", es-ES: "Corteza de Vigía" }, modifiers: [{ stat: max-health, add: 1 }] }
+    cooldowns_2: { branch: vigil, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Endless Watch", pt-BR: "Vigia Eterna", es-ES: "Vigía Eterna" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    unblinking: { branch: vigil, tier: 5, column: 4, group: keystone, cost: 3, icon: SCULK_SHRIEKER, name: { en-US: "Unblinking", pt-BR: "Sem Piscar", es-ES: "Sin Parpadear" } }
