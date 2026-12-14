@@ -1077,6 +1077,35 @@ classes:
           description: "Your servants are wither skeletons and last twice as long."
         reaper:
           description: "Every enemy hit by Soul Scythe gives 1 Soul."
+  nomad:
+    name: "Nomad"
+    summary: "<gray>The further she walks, the harder the next arrow lands."
+    abilities:
+      sand_arrow:
+        name: "Sand Arrow"
+      mirage:
+        name: "Mirage"
+      sandstorm:
+        name: "Sandstorm"
+      dune_dash:
+        name: "Dune Dash"
+      horizon:
+        name: "Horizon"
+    shout:
+      horizon: "<gold><bold>The road never ends!"
+      kill: "<gold>Buried."
+    tree:
+      branches:
+        dune: "Dune"
+        mirage: "Mirage"
+        road: "Road"
+      nodes:
+        horizon_shot:
+          description: "Sand Arrow deals 20% more to targets over 15 blocks away."
+        storm_eye:
+          description: "Inside your own Sandstorm you take 30% less damage."
+        wind_step:
+          description: "Dune Dash has 2 charges."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Rain that crushes only what Jodio chooses. Allies stay dry."
@@ -1928,6 +1957,11 @@ params:
   base: "skeletons"
   max-extra: "extra skeletons from Souls"
   risen-seconds: "risen last (s)"
+  mile-blocks: "blocks per Mile"
+  heat-resist: "fire damage reduction"
+  mile-bonus: "damage per Mile"
+  eye-reduction: "damage reduction in storm"
+  miles: "Miles gained"
   heavy: "heavy (s)"
   flow: "flood push"
   loose-bonus: "Loose damage bonus"

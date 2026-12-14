@@ -1077,6 +1077,35 @@ classes:
           description: "Os servos são esqueletos wither e duram o dobro."
         reaper:
           description: "Cada inimigo atingido pela Foice das Almas dá 1 Alma."
+  nomad:
+    name: "Nomad"
+    summary: "<gray>Quanto mais ela anda, mais forte cai a próxima flecha."
+    abilities:
+      sand_arrow:
+        name: "Flecha de Areia"
+      mirage:
+        name: "Miragem"
+      sandstorm:
+        name: "Tempestade de Areia"
+      dune_dash:
+        name: "Duna Ligeira"
+      horizon:
+        name: "Horizonte"
+    shout:
+      horizon: "<gold><bold>A estrada não acaba!"
+      kill: "<gold>Enterrado."
+    tree:
+      branches:
+        dune: "Duna"
+        mirage: "Miragem"
+        road: "Estrada"
+      nodes:
+        horizon_shot:
+          description: "A Flecha de Areia causa 20% a mais em alvos a mais de 15 blocos."
+        storm_eye:
+          description: "Dentro da sua própria Tempestade de Areia você leva 30% menos dano."
+        wind_step:
+          description: "A Duna Ligeira tem 2 cargas."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Chuva que só esmaga o que o Jodio escolhe. Aliados ficam secos."
@@ -1928,6 +1957,11 @@ params:
   base: "esqueletos"
   max-extra: "esqueletos extras por Alma"
   risen-seconds: "duração dos erguidos (s)"
+  mile-blocks: "blocos por Milha"
+  heat-resist: "redução de dano de fogo"
+  mile-bonus: "dano por Milha"
+  eye-reduction: "redução de dano na tempestade"
+  miles: "Milhas ganhas"
   heavy: "peso (s)"
   flow: "empurrão da enxurrada"
   loose-bonus: "bônus de dano Solta"

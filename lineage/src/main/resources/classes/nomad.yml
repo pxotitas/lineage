@@ -1,0 +1,54 @@
+# Nomad. Every mile-blocks walked is a Mile (max 6, lost one per second after standing still 3s). The Sand Arrow spends them all for mile-bonus damage each. Fire and heat deal half, husks are kin, Slowness I in cold biomes. Cooldowns are seconds.
+abilities:
+  passive: { mile-blocks: 10.0, heat-resist: 0.5 }
+  sand_arrow: { cooldown: 5.0, range: 24.0, width: 0.5, damage: 6.0, mile-bonus: 0.1, slow: 1.0 }
+  mirage: { cooldown: 18.0, range: 18.0, radius: 5.0, duration: 4.0, slow: 0.4 }
+  sandstorm: { cooldown: 20.0, radius: 6.0, duration: 4.0, slow: 0.4, eye-reduction: 0.3 }
+  dune_dash: { cooldown: 10.0, power: 1.7, lift: 0.2, miles: 2 }
+  horizon: { cooldown: 100.0, duration: 10.0 }
+
+stats: [{ stat: movement-speed, add: 0 }]
+
+tree:
+  branches: [dune, mirage, road]
+  branch-icons: { dune: SAND, mirage: SUSPICIOUS_SAND, road: LEATHER_BOOTS }
+  nodes:
+    arrow_damage: { branch: dune, tier: 1, column: 2, max: 3, icon: ARROW, name: { en-US: "Sharp Sand", pt-BR: "Areia Afiada", es-ES: "Arena Afilada" }, modifiers: [{ ability: sand_arrow, param: damage, add: 0.5 }] }
+    arrow_range: { branch: dune, tier: 1, column: 4, max: 2, icon: SPYGLASS, name: { en-US: "Far Shot", pt-BR: "Tiro Longo", es-ES: "Tiro Largo" }, modifiers: [{ ability: sand_arrow, param: range, add: 2 }] }
+    arrow_cooldown: { branch: dune, tier: 1, column: 6, max: 2, icon: CLOCK, name: { en-US: "Quick Draw", pt-BR: "Saque Rápido", es-ES: "Disparo Rápido" }, modifiers: [{ ability: sand_arrow, param: cooldown, add: -0.5 }] }
+    mile_bonus: { branch: dune, tier: 2, column: 1, max: 3, icon: COMPASS, name: { en-US: "Long Road", pt-BR: "Estrada Longa", es-ES: "Camino Largo" }, modifiers: [{ ability: sand_arrow, param: mile-bonus, add: 0.01 }] }
+    mile_blocks: { branch: dune, tier: 2, column: 3, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Light Feet", pt-BR: "Pés Leves", es-ES: "Pies Ligeros" }, modifiers: [{ ability: passive, param: mile-blocks, add: -1 }] }
+    arrow_slow: { branch: dune, tier: 2, column: 5, max: 2, icon: SLIME_BALL, name: { en-US: "Clinging Sand", pt-BR: "Areia Grudenta", es-ES: "Arena Pegajosa" }, modifiers: [{ ability: sand_arrow, param: slow, add: 0.5 }] }
+    arrow_damage_2: { branch: dune, tier: 2, column: 7, max: 2, requires: [arrow_damage], icon: SPECTRAL_ARROW, name: { en-US: "Dune Bow", pt-BR: "Arco das Dunas", es-ES: "Arco de las Dunas" }, modifiers: [{ ability: sand_arrow, param: damage, add: 0.5 }] }
+    arrow_width: { branch: dune, tier: 3, column: 2, max: 2, icon: TARGET, name: { en-US: "Wide Shot", pt-BR: "Tiro Largo", es-ES: "Tiro Ancho" }, modifiers: [{ ability: sand_arrow, param: width, add: 0.1 }] }
+    attack: { branch: dune, tier: 3, column: 4, max: 2, icon: BOW, name: { en-US: "Sharp Eye", pt-BR: "Olho Afiado", es-ES: "Ojo Afilado" }, modifiers: [{ stat: attack-damage, add: 0.5 }] }
+    heat: { branch: dune, tier: 3, column: 6, max: 2, icon: BLAZE_POWDER, name: { en-US: "Sun Child", pt-BR: "Filha do Sol", es-ES: "Hija del Sol" }, modifiers: [{ ability: passive, param: heat-resist, add: 0.1 }] }
+    health: { branch: dune, tier: 4, column: 3, max: 2, icon: APPLE, name: { en-US: "Desert Born", pt-BR: "Nascida no Deserto", es-ES: "Nacida en el Desierto" }, modifiers: [{ stat: max-health, add: 1 }] }
+    cooldowns: { branch: dune, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Patient Nomad", pt-BR: "Nômade Paciente", es-ES: "Nómada Paciente" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    horizon_shot: { branch: dune, tier: 5, column: 4, group: keystone, cost: 3, icon: SPYGLASS, name: { en-US: "Horizon Shooter", pt-BR: "Atirador do Horizonte", es-ES: "Tirador del Horizonte" } }
+    mirage_radius: { branch: mirage, tier: 1, column: 2, max: 3, icon: SUSPICIOUS_SAND, name: { en-US: "Wide Haze", pt-BR: "Névoa Larga", es-ES: "Bruma Amplia" }, modifiers: [{ ability: mirage, param: radius, add: 0.5 }] }
+    mirage_duration: { branch: mirage, tier: 1, column: 4, max: 2, icon: CLOCK, name: { en-US: "Lasting Haze", pt-BR: "Névoa Duradoura", es-ES: "Bruma Duradera" }, modifiers: [{ ability: mirage, param: duration, add: 0.5 }] }
+    mirage_slow: { branch: mirage, tier: 1, column: 6, max: 2, icon: SLIME_BLOCK, name: { en-US: "Heavy Sand", pt-BR: "Areia Pesada", es-ES: "Arena Pesada" }, modifiers: [{ ability: mirage, param: slow, add: 0.05 }] }
+    mirage_range: { branch: mirage, tier: 2, column: 1, max: 2, icon: SPYGLASS, name: { en-US: "Far Oasis", pt-BR: "Oásis Distante", es-ES: "Oasis Lejano" }, modifiers: [{ ability: mirage, param: range, add: 2 }] }
+    mirage_cooldown: { branch: mirage, tier: 2, column: 3, max: 2, icon: COMPASS, name: { en-US: "Quick Haze", pt-BR: "Névoa Rápida", es-ES: "Bruma Rápida" }, modifiers: [{ ability: mirage, param: cooldown, add: -1 }] }
+    storm_radius: { branch: mirage, tier: 2, column: 5, max: 2, icon: SAND, name: { en-US: "Wide Storm", pt-BR: "Tempestade Larga", es-ES: "Tormenta Amplia" }, modifiers: [{ ability: sandstorm, param: radius, add: 0.5 }] }
+    storm_duration: { branch: mirage, tier: 2, column: 7, max: 2, icon: CLOCK, name: { en-US: "Long Storm", pt-BR: "Tempestade Longa", es-ES: "Tormenta Larga" }, modifiers: [{ ability: sandstorm, param: duration, add: 0.5 }] }
+    storm_slow: { branch: mirage, tier: 3, column: 2, max: 2, icon: SOUL_SAND, name: { en-US: "Choking Sand", pt-BR: "Areia Sufocante", es-ES: "Arena Asfixiante" }, modifiers: [{ ability: sandstorm, param: slow, add: 0.05 }] }
+    storm_cooldown: { branch: mirage, tier: 3, column: 4, max: 2, icon: BEACON, name: { en-US: "Quick Storm", pt-BR: "Tempestade Rápida", es-ES: "Tormenta Rápida" }, modifiers: [{ ability: sandstorm, param: cooldown, add: -1 }] }
+    armor: { branch: mirage, tier: 3, column: 6, max: 2, icon: IRON_CHESTPLATE, name: { en-US: "Sand Veil", pt-BR: "Véu de Areia", es-ES: "Velo de Arena" }, modifiers: [{ stat: armor, add: 1 }] }
+    health_2: { branch: mirage, tier: 4, column: 3, max: 2, icon: GOLDEN_APPLE, name: { en-US: "Oasis Water", pt-BR: "Água do Oásis", es-ES: "Agua del Oasis" }, modifiers: [{ stat: max-health, add: 1 }] }
+    cooldowns_2: { branch: mirage, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Shifting Dunes", pt-BR: "Dunas Mutáveis", es-ES: "Dunas Cambiantes" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    storm_eye: { branch: mirage, tier: 5, column: 4, group: keystone, cost: 3, icon: ENDER_EYE, name: { en-US: "Eye of the Storm", pt-BR: "Olho da Tempestade", es-ES: "Ojo de la Tormenta" } }
+    dash_power: { branch: road, tier: 1, column: 2, max: 3, icon: FEATHER, name: { en-US: "Strong Wind", pt-BR: "Vento Forte", es-ES: "Viento Fuerte" }, modifiers: [{ ability: dune_dash, param: power, add: 0.1 }] }
+    dash_cooldown: { branch: road, tier: 1, column: 4, max: 3, icon: CLOCK, name: { en-US: "Quick Wind", pt-BR: "Vento Rápido", es-ES: "Viento Rápido" }, modifiers: [{ ability: dune_dash, param: cooldown, add: -0.5 }] }
+    dash_miles: { branch: road, tier: 1, column: 6, max: 2, icon: COMPASS, name: { en-US: "Road Gust", pt-BR: "Rajada da Estrada", es-ES: "Ráfaga del Camino" }, modifiers: [{ ability: dune_dash, param: miles, add: 1 }] }
+    speed: { branch: road, tier: 2, column: 1, max: 2, icon: LEATHER_BOOTS, name: { en-US: "Caravan Pace", pt-BR: "Passo de Caravana", es-ES: "Paso de Caravana" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    speed_2: { branch: road, tier: 2, column: 3, max: 2, requires: [speed], icon: RABBIT_FOOT, name: { en-US: "Tireless Legs", pt-BR: "Pernas Incansáveis", es-ES: "Piernas Incansables" }, modifiers: [{ stat: movement-speed, add: 3 }] }
+    horizon_duration: { branch: road, tier: 2, column: 5, max: 2, icon: CLOCK, name: { en-US: "Long Horizon", pt-BR: "Horizonte Longo", es-ES: "Horizonte Largo" }, modifiers: [{ ability: horizon, param: duration, add: 1 }] }
+    horizon_cooldown: { branch: road, tier: 2, column: 7, max: 2, icon: BEACON, name: { en-US: "Near Horizon", pt-BR: "Horizonte Próximo", es-ES: "Horizonte Cercano" }, modifiers: [{ ability: horizon, param: cooldown, add: -10 }] }
+    health_3: { branch: road, tier: 3, column: 2, max: 2, icon: APPLE, name: { en-US: "Hardy", pt-BR: "Resistente", es-ES: "Resistente" }, modifiers: [{ stat: max-health, add: 1 }] }
+    armor_2: { branch: road, tier: 3, column: 4, max: 2, icon: LEATHER_CHESTPLATE, name: { en-US: "Desert Robes", pt-BR: "Mantos do Deserto", es-ES: "Mantos del Desierto" }, modifiers: [{ stat: armor, add: 1 }] }
+    arrow_damage_3: { branch: road, tier: 3, column: 6, max: 2, icon: ARROW, name: { en-US: "Traveller's Aim", pt-BR: "Mira de Viajante", es-ES: "Puntería de Viajero" }, modifiers: [{ ability: sand_arrow, param: damage, add: 0.5 }] }
+    dash_lift: { branch: road, tier: 4, column: 3, max: 2, icon: RABBIT_FOOT, name: { en-US: "Dune Hop", pt-BR: "Salto de Duna", es-ES: "Salto de Duna" }, modifiers: [{ ability: dune_dash, param: lift, add: 0.05 }] }
+    cooldowns_3: { branch: road, tier: 4, column: 5, max: 2, icon: AMETHYST_SHARD, name: { en-US: "Endless Road", pt-BR: "Estrada Sem Fim", es-ES: "Camino Sin Fin" }, modifiers: [{ stat: cooldown-reduction, add: 3 }] }
+    wind_step: { branch: road, tier: 5, column: 4, group: keystone, cost: 3, icon: BREEZE_ROD, name: { en-US: "Wind Step", pt-BR: "Passo de Vento", es-ES: "Paso de Viento" } }

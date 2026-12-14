@@ -1077,6 +1077,35 @@ classes:
           description: "Tus siervos son esqueletos wither y duran el doble."
         reaper:
           description: "Cada enemigo golpeado por la Guadaña de Almas da 1 Alma."
+  nomad:
+    name: "Nomad"
+    summary: "<gray>Cuanto más camina, más fuerte cae la próxima flecha."
+    abilities:
+      sand_arrow:
+        name: "Flecha de Arena"
+      mirage:
+        name: "Espejismo"
+      sandstorm:
+        name: "Tormenta de Arena"
+      dune_dash:
+        name: "Duna Ligera"
+      horizon:
+        name: "Horizonte"
+    shout:
+      horizon: "<gold><bold>¡El camino no termina!"
+      kill: "<gold>Enterrado."
+    tree:
+      branches:
+        dune: "Duna"
+        mirage: "Espejismo"
+        road: "Camino"
+      nodes:
+        horizon_shot:
+          description: "La Flecha de Arena causa 20% más a objetivos a más de 15 bloques."
+        storm_eye:
+          description: "Dentro de tu propia Tormenta de Arena recibes 30% menos de daño."
+        wind_step:
+          description: "La Duna Ligera tiene 2 cargas."
   november_rain:
     name: "November Rain (Jodio)"
     summary: "<gray>Lluvia que solo aplasta lo que Jodio elige. Los aliados siguen secos."
@@ -1928,6 +1957,11 @@ params:
   base: "esqueletos"
   max-extra: "esqueletos extra por Alma"
   risen-seconds: "duración de los alzados (s)"
+  mile-blocks: "bloques por Milla"
+  heat-resist: "reducción de daño de fuego"
+  mile-bonus: "daño por Milla"
+  eye-reduction: "reducción de daño en la tormenta"
+  miles: "Millas ganadas"
   heavy: "peso (s)"
   flow: "empuje de la riada"
   loose-bonus: "bonus de daño Suelta"
